@@ -20,12 +20,12 @@ function createIslandItem([id, rawName, dimension, source = DEFAULT_ISLAND_SOURC
 
 const islandPage1Seeds: IslandSeed[] = [
   ['mushroom_fields', '蘑菇地', 'overworld'],
-  ['stony_shore', '石岸', 'overworld'],
+  ['stony_shore', '石岸', 'overworld', '暫無'],
   ['swamp', '沼澤', 'overworld'],
   ['mangrove_swamp', '紅樹林沼澤', 'overworld'],
   ['snowy_slopes', '雪坡', 'overworld'],
   ['snowy_plains', '雪原', 'overworld'],
-  ['snowy_beach', '冰雪沙灘', 'overworld'],
+  ['snowy_beach', '冰雪沙灘', 'overworld', '暫無'],
   ['windswept_gravelly_hills', '風蝕礫質丘陵', 'overworld'],
   ['grove', '雪林', 'overworld'],
   ['windswept_hills', '風蝕丘陵', 'overworld'],
@@ -34,7 +34,7 @@ const islandPage1Seeds: IslandSeed[] = [
   ['taiga', '針葉林', 'overworld'],
   ['plains', '平原', 'overworld', '初始的一格空島，或生成新的隨機領地'],
   ['meadow', '草甸', 'overworld'],
-  ['beach', '沙灘', 'overworld'],
+  ['beach', '沙灘', 'overworld', '悠閒釣魚'],
   ['forest', '森林', 'overworld'],
   ['old_growth_spruce_taiga', '原生杉木針葉林', 'overworld'],
   ['flower_forest', '繁花森林', 'overworld'],
@@ -49,8 +49,8 @@ const islandPage1Seeds: IslandSeed[] = [
   ['wooded_badlands', '疏林惡地', 'overworld'],
   ['jagged_peaks', '尖峭山峰', 'overworld'],
   ['stony_peaks', '裸岩山峰', 'overworld'],
-  ['frozen_river', '寒凍河流', 'overworld'],
-  ['river', '河流', 'overworld'],
+  ['frozen_river', '寒凍河流', 'overworld', '暫無'],
+  ['river', '河流', 'overworld', '暫無'],
   ['ice_spikes', '冰刺', 'overworld'],
   ['dappled_forest', '斑駁森林', 'overworld'],
   ['old_growth_pine_taiga', '原生松木針葉林', 'overworld'],
@@ -75,7 +75,7 @@ const islandPage2Seeds: IslandSeed[] = [
   ['nether_wastes', '地獄荒原', 'nether'],
   ['soul_sand_valley', '靈魂砂谷', 'nether'],
   ['end_highlands', '終界高地', 'end'],
-  ['small_end_islands', '終界小島', 'end'],
+  ['small_end_islands', '終界小島', 'end', '暫無'],
   ['end_barrens', '終界荒地', 'end'],
   ['end_midlands', '終界平地', 'end']
 ]
