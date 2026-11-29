@@ -7,11 +7,11 @@
         :style="{ backgroundImage: `url(${withBase('/textures/gui/field_guide.png')})` }"
       >
         <!-- 7 個圖鑑分類槽位 (y: 23px, 每格 18x18, 從 x: 25px 開始) -->
-        <component
-          :is="tab.link && !isMobileView ? 'a' : 'div'"
+        <div
           v-for="(tab, idx) in tabs"
           :key="idx"
-          :href="tab.link && !isMobileView ? withBase(tab.link) : undefined"
+          role="button"
+          tabindex="0"
           class="mc-pos-item mc-tab-slot"
           :class="{
             active: tab.active,
@@ -26,11 +26,13 @@
           }"
           @mouseenter="showTooltip($event, tab.name)"
           @mouseleave="hideTooltip"
-          @click="onTabClick($event, tab, idx)"
+          @click="onTabClick(tab, idx)"
+          @keydown.enter.prevent="onTabClick(tab, idx)"
+          @keydown.space.prevent="onTabClick(tab, idx)"
         >
           <div class="mc-slot-highlight"></div>
           <img :src="withBase(tab.icon)" :alt="tab.rawName" class="mc-slot-icon" />
-        </component>
+        </div>
       </div>
 
       <!-- 手機版點擊詳情卡 / 操作提示 -->
@@ -133,10 +135,15 @@ watch(isMobileView, (mobile) => {
   }
 })
 
-function onTabClick(_event: MouseEvent, tab: (typeof tabs.value)[number], idx: number) {
-  if (!isMobileView.value) return
-  if (selectedIdx.value !== idx) {
-    selectedIdx.value = idx
+function onTabClick(tab: (typeof tabs.value)[number], idx: number) {
+  if (isMobileView.value) {
+    if (selectedIdx.value !== idx) {
+      selectedIdx.value = idx
+      return
+    }
+    if (tab.link) {
+      router.go(withBase(tab.link))
+    }
     return
   }
   if (tab.link) {
@@ -224,7 +231,7 @@ function onTabClick(_event: MouseEvent, tab: (typeof tabs.value)[number], idx: n
   }
 }
 
-@media (max-width: 640px), (hover: none) and (pointer: coarse) {
+@media (max-width: 768px), (hover: none), (pointer: coarse) {
   .mc-tab-slot {
     cursor: pointer;
   }

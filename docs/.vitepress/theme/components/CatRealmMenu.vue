@@ -12,7 +12,7 @@
           :class="{ selected: isMobileView && selectedMenuItem?.key === 'banner-left' }"
           @mouseenter="showTooltip($event, '[click] &f房間開始列隊', '[command] &8/room queue')"
           @mouseleave="hideTooltip"
-          @click="onMenuItemClick($event, {
+          @click="onMenuItemClick({
             key: 'banner-left',
             icon: withBase('/textures/item/menu/root/room/stopping_on.png'),
             rawName: '房間開始列隊',
@@ -34,7 +34,7 @@
           :class="{ selected: isMobileView && selectedMenuItem?.key === 'banner-main' }"
           @mouseenter="showTooltip($event, '&f周年快樂', '&f從地上的驚喜盒內開出道具或金幣，\n&f時間結束時將所有金幣兌換成貓幣！\n\n[click] &f切換房間模式\n[command] &8/room mode')"
           @mouseleave="hideTooltip"
-          @click="onMenuItemClick($event, {
+          @click="onMenuItemClick({
             key: 'banner-main',
             icon: withBase('/gui/banner-party.png'),
             rawName: '周年快樂',
@@ -56,7 +56,7 @@
           :class="{ selected: isMobileView && selectedMenuItem?.key === 'banner-guide' }"
           @mouseenter="showTooltip($event, '[click] &f查看說明', '&7查看當前遊戲模式的玩法規則與獎勵說明')"
           @mouseleave="hideTooltip"
-          @click="onMenuItemClick($event, {
+          @click="onMenuItemClick({
             key: 'banner-guide',
             icon: withBase('/textures/item/menu/root/room/guide.png'),
             rawName: '查看說明',
@@ -78,7 +78,7 @@
           :class="{ selected: isMobileView && selectedMenuItem?.key === 'banner-setup' }"
           @mouseenter="showTooltip($event, '[click] &f編輯房間配置', '')"
           @mouseleave="hideTooltip"
-          @click="onMenuItemClick($event, {
+          @click="onMenuItemClick({
             key: 'banner-setup',
             icon: withBase('/textures/item/menu/root/room/setup_on.png'),
             rawName: '編輯房間配置',
@@ -100,7 +100,7 @@
           :class="{ selected: isMobileView && selectedMenuItem?.key === 'head-0' }"
           @mouseenter="showTooltip($event, '&f當前玩家', '&7房主\n\n[click] &f顯示玩家狀態')"
           @mouseleave="hideTooltip"
-          @click="onMenuItemClick($event, {
+          @click="onMenuItemClick({
             key: 'head-0',
             icon: withBase('/gui/head-player.png'),
             rawName: '當前玩家',
@@ -121,7 +121,7 @@
           :class="{ selected: isMobileView && selectedMenuItem?.key === 'head-1' }"
           @mouseenter="showTooltip($event, '&7邀請玩家加入房間', '[click] &f邀請玩家加入房間\n[command] &8/room invite')"
           @mouseleave="hideTooltip"
-          @click="onMenuItemClick($event, {
+          @click="onMenuItemClick({
             key: 'head-1',
             rawName: '邀請玩家加入房間',
             title: '&7邀請玩家加入房間',
@@ -137,7 +137,7 @@
           :class="{ selected: isMobileView && selectedMenuItem?.key === 'companion' }"
           @mouseenter="showTooltip($event, '&f陪玩（測試中）', '&f找老玩家陪你玩，或去陪剛來的新玩家\n[warning] &f陪玩期間的聊天與操作會被記錄\n\n[click] &f開啟選單\n[command] &8/companion')"
           @mouseleave="hideTooltip"
-          @click="onMenuItemClick($event, {
+          @click="onMenuItemClick({
             key: 'companion',
             icon: withBase('/gui/companion.png'),
             rawName: '陪玩（測試中）',
@@ -154,11 +154,11 @@
         </div>
 
         <!-- 中間：9 格核心物品欄 (y: 53px, 每格 18x18) -->
-        <component
-          :is="slot.link && !isMobileView ? 'a' : 'div'"
+        <div
           v-for="(slot, idx) in slots"
           :key="idx"
-          :href="slot.link && !isMobileView ? withBase(slot.link) : undefined"
+          :role="slot.link ? 'button' : undefined"
+          :tabindex="slot.link ? 0 : undefined"
           class="mc-pos-item mc-slot-item"
           :class="{
             'is-circle': idx === 0,
@@ -167,42 +167,32 @@
           :style="{ left: ((7 + idx * 18) / 176 * 100) + '%' }"
           @mouseenter="showTooltip($event, slot.name, slot.lore)"
           @mouseleave="hideTooltip"
-          @click="onMenuItemClick($event, {
-            key: `slot-${idx}`,
-            icon: slot.icon,
-            rawName: slot.rawName,
-            title: slot.name,
-            lore: slot.lore,
-            link: slot.link
-          })"
+          @click="onMenuItemClick(toMenuItem(`slot-${idx}`, slot))"
+          @keydown.enter.prevent="slot.link && onMenuItemClick(toMenuItem(`slot-${idx}`, slot))"
+          @keydown.space.prevent="slot.link && onMenuItemClick(toMenuItem(`slot-${idx}`, slot))"
         >
           <div class="mc-slot-highlight"></div>
           <img :src="slot.icon" :alt="slot.rawName" class="mc-slot-img" />
-        </component>
+        </div>
 
         <!-- 底部：9 格資訊與快捷按鈕列 (y: 75px, 每格 18x18) -->
-        <component
-          :is="item.link && !isMobileView ? 'a' : 'div'"
+        <div
           v-for="(item, idx) in bottomItems"
           :key="'b-' + idx"
-          :href="item.link && !isMobileView ? withBase(item.link) : undefined"
+          :role="item.link ? 'button' : undefined"
+          :tabindex="item.link ? 0 : undefined"
           class="mc-pos-item mc-bottom-item"
           :class="{ selected: isMobileView && selectedMenuItem?.key === `bottom-${idx}` }"
           :style="{ left: ((7 + idx * 18) / 176 * 100) + '%' }"
           @mouseenter="showTooltip($event, item.name, item.lore)"
           @mouseleave="hideTooltip"
-          @click="onMenuItemClick($event, {
-            key: `bottom-${idx}`,
-            icon: item.icon,
-            rawName: item.rawName,
-            title: item.name,
-            lore: item.lore,
-            link: item.link
-          })"
+          @click="onMenuItemClick(toMenuItem(`bottom-${idx}`, item))"
+          @keydown.enter.prevent="item.link && onMenuItemClick(toMenuItem(`bottom-${idx}`, item))"
+          @keydown.space.prevent="item.link && onMenuItemClick(toMenuItem(`bottom-${idx}`, item))"
         >
           <div class="mc-slot-highlight round"></div>
           <img :src="item.icon" :alt="item.rawName" class="mc-bottom-img" />
-        </component>
+        </div>
       </div>
 
       <!-- 手機版點擊詳情卡 / 操作提示 -->
@@ -414,10 +404,29 @@ function formatMenuText(text: string): string {
   return formatMinecraftText(text, inlineEmojiMap)
 }
 
-function onMenuItemClick(_event: MouseEvent, item: SelectedMenuItem) {
-  if (!isMobileView.value) return
-  if (selectedMenuItem.value?.key !== item.key) {
-    selectedMenuItem.value = item
+function toMenuItem(
+  key: string,
+  item: { icon: string; rawName: string; name: string; lore: string; link?: string }
+): SelectedMenuItem {
+  return {
+    key,
+    icon: item.icon,
+    rawName: item.rawName,
+    title: item.name,
+    lore: item.lore,
+    link: item.link
+  }
+}
+
+function onMenuItemClick(item: SelectedMenuItem) {
+  if (isMobileView.value) {
+    if (selectedMenuItem.value?.key !== item.key) {
+      selectedMenuItem.value = item
+      return
+    }
+    if (item.link) {
+      router.go(withBase(item.link))
+    }
     return
   }
   if (item.link) {

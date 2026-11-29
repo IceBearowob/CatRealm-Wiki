@@ -434,7 +434,7 @@ function onSlotEnter(event: MouseEvent, item?: FieldGuideItem) {
   }
 }
 
-@media (max-width: 640px), (hover: none) and (pointer: coarse) {
+@media (max-width: 768px), (hover: none), (pointer: coarse) {
   .mc-grid-slot.hasItem {
     cursor: pointer;
   }

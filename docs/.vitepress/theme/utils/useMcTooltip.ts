@@ -1,10 +1,12 @@
-import { nextTick, onBeforeUnmount, onMounted, reactive, ref } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue'
 
-export const MOBILE_MEDIA_QUERY = '(max-width: 640px), (hover: none) and (pointer: coarse)'
+export const MOBILE_MEDIA_QUERY = '(max-width: 768px), (hover: none), (pointer: coarse)'
 
 export function useMcTooltip() {
   const tooltipRef = ref<HTMLElement | null>(null)
-  const isMobileView = ref(false)
+  const isCompactViewport = ref(false)
+  const isTouchInteraction = ref(false)
+  const isMobileView = computed(() => isCompactViewport.value || isTouchInteraction.value)
   const tooltip = reactive({
     visible: false,
     x: 0,
@@ -22,24 +24,45 @@ export function useMcTooltip() {
     tooltip.visible = false
   }
 
-  function updateMobileView() {
-    const mobile = mediaQueryList?.matches ?? false
-    isMobileView.value = mobile
+  watch(isMobileView, (mobile) => {
     if (mobile) {
       hideTooltip()
     }
+  })
+
+  function updateCompactViewport() {
+    isCompactViewport.value = mediaQueryList?.matches ?? false
+  }
+
+  function onPointerDown(event: PointerEvent) {
+    isTouchInteraction.value = event.pointerType !== 'mouse'
+  }
+
+  function onTouchStart() {
+    isTouchInteraction.value = true
   }
 
   onMounted(() => {
-    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return
-    mediaQueryList = window.matchMedia(MOBILE_MEDIA_QUERY)
-    updateMobileView()
-    mediaQueryList.addEventListener('change', updateMobileView)
+    if (typeof window === 'undefined') return
+    if (typeof window.matchMedia === 'function') {
+      mediaQueryList = window.matchMedia(MOBILE_MEDIA_QUERY)
+      updateCompactViewport()
+      mediaQueryList.addEventListener('change', updateCompactViewport)
+    }
+    if (typeof PointerEvent !== 'undefined') {
+      window.addEventListener('pointerdown', onPointerDown, { capture: true, passive: true })
+    } else {
+      window.addEventListener('touchstart', onTouchStart, { capture: true, passive: true })
+    }
   })
 
   onBeforeUnmount(() => {
-    mediaQueryList?.removeEventListener('change', updateMobileView)
+    mediaQueryList?.removeEventListener('change', updateCompactViewport)
     mediaQueryList = null
+    if (typeof window !== 'undefined') {
+      window.removeEventListener('pointerdown', onPointerDown, { capture: true })
+      window.removeEventListener('touchstart', onTouchStart, { capture: true })
+    }
   })
 
   async function showTooltip(event: MouseEvent, title: string, lore = '') {
