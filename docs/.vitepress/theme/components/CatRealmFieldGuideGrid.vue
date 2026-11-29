@@ -354,8 +354,7 @@ function onSlotEnter(event: MouseEvent, item?: FieldGuideItem) {
   background-repeat: no-repeat;
   image-rendering: pixelated;
   image-rendering: crisp-edges;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-  border-radius: 4px;
+  filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.45));
 }
 
 .mc-pos-item {
@@ -382,7 +381,7 @@ function onSlotEnter(event: MouseEvent, item?: FieldGuideItem) {
 
 .mc-slot-highlight {
   position: absolute;
-  inset: 1px;
+  inset: calc(1 / 18 * 100%);
   background-color: rgba(255, 255, 255, 0.45);
   opacity: 0;
   transition: opacity 0.05s ease-in-out;
@@ -391,10 +390,8 @@ function onSlotEnter(event: MouseEvent, item?: FieldGuideItem) {
 }
 
 .mc-pixel-icon {
-  width: 80%;
-  height: 80%;
-  max-width: 32px;
-  max-height: 32px;
+  width: calc(16 / 18 * 100%);
+  height: calc(16 / 18 * 100%);
   object-fit: contain;
   image-rendering: pixelated;
   image-rendering: crisp-edges;
@@ -403,10 +400,8 @@ function onSlotEnter(event: MouseEvent, item?: FieldGuideItem) {
 
 .mc-ctrl-btn .mc-pixel-icon,
 .mc-tab-icon .mc-pixel-icon {
-  width: 85%;
-  height: 85%;
-  max-width: 32px;
-  max-height: 32px;
+  width: 100%;
+  height: 100%;
 }
 
 /* 控制按鈕 (問號、箭頭) */

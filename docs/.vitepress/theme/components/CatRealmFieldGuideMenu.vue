@@ -173,8 +173,7 @@ function onTabClick(event: MouseEvent, tab: (typeof tabs.value)[number], idx: nu
   background-repeat: no-repeat;
   image-rendering: pixelated;
   image-rendering: crisp-edges;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
-  border-radius: 4px;
+  filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.45));
 }
 
 .mc-pos-item {
