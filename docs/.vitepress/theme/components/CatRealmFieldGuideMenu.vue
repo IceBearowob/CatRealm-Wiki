@@ -74,22 +74,22 @@ const tabs = ref([
     rawName: '生物圖鑑',
     name: '&f生物圖鑑',
     icon: '/textures/item/menu/field_guide/creature_complete.png',
-    link: '',
-    active: false
+    link: '/guide/creature',
+    active: true
   },
   {
     rawName: '素材圖鑑',
     name: '&f素材圖鑑',
     icon: '/textures/item/menu/field_guide/material_complete.png',
-    link: '',
-    active: false
+    link: '/guide/material',
+    active: true
   },
   {
     rawName: '食譜圖鑑',
     name: '&f食譜圖鑑',
     icon: '/textures/item/menu/field_guide/recipe_complete.png',
-    link: '',
-    active: false
+    link: '/guide/recipe',
+    active: true
   },
   {
     rawName: '突破圖鑑',
@@ -102,15 +102,15 @@ const tabs = ref([
     rawName: '飾品圖鑑',
     name: '&f飾品圖鑑',
     icon: '/textures/item/menu/field_guide/accessory_complete.png',
-    link: '',
-    active: false
+    link: '/guide/accessory',
+    active: true
   },
   {
     rawName: '玩偶圖鑑',
     name: '&f玩偶圖鑑',
     icon: '/textures/item/menu/field_guide/plush_complete.png',
-    link: '',
-    active: false
+    link: '/guide/plush',
+    active: true
   },
   {
     rawName: '空島圖鑑',

@@ -1,9 +1,8 @@
 # 玩偶圖鑑 (Plush)
 
-珍藏各式各樣超萌的吉祥物、生物與紀念玩偶。
+這是貓域伺服器的**玩偶圖鑑**頁面。   
+收錄伺服器內所有可透過鑽石抽獎獲得的生物與系統貓玩偶（共 89 種），拿到對應玩偶後即可解鎖圖鑑條目。
 
-<CatRealmFieldGuideGrid 
-  bg="/textures/gui/field_guide/plush.png"
-  help-title="&c玩偶圖鑑"
-  help-lore="&7拿到後解鎖\n&8資料庫整理中，即將開放完整條目"
-/>
+將滑鼠懸浮在槽位上方可查看遊戲內 Tooltip，點擊右下角箭頭可進行**分頁切換**：
+
+<CatRealmPlushGuide />

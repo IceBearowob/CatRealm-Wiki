@@ -1,9 +1,8 @@
 # 食譜圖鑑 (Recipe)
 
-品嚐並記錄貓域獨特的美食料理、飲品與佳釀。
+這是貓域伺服器的**食譜圖鑑**頁面。   
+收錄伺服器內所有可食用的原版食物、飲品與悠閒釣魚烤海洋生物料理（共 105 種），吃下或喝下對應物品後即可解鎖圖鑑條目。
 
-<CatRealmFieldGuideGrid 
-  bg="/textures/gui/field_guide/recipe.png"
-  help-title="&d食譜圖鑑"
-  help-lore="&7吃下或喝下後解鎖\n&8資料庫整理中，即將開放完整條目"
-/>
+將滑鼠懸浮在槽位上方可查看遊戲內 Tooltip，點擊右下角箭頭可進行**分頁切換**：
+
+<CatRealmRecipeGuide />

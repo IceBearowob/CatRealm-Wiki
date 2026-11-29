@@ -1,9 +1,8 @@
 # 飾品圖鑑 (Accessory)
 
-收集擁有被動增益與特殊效果的護身符、法寶與飾品。
+這是貓域伺服器的**飾品圖鑑**頁面。   
+收錄伺服器內所有原版裝備、頭顱，以及小遊戲場與貓幣抽獎獲得的自訂造型飾品（共 154 種），拿到對應物品後即可解鎖圖鑑條目。
 
-<CatRealmFieldGuideGrid 
-  bg="/textures/gui/field_guide/accessory.png"
-  help-title="&e飾品圖鑑"
-  help-lore="&7拿到後解鎖\n&8資料庫整理中，即將開放完整條目"
-/>
+將滑鼠懸浮在槽位上方可查看遊戲內 Tooltip，點擊右下角箭頭可進行**分頁切換**：
+
+<CatRealmAccessoryGuide />

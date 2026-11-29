@@ -1,9 +1,8 @@
 # 生物圖鑑 (Creature)
 
-記錄在貓域冒險世界中遇見的所有怪物、生物與強大首領。
+這是貓域伺服器的**生物圖鑑**頁面。   
+收錄伺服器中可遇見的各種生物（共 153 種，涵蓋原版生物、貓龍與悠閒釣魚海洋生物），遇見對應生物後即可解鎖圖鑑條目。
 
-<CatRealmFieldGuideGrid 
-  bg="/textures/gui/field_guide/creature.png"
-  help-title="&a生物圖鑑"
-  help-lore="&7遇見後解鎖\n&8資料庫整理中，即將開放完整條目"
-/>
+將滑鼠懸浮在槽位上方可查看遊戲內 Tooltip，點擊右下角箭頭可進行**分頁切換**：
+
+<CatRealmCreatureGuide />

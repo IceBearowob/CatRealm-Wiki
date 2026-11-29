@@ -1,9 +1,8 @@
 # 素材圖鑑 (Material)
 
-探索並收集世界中各種珍貴礦石、原物料與鍛造素材。
+這是貓域伺服器的**素材圖鑑**頁面。   
+收錄伺服器內各種礦物、原物料、染料、釀造材料、旗幟圖案、陶器碎片、鍛造模板與自訂工具（共 153 種），拿到對應物品後即可解鎖圖鑑條目。
 
-<CatRealmFieldGuideGrid 
-  bg="/textures/gui/field_guide/material.png"
-  help-title="&b素材圖鑑"
-  help-lore="&7拿到後解鎖\n&8資料庫整理中，即將開放完整條目"
-/>
+將滑鼠懸浮在槽位上方可查看遊戲內 Tooltip，點擊右下角箭頭可進行**分頁切換**：
+
+<CatRealmMaterialGuide />

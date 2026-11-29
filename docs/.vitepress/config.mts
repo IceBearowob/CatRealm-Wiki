@@ -8,12 +8,7 @@ export default defineConfig({
   lang: "zh-TW",
   // 暫時屏蔽尚未開放的頁面（保留原檔供後續開發）
   srcExclude: [
-    'gui/**',
-    'guide/creature.md',
-    'guide/material.md',
-    'guide/recipe.md',
-    'guide/accessory.md',
-    'guide/plush.md'
+    'gui/**'
   ],
   themeConfig: {
     // 頂部導覽列（暫時隱藏）
@@ -43,12 +38,12 @@ export default defineConfig({
         collapsed: false,
         items: [
           { text: '圖鑑系統總覽', link: '/guide/index' },
+          { text: '生物圖鑑', link: '/guide/creature' },
+          { text: '素材圖鑑', link: '/guide/material' },
+          { text: '食譜圖鑑', link: '/guide/recipe' },
           { text: '突破圖鑑', link: '/guide/enchant' },
-          // { text: '生物圖鑑', link: '/guide/creature' },
-          // { text: '素材圖鑑', link: '/guide/material' },
-          // { text: '食譜圖鑑', link: '/guide/recipe' },
-          // { text: '飾品圖鑑', link: '/guide/accessory' },
-          // { text: '玩偶圖鑑', link: '/guide/plush' },
+          { text: '飾品圖鑑', link: '/guide/accessory' },
+          { text: '玩偶圖鑑', link: '/guide/plush' },
           { text: '空島圖鑑', link: '/guide/island' }
         ]
       }
