@@ -73,49 +73,49 @@ const tabs = ref([
   {
     rawName: '生物圖鑑',
     name: '&f生物圖鑑',
-    icon: '/textures/item/menu/field_guide/creature_complete.png',
+    icon: '/textures/item/menu/field_guide/creature.png',
     link: '/guide/creature',
     active: true
   },
   {
     rawName: '素材圖鑑',
     name: '&f素材圖鑑',
-    icon: '/textures/item/menu/field_guide/material_complete.png',
+    icon: '/textures/item/menu/field_guide/material.png',
     link: '/guide/material',
     active: true
   },
   {
     rawName: '食譜圖鑑',
     name: '&f食譜圖鑑',
-    icon: '/textures/item/menu/field_guide/recipe_complete.png',
+    icon: '/textures/item/menu/field_guide/recipe.png',
     link: '/guide/recipe',
     active: true
   },
   {
     rawName: '突破圖鑑',
     name: '&f突破圖鑑',
-    icon: '/textures/item/menu/field_guide/enchant_complete.png',
+    icon: '/textures/item/menu/field_guide/enchant.png',
     link: '/guide/enchant',
     active: true
   },
   {
     rawName: '飾品圖鑑',
     name: '&f飾品圖鑑',
-    icon: '/textures/item/menu/field_guide/accessory_complete.png',
+    icon: '/textures/item/menu/field_guide/accessory.png',
     link: '/guide/accessory',
     active: true
   },
   {
     rawName: '玩偶圖鑑',
     name: '&f玩偶圖鑑',
-    icon: '/textures/item/menu/field_guide/plush_complete.png',
+    icon: '/textures/item/menu/field_guide/plush.png',
     link: '/guide/plush',
     active: true
   },
   {
     rawName: '空島圖鑑',
     name: '&f空島圖鑑',
-    icon: '/textures/item/menu/field_guide/island_complete.png',
+    icon: '/textures/item/menu/field_guide/island.png',
     link: '/guide/island',
     active: true
   }
