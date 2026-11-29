@@ -8,10 +8,10 @@
       >
         <!-- 7 個圖鑑分類槽位 (y: 23px, 每格 18x18, 從 x: 25px 開始) -->
         <component
-          :is="tab.link ? 'a' : 'div'"
+          :is="tab.link && !isMobileView ? 'a' : 'div'"
           v-for="(tab, idx) in tabs"
           :key="idx"
-          :href="tab.link ? withBase(tab.link) : undefined"
+          :href="tab.link && !isMobileView ? withBase(tab.link) : undefined"
           class="mc-pos-item mc-tab-slot"
           :class="{
             active: tab.active,
@@ -65,7 +65,7 @@
 
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
-import { withBase } from 'vitepress'
+import { useRouter, withBase } from 'vitepress'
 import { formatMinecraftText } from '../utils/minecraftText'
 import { useMcTooltip } from '../utils/useMcTooltip'
 
@@ -121,6 +121,7 @@ const tabs = ref([
   }
 ])
 
+const router = useRouter()
 const { tooltipRef, tooltip, isMobileView, showTooltip, hideTooltip } = useMcTooltip()
 
 const selectedIdx = ref<number | null>(null)
@@ -132,15 +133,14 @@ watch(isMobileView, (mobile) => {
   }
 })
 
-function onTabClick(event: MouseEvent, tab: (typeof tabs.value)[number], idx: number) {
+function onTabClick(_event: MouseEvent, tab: (typeof tabs.value)[number], idx: number) {
   if (!isMobileView.value) return
   if (selectedIdx.value !== idx) {
-    event.preventDefault()
     selectedIdx.value = idx
     return
   }
-  if (!tab.link) {
-    event.preventDefault()
+  if (tab.link) {
+    router.go(withBase(tab.link))
   }
 }
 </script>

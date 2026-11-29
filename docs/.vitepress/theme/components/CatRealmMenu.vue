@@ -155,10 +155,10 @@
 
         <!-- 中間：9 格核心物品欄 (y: 53px, 每格 18x18) -->
         <component
-          :is="slot.link ? 'a' : 'div'"
+          :is="slot.link && !isMobileView ? 'a' : 'div'"
           v-for="(slot, idx) in slots"
           :key="idx"
-          :href="slot.link ? withBase(slot.link) : undefined"
+          :href="slot.link && !isMobileView ? withBase(slot.link) : undefined"
           class="mc-pos-item mc-slot-item"
           :class="{
             'is-circle': idx === 0,
@@ -182,10 +182,10 @@
 
         <!-- 底部：9 格資訊與快捷按鈕列 (y: 75px, 每格 18x18) -->
         <component
-          :is="item.link ? 'a' : 'div'"
+          :is="item.link && !isMobileView ? 'a' : 'div'"
           v-for="(item, idx) in bottomItems"
           :key="'b-' + idx"
-          :href="item.link ? withBase(item.link) : undefined"
+          :href="item.link && !isMobileView ? withBase(item.link) : undefined"
           class="mc-pos-item mc-bottom-item"
           :class="{ selected: isMobileView && selectedMenuItem?.key === `bottom-${idx}` }"
           :style="{ left: ((7 + idx * 18) / 176 * 100) + '%' }"
@@ -244,7 +244,7 @@
 
 <script setup lang="ts">
 import { ref, watch } from 'vue'
-import { withBase } from 'vitepress'
+import { useRouter, withBase } from 'vitepress'
 import { formatMinecraftText, type InlineEmojiEntry } from '../utils/minecraftText'
 import { useMcTooltip } from '../utils/useMcTooltip'
 
@@ -400,6 +400,7 @@ const inlineEmojiMap: Record<string, InlineEmojiEntry> = {
   shutdown: { src: withBase('/textures/emoji/shutdown.png'), alt: '離線' }
 }
 
+const router = useRouter()
 const { tooltipRef, tooltip, isMobileView, showTooltip, hideTooltip } = useMcTooltip()
 const selectedMenuItem = ref<SelectedMenuItem | null>(null)
 
@@ -413,15 +414,14 @@ function formatMenuText(text: string): string {
   return formatMinecraftText(text, inlineEmojiMap)
 }
 
-function onMenuItemClick(event: MouseEvent, item: SelectedMenuItem) {
+function onMenuItemClick(_event: MouseEvent, item: SelectedMenuItem) {
   if (!isMobileView.value) return
   if (selectedMenuItem.value?.key !== item.key) {
-    event.preventDefault()
     selectedMenuItem.value = item
     return
   }
-  if (!item.link) {
-    event.preventDefault()
+  if (item.link) {
+    router.go(withBase(item.link))
   }
 }
 </script>
