@@ -2,7 +2,6 @@ import { h } from 'vue'
 import DefaultTheme from 'vitepress/theme'
 import './mc-style.css'
 import CatRealmPageVersion from './components/CatRealmPageVersion.vue'
-import CatRealmMenu from './components/CatRealmMenu.vue'
 import CatRealmFieldGuideMenu from './components/CatRealmFieldGuideMenu.vue'
 import CatRealmFieldGuideGrid from './components/CatRealmFieldGuideGrid.vue'
 import CatRealmBreakthroughGuide from './components/CatRealmBreakthroughGuide.vue'
@@ -24,7 +23,6 @@ export default {
   },
   enhanceApp({ app }) {
     // 註冊全域 Minecraft 元件
-    app.component('CatRealmMenu', CatRealmMenu)
     app.component('CatRealmFieldGuideMenu', CatRealmFieldGuideMenu)
     app.component('CatRealmFieldGuideGrid', CatRealmFieldGuideGrid)
     app.component('CatRealmBreakthroughGuide', CatRealmBreakthroughGuide)

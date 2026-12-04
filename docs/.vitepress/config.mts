@@ -6,14 +6,9 @@ export default defineConfig({
   title: "貓域 Wiki",
   description: "貓域伺服器 (CatRealm) 非官方百科",
   lang: "zh-TW",
-  // 暫時屏蔽尚未開放的頁面（保留原檔供後續開發）
-  srcExclude: [
-    'gui/**'
-  ],
   themeConfig: {
     // 頂部導覽列（暫時隱藏）
     // nav: [
-    //   { text: '🖥️ 主選單', link: '/gui/main-menu' },
     //   { text: '📖 圖鑑', link: '/guide/index' }
     //   // 尚未實作的頁面暫時屏蔽
     //   // { text: '⚙️ 機制', link: '/mechanics/land' },
@@ -23,16 +18,6 @@ export default defineConfig({
 
     // 左側側邊欄（暫時僅顯示已實作頁面）
     sidebar: [
-      // 選單頁面暫時屏蔽
-      // {
-      //   text: '🖥️ GUI 選單',
-      //   collapsed: false,
-      //   items: [
-      //     { text: '主功能選單', link: '/gui/main-menu' },
-      //     { text: '傳送導航選單', link: '/gui/warp-menu' },
-      //     { text: '伺服器設定選單', link: '/gui/settings-menu' }
-      //   ]
-      // },
       {
         text: '📖 圖鑑',
         collapsed: false,
