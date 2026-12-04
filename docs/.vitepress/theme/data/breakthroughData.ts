@@ -1,5 +1,4 @@
 import type { FieldGuideItem } from './types'
-export type { FieldGuideItem }
 
 export const breakthroughPage1: FieldGuideItem[] = [
   {
@@ -9,8 +8,7 @@ export const breakthroughPage1: FieldGuideItem[] = [
     "lore": "&f放下後右鍵開啟，突破裝備上的特殊附魔\n&f每次花費鑽石與等級，成功才扣精煉板與附魔石\n&7取得：首領試煉",
     "icon": "/textures/block/custom/enchant_breakthrough_table.png",
     "category": "table",
-    "source": "首領試煉",
-    "anchor": "sec-table"
+    "source": "首領試煉"
   },
   {
     "id": "plate_pickaxe",
@@ -20,8 +18,7 @@ export const breakthroughPage1: FieldGuideItem[] = [
     "icon": "/textures/item/custom/enchant_breakthrough/plate/pickaxe.png",
     "category": "plate",
     "gear": "鎬",
-    "source": "首領試煉、賽季獎勵",
-    "anchor": "sec-plates"
+    "source": "首領試煉、賽季獎勵"
   },
   {
     "id": "plate_axe",
@@ -31,8 +28,7 @@ export const breakthroughPage1: FieldGuideItem[] = [
     "icon": "/textures/item/custom/enchant_breakthrough/plate/axe.png",
     "category": "plate",
     "gear": "斧",
-    "source": "首領試煉、賽季獎勵",
-    "anchor": "sec-plates"
+    "source": "首領試煉、賽季獎勵"
   },
   {
     "id": "plate_shovel",
@@ -42,8 +38,7 @@ export const breakthroughPage1: FieldGuideItem[] = [
     "icon": "/textures/item/custom/enchant_breakthrough/plate/shovel.png",
     "category": "plate",
     "gear": "鏟",
-    "source": "首領試煉、賽季獎勵",
-    "anchor": "sec-plates"
+    "source": "首領試煉、賽季獎勵"
   },
   {
     "id": "plate_hoe",
@@ -53,8 +48,7 @@ export const breakthroughPage1: FieldGuideItem[] = [
     "icon": "/textures/item/custom/enchant_breakthrough/plate/hoe.png",
     "category": "plate",
     "gear": "鋤",
-    "source": "首領試煉、賽季獎勵",
-    "anchor": "sec-plates"
+    "source": "首領試煉、賽季獎勵"
   },
   {
     "id": "plate_tool",
@@ -64,8 +58,7 @@ export const breakthroughPage1: FieldGuideItem[] = [
     "icon": "/textures/item/custom/enchant_breakthrough/plate/tool.png",
     "category": "plate",
     "gear": "道具",
-    "source": "首領試煉、賽季獎勵",
-    "anchor": "sec-plates"
+    "source": "首領試煉、賽季獎勵"
   },
   {
     "id": "plate_sword",
@@ -75,8 +68,7 @@ export const breakthroughPage1: FieldGuideItem[] = [
     "icon": "/textures/item/custom/enchant_breakthrough/plate/sword.png",
     "category": "plate",
     "gear": "劍",
-    "source": "首領試煉、賽季獎勵",
-    "anchor": "sec-plates"
+    "source": "首領試煉、賽季獎勵"
   },
   {
     "id": "plate_spear",
@@ -86,8 +78,7 @@ export const breakthroughPage1: FieldGuideItem[] = [
     "icon": "/textures/item/custom/enchant_breakthrough/plate/spear.png",
     "category": "plate",
     "gear": "矛",
-    "source": "首領試煉、賽季獎勵",
-    "anchor": "sec-plates"
+    "source": "首領試煉、賽季獎勵"
   },
   {
     "id": "plate_mace",
@@ -97,8 +88,7 @@ export const breakthroughPage1: FieldGuideItem[] = [
     "icon": "/textures/item/custom/enchant_breakthrough/plate/mace.png",
     "category": "plate",
     "gear": "重錘",
-    "source": "首領試煉、賽季獎勵",
-    "anchor": "sec-plates"
+    "source": "首領試煉、賽季獎勵"
   },
   {
     "id": "plate_bow",
@@ -108,8 +98,7 @@ export const breakthroughPage1: FieldGuideItem[] = [
     "icon": "/textures/item/custom/enchant_breakthrough/plate/bow.png",
     "category": "plate",
     "gear": "弓",
-    "source": "首領試煉、賽季獎勵",
-    "anchor": "sec-plates"
+    "source": "首領試煉、賽季獎勵"
   },
   {
     "id": "plate_crossbow",
@@ -119,8 +108,7 @@ export const breakthroughPage1: FieldGuideItem[] = [
     "icon": "/textures/item/custom/enchant_breakthrough/plate/crossbow.png",
     "category": "plate",
     "gear": "弩",
-    "source": "首領試煉、賽季獎勵",
-    "anchor": "sec-plates"
+    "source": "首領試煉、賽季獎勵"
   },
   {
     "id": "plate_trident",
@@ -130,8 +118,7 @@ export const breakthroughPage1: FieldGuideItem[] = [
     "icon": "/textures/item/custom/enchant_breakthrough/plate/trident.png",
     "category": "plate",
     "gear": "三叉戟",
-    "source": "首領試煉、賽季獎勵",
-    "anchor": "sec-plates"
+    "source": "首領試煉、賽季獎勵"
   },
   {
     "id": "plate_helmet",
@@ -141,8 +128,7 @@ export const breakthroughPage1: FieldGuideItem[] = [
     "icon": "/textures/item/custom/enchant_breakthrough/plate/helmet.png",
     "category": "plate",
     "gear": "頭盔",
-    "source": "首領試煉、賽季獎勵",
-    "anchor": "sec-plates"
+    "source": "首領試煉、賽季獎勵"
   },
   {
     "id": "plate_chestplate",
@@ -152,8 +138,7 @@ export const breakthroughPage1: FieldGuideItem[] = [
     "icon": "/textures/item/custom/enchant_breakthrough/plate/chestplate.png",
     "category": "plate",
     "gear": "胸甲",
-    "source": "首領試煉、賽季獎勵",
-    "anchor": "sec-plates"
+    "source": "首領試煉、賽季獎勵"
   },
   {
     "id": "plate_leggings",
@@ -163,8 +148,7 @@ export const breakthroughPage1: FieldGuideItem[] = [
     "icon": "/textures/item/custom/enchant_breakthrough/plate/leggings.png",
     "category": "plate",
     "gear": "護腿",
-    "source": "首領試煉、賽季獎勵",
-    "anchor": "sec-plates"
+    "source": "首領試煉、賽季獎勵"
   },
   {
     "id": "plate_boots",
@@ -174,8 +158,7 @@ export const breakthroughPage1: FieldGuideItem[] = [
     "icon": "/textures/item/custom/enchant_breakthrough/plate/boots.png",
     "category": "plate",
     "gear": "靴子",
-    "source": "首領試煉、賽季獎勵",
-    "anchor": "sec-plates"
+    "source": "首領試煉、賽季獎勵"
   },
   {
     "id": "plate_elytra",
@@ -185,8 +168,7 @@ export const breakthroughPage1: FieldGuideItem[] = [
     "icon": "/textures/item/custom/enchant_breakthrough/plate/elytra.png",
     "category": "plate",
     "gear": "鞘翅",
-    "source": "首領試煉、賽季獎勵",
-    "anchor": "sec-plates"
+    "source": "首領試煉、賽季獎勵"
   },
   {
     "id": "plate_shield",
@@ -196,8 +178,7 @@ export const breakthroughPage1: FieldGuideItem[] = [
     "icon": "/textures/item/custom/enchant_breakthrough/plate/shield.png",
     "category": "plate",
     "gear": "盾牌",
-    "source": "首領試煉、賽季獎勵",
-    "anchor": "sec-plates"
+    "source": "首領試煉、賽季獎勵"
   },
   {
     "id": "stone_overclocking",
@@ -213,8 +194,7 @@ export const breakthroughPage1: FieldGuideItem[] = [
       "絲綢之觸",
       "幸運"
     ],
-    "source": "首領試煉、賽季獎勵",
-    "anchor": "stone-overclocking"
+    "source": "首領試煉、賽季獎勵"
   },
   {
     "id": "stone_ore_refining",
@@ -228,8 +208,7 @@ export const breakthroughPage1: FieldGuideItem[] = [
     "conflicts": [
       "絲綢之觸"
     ],
-    "source": "首領試煉、賽季獎勵",
-    "anchor": "stone-ore_refining"
+    "source": "首領試煉、賽季獎勵"
   },
   {
     "id": "stone_critical_chance",
@@ -241,8 +220,7 @@ export const breakthroughPage1: FieldGuideItem[] = [
     "gear": "斧",
     "maxLevel": "IV",
     "conflicts": [],
-    "source": "首領試煉、賽季獎勵",
-    "anchor": "stone-critical_chance"
+    "source": "首領試煉、賽季獎勵"
   },
   {
     "id": "stone_bloodsucking",
@@ -258,8 +236,7 @@ export const breakthroughPage1: FieldGuideItem[] = [
       "節肢剋星",
       "不死剋星"
     ],
-    "source": "首領試煉、賽季獎勵",
-    "anchor": "stone-bloodsucking"
+    "source": "首領試煉、賽季獎勵"
   },
   {
     "id": "stone_wisdom",
@@ -271,8 +248,7 @@ export const breakthroughPage1: FieldGuideItem[] = [
     "gear": "劍、矛、重錘",
     "maxLevel": "V",
     "conflicts": [],
-    "source": "首領試煉、賽季獎勵",
-    "anchor": "stone-wisdom"
+    "source": "首領試煉、賽季獎勵"
   },
   {
     "id": "stone_frozen",
@@ -286,8 +262,7 @@ export const breakthroughPage1: FieldGuideItem[] = [
     "conflicts": [
       "燃燒"
     ],
-    "source": "首領試煉、賽季獎勵",
-    "anchor": "stone-frozen"
+    "source": "首領試煉、賽季獎勵"
   },
   {
     "id": "stone_miniaturize",
@@ -301,8 +276,7 @@ export const breakthroughPage1: FieldGuideItem[] = [
     "conflicts": [
       "巨大化"
     ],
-    "source": "首領試煉、賽季獎勵",
-    "anchor": "stone-miniaturize"
+    "source": "首領試煉、賽季獎勵"
   },
   {
     "id": "stone_giganticize",
@@ -316,8 +290,7 @@ export const breakthroughPage1: FieldGuideItem[] = [
     "conflicts": [
       "迷你化"
     ],
-    "source": "首領試煉、賽季獎勵",
-    "anchor": "stone-giganticize"
+    "source": "首領試煉、賽季獎勵"
   },
   {
     "id": "stone_sacrifice_experience",
@@ -331,8 +304,7 @@ export const breakthroughPage1: FieldGuideItem[] = [
     "conflicts": [
       "尖刺"
     ],
-    "source": "首領試煉、賽季獎勵",
-    "anchor": "stone-sacrifice_experience"
+    "source": "首領試煉、賽季獎勵"
   },
   {
     "id": "stone_knockback_resistance",
@@ -344,8 +316,7 @@ export const breakthroughPage1: FieldGuideItem[] = [
     "gear": "頭盔、胸甲、護腿、靴子",
     "maxLevel": "II",
     "conflicts": [],
-    "source": "首領試煉、賽季獎勵",
-    "anchor": "stone-knockback_resistance"
+    "source": "首領試煉、賽季獎勵"
   },
   {
     "id": "stone_delicacy",
@@ -357,8 +328,7 @@ export const breakthroughPage1: FieldGuideItem[] = [
     "gear": "頭盔",
     "maxLevel": "III",
     "conflicts": [],
-    "source": "首領試煉、賽季獎勵",
-    "anchor": "stone-delicacy"
+    "source": "首領試煉、賽季獎勵"
   },
   {
     "id": "stone_action_sound_kizuna_akari",
@@ -374,8 +344,7 @@ export const breakthroughPage1: FieldGuideItem[] = [
       "動作音效 琴葉茜",
       "動作音效 琴葉葵"
     ],
-    "source": "首領試煉、賽季獎勵",
-    "anchor": "stone-action_sound_kizuna_akari"
+    "source": "首領試煉、賽季獎勵"
   },
   {
     "id": "stone_action_sound_yuzuki_yukari",
@@ -391,8 +360,7 @@ export const breakthroughPage1: FieldGuideItem[] = [
       "動作音效 琴葉茜",
       "動作音效 琴葉葵"
     ],
-    "source": "首領試煉、賽季獎勵",
-    "anchor": "stone-action_sound_yuzuki_yukari"
+    "source": "首領試煉、賽季獎勵"
   },
   {
     "id": "stone_action_sound_kotonoha_akane",
@@ -408,8 +376,7 @@ export const breakthroughPage1: FieldGuideItem[] = [
       "動作音效 結月緣",
       "動作音效 琴葉葵"
     ],
-    "source": "首領試煉、賽季獎勵",
-    "anchor": "stone-action_sound_kotonoha_akane"
+    "source": "首領試煉、賽季獎勵"
   },
   {
     "id": "stone_action_sound_kotonoha_aoi",
@@ -425,8 +392,7 @@ export const breakthroughPage1: FieldGuideItem[] = [
       "動作音效 結月緣",
       "動作音效 琴葉茜"
     ],
-    "source": "首領試煉、賽季獎勵",
-    "anchor": "stone-action_sound_kotonoha_aoi"
+    "source": "首領試煉、賽季獎勵"
   },
   {
     "id": "stone_healthy",
@@ -438,8 +404,7 @@ export const breakthroughPage1: FieldGuideItem[] = [
     "gear": "胸甲",
     "maxLevel": "III",
     "conflicts": [],
-    "source": "首領試煉、賽季獎勵",
-    "anchor": "stone-healthy"
+    "source": "首領試煉、賽季獎勵"
   },
   {
     "id": "stone_stubborn",
@@ -451,8 +416,7 @@ export const breakthroughPage1: FieldGuideItem[] = [
     "gear": "胸甲",
     "maxLevel": "IV",
     "conflicts": [],
-    "source": "首領試煉、賽季獎勵",
-    "anchor": "stone-stubborn"
+    "source": "首領試煉、賽季獎勵"
   },
   {
     "id": "stone_fragile",
@@ -464,8 +428,7 @@ export const breakthroughPage1: FieldGuideItem[] = [
     "gear": "胸甲",
     "maxLevel": "III",
     "conflicts": [],
-    "source": "首領試煉、賽季獎勵",
-    "anchor": "stone-fragile"
+    "source": "首領試煉、賽季獎勵"
   },
   {
     "id": "stone_steady_sneak",
@@ -479,8 +442,7 @@ export const breakthroughPage1: FieldGuideItem[] = [
     "conflicts": [
       "迅捷潛行"
     ],
-    "source": "首領試煉、賽季獎勵",
-    "anchor": "stone-steady_sneak"
+    "source": "首領試煉、賽季獎勵"
   },
   {
     "id": "stone_light_speed",
@@ -494,8 +456,7 @@ export const breakthroughPage1: FieldGuideItem[] = [
     "conflicts": [
       "靈魂疾走"
     ],
-    "source": "首領試煉、賽季獎勵",
-    "anchor": "stone-light_speed"
+    "source": "首領試煉、賽季獎勵"
   },
   {
     "id": "stone_multi_jump",
@@ -507,8 +468,7 @@ export const breakthroughPage1: FieldGuideItem[] = [
     "gear": "靴子",
     "maxLevel": "V",
     "conflicts": [],
-    "source": "首領試煉、賽季獎勵",
-    "anchor": "stone-multi_jump"
+    "source": "首領試煉、賽季獎勵"
   },
   {
     "id": "stone_nimble",
@@ -520,8 +480,7 @@ export const breakthroughPage1: FieldGuideItem[] = [
     "gear": "鞘翅",
     "maxLevel": "III",
     "conflicts": [],
-    "source": "首領試煉、賽季獎勵",
-    "anchor": "stone-nimble"
+    "source": "首領試煉、賽季獎勵"
   },
   {
     "id": "stone_gale",
@@ -533,8 +492,7 @@ export const breakthroughPage1: FieldGuideItem[] = [
     "gear": "鞘翅",
     "maxLevel": "III",
     "conflicts": [],
-    "source": "首領試煉、賽季獎勵",
-    "anchor": "stone-gale"
+    "source": "首領試煉、賽季獎勵"
   },
   {
     "id": "stone_wind_blast",
@@ -546,8 +504,7 @@ export const breakthroughPage1: FieldGuideItem[] = [
     "gear": "盾牌",
     "maxLevel": "V",
     "conflicts": [],
-    "source": "首領試煉、賽季獎勵",
-    "anchor": "stone-wind_blast"
+    "source": "首領試煉、賽季獎勵"
   },
   {
     "id": "stone_auto_repair",
@@ -562,8 +519,7 @@ export const breakthroughPage1: FieldGuideItem[] = [
       "修補",
       "無限耐久"
     ],
-    "source": "首領試煉、賽季獎勵",
-    "anchor": "stone-auto_repair"
+    "source": "首領試煉、賽季獎勵"
   },
   {
     "id": "stone_break_recovery",
@@ -577,8 +533,7 @@ export const breakthroughPage1: FieldGuideItem[] = [
     "conflicts": [
       "無限耐久"
     ],
-    "source": "首領試煉、賽季獎勵",
-    "anchor": "stone-break_recovery"
+    "source": "首領試煉、賽季獎勵"
   },
   {
     "id": "stone_eternal",
@@ -590,8 +545,7 @@ export const breakthroughPage1: FieldGuideItem[] = [
     "gear": "所有能突破的裝備",
     "maxLevel": "I",
     "conflicts": [],
-    "source": "首領試煉、賽季獎勵",
-    "anchor": "stone-eternal"
+    "source": "首領試煉、賽季獎勵"
   }
 ]
 
@@ -611,8 +565,7 @@ export const breakthroughPage2: FieldGuideItem[] = [
       "自動修補",
       "耐久"
     ],
-    "source": "暫無",
-    "anchor": "stone-infinite_durability"
+    "source": "暫無"
   }
 ]
 

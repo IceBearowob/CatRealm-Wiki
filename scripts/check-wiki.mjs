@@ -1,0 +1,173 @@
+import fs from 'node:fs'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { createRequire } from 'node:module'
+
+const require = createRequire(import.meta.url)
+const esbuild = require('esbuild')
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url))
+const rootDir = path.resolve(__dirname, '..')
+const docsDir = path.join(rootDir, 'docs')
+const publicDir = path.join(docsDir, 'public')
+
+function walkFiles(dir, ignoreDirs = new Set()) {
+  const results = []
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (entry.isDirectory()) {
+      if (ignoreDirs.has(entry.name)) continue
+      results.push(...walkFiles(path.join(dir, entry.name), ignoreDirs))
+    } else {
+      results.push(path.join(dir, entry.name))
+    }
+  }
+  return results
+}
+
+function loadTsModule(entryPath) {
+  const result = esbuild.buildSync({
+    entryPoints: [entryPath],
+    bundle: true,
+    write: false,
+    format: 'cjs',
+    platform: 'node'
+  })
+  const mod = { exports: {} }
+  const fn = new Function('exports', 'require', 'module', result.outputFiles[0].text)
+  fn(mod.exports, require, mod)
+  return mod.exports
+}
+
+const errors = []
+
+// 1. 驗證所有 Markdown 頁面的 YAML frontmatter dataVersion
+const mdFiles = walkFiles(docsDir, new Set(['public', 'dist', 'cache', 'node_modules'])).filter((file) =>
+  file.endsWith('.md')
+)
+
+for (const mdFile of mdFiles) {
+  const relPath = path.relative(rootDir, mdFile).replace(/\\/g, '/')
+  const content = fs.readFileSync(mdFile, 'utf8')
+  const fmMatch = content.match(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/)
+  if (!fmMatch) {
+    errors.push(`[Frontmatter] ${relPath}: 缺少 YAML frontmatter`)
+    continue
+  }
+  const versionMatch = fmMatch[1].match(/^dataVersion:\s*(['"])([^'"]+)\1\s*$/m)
+  if (!versionMatch || !versionMatch[2].trim()) {
+    errors.push(`[Frontmatter] ${relPath}: 缺少或未使用引號包覆的 dataVersion（例如 dataVersion: '26.12.2'）`)
+  }
+}
+
+// 2. 掃描 docs/public 所有實際檔案
+const publicFiles = walkFiles(publicDir).map(
+  (file) => '/' + path.relative(publicDir, file).replace(/\\/g, '/')
+)
+const publicSet = new Set(publicFiles)
+
+// 3. 驗證圖鑑註冊表資料與分類頁數／總數文案
+const { FIELD_GUIDE_LIST } = loadTsModule(path.join(docsDir, '.vitepress/theme/data/fieldGuides.ts'))
+const referencedTextures = new Set()
+let totalGuideItems = 0
+
+for (const guide of FIELD_GUIDE_LIST) {
+  if (!guide.menuIcon || !publicSet.has(guide.menuIcon)) {
+    errors.push(`[Guide:${guide.id}] menuIcon 不存在於 docs/public: ${guide.menuIcon}`)
+  } else {
+    referencedTextures.add(guide.menuIcon)
+  }
+
+  if (!guide.bg || !publicSet.has(guide.bg)) {
+    errors.push(`[Guide:${guide.id}] bg 不存在於 docs/public: ${guide.bg}`)
+  } else {
+    referencedTextures.add(guide.bg)
+  }
+
+  if (!Array.isArray(guide.pages) || guide.pages.length === 0) {
+    errors.push(`[Guide:${guide.id}] pages 不可為空`)
+    continue
+  }
+
+  const seenIds = new Set()
+  let guideCount = 0
+
+  guide.pages.forEach((page, pageIdx) => {
+    if (!Array.isArray(page) || page.length === 0 || page.length > 45) {
+      errors.push(`[Guide:${guide.id}] 第 ${pageIdx + 1} 頁項目數異常 (${page?.length ?? 0})，應介於 1..45`)
+    }
+    for (const item of page) {
+      guideCount++
+      if (!item.id || !item.name || !item.rawName || !item.icon) {
+        errors.push(`[Guide:${guide.id}] 第 ${pageIdx + 1} 頁存在缺少必要欄位 (id/name/rawName/icon) 的條目`)
+        continue
+      }
+      if (seenIds.has(item.id)) {
+        errors.push(`[Guide:${guide.id}] 重複的條目 ID: ${item.id}`)
+      }
+      seenIds.add(item.id)
+      if (!publicSet.has(item.icon)) {
+        errors.push(`[Guide:${guide.id}] 條目 ${item.id} 缺少貼圖: ${item.icon}`)
+      }
+      referencedTextures.add(item.icon)
+    }
+  })
+
+  totalGuideItems += guideCount
+
+  const guideMdPath = path.join(docsDir, 'guide', `${guide.id}.md`)
+  if (!fs.existsSync(guideMdPath)) {
+    errors.push(`[Guide:${guide.id}] 缺少對應 Markdown 頁面: docs/guide/${guide.id}.md`)
+  } else {
+    const guideMd = fs.readFileSync(guideMdPath, 'utf8')
+    const countMatch = guideMd.match(/共\s*(\d+)\s*種/)
+    if (countMatch && Number(countMatch[1]) !== guideCount) {
+      errors.push(
+        `[Guide:${guide.id}] docs/guide/${guide.id}.md 文案標註「共 ${countMatch[1]} 種」，但實際資料共有 ${guideCount} 筆`
+      )
+    }
+  }
+}
+
+// 4. 掃描原始碼與 Markdown 的靜態 / 動態貼圖引用，檢查缺漏與孤立資源
+const sourceFiles = walkFiles(docsDir, new Set(['public', 'dist', 'cache', 'node_modules'])).filter((file) =>
+  /\.(ts|mts|vue|md|css)$/.test(file)
+)
+
+for (const sourceFile of sourceFiles) {
+  const content = fs.readFileSync(sourceFile, 'utf8')
+  const matches = content.match(/\/textures\/[^'"` )>\r\n]+/g) || []
+  for (const match of matches) {
+    if (!match.includes('${')) {
+      referencedTextures.add(match)
+    }
+  }
+}
+
+const btTablePath = path.join(docsDir, '.vitepress/theme/components/CatRealmBreakthroughTable.vue')
+const btTableSource = fs.readFileSync(btTablePath, 'utf8')
+for (const [, plate, tool] of btTableSource.matchAll(/plate:\s*'([^']+)',\s*tool:\s*'([^']+)'/g)) {
+  referencedTextures.add(`/textures/item/menu/enchant_breakthrough/plate/${plate}.png`)
+  referencedTextures.add(`/textures/item/menu/enchant_breakthrough/tool/${tool}.png`)
+}
+
+const missingTextures = [...referencedTextures].filter((tex) => !publicSet.has(tex)).sort()
+const unusedTextures = publicFiles.filter((file) => !referencedTextures.has(file)).sort()
+
+for (const tex of missingTextures) {
+  errors.push(`[Assets] 找不到被參照的貼圖檔: ${tex}`)
+}
+for (const tex of unusedTextures) {
+  errors.push(`[Assets] docs/public 存在未被任何程式碼或文件參照的孤立檔案: ${tex}`)
+}
+
+if (errors.length > 0) {
+  console.error(`Wiki check failed with ${errors.length} error(s):`)
+  for (const err of errors) {
+    console.error(`  - ${err}`)
+  }
+  process.exit(1)
+}
+
+console.log(
+  `Wiki check passed: ${mdFiles.length} pages, ${FIELD_GUIDE_LIST.length} guides (${totalGuideItems} items), ${publicFiles.length} textures (0 missing, 0 unused).`
+)

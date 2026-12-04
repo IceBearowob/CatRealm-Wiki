@@ -7,6 +7,44 @@
   display: none !important;
 }
 
+/* Minecraft GUI 畫布共用基礎樣式 */
+.mc-gui-wrapper {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 18px 0;
+  user-select: none;
+}
+
+.mc-pos-item {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.mc-slot-highlight {
+  position: absolute;
+  inset: calc(1 / 18 * 100%);
+  background-color: rgba(255, 255, 255, 0.45);
+  opacity: 0;
+  transition: opacity 0.05s ease-in-out;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.mc-pixel-icon {
+  width: calc(16 / 18 * 100%);
+  height: calc(16 / 18 * 100%);
+  object-fit: contain;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  z-index: 1;
+  display: block;
+}
+
 /* Minecraft 經典黑紫 Tooltip（全站共用） */
 .mc-floating-tooltip {
   position: fixed;

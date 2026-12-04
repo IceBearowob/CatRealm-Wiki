@@ -9,4 +9,4 @@ dataVersion: '26.12.2'
 
 將滑鼠懸浮在槽位上方可查看遊戲內 Tooltip，點擊右下角箭頭可進行**分頁切換**：
 
-<CatRealmCreatureGuide />
+<CatRealmFieldGuide category="creature" />

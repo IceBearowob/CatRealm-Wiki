@@ -6,20 +6,6 @@
         class="mc-grid-canvas"
         :style="{ backgroundImage: `url(${withBase(bg)})` }"
       >
-        <!-- 頂部自訂 Tab 圖示 (若有傳入) -->
-        <div 
-          v-if="tabIcon" 
-          class="mc-pos-item mc-tab-icon"
-          :style="{
-            left: ((80) / 176 * 100) + '%',
-            top: ((3) / 144 * 100) + '%',
-            width: ((16) / 176 * 100) + '%',
-            height: ((16) / 144 * 100) + '%'
-          }"
-        >
-          <img :src="withBase(tabIcon)" alt="Tab Icon" class="mc-pixel-icon" />
-        </div>
-
         <!-- 9x5 = 45 個物品槽位 -->
         <template v-for="row in 5" :key="'row-' + row">
           <div
@@ -54,26 +40,12 @@
           </div>
         </template>
 
-        <!-- 底部功能列：問號說明按鈕 -->
-        <div 
-          v-if="helpTitle || helpLore"
-          class="mc-pos-item mc-ctrl-btn mc-help-btn"
-          :class="{ selected: isMobileView && selectedDetail?.key === 'help' }"
-          :style="{
-            left: (80 / 176 * 100) + '%',
-            top: (119 / 144 * 100) + '%',
-            width: (16 / 176 * 100) + '%',
-            height: (16 / 144 * 100) + '%'
-          }"
-          @mouseenter="showTooltip($event, helpTitle, formatHelpLore())"
-          @mouseleave="hideTooltip"
-          @click="onHelpClick"
-        >
-          <img :src="withBase('/textures/item/menu/question.png')" alt="Help" class="mc-pixel-icon" />
-        </div>
-
         <!-- 底部功能列：上一頁箭頭 (←) -->
-        <div 
+        <div
+          role="button"
+          :tabindex="currentPage > 1 ? 0 : -1"
+          :aria-disabled="currentPage <= 1 ? 'true' : undefined"
+          aria-label="上一頁"
           class="mc-pos-item mc-ctrl-btn mc-page-btn"
           :class="{ disabled: currentPage <= 1 }"
           :style="{
@@ -85,6 +57,8 @@
           @mouseenter="showTooltip($event, currentPage > 1 ? '&a上一頁' : '&7上一頁', '&7點擊切換至上一頁清單')"
           @mouseleave="hideTooltip"
           @click="prevPage"
+          @keydown.enter.prevent="prevPage"
+          @keydown.space.prevent="prevPage"
         >
           <img 
             :src="withBase(currentPage > 1 ? '/textures/item/menu/last_page_on.png' : '/textures/item/menu/last_page_off.png')" 
@@ -94,7 +68,11 @@
         </div>
 
         <!-- 底部功能列：下一頁箭頭 (→) -->
-        <div 
+        <div
+          role="button"
+          :tabindex="currentPage < totalPages ? 0 : -1"
+          :aria-disabled="currentPage >= totalPages ? 'true' : undefined"
+          aria-label="下一頁"
           class="mc-pos-item mc-ctrl-btn mc-page-btn"
           :class="{ disabled: currentPage >= totalPages }"
           :style="{
@@ -106,6 +84,8 @@
           @mouseenter="showTooltip($event, currentPage < totalPages ? '&a下一頁' : '&7下一頁', '&7點擊切換至下一頁清單')"
           @mouseleave="hideTooltip"
           @click="nextPage"
+          @keydown.enter.prevent="nextPage"
+          @keydown.space.prevent="nextPage"
         >
           <img 
             :src="withBase(currentPage < totalPages ? '/textures/item/menu/next_page_on.png' : '/textures/item/menu/next_page_off.png')" 
@@ -180,19 +160,13 @@ interface SelectedDetail {
 
 const props = withDefaults(defineProps<{
   bg?: string
-  tabIcon?: string
   pages?: FieldGuideItem[][]
   items?: FieldGuideItem[]
-  helpTitle?: string
-  helpLore?: string
   initialPage?: number
 }>(), {
   bg: '/textures/gui/field_guide/enchant.png',
-  tabIcon: '',
   pages: undefined,
   items: () => [],
-  helpTitle: '',
-  helpLore: '',
   initialPage: 1
 })
 
@@ -254,10 +228,6 @@ function nextPage() {
   }
 }
 
-function formatHelpLore(): string {
-  return `${props.helpLore}\n&b當前頁數：&f第 ${currentPage.value} / ${totalPages.value} 頁`
-}
-
 function hasAnchorTarget(anchor?: string): boolean {
   return Boolean(anchor && typeof document !== 'undefined' && document.getElementById(anchor))
 }
@@ -269,17 +239,6 @@ function scrollToAnchor(anchor?: string) {
     el.scrollIntoView({ behavior: 'smooth', block: 'center' })
     el.classList.add('mc-highlight-target')
     setTimeout(() => el.classList.remove('mc-highlight-target'), 2000)
-  }
-}
-
-function onHelpClick() {
-  if (!isMobileView.value) return
-  selectedDetail.value = {
-    key: 'help',
-    icon: '/textures/item/menu/question.png',
-    rawName: '說明',
-    title: props.helpTitle || '&e圖鑑說明',
-    lore: formatHelpLore()
   }
 }
 
@@ -326,15 +285,6 @@ function onSlotEnter(event: MouseEvent, item?: FieldGuideItem) {
 </script>
 
 <style scoped>
-.mc-gui-wrapper {
-  width: 100%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 18px 0;
-  user-select: none;
-}
-
 .mc-field-guide-container {
   width: 100%;
   max-width: 528px;
@@ -357,18 +307,6 @@ function onSlotEnter(event: MouseEvent, item?: FieldGuideItem) {
   filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.45));
 }
 
-.mc-pos-item {
-  position: absolute;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-sizing: border-box;
-}
-
-.mc-grid-slot {
-  position: absolute;
-}
-
 .mc-grid-slot.clickable {
   cursor: pointer;
 }
@@ -379,32 +317,12 @@ function onSlotEnter(event: MouseEvent, item?: FieldGuideItem) {
   box-shadow: inset 0 0 0 2px #ffaa00;
 }
 
-.mc-slot-highlight {
-  position: absolute;
-  inset: calc(1 / 18 * 100%);
-  background-color: rgba(255, 255, 255, 0.45);
-  opacity: 0;
-  transition: opacity 0.05s ease-in-out;
-  pointer-events: none;
-  z-index: 2;
-}
-
-.mc-pixel-icon {
-  width: calc(16 / 18 * 100%);
-  height: calc(16 / 18 * 100%);
-  object-fit: contain;
-  image-rendering: pixelated;
-  image-rendering: crisp-edges;
-  z-index: 1;
-}
-
-.mc-ctrl-btn .mc-pixel-icon,
-.mc-tab-icon .mc-pixel-icon {
+.mc-ctrl-btn .mc-pixel-icon {
   width: 100%;
   height: 100%;
 }
 
-/* 控制按鈕 (問號、箭頭) */
+/* 控制按鈕 (箭頭) */
 .mc-ctrl-btn {
   cursor: pointer;
 }
@@ -418,12 +336,6 @@ function onSlotEnter(event: MouseEvent, item?: FieldGuideItem) {
   transition: opacity 0.05s ease-in-out;
   pointer-events: none;
   z-index: 2;
-}
-
-.mc-help-btn.selected::after {
-  opacity: 1;
-  background-color: rgba(255, 255, 255, 0.35);
-  box-shadow: inset 0 0 0 2px #ffaa00;
 }
 
 .mc-ctrl-btn.disabled {

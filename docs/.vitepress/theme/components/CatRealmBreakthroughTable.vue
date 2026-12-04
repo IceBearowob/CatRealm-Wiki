@@ -424,15 +424,6 @@ function onSlotClick(slot: TableSlot) {
 </script>
 
 <style scoped>
-.mc-gui-wrapper {
-  width: 100%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 16px 0 20px;
-  user-select: none;
-}
-
 .mc-bt-container {
   width: 100%;
   max-width: 528px;
@@ -486,17 +477,8 @@ function onSlotClick(slot: TableSlot) {
   background-size: 100% 100%;
   background-repeat: no-repeat;
   image-rendering: pixelated;
-  image-rendering: -moz-crisp-edges;
   image-rendering: crisp-edges;
   filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.45));
-}
-
-.mc-pos-item {
-  position: absolute;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-sizing: border-box;
 }
 
 .mc-bt-slot {
@@ -506,16 +488,6 @@ function onSlotClick(slot: TableSlot) {
 .mc-bt-slot.is-non-interactive {
   cursor: default;
   pointer-events: none;
-}
-
-.mc-slot-highlight {
-  position: absolute;
-  inset: calc(1 / 18 * 100%);
-  background-color: rgba(255, 255, 255, 0.42);
-  opacity: 0;
-  transition: opacity 0.05s ease-in-out;
-  pointer-events: none;
-  z-index: 2;
 }
 
 .mc-bt-slot.selected .mc-slot-highlight {
@@ -528,17 +500,6 @@ function onSlotClick(slot: TableSlot) {
   .mc-bt-slot:not(.is-non-interactive):hover .mc-slot-highlight {
     opacity: 1;
   }
-}
-
-.mc-pixel-icon {
-  width: calc(16 / 18 * 100%);
-  height: calc(16 / 18 * 100%);
-  object-fit: contain;
-  image-rendering: pixelated;
-  image-rendering: -moz-crisp-edges;
-  image-rendering: crisp-edges;
-  z-index: 1;
-  display: block;
 }
 
 /* 附魔預覽紫色光澤 */

@@ -7,16 +7,13 @@ export default defineConfig({
   description: "貓域伺服器 (CatRealm) 非官方百科",
   lang: "zh-TW",
   themeConfig: {
-    // 頂部導覽列（暫時隱藏）
+    // 頂部導覽列（待更多分類就緒後啟用）
     // nav: [
-    //   { text: '📖 圖鑑', link: '/guide/index' }
-    //   // 尚未實作的頁面暫時屏蔽
-    //   // { text: '⚙️ 機制', link: '/mechanics/land' },
-    //   // { text: '🛠️ 功能', link: '/features/commands' },
-    //   // { text: '📦 物品', link: '/items/custom-items' }
+    //   { text: '📖 圖鑑', link: '/guide/index' },
+    //   { text: '⚙️ 機制', link: '/mechanics/breakthrough' }
     // ],
 
-    // 左側側邊欄（暫時僅顯示已實作頁面）
+    // 左側側邊欄
     sidebar: [
       {
         text: '📖 圖鑑',
@@ -36,38 +33,9 @@ export default defineConfig({
         text: '⚙️ 機制',
         collapsed: false,
         items: [
-          { text: '突破機制', link: '/mechanics/breakthrough' }
+          { text: '突破', link: '/mechanics/breakthrough' }
         ]
       }
-      // 尚未實作的分類暫時屏蔽
-      // {
-      //   text: '⚙️ 機制（規劃中）',
-      //   collapsed: false,
-      //   items: [
-      //     { text: '領地與保護機制', link: '/mechanics/land' },
-      //     { text: '經濟、交易與稅率', link: '/mechanics/economy' },
-      //     { text: '公會與陣營機制', link: '/mechanics/guilds' },
-      //     { text: '副本與戰鬥機制', link: '/mechanics/dungeons' }
-      //   ]
-      // },
-      // {
-      //   text: '🛠️ 功能',
-      //   collapsed: false,
-      //   items: [
-      //     { text: '常用指令大全', link: '/features/commands' },
-      //     { text: '拍賣行使用說明', link: '/features/auction' },
-      //     { text: '稱號與快捷功能', link: '/features/features' }
-      //   ]
-      // },
-      // {
-      //   text: '📦 物品',
-      //   collapsed: false,
-      //   items: [
-      //     { text: '自訂道具一覽', link: '/items/custom-items' },
-      //     { text: '消耗品與特殊藥水', link: '/items/consumables' },
-      //     { text: '特殊合成配方表', link: '/items/crafting' }
-      //   ]
-      // }
     ],
 
     // 本地全文搜尋
@@ -98,7 +66,7 @@ export default defineConfig({
 
     // 社交連結
     socialLinks: [
-      { icon: 'github', link: 'https://github.com/' }
+      { icon: 'github', link: 'https://github.com/IceBearowob/CatRealm-Wiki' }
     ],
 
     // 頁尾設定
