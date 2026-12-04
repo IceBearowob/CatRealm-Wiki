@@ -1,13 +1,14 @@
 import type { FieldGuideItem } from './types'
 
 type CreatureCategory = 'vanilla' | 'nekodragon' | 'fishing'
-type CreatureSeed = readonly [category: CreatureCategory, key: string, rawName: string]
+type FishingSeason = '春' | '夏' | '秋' | '冬'
+type CreatureSeed = readonly [category: CreatureCategory, key: string, rawName: string, season?: FishingSeason]
 
 const NEKODRAGON_SOURCE = '龍蛋孵化機'
 const FISHING_SOURCE = '悠閒釣魚'
-const FISHING_LORE = `&f抓到後可以放進有權限的領地養，或烤來吃\n&7出沒：${FISHING_SOURCE}`
+const FISHING_USAGE = '抓到後可以放進有權限的領地養，或烤來吃'
 
-function createCreatureItem([category, key, rawName]: CreatureSeed): FieldGuideItem {
+function createCreatureItem([category, key, rawName, season]: CreatureSeed): FieldGuideItem {
   if (category === 'vanilla') {
     return {
       id: key,
@@ -29,14 +30,15 @@ function createCreatureItem([category, key, rawName]: CreatureSeed): FieldGuideI
       source: NEKODRAGON_SOURCE
     }
   }
+  const source = season ? `${FISHING_SOURCE}・${season}` : FISHING_SOURCE
   return {
     id: `fishing_${key}`,
     name: `&f${rawName}`,
     rawName,
-    lore: FISHING_LORE,
+    lore: `&f${FISHING_USAGE}\n&7出沒：${source}`,
     icon: `/textures/item/custom/leisure_fishing/${key}.png`,
     category,
-    source: FISHING_SOURCE
+    source
   }
 }
 
@@ -151,19 +153,19 @@ const creaturePage3Seeds: CreatureSeed[] = [
   ['fishing', 'octopus', '章魚'],
   ['fishing', 'shark', '鯊魚'],
   ['fishing', 'sea_urchin', '海膽'],
-  ['fishing', 'sea_cucumber', '海參'],
-  ['fishing', 'sea_hare', '海兔'],
+  ['fishing', 'sea_cucumber', '海參', '冬'],
+  ['fishing', 'sea_hare', '海兔', '春'],
   ['fishing', 'sea_anemone', '海葵'],
   ['fishing', 'barnacle', '藤壺'],
   ['fishing', 'cowrie', '寶螺'],
   ['fishing', 'sand_dollar', '沙錢'],
-  ['fishing', 'horseshoe_crab', '鱟'],
+  ['fishing', 'horseshoe_crab', '鱟', '夏'],
   ['fishing', 'mudskipper', '彈塗魚'],
   ['fishing', 'brittle_star', '陽燧足'],
   ['fishing', 'pistol_shrimp', '槍蝦'],
   ['fishing', 'coconut_crab', '椰子蟹'],
-  ['fishing', 'cuttlefish', '花枝'],
-  ['fishing', 'mantis_shrimp', '蝦蛄'],
+  ['fishing', 'cuttlefish', '花枝', '春'],
+  ['fishing', 'mantis_shrimp', '蝦蛄', '秋'],
   ['fishing', 'boxfish', '箱魨'],
   ['fishing', 'grouper', '石斑魚'],
   ['fishing', 'lionfish', '獅子魚'],
@@ -171,30 +173,30 @@ const creaturePage3Seeds: CreatureSeed[] = [
   ['fishing', 'moray_eel', '海鱔'],
   ['fishing', 'garden_eel', '花園鰻'],
   ['fishing', 'stingray', '魟魚'],
-  ['fishing', 'flounder', '比目魚'],
-  ['fishing', 'nudibranch', '海蛞蝓'],
+  ['fishing', 'flounder', '比目魚', '秋'],
+  ['fishing', 'nudibranch', '海蛞蝓', '春'],
   ['fishing', 'sea_krait', '青斑海蛇'],
-  ['fishing', 'milkfish', '虱目魚'],
-  ['fishing', 'scallop', '扇貝'],
-  ['fishing', 'mahi_mahi', '鬼頭刀'],
+  ['fishing', 'milkfish', '虱目魚', '夏'],
+  ['fishing', 'scallop', '扇貝', '秋'],
+  ['fishing', 'mahi_mahi', '鬼頭刀', '夏'],
   ['fishing', 'tuna', '鮪魚'],
-  ['fishing', 'sailfish', '旗魚'],
-  ['fishing', 'flying_fish', '飛魚'],
-  ['fishing', 'sunfish', '翻車魚'],
+  ['fishing', 'sailfish', '旗魚', '秋'],
+  ['fishing', 'flying_fish', '飛魚', '春'],
+  ['fishing', 'sunfish', '翻車魚', '春'],
   ['fishing', 'manta_ray', '鬼蝠魟']
 ]
 
 const creaturePage4Seeds: CreatureSeed[] = [
   ['fishing', 'sardine', '沙丁魚'],
   ['fishing', 'whale_shark', '鯨鯊'],
-  ['fishing', 'hairtail', '白帶魚'],
-  ['fishing', 'man_o_war', '僧帽水母'],
-  ['fishing', 'blue_dragon', '藍龍海蛞蝓'],
-  ['fishing', 'anglerfish', '鮟鱇魚'],
-  ['fishing', 'oarfish', '皇帶魚'],
+  ['fishing', 'hairtail', '白帶魚', '秋'],
+  ['fishing', 'man_o_war', '僧帽水母', '夏'],
+  ['fishing', 'blue_dragon', '藍龍海蛞蝓', '夏'],
+  ['fishing', 'anglerfish', '鮟鱇魚', '冬'],
+  ['fishing', 'oarfish', '皇帶魚', '冬'],
   ['fishing', 'giant_isopod', '大王具足蟲'],
-  ['fishing', 'spider_crab', '高腳蟹'],
-  ['fishing', 'king_crab', '帝王蟹'],
+  ['fishing', 'spider_crab', '高腳蟹', '冬'],
+  ['fishing', 'king_crab', '帝王蟹', '冬'],
   ['fishing', 'dumbo_octopus', '小飛象章魚'],
   ['fishing', 'vampire_squid', '吸血鬼魷魚'],
   ['fishing', 'coelacanth', '腔棘魚'],
@@ -202,11 +204,58 @@ const creaturePage4Seeds: CreatureSeed[] = [
   ['fishing', 'tube_worm', '管蟲'],
   ['fishing', 'comb_jelly', '櫛水母'],
   ['fishing', 'viperfish', '蝰魚'],
-  ['fishing', 'barreleye', '桶眼魚']
+  ['fishing', 'barreleye', '桶眼魚'],
+  ['fishing', 'oyster', '牡蠣'],
+  ['fishing', 'abalone', '鮑魚'],
+  ['fishing', 'chiton', '石鱉'],
+  ['fishing', 'razor_clam', '竹蟶'],
+  ['fishing', 'fiddler_crab', '招潮蟹'],
+  ['fishing', 'soldier_crab', '和尚蟹'],
+  ['fishing', 'sea_squirt', '海鞘'],
+  ['fishing', 'marine_iguana', '海鬣蜥'],
+  ['fishing', 'leafy_seadragon', '葉海龍'],
+  ['fishing', 'trumpetfish', '喇叭魚'],
+  ['fishing', 'humphead_wrasse', '拿破崙魚'],
+  ['fishing', 'barracuda', '梭魚'],
+  ['fishing', 'eel_catfish', '鰻鯰'],
+  ['fishing', 'giant_clam', '硨磲貝'],
+  ['fishing', 'cone_snail', '芋螺'],
+  ['fishing', 'triton', '法螺'],
+  ['fishing', 'slipper_lobster', '蟬蝦'],
+  ['fishing', 'sawfish', '鋸鰩'],
+  ['fishing', 'batfish', '紅唇蝙蝠魚'],
+  ['fishing', 'mullet', '烏魚'],
+  ['fishing', 'electric_ray', '電鰩'],
+  ['fishing', 'frog_crab', '旭蟹'],
+  ['fishing', 'sea_pen', '海鰓'],
+  ['fishing', 'hammerhead', '雙髻鯊'],
+  ['fishing', 'thresher_shark', '長尾鯊'],
+  ['fishing', 'pomfret', '白鯧'],
+  ['fishing', 'saury', '秋刀魚']
+]
+
+const creaturePage5Seeds: CreatureSeed[] = [
+  ['fishing', 'remora', '鮣魚'],
+  ['fishing', 'sea_angel', '海天使'],
+  ['fishing', 'velella', '帆水母'],
+  ['fishing', 'opah', '月魚'],
+  ['fishing', 'goblin_shark', '哥布林鯊'],
+  ['fishing', 'chimaera', '銀鮫'],
+  ['fishing', 'blobfish', '水滴魚'],
+  ['fishing', 'hatchetfish', '銀斧魚'],
+  ['fishing', 'gulper_eel', '寬咽魚'],
+  ['fishing', 'tripod_fish', '三腳架魚'],
+  ['fishing', 'sea_lily', '海百合'],
+  ['fishing', 'yeti_crab', '雪人蟹'],
+  ['fishing', 'scaly_foot_snail', '鱗角腹足蝸牛'],
+  ['fishing', 'sea_pig', '海豬'],
+  ['fishing', 'alfonsino', '金目鯛'],
+  ['fishing', 'hagfish', '盲鰻']
 ]
 
 export const creaturePage1: FieldGuideItem[] = creaturePage1Seeds.map(createCreatureItem)
 export const creaturePage2: FieldGuideItem[] = creaturePage2Seeds.map(createCreatureItem)
 export const creaturePage3: FieldGuideItem[] = creaturePage3Seeds.map(createCreatureItem)
 export const creaturePage4: FieldGuideItem[] = creaturePage4Seeds.map(createCreatureItem)
-export const creaturePages = [creaturePage1, creaturePage2, creaturePage3, creaturePage4]
+export const creaturePage5: FieldGuideItem[] = creaturePage5Seeds.map(createCreatureItem)
+export const creaturePages = [creaturePage1, creaturePage2, creaturePage3, creaturePage4, creaturePage5]

@@ -138,10 +138,57 @@ const recipePage3Seeds: RecipeSeed[] = [
   ['fishing', 'tube_worm', '管蟲'],
   ['fishing', 'comb_jelly', '櫛水母'],
   ['fishing', 'viperfish', '蝰魚'],
-  ['fishing', 'barreleye', '桶眼魚']
+  ['fishing', 'barreleye', '桶眼魚'],
+  ['fishing', 'oyster', '牡蠣'],
+  ['fishing', 'abalone', '鮑魚'],
+  ['fishing', 'chiton', '石鱉'],
+  ['fishing', 'razor_clam', '竹蟶'],
+  ['fishing', 'fiddler_crab', '招潮蟹'],
+  ['fishing', 'soldier_crab', '和尚蟹'],
+  ['fishing', 'sea_squirt', '海鞘'],
+  ['fishing', 'marine_iguana', '海鬣蜥'],
+  ['fishing', 'leafy_seadragon', '葉海龍'],
+  ['fishing', 'trumpetfish', '喇叭魚'],
+  ['fishing', 'humphead_wrasse', '拿破崙魚'],
+  ['fishing', 'barracuda', '梭魚'],
+  ['fishing', 'eel_catfish', '鰻鯰'],
+  ['fishing', 'giant_clam', '硨磲貝'],
+  ['fishing', 'cone_snail', '芋螺'],
+  ['fishing', 'triton', '法螺'],
+  ['fishing', 'slipper_lobster', '蟬蝦'],
+  ['fishing', 'sawfish', '鋸鰩'],
+  ['fishing', 'batfish', '紅唇蝙蝠魚'],
+  ['fishing', 'mullet', '烏魚'],
+  ['fishing', 'electric_ray', '電鰩'],
+  ['fishing', 'frog_crab', '旭蟹'],
+  ['fishing', 'sea_pen', '海鰓'],
+  ['fishing', 'hammerhead', '雙髻鯊'],
+  ['fishing', 'thresher_shark', '長尾鯊'],
+  ['fishing', 'pomfret', '白鯧'],
+  ['fishing', 'saury', '秋刀魚'],
+  ['fishing', 'remora', '鮣魚'],
+  ['fishing', 'sea_angel', '海天使'],
+  ['fishing', 'velella', '帆水母']
+]
+
+const recipePage4Seeds: RecipeSeed[] = [
+  ['fishing', 'opah', '月魚'],
+  ['fishing', 'goblin_shark', '哥布林鯊'],
+  ['fishing', 'chimaera', '銀鮫'],
+  ['fishing', 'blobfish', '水滴魚'],
+  ['fishing', 'hatchetfish', '銀斧魚'],
+  ['fishing', 'gulper_eel', '寬咽魚'],
+  ['fishing', 'tripod_fish', '三腳架魚'],
+  ['fishing', 'sea_lily', '海百合'],
+  ['fishing', 'yeti_crab', '雪人蟹'],
+  ['fishing', 'scaly_foot_snail', '鱗角腹足蝸牛'],
+  ['fishing', 'sea_pig', '海豬'],
+  ['fishing', 'alfonsino', '金目鯛'],
+  ['fishing', 'hagfish', '盲鰻']
 ]
 
 export const recipePage1: FieldGuideItem[] = recipePage1Seeds.map(createRecipeItem)
 export const recipePage2: FieldGuideItem[] = recipePage2Seeds.map(createRecipeItem)
 export const recipePage3: FieldGuideItem[] = recipePage3Seeds.map(createRecipeItem)
-export const recipePages = [recipePage1, recipePage2, recipePage3]
+export const recipePage4: FieldGuideItem[] = recipePage4Seeds.map(createRecipeItem)
+export const recipePages = [recipePage1, recipePage2, recipePage3, recipePage4]
