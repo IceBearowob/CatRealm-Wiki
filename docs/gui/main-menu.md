@@ -1,6 +1,7 @@
 ---
 layout: doc
 title: 主功能選單
+dataVersion: '26.12.2'
 ---
 
 # 貓域伺服器 — 主功能選單
