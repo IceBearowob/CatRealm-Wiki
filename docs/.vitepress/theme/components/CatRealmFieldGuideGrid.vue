@@ -407,11 +407,23 @@ function onSlotEnter(event: MouseEvent, item?: FieldGuideItem) {
 /* 控制按鈕 (問號、箭頭) */
 .mc-ctrl-btn {
   cursor: pointer;
-  transition: transform 0.1s ease;
 }
 
-.mc-help-btn.selected {
-  transform: scale(1.1);
+.mc-ctrl-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: rgba(255, 255, 255, 0.45);
+  opacity: 0;
+  transition: opacity 0.05s ease-in-out;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.mc-help-btn.selected::after {
+  opacity: 1;
+  background-color: rgba(255, 255, 255, 0.35);
+  box-shadow: inset 0 0 0 2px #ffaa00;
 }
 
 .mc-ctrl-btn.disabled {
@@ -424,13 +436,8 @@ function onSlotEnter(event: MouseEvent, item?: FieldGuideItem) {
     opacity: 1;
   }
 
-  .mc-grid-slot:hover .mc-pixel-icon {
-    transform: scale(1.1);
-    transition: transform 0.1s ease;
-  }
-
-  .mc-ctrl-btn:hover:not(.disabled) {
-    transform: scale(1.15);
+  .mc-ctrl-btn:hover:not(.disabled)::after {
+    opacity: 1;
   }
 }
 
