@@ -46,10 +46,17 @@ export default defineConfig({
           { text: '玩偶圖鑑', link: '/guide/plush' },
           { text: '空島圖鑑', link: '/guide/island' }
         ]
+      },
+      {
+        text: '⚙️ 機制',
+        collapsed: false,
+        items: [
+          { text: '突破機制', link: '/mechanics/breakthrough' }
+        ]
       }
       // 尚未實作的分類暫時屏蔽
       // {
-      //   text: '⚙️ 機制',
+      //   text: '⚙️ 機制（規劃中）',
       //   collapsed: false,
       //   items: [
       //     { text: '領地與保護機制', link: '/mechanics/land' },

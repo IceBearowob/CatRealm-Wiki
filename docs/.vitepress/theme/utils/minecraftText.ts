@@ -23,7 +23,7 @@ const COLOR_MAP: Record<string, string> = {
 }
 
 /**
- * Convert Minecraft formatting codes (&0-&f, &l, &o, &r), newlines,
+ * Convert Minecraft formatting codes (&0-&f, &#RRGGBB, &l, &o, &r), newlines,
  * and optional [emojiKey] placeholders into safe HTML.
  */
 export function formatMinecraftText(
@@ -32,33 +32,41 @@ export function formatMinecraftText(
 ): string {
   if (!text) return ''
 
-  let escaped = text
-    .replace(/&(?![0-9a-fk-or])/gi, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
+  let escaped = text.replace(/</g, '&lt;').replace(/>/g, '&gt;')
 
   let openSpan = false
-  escaped = escaped.replace(/&([0-9a-fk-or])/gi, (_, code: string) => {
-    const c = code.toLowerCase()
-    const prefix = openSpan ? '</span>' : ''
-    if (COLOR_MAP[c]) {
-      openSpan = true
-      return `${prefix}<span style="color: ${COLOR_MAP[c]}">`
+  escaped = escaped.replace(
+    /&(?:#([0-9a-f]{6})|([0-9a-fk-or]))|&/gi,
+    (_, hex?: string, code?: string) => {
+      if (hex) {
+        const prefix = openSpan ? '</span>' : ''
+        openSpan = true
+        return `${prefix}<span style="color: #${hex.toLowerCase()}">`
+      }
+      if (!code) {
+        return '&amp;'
+      }
+      const prefix = openSpan ? '</span>' : ''
+      const c = code.toLowerCase()
+      if (COLOR_MAP[c]) {
+        openSpan = true
+        return `${prefix}<span style="color: ${COLOR_MAP[c]}">`
+      }
+      if (c === 'l') {
+        openSpan = true
+        return `${prefix}<span style="font-weight: bold">`
+      }
+      if (c === 'o') {
+        openSpan = true
+        return `${prefix}<span style="font-style: italic">`
+      }
+      if (c === 'r') {
+        openSpan = true
+        return `${prefix}<span style="color: #ffffff">`
+      }
+      return ''
     }
-    if (c === 'l') {
-      openSpan = true
-      return `${prefix}<span style="font-weight: bold">`
-    }
-    if (c === 'o') {
-      openSpan = true
-      return `${prefix}<span style="font-style: italic">`
-    }
-    if (c === 'r') {
-      openSpan = true
-      return `${prefix}<span style="color: #ffffff">`
-    }
-    return ''
-  })
+  )
 
   if (openSpan) {
     escaped += '</span>'

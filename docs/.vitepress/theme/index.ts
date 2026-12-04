@@ -6,6 +6,7 @@ import CatRealmMenu from './components/CatRealmMenu.vue'
 import CatRealmFieldGuideMenu from './components/CatRealmFieldGuideMenu.vue'
 import CatRealmFieldGuideGrid from './components/CatRealmFieldGuideGrid.vue'
 import CatRealmBreakthroughGuide from './components/CatRealmBreakthroughGuide.vue'
+import CatRealmBreakthroughTable from './components/CatRealmBreakthroughTable.vue'
 import CatRealmIslandGuide from './components/CatRealmIslandGuide.vue'
 import CatRealmCreatureGuide from './components/CatRealmCreatureGuide.vue'
 import CatRealmMaterialGuide from './components/CatRealmMaterialGuide.vue'
@@ -27,6 +28,7 @@ export default {
     app.component('CatRealmFieldGuideMenu', CatRealmFieldGuideMenu)
     app.component('CatRealmFieldGuideGrid', CatRealmFieldGuideGrid)
     app.component('CatRealmBreakthroughGuide', CatRealmBreakthroughGuide)
+    app.component('CatRealmBreakthroughTable', CatRealmBreakthroughTable)
     app.component('CatRealmIslandGuide', CatRealmIslandGuide)
     app.component('CatRealmCreatureGuide', CatRealmCreatureGuide)
     app.component('CatRealmMaterialGuide', CatRealmMaterialGuide)
