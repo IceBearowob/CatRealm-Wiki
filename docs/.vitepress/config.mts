@@ -35,6 +35,13 @@ export default defineConfig({
         items: [
           { text: '突破', link: '/mechanics/breakthrough' }
         ]
+      },
+      {
+        text: '🛠️ 小工具',
+        collapsed: false,
+        items: [
+          { text: '突破模擬器', link: '/tools/breakthrough-simulator' }
+        ]
       }
     ],
 

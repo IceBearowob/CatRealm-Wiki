@@ -128,14 +128,14 @@ for (const guide of FIELD_GUIDE_LIST) {
   }
 }
 
-// 4. 掃描原始碼與 Markdown 的靜態 / 動態貼圖引用，檢查缺漏與孤立資源
+// 4. 掃描原始碼與 Markdown 的靜態 / 動態資源（貼圖／音效）引用，檢查缺漏與孤立資源
 const sourceFiles = walkFiles(docsDir, new Set(['public', 'dist', 'cache', 'node_modules'])).filter((file) =>
   /\.(ts|mts|vue|md|css)$/.test(file)
 )
 
 for (const sourceFile of sourceFiles) {
   const content = fs.readFileSync(sourceFile, 'utf8')
-  const matches = content.match(/\/textures\/[^'"` )>\r\n]+/g) || []
+  const matches = content.match(/\/(?:textures|sounds)\/[^'"` )>\r\n]+/g) || []
   for (const match of matches) {
     if (!match.includes('${')) {
       referencedTextures.add(match)
@@ -150,14 +150,14 @@ for (const [, plate, tool] of btTableSource.matchAll(/plate:\s*'([^']+)',\s*tool
   referencedTextures.add(`/textures/item/menu/enchant_breakthrough/tool/${tool}.png`)
 }
 
-const missingTextures = [...referencedTextures].filter((tex) => !publicSet.has(tex)).sort()
-const unusedTextures = publicFiles.filter((file) => !referencedTextures.has(file)).sort()
+const missingAssets = [...referencedTextures].filter((asset) => !publicSet.has(asset)).sort()
+const unusedAssets = publicFiles.filter((file) => !referencedTextures.has(file)).sort()
 
-for (const tex of missingTextures) {
-  errors.push(`[Assets] 找不到被參照的貼圖檔: ${tex}`)
+for (const asset of missingAssets) {
+  errors.push(`[Assets] 找不到被參照的資源檔: ${asset}`)
 }
-for (const tex of unusedTextures) {
-  errors.push(`[Assets] docs/public 存在未被任何程式碼或文件參照的孤立檔案: ${tex}`)
+for (const asset of unusedAssets) {
+  errors.push(`[Assets] docs/public 存在未被任何程式碼或文件參照的孤立檔案: ${asset}`)
 }
 
 if (errors.length > 0) {
@@ -168,6 +168,9 @@ if (errors.length > 0) {
   process.exit(1)
 }
 
+const textureCount = publicFiles.filter((file) => file.startsWith('/textures/')).length
+const soundCount = publicFiles.filter((file) => file.startsWith('/sounds/')).length
+
 console.log(
-  `Wiki check passed: ${mdFiles.length} pages, ${FIELD_GUIDE_LIST.length} guides (${totalGuideItems} items), ${publicFiles.length} textures (0 missing, 0 unused).`
+  `Wiki check passed: ${mdFiles.length} pages, ${FIELD_GUIDE_LIST.length} guides (${totalGuideItems} items), ${textureCount} textures, ${soundCount} sounds (0 missing, 0 unused).`
 )
