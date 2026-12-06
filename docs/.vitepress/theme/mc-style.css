@@ -95,12 +95,22 @@
 
 .mc-inline-emoji {
   display: inline-block;
-  width: 14px;
+  width: auto;
   height: 14px;
   vertical-align: -2px;
   image-rendering: pixelated;
   image-rendering: crisp-edges;
-  margin-right: 3px;
+  margin-right: 4px;
+}
+
+.mc-inline-emoji-tight {
+  height: 16px;
+  vertical-align: -3px;
+  margin-right: 2px;
+}
+
+.mc-inline-emoji-coin {
+  margin-right: 0;
 }
 
 /* 手機版點擊提示與詳情卡 */
@@ -217,4 +227,19 @@
 .mc-detail-action:active {
   background: rgba(80, 0, 255, 0.48);
   border-color: #ffaa00;
+}
+
+.mc-highlight-target {
+  animation: mc-pulse-border 1.5s ease-out;
+}
+
+@keyframes mc-pulse-border {
+  0% {
+    outline: 3px solid #ffaa00;
+    background-color: rgba(255, 170, 0, 0.15);
+  }
+  100% {
+    outline: 3px solid transparent;
+    background-color: transparent;
+  }
 }

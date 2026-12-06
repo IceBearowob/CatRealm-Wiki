@@ -45,7 +45,7 @@
           role="button"
           :tabindex="currentPage > 1 ? 0 : -1"
           :aria-disabled="currentPage <= 1 ? 'true' : undefined"
-          aria-label="上一頁"
+          aria-label="圖鑑上頁"
           class="mc-pos-item mc-ctrl-btn mc-page-btn"
           :class="{ disabled: currentPage <= 1 }"
           :style="{
@@ -54,7 +54,7 @@
             width: (16 / 176 * 100) + '%',
             height: (16 / 144 * 100) + '%'
           }"
-          @mouseenter="showTooltip($event, currentPage > 1 ? '&a上一頁' : '&7上一頁', '&7點擊切換至上一頁清單')"
+          @mouseenter="showTooltip($event, prevPageTooltip)"
           @mouseleave="hideTooltip"
           @click="prevPage"
           @keydown.enter.prevent="prevPage"
@@ -62,7 +62,7 @@
         >
           <img 
             :src="withBase(currentPage > 1 ? '/textures/item/menu/last_page_on.png' : '/textures/item/menu/last_page_off.png')" 
-            alt="Previous Page" 
+            alt="圖鑑上頁" 
             class="mc-pixel-icon" 
           />
         </div>
@@ -72,7 +72,7 @@
           role="button"
           :tabindex="currentPage < totalPages ? 0 : -1"
           :aria-disabled="currentPage >= totalPages ? 'true' : undefined"
-          aria-label="下一頁"
+          aria-label="圖鑑下頁"
           class="mc-pos-item mc-ctrl-btn mc-page-btn"
           :class="{ disabled: currentPage >= totalPages }"
           :style="{
@@ -81,7 +81,7 @@
             width: (16 / 176 * 100) + '%',
             height: (16 / 144 * 100) + '%'
           }"
-          @mouseenter="showTooltip($event, currentPage < totalPages ? '&a下一頁' : '&7下一頁', '&7點擊切換至下一頁清單')"
+          @mouseenter="showTooltip($event, nextPageTooltip)"
           @mouseleave="hideTooltip"
           @click="nextPage"
           @keydown.enter.prevent="nextPage"
@@ -89,7 +89,7 @@
         >
           <img 
             :src="withBase(currentPage < totalPages ? '/textures/item/menu/next_page_on.png' : '/textures/item/menu/next_page_off.png')" 
-            alt="Next Page" 
+            alt="圖鑑下頁" 
             class="mc-pixel-icon" 
           />
         </div>
@@ -99,10 +99,10 @@
       <div v-if="isMobileView && selectedDetail" class="mc-mobile-detail-card">
         <div class="mc-detail-header">
           <img :src="withBase(selectedDetail.icon)" :alt="selectedDetail.rawName" class="mc-detail-icon" />
-          <div class="mc-detail-title" v-html="formatMinecraftText(selectedDetail.title)"></div>
+          <div class="mc-detail-title" v-html="formatGridText(selectedDetail.title)"></div>
           <button type="button" class="mc-detail-close" aria-label="關閉詳情" @click="selectedDetail = null">✕</button>
         </div>
-        <div v-if="selectedDetail.lore" class="mc-detail-lore" v-html="formatMinecraftText(selectedDetail.lore)"></div>
+        <div v-if="selectedDetail.lore" class="mc-detail-lore" v-html="formatGridText(selectedDetail.lore)"></div>
         <div v-if="selectedDetail.link || hasAnchorTarget(selectedDetail.anchor)" class="mc-detail-actions">
           <a v-if="selectedDetail.link" :href="withBase(selectedDetail.link)" class="mc-detail-action">
             前往頁面 →
@@ -135,8 +135,8 @@
       :class="{ visible: tooltip.visible, 'placement-bottom': tooltip.placement === 'bottom' }"
       :style="{ left: tooltip.x + 'px', top: tooltip.y + 'px' }"
     >
-      <div class="tooltip-title" v-html="formatMinecraftText(tooltip.title)"></div>
-      <div v-if="tooltip.lore" class="tooltip-lore" v-html="formatMinecraftText(tooltip.lore)"></div>
+      <div class="tooltip-title" v-html="formatGridText(tooltip.title)"></div>
+      <div v-if="tooltip.lore" class="tooltip-lore" v-html="formatGridText(tooltip.lore)"></div>
     </div>
   </div>
 </template>
@@ -145,7 +145,7 @@
 import { computed, ref, watch } from 'vue'
 import { useRouter, withBase } from 'vitepress'
 import type { FieldGuideItem } from '../data/types'
-import { formatMinecraftText } from '../utils/minecraftText'
+import { formatMinecraftText, type InlineEmojiEntry } from '../utils/minecraftText'
 import { useMcTooltip } from '../utils/useMcTooltip'
 
 interface SelectedDetail {
@@ -176,6 +176,14 @@ const { tooltipRef, tooltip, isMobileView, showTooltip, hideTooltip } = useMcToo
 const currentPage = ref(props.initialPage)
 const selectedDetail = ref<SelectedDetail | null>(null)
 
+const inlineEmojiMap: Record<string, InlineEmojiEntry> = {
+  click: { src: withBase('/textures/emoji/click.png'), alt: '點擊' }
+}
+
+function formatGridText(text: string): string {
+  return formatMinecraftText(text, inlineEmojiMap)
+}
+
 watch(isMobileView, (mobile) => {
   if (!mobile) {
     selectedDetail.value = null
@@ -200,6 +208,12 @@ const computedPages = computed<FieldGuideItem[][]>(() => {
 })
 
 const totalPages = computed(() => Math.max(1, computedPages.value.length))
+const prevPageTooltip = computed(() =>
+  currentPage.value > 1 ? '[click] &f圖鑑上頁' : '&#787878圖鑑上頁'
+)
+const nextPageTooltip = computed(() =>
+  currentPage.value < totalPages.value ? '[click] &f圖鑑下頁' : '&#787878圖鑑下頁'
+)
 
 const currentList = computed<FieldGuideItem[]>(() => {
   const pageIdx = Math.min(Math.max(1, currentPage.value), totalPages.value) - 1

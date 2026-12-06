@@ -1,5 +1,5 @@
 ---
-dataVersion: '26.12.2'
+dataVersion: '26.12.17'
 ---
 
 # 空島圖鑑
@@ -10,3 +10,5 @@ dataVersion: '26.12.2'
 將滑鼠懸浮在槽位上方可查看遊戲內 Tooltip，點擊右下角箭頭可進行**分頁切換**：
 
 <CatRealmFieldGuide category="island" />
+
+想了解領地生成、群組設定、跨維度綁定與生物分離等詳細規則，請參閱 **[領地機制](/mechanics/land/)**。

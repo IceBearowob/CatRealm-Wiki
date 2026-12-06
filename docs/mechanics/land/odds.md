@@ -1,0 +1,74 @@
+---
+dataVersion: '26.12.17'
+---
+
+# 領地抽選
+
+玩家在領地主介面消耗 **1,000 貓幣**「生成新的隨機領地」時，系統會從全部 **56 種隨機空島**（**42 種生態域空島**與 **14 種結構空島**）中依機率抽選維度、主題與空島尺寸。
+
+## 領地抽選介面
+
+<CatRealmLandGui view="draw" />
+
+### 圖示說明
+
+| 圖示 | 介面項目 | 說明 |
+| :---: | :--- | :--- |
+| <img :src="withBase('/textures/item/menu/ticket_on.png')" width="22" alt="開始抽選" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> <img :src="withBase('/textures/item/menu/ticket_off.png')" width="22" alt="無法抽選" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> | **抽選按鈕** | 消耗 **1,000 貓幣**啟動抽選，中間格為最終抽中的空島；餘額不足、達 200 個領地上限或已有領地生成中時呈灰色無法點擊 |
+| <img :src="withBase('/textures/item/menu/list_on.png')" width="22" alt="抽選機率" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> | **抽選機率清單** | 開啟全部 56 種隨機空島的抽選機率介面（見下方） |
+
+## 抽選機率介面 {#land-odds-gui}
+
+將滑鼠懸浮或手機點擊各槽位可查看出現機率，懸浮／點擊下方 `?` 可查看總機率分布，點擊右下角箭頭可切換第 1～2 頁：
+
+<CatRealmLandOdds />
+
+## 總機率與空島尺寸規則
+
+### 維度與類型總覽
+
+| 項目 | 總出現機率 | 組成說明 |
+| :--- | :---: | :--- |
+| **主世界 隨機空島** | **92.00%** | 生態域空島 `46.00%`（42 種）＋ 結構空島 `46.00%`（11 種） |
+| **地獄 隨機空島** | **6.00%** | 結構空島 `6.00%`（2 種） |
+| **終界 隨機空島** | **2.00%** | 結構空島 `2.00%`（1 種） |
+| **生態域空島 合計** | **46.00%** | 共 42 種（全數位於主世界） |
+| **結構空島 合計** | **54.00%** | 共 14 種（主世界 11 種、地獄 2 種、終界 1 種） |
+
+### 空島尺寸與機率比例
+
+- **中型島（佔 80%）**：最大約 **`80 × 112 × 80`** 格
+- **大型島（佔 20%）**：約 **`112 × 144 × 112`** 格
+- **特例（綠林府邸）**：**綠林府邸**沒有中型島，僅會以**大型島**生成（出現機率 **`0.84%`**）。
+
+---
+
+## 各空島抽選機率彙整
+
+### 生態域空島（42 種）
+
+- 全數位於**主世界**，42 種生態域空島的出現機率皆相同：
+  - **出現機率**：**`1.10%`**（中型 `0.88%` ／ 大型 `0.22%`）
+
+### 結構空島（14 種）
+
+| 圖示 | 結構空島 | 所屬維度 | 出現機率 | 中型機率 | 大型機率 |
+| :---: | :--- | :---: | :---: | :---: | :---: |
+| <img :src="withBase('/textures/item/random_island/structure/village.png')" width="20" alt="村莊" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> | **村莊** | 主世界 | 4.52% | 3.68% | 0.84% |
+| <img :src="withBase('/textures/item/random_island/structure/desert_pyramid.png')" width="20" alt="沙漠神殿" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> | **沙漠神殿** | 主世界 | 4.52% | 3.68% | 0.84% |
+| <img :src="withBase('/textures/item/random_island/structure/jungle_pyramid.png')" width="20" alt="叢林神廟" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> | **叢林神廟** | 主世界 | 4.52% | 3.68% | 0.84% |
+| <img :src="withBase('/textures/item/random_island/structure/swamp_hut.png')" width="20" alt="沼澤小屋" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> | **沼澤小屋** | 主世界 | 4.52% | 3.68% | 0.84% |
+| <img :src="withBase('/textures/item/random_island/structure/pillager_outpost.png')" width="20" alt="掠奪者前哨站" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> | **掠奪者前哨站** | 主世界 | 4.52% | 3.68% | 0.84% |
+| <img :src="withBase('/textures/item/random_island/structure/trail_ruins.png')" width="20" alt="古蹟廢墟" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> | **古蹟廢墟** | 主世界 | 4.52% | 3.68% | 0.84% |
+| <img :src="withBase('/textures/item/random_island/structure/stronghold.png')" width="20" alt="要塞" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> | **要塞** | 主世界 | 4.52% | 3.68% | 0.84% |
+| <img :src="withBase('/textures/item/random_island/structure/trial_chambers.png')" width="20" alt="試煉密室" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> | **試煉密室** | 主世界 | 4.52% | 3.68% | 0.84% |
+| <img :src="withBase('/textures/item/random_island/structure/ancient_city.png')" width="20" alt="遠古城市" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> | **遠古城市** | 主世界 | 4.52% | 3.68% | 0.84% |
+| <img :src="withBase('/textures/item/random_island/structure/mansion.png')" width="20" alt="綠林府邸" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> | **綠林府邸** | 主世界 | 0.84% | – | 0.84% |
+| <img :src="withBase('/textures/item/random_island/structure/monument.png')" width="20" alt="海底神殿" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> | **海底神殿** | 主世界 | 4.52% | 3.68% | 0.84% |
+| <img :src="withBase('/textures/item/random_island/structure/fortress.png')" width="20" alt="地獄要塞" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> | **地獄要塞** | 地獄 | 3.00% | 2.40% | 0.60% |
+| <img :src="withBase('/textures/item/random_island/structure/bastion_remnant.png')" width="20" alt="堡壘遺蹟" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> | **堡壘遺蹟** | 地獄 | 3.00% | 2.40% | 0.60% |
+| <img :src="withBase('/textures/item/random_island/structure/end_city.png')" width="20" alt="終界城" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> | **終界城** | 終界 | 2.00% | 1.60% | 0.40% |
+
+<script setup>
+import { withBase } from 'vitepress'
+</script>

@@ -1,12 +1,12 @@
 ---
-dataVersion: '26.12.2'
+dataVersion: '26.12.17'
 ---
 
 # 突破
 
 透過**附魔突破台**搭配對應類型的**精煉板**與**附魔石**，可以為武器、工具與防具突破上特殊附魔。
 
-想查看各精煉板與附魔石的詳細效果、可突破裝備、互斥附魔與取得來源，請參閱 **[突破圖鑑](/guide/enchant)**；若想直接試算各等級消耗與成功率，請前往 **[突破模擬器](/tools/breakthrough-simulator)**。
+想查看各精煉板與附魔石的詳細效果、可突破物品、互斥附魔與取得來源，請參閱 **[突破圖鑑](/guide/enchant)**；若想直接試算各等級消耗與成功率，請前往 **[突破模擬器](/tools/breakthrough-simulator)**。
 
 ## 突破台介面與 UI
 
@@ -16,14 +16,14 @@ dataVersion: '26.12.2'
 
 | 圖示 | 介面元素 | 說明 |
 | :---: | :--- | :--- |
-| <img :src="withBase('/textures/item/menu/enchant_breakthrough/plate/mace.png')" width="22" alt="精煉板槽位" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> | **精煉板槽位** | 放入與目標裝備類型相符的精煉板（例如劍需搭配「劍精煉板」）；僅於**突破成功時消耗 ×1**，失敗不扣除 |
-| <img :src="withBase('/textures/item/menu/enchant_breakthrough/tool/mace.png')" width="22" alt="裝備槽位" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> | **物品欄位** | 放入欲突破特殊附魔的目標裝備（支援工具、武器、盔甲、鞘翅與盾牌） |
+| <img :src="withBase('/textures/item/menu/enchant_breakthrough/plate/mace.png')" width="22" alt="精煉板槽位" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> | **精煉板槽位** | 放入與目標物品類型相符的精煉板（例如劍需搭配「劍精煉板」）；僅於**突破成功時消耗 ×1**，失敗不扣除 |
+| <img :src="withBase('/textures/item/menu/enchant_breakthrough/tool/mace.png')" width="22" alt="物品槽位" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> | **物品欄位** | 放入欲突破特殊附魔的目標物品（支援工具、武器、盔甲、鞘翅與盾牌） |
 | <img :src="withBase('/textures/item/menu/enchant_breakthrough/stone.png')" width="22" alt="附魔石槽位" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> | **附魔石槽位** | 放入欲突破的特殊附魔石；僅於**突破成功時消耗 ×1**，失敗不扣除 |
 | <img :src="withBase('/textures/item/diamond.png')" width="22" alt="鑽石" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> <img :src="withBase('/textures/item/menu/enchant_breakthrough/diamonds_short.png')" width="22" alt="鑽石不足" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> | **鑽石消耗** | 顯示本次突破所需扣除的鑽石數量（背包內的鑽石與鑽石方塊皆會計入）；不足時圖示會變灰 |
 | <img :src="withBase('/textures/item/menu/enchant_breakthrough/arrow/0.png')" width="22" alt="突破箭頭" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> <img :src="withBase('/textures/item/menu/enchant_breakthrough/arrow/error.png')" width="22" alt="資源不足" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> | **突破箭頭** | 顯示精煉進度動畫；若鑽石或經驗等級不足，箭頭會顯示紅色叉號而無法啟動 |
 | <img :src="withBase('/textures/item/menu/enchant_breakthrough/levels.png')" width="22" alt="經驗等級" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> <img :src="withBase('/textures/item/menu/enchant_breakthrough/levels_short.png')" width="22" alt="等級不足" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> | **等級消耗** | 顯示本次突破所需扣除的經驗等級；不足時圖示會變灰 |
 | <img :src="withBase('/textures/item/menu/enchant_breakthrough/chance/6.png')" width="22" alt="成功率圓餅圖" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> | **成功率圓餅圖** | 以圓餅圖顯示本次突破的成功機率，懸浮可查看精確百分比數值 |
-| <img :src="withBase('/textures/item/netherite_sword.png')" width="22" alt="突破預覽槽" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> | **突破預覽** | 預覽突破成功後的裝備與附魔結果，放齊材料且資源足夠時點擊此處即可開始精煉 |
+| <img :src="withBase('/textures/item/netherite_sword.png')" width="22" alt="突破預覽槽" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> | **突破預覽** | 預覽突破成功後的物品與附魔結果，放齊材料且資源足夠時點擊此處即可開始精煉 |
 
 ---
 
@@ -46,12 +46,12 @@ dataVersion: '26.12.2'
 - **特例**：**連跳**不套用上述等比公式，各級成功率固定為 `I：70%` → `II：45%` → `III：28%` → `IV：17%` → `V：10%`。
 
 ### 互斥附魔覆蓋規則
-- 若目標裝備上已附有與該特殊附魔互斥的附魔，在啟動突破前系統會彈出覆蓋確認提示。
+- 若目標物品上已附有與該特殊附魔互斥的附魔，在啟動突破前系統會彈出覆蓋確認提示。
 - **突破成功時會移除原本互斥的附魔**並覆蓋為新的特殊附魔；**突破失敗時不會移除**原有附魔。
 
 > [!WARNING] 鐵砧與砂輪限制
 > - 特殊附魔**不能透過鐵砧合成或升級**，僅能使用附魔突破台進行突破。
-> - 使用**砂輪會把特殊附魔直接磨掉**，整理裝備或重置原版附魔時請務必留意。
+> - 使用**砂輪會把特殊附魔直接磨掉**，整理物品或重置原版附魔時請務必留意。
 
 ---
 
@@ -134,7 +134,7 @@ dataVersion: '26.12.2'
 :::
 
 > [!NOTE]
-> 「無限耐久」附魔石目前尚未開放取得；各特殊附魔的詳細效果、適用裝備、互斥附魔與取得方式請參閱 **[突破圖鑑](/guide/enchant)**。
+> 「無限耐久」附魔石目前尚未開放取得；各特殊附魔的詳細效果、適用物品、互斥附魔與取得方式請參閱 **[突破圖鑑](/guide/enchant)**。
 
 <script setup>
 import { withBase } from 'vitepress'

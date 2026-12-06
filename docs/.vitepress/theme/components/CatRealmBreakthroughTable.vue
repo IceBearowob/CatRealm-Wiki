@@ -286,8 +286,8 @@ const visibleSlots = computed<TableSlot[]>(() => {
         y: 23,
         icon: '/textures/item/menu/enchant_breakthrough/stone.png',
         interactive: true,
-        rawName: '突破石',
-        title: '&f突破石',
+        rawName: '附魔石欄位',
+        title: '&f附魔石欄位',
         lore: ''
       },
       {

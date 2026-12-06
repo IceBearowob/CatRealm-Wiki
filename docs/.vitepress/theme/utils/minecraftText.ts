@@ -1,6 +1,7 @@
 export interface InlineEmojiEntry {
   src: string
   alt: string
+  className?: string
 }
 
 const COLOR_MAP: Record<string, string> = {
@@ -22,49 +23,80 @@ const COLOR_MAP: Record<string, string> = {
   'f': '#ffffff'
 }
 
-/**
- * Convert Minecraft formatting codes (&0-&f, &#RRGGBB, &l, &o, &r), newlines,
- * and optional [emojiKey] placeholders into safe HTML.
- */
-export function formatMinecraftText(
-  text: string,
+function formatMinecraftLine(
+  line: string,
   inlineEmojiMap?: Record<string, InlineEmojiEntry>
 ): string {
-  if (!text) return ''
+  let escaped = line.replace(/</g, '&lt;').replace(/>/g, '&gt;')
 
-  let escaped = text.replace(/</g, '&lt;').replace(/>/g, '&gt;')
-
+  let color: string | null = null
+  let bold = false
+  let italic = false
+  let strikethrough = false
+  let underline = false
   let openSpan = false
+
+  function buildStyle(): string {
+    const parts: string[] = []
+    if (color) parts.push(`color: ${color}`)
+    if (bold) parts.push('font-weight: bold')
+    if (italic) parts.push('font-style: italic')
+    if (strikethrough && underline) {
+      parts.push('text-decoration: line-through underline')
+    } else if (strikethrough) {
+      parts.push('text-decoration: line-through')
+    } else if (underline) {
+      parts.push('text-decoration: underline')
+    }
+    return parts.join('; ')
+  }
+
   escaped = escaped.replace(
     /&(?:#([0-9a-f]{6})|([0-9a-fk-or]))|&/gi,
     (_, hex?: string, code?: string) => {
       if (hex) {
-        const prefix = openSpan ? '</span>' : ''
-        openSpan = true
-        return `${prefix}<span style="color: #${hex.toLowerCase()}">`
-      }
-      if (!code) {
+        color = `#${hex.toLowerCase()}`
+        bold = false
+        italic = false
+        strikethrough = false
+        underline = false
+      } else if (!code) {
         return '&amp;'
+      } else {
+        const c = code.toLowerCase()
+        if (COLOR_MAP[c]) {
+          color = COLOR_MAP[c]
+          bold = false
+          italic = false
+          strikethrough = false
+          underline = false
+        } else if (c === 'l') {
+          bold = true
+        } else if (c === 'o') {
+          italic = true
+        } else if (c === 'm') {
+          strikethrough = true
+        } else if (c === 'n') {
+          underline = true
+        } else if (c === 'r') {
+          color = '#ffffff'
+          bold = false
+          italic = false
+          strikethrough = false
+          underline = false
+        } else {
+          return ''
+        }
       }
-      const prefix = openSpan ? '</span>' : ''
-      const c = code.toLowerCase()
-      if (COLOR_MAP[c]) {
-        openSpan = true
-        return `${prefix}<span style="color: ${COLOR_MAP[c]}">`
+
+      const closePrefix = openSpan ? '</span>' : ''
+      const style = buildStyle()
+      if (!style) {
+        openSpan = false
+        return closePrefix
       }
-      if (c === 'l') {
-        openSpan = true
-        return `${prefix}<span style="font-weight: bold">`
-      }
-      if (c === 'o') {
-        openSpan = true
-        return `${prefix}<span style="font-style: italic">`
-      }
-      if (c === 'r') {
-        openSpan = true
-        return `${prefix}<span style="color: #ffffff">`
-      }
-      return ''
+      openSpan = true
+      return `${closePrefix}<span style="${style}">`
     }
   )
 
@@ -80,11 +112,27 @@ export function formatMinecraftText(
       escaped = escaped.replace(emojiRegex, (match, key: string) => {
         const emoji = inlineEmojiMap[key]
         if (!emoji) return match
-        return `<img src="${emoji.src}" alt="${emoji.alt}" class="mc-inline-emoji" />`
+        const cls = emoji.className ? `mc-inline-emoji ${emoji.className}` : 'mc-inline-emoji'
+        return `<img src="${emoji.src}" alt="${emoji.alt}" class="${cls}" />`
       })
     }
   }
 
-  escaped = escaped.replace(/\n/g, '<br/>')
-  return `<span style="color: #ffffff">${escaped}</span>`
+  return escaped
+}
+
+/**
+ * Convert Minecraft formatting codes (&0-&f, &#RRGGBB, &l, &m, &n, &o, &r), newlines,
+ * and optional [emojiKey] placeholders into safe HTML. Formatting resets at each newline.
+ */
+export function formatMinecraftText(
+  text: string,
+  inlineEmojiMap?: Record<string, InlineEmojiEntry>
+): string {
+  if (!text) return ''
+  const html = text
+    .split('\n')
+    .map((line) => formatMinecraftLine(line, inlineEmojiMap))
+    .join('<br/>')
+  return `<span style="color: #ffffff">${html}</span>`
 }

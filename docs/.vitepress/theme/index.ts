@@ -7,6 +7,8 @@ import CatRealmFieldGuideGrid from './components/CatRealmFieldGuideGrid.vue'
 import CatRealmFieldGuide from './components/CatRealmFieldGuide.vue'
 import CatRealmBreakthroughTable from './components/CatRealmBreakthroughTable.vue'
 import CatRealmBreakthroughSimulator from './components/CatRealmBreakthroughSimulator.vue'
+import CatRealmLandGui from './components/CatRealmLandGui.vue'
+import CatRealmLandOdds from './components/CatRealmLandOdds.vue'
 import type { Theme } from 'vitepress'
 
 export default {
@@ -23,5 +25,7 @@ export default {
     app.component('CatRealmFieldGuide', CatRealmFieldGuide)
     app.component('CatRealmBreakthroughTable', CatRealmBreakthroughTable)
     app.component('CatRealmBreakthroughSimulator', CatRealmBreakthroughSimulator)
+    app.component('CatRealmLandGui', CatRealmLandGui)
+    app.component('CatRealmLandOdds', CatRealmLandOdds)
   }
 } satisfies Theme

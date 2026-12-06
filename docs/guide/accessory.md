@@ -1,5 +1,5 @@
 ---
-dataVersion: '26.12.2'
+dataVersion: '26.12.17'
 ---
 
 # 飾品圖鑑

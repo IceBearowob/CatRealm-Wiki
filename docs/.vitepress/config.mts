@@ -33,7 +33,22 @@ export default defineConfig({
         text: '⚙️ 機制',
         collapsed: false,
         items: [
-          { text: '突破', link: '/mechanics/breakthrough' }
+          { text: '突破', link: '/mechanics/breakthrough' },
+          {
+            text: '領地',
+            link: '/mechanics/land/index',
+            collapsed: true,
+            items: [
+              { text: '領地設定', link: '/mechanics/land/config' },
+              { text: '領地綁定', link: '/mechanics/land/bind' },
+              { text: '區塊解鎖', link: '/mechanics/land/chunk-unlock' },
+              { text: '領地飛行', link: '/mechanics/land/flight' },
+              { text: '足跡', link: '/mechanics/land/trail' },
+              { text: '生物分離', link: '/mechanics/land/detached' },
+              { text: '領地抽選', link: '/mechanics/land/odds' },
+              { text: '特殊空島', link: '/mechanics/land/special-islands' }
+            ]
+          }
         ]
       },
       {
