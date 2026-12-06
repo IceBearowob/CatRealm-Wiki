@@ -43,7 +43,7 @@ dataVersion: '26.12.17'
 
 ## 初始領地（一格空島） {#one-block-island}
 
-- 初始領地（一格空島）預設僅解鎖中央 **`3 × 3` 區塊**，最大可向外解鎖至 **`512 × 512` 格**。
+- 初始領地（一格空島）預設僅解鎖中央 **`3 × 3` 區塊**，最大可向外解鎖至 **`1,024 × 1,024` 格**。
 - 其餘區域須由具備管理員權限的玩家消耗 <img :src="withBase('/textures/item/diamond.png')" width="18" alt="鑽石" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> **鑽石**解鎖，詳細公式與各圈消耗請參閱 **[區塊解鎖](/mechanics/land/chunk-unlock)**。
 - 初始領地不允許手動刪除。
 
