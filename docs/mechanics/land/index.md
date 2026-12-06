@@ -32,8 +32,6 @@ dataVersion: '26.12.17'
 | <img :src="withBase('/textures/item/menu/option.png')" width="22" alt="領地群組" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> | **領地群組** | 開啟領地群組列表，管理各群組的配置與玩家權限（詳見 **[領地設定](/mechanics/land/config)**） |
 | <img :src="withBase('/textures/item/menu/last_page_off.png')" width="22" alt="領地上頁" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> <img :src="withBase('/textures/item/menu/next_page_on.png')" width="22" alt="領地下頁" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> | **上頁 / 下頁** | 切換瀏覽不同分頁的領地列表 |
 
----
-
 ## 基本規格與限制
 
 - **單塊領地範圍**：`1,024 × 1,024` 格（相當於 `64 × 64` 個區塊）。
@@ -42,8 +40,6 @@ dataVersion: '26.12.17'
 
 > [!WARNING] 長期未登入清除機制
 > 帳號若**超過一年未登入**，名下的領地將會被系統自動清除。
-
----
 
 ## 初始領地（一格空島） {#one-block-island}
 
