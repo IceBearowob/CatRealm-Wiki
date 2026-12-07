@@ -9,6 +9,7 @@ import CatRealmBreakthroughTable from './components/CatRealmBreakthroughTable.vu
 import CatRealmBreakthroughSimulator from './components/CatRealmBreakthroughSimulator.vue'
 import CatRealmLandGui from './components/CatRealmLandGui.vue'
 import CatRealmLandOdds from './components/CatRealmLandOdds.vue'
+import CatRealmLandDrawSimulator from './components/CatRealmLandDrawSimulator.vue'
 import type { Theme } from 'vitepress'
 
 export default {
@@ -27,5 +28,6 @@ export default {
     app.component('CatRealmBreakthroughSimulator', CatRealmBreakthroughSimulator)
     app.component('CatRealmLandGui', CatRealmLandGui)
     app.component('CatRealmLandOdds', CatRealmLandOdds)
+    app.component('CatRealmLandDrawSimulator', CatRealmLandDrawSimulator)
   }
 } satisfies Theme

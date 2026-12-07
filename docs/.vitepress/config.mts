@@ -6,33 +6,54 @@ export default defineConfig({
   title: "貓域 Wiki",
   description: "貓域伺服器 (CatRealm) 非官方百科",
   lang: "zh-TW",
+  // 尚未完成的頁面暫時排除建置與搜尋（完成後移除此處並取消側邊欄註解）
+  srcExclude: [
+    'mechanics/season-rank.md',
+    'mechanics/beacon.md',
+    'mechanics/shop.md',
+    'mechanics/public-warp.md',
+    'mechanics/pass.md',
+    'mechanics/raffle.md',
+    'mechanics/buff.md',
+    'mechanics/config.md',
+    'mechanics/mode.md',
+    'mechanics/mail.md',
+    'mechanics/friend.md',
+    'mechanics/companion.md',
+    'mechanics/knowledge.md',
+    'mechanics/task.md',
+    'mechanics/log.md',
+    'mechanics/sign.md',
+    'mechanics/shield.md',
+    'mechanics/advancements.md',
+    'mechanics/channel.md'
+  ],
   themeConfig: {
     // 頂部導覽列（待更多分類就緒後啟用）
     // nav: [
-    //   { text: '📖 圖鑑', link: '/guide/index' },
-    //   { text: '⚙️ 機制', link: '/mechanics/breakthrough' }
+    //   { text: '⚙️ 機制與系統', link: '/mechanics/breakthrough' }
     // ],
 
     // 左側側邊欄
     sidebar: [
       {
-        text: '📖 圖鑑',
+        text: '⚙️ 機制與系統',
         collapsed: false,
         items: [
-          { text: '圖鑑系統總覽', link: '/guide/index' },
-          { text: '生物圖鑑', link: '/guide/creature' },
-          { text: '素材圖鑑', link: '/guide/material' },
-          { text: '食譜圖鑑', link: '/guide/recipe' },
-          { text: '突破圖鑑', link: '/guide/enchant' },
-          { text: '飾品圖鑑', link: '/guide/accessory' },
-          { text: '玩偶圖鑑', link: '/guide/plush' },
-          { text: '空島圖鑑', link: '/guide/island' }
-        ]
-      },
-      {
-        text: '⚙️ 機制',
-        collapsed: false,
-        items: [
+          {
+            text: '圖鑑',
+            link: '/guide/index',
+            collapsed: true,
+            items: [
+              { text: '生物圖鑑', link: '/guide/creature' },
+              { text: '素材圖鑑', link: '/guide/material' },
+              { text: '食譜圖鑑', link: '/guide/recipe' },
+              { text: '突破圖鑑', link: '/guide/enchant' },
+              { text: '飾品圖鑑', link: '/guide/accessory' },
+              { text: '玩偶圖鑑', link: '/guide/plush' },
+              { text: '空島圖鑑', link: '/guide/island' }
+            ]
+          },
           { text: '突破', link: '/mechanics/breakthrough' },
           {
             text: '領地',
@@ -49,13 +70,34 @@ export default defineConfig({
               { text: '特殊空島', link: '/mechanics/land/special-islands' }
             ]
           }
+          // 以下頁面尚未完成，完成後移除 srcExclude 對應項目並取消註解：
+          // { text: '賽季與牌位', link: '/mechanics/season-rank' },
+          // { text: '信標', link: '/mechanics/beacon' },
+          // { text: '商店', link: '/mechanics/shop' },
+          // { text: '公共傳點', link: '/mechanics/public-warp' },
+          // { text: '月卡', link: '/mechanics/pass' },
+          // { text: '抽獎', link: '/mechanics/raffle' },
+          // { text: '輔助', link: '/mechanics/buff' },
+          // { text: '設定', link: '/mechanics/config' },
+          // { text: '模式', link: '/mechanics/mode' },
+          // { text: '信件', link: '/mechanics/mail' },
+          // { text: '朋友', link: '/mechanics/friend' },
+          // { text: '陪玩', link: '/mechanics/companion' },
+          // { text: '知識引導', link: '/mechanics/knowledge' },
+          // { text: '任務', link: '/mechanics/task' },
+          // { text: '紀錄', link: '/mechanics/log' },
+          // { text: '簽到', link: '/mechanics/sign' },
+          // { text: '屏蔽', link: '/mechanics/shield' },
+          // { text: '進度', link: '/mechanics/advancements' },
+          // { text: '頻道', link: '/mechanics/channel' }
         ]
       },
       {
         text: '🛠️ 小工具',
         collapsed: false,
         items: [
-          { text: '突破模擬器', link: '/tools/breakthrough-simulator' }
+          { text: '突破模擬器', link: '/tools/breakthrough-simulator' },
+          { text: '領地抽選模擬器', link: '/tools/land-draw-simulator' }
         ]
       }
     ],
