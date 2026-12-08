@@ -6,7 +6,8 @@
     "dev": "vitepress dev docs",
     "build": "vitepress build docs",
     "preview": "vitepress preview docs",
-    "check": "node scripts/check-wiki.mjs"
+    "check": "node scripts/check-wiki.mjs",
+    "render:3d": "node scripts/render-3d-icons.mjs"
   },
   "keywords": [
     "catrealm",
