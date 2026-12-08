@@ -11,8 +11,6 @@ export default defineConfig({
     'mechanics/season-rank.md',
     'mechanics/beacon.md',
     'mechanics/shop.md',
-    'mechanics/public-warp.md',
-    'mechanics/pass.md',
     'mechanics/raffle.md',
     'mechanics/buff.md',
     'mechanics/config.md',
@@ -69,13 +67,12 @@ export default defineConfig({
               { text: '領地抽選', link: '/mechanics/land/odds' },
               { text: '特殊空島', link: '/mechanics/land/special-islands' }
             ]
-          }
+          },
+          { text: '月卡', link: '/mechanics/pass' }
           // 以下頁面尚未完成，完成後移除 srcExclude 對應項目並取消註解：
           // { text: '賽季與牌位', link: '/mechanics/season-rank' },
           // { text: '信標', link: '/mechanics/beacon' },
           // { text: '商店', link: '/mechanics/shop' },
-          // { text: '公共傳點', link: '/mechanics/public-warp' },
-          // { text: '月卡', link: '/mechanics/pass' },
           // { text: '抽獎', link: '/mechanics/raffle' },
           // { text: '輔助', link: '/mechanics/buff' },
           // { text: '設定', link: '/mechanics/config' },
