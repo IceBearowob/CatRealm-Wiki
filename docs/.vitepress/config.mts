@@ -94,7 +94,8 @@ export default defineConfig({
         collapsed: false,
         items: [
           { text: '突破模擬器', link: '/tools/breakthrough-simulator' },
-          { text: '領地抽選模擬器', link: '/tools/land-draw-simulator' }
+          { text: '領地抽選模擬器', link: '/tools/land-draw-simulator' },
+          { text: '公傳點列表', link: '/tools/public-warps' }
         ]
       }
     ],

@@ -11,6 +11,7 @@ import CatRealmLandGui from './components/CatRealmLandGui.vue'
 import CatRealmLandOdds from './components/CatRealmLandOdds.vue'
 import CatRealmLandDrawSimulator from './components/CatRealmLandDrawSimulator.vue'
 import CatRealmPassGui from './components/CatRealmPassGui.vue'
+import CatRealmPublicWarps from './components/CatRealmPublicWarps.vue'
 import type { Theme } from 'vitepress'
 
 export default {
@@ -31,5 +32,6 @@ export default {
     app.component('CatRealmLandOdds', CatRealmLandOdds)
     app.component('CatRealmLandDrawSimulator', CatRealmLandDrawSimulator)
     app.component('CatRealmPassGui', CatRealmPassGui)
+    app.component('CatRealmPublicWarps', CatRealmPublicWarps)
   }
 } satisfies Theme
