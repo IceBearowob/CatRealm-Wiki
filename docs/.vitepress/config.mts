@@ -17,14 +17,11 @@ export default defineConfig({
     'mechanics/mode.md',
     'mechanics/mail.md',
     'mechanics/friend.md',
-    'mechanics/companion.md',
-    'mechanics/knowledge.md',
     'mechanics/task.md',
     'mechanics/log.md',
     'mechanics/sign.md',
     'mechanics/shield.md',
-    'mechanics/advancements.md',
-    'mechanics/channel.md'
+    'mechanics/advancements.md'
   ],
   themeConfig: {
     // 頂部導覽列（待更多分類就緒後啟用）
@@ -58,6 +55,7 @@ export default defineConfig({
             link: '/mechanics/land/index',
             collapsed: true,
             items: [
+              { text: '一格空島', link: '/mechanics/land/one-block-island' },
               { text: '領地設定', link: '/mechanics/land/config' },
               { text: '領地綁定', link: '/mechanics/land/bind' },
               { text: '區塊解鎖', link: '/mechanics/land/chunk-unlock' },
@@ -68,7 +66,17 @@ export default defineConfig({
               { text: '特殊空島', link: '/mechanics/land/special-islands' }
             ]
           },
-          { text: '月卡', link: '/mechanics/pass' }
+          {
+            text: '月卡',
+            link: '/mechanics/pass/index',
+            collapsed: true,
+            items: [
+              { text: '公共傳點', link: '/mechanics/pass/public-warp' }
+            ]
+          },
+          { text: '頻道', link: '/mechanics/channel' },
+          { text: '知識指導', link: '/mechanics/knowledge' },
+          { text: '陪玩', link: '/mechanics/companion' }
           // 以下頁面尚未完成，完成後移除 srcExclude 對應項目並取消註解：
           // { text: '賽季與牌位', link: '/mechanics/season-rank' },
           // { text: '信標', link: '/mechanics/beacon' },
@@ -79,14 +87,11 @@ export default defineConfig({
           // { text: '模式', link: '/mechanics/mode' },
           // { text: '信件', link: '/mechanics/mail' },
           // { text: '朋友', link: '/mechanics/friend' },
-          // { text: '陪玩', link: '/mechanics/companion' },
-          // { text: '知識引導', link: '/mechanics/knowledge' },
           // { text: '任務', link: '/mechanics/task' },
           // { text: '紀錄', link: '/mechanics/log' },
           // { text: '簽到', link: '/mechanics/sign' },
           // { text: '屏蔽', link: '/mechanics/shield' },
-          // { text: '進度', link: '/mechanics/advancements' },
-          // { text: '頻道', link: '/mechanics/channel' }
+          // { text: '進度', link: '/mechanics/advancements' }
         ]
       },
       {

@@ -6,8 +6,9 @@ dataVersion: '26.12.17'
 
 玩家可透過主選單中的「領地」或 `/land` 介面進行管理與傳送。
 
-本頁面介紹領地的基本規格、初始領地與領地操作；其餘功能請參閱各子頁面：
+本頁面介紹領地的基本規格與領地操作；其餘功能請參閱各子頁面：
 
+- **[一格空島](/mechanics/land/one-block-island)**：每位玩家保底的初始領地、方塊再生與區塊解鎖說明
 - **[領地設定](/mechanics/land/config)**：領地群組、領地配置與玩家權限說明
 - **[領地綁定](/mechanics/land/bind)**：主世界與地獄／終界跨維度綁定規則
 - **[區塊解鎖](/mechanics/land/chunk-unlock)**：領地向外擴充區塊的方式
@@ -40,12 +41,6 @@ dataVersion: '26.12.17'
 
 > [!WARNING] 長期未登入清除機制
 > 帳號若**超過一年未登入**，名下的領地將會被系統自動清除。
-
-## 初始領地（一格空島） {#one-block-island}
-
-- 初始領地（一格空島）預設僅解鎖中央 **`3 × 3` 區塊**，最大可向外解鎖至 **`1,024 × 1,024` 格**。
-- 其餘區域須由具備管理員權限的玩家消耗 <img :src="withBase('/textures/item/diamond.png')" width="18" alt="鑽石" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> **鑽石**解鎖，詳細公式與各圈消耗請參閱 **[區塊解鎖](/mechanics/land/chunk-unlock)**。
-- 初始領地不允許手動刪除。
 
 ## 領地操作 {#land-operations}
 

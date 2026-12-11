@@ -135,7 +135,7 @@ const sourceFiles = walkFiles(docsDir, new Set(['public', 'dist', 'cache', 'node
 
 for (const sourceFile of sourceFiles) {
   const content = fs.readFileSync(sourceFile, 'utf8')
-  const matches = content.match(/\/(?:textures|sounds)\/[^'"` )>\r\n]+/g) || []
+  const matches = content.match(/\/(?:textures|sounds|images)\/[^'"` )>\r\n]+/g) || []
   for (const match of matches) {
     if (!match.includes('${')) {
       referencedTextures.add(match)
@@ -170,7 +170,8 @@ if (errors.length > 0) {
 
 const textureCount = publicFiles.filter((file) => file.startsWith('/textures/')).length
 const soundCount = publicFiles.filter((file) => file.startsWith('/sounds/')).length
+const imageCount = publicFiles.filter((file) => file.startsWith('/images/')).length
 
 console.log(
-  `Wiki check passed: ${mdFiles.length} pages, ${FIELD_GUIDE_LIST.length} guides (${totalGuideItems} items), ${textureCount} textures, ${soundCount} sounds (0 missing, 0 unused).`
+  `Wiki check passed: ${mdFiles.length} pages, ${FIELD_GUIDE_LIST.length} guides (${totalGuideItems} items), ${textureCount} textures, ${soundCount} sounds, ${imageCount} images (0 missing, 0 unused).`
 )

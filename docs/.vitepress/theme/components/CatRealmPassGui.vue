@@ -18,7 +18,7 @@
           :aria-label="slot.alt"
           class="mc-pos-item mc-pass-slot"
           :class="{
-            'is-clickable': !!slot.anchor,
+            'is-clickable': !!slot.link,
             selected: isMobileView && selectedIdx === idx
           }"
           :style="{
@@ -52,14 +52,13 @@
           >✕</button>
         </div>
         <div v-if="selectedSlot.lore" class="mc-detail-lore" v-html="formatPassText(selectedSlot.lore)"></div>
-        <div v-if="hasAnchorTarget(selectedSlot.anchor)" class="mc-detail-actions">
-          <button
-            type="button"
+        <div v-if="selectedSlot.link" class="mc-detail-actions">
+          <a
+            :href="withBase(selectedSlot.link)"
             class="mc-detail-action"
-            @click="scrollToAnchor(selectedSlot.anchor)"
           >
-            {{ selectedSlot.actionLabel ?? '跳至詳細說明 ↓' }}
-          </button>
+            {{ selectedSlot.actionLabel ?? '前往頁面 →' }}
+          </a>
         </div>
       </div>
       <div v-else-if="isMobileView" class="mc-mobile-hint">
@@ -82,7 +81,7 @@
 
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
-import { withBase } from 'vitepress'
+import { useRouter, withBase } from 'vitepress'
 import { formatMinecraftText, type InlineEmojiEntry } from '../utils/minecraftText'
 import { useMcTooltip } from '../utils/useMcTooltip'
 
@@ -95,13 +94,14 @@ interface PassGuiSlot {
   detailIcon: string
   title: string
   lore: string
-  anchor?: string
+  link?: string
   actionLabel?: string
 }
 
 const GUI_WIDTH = 176
 const GUI_HEIGHT = 72
 
+const router = useRouter()
 const { tooltipRef, tooltip, isMobileView, showTooltip, hideTooltip } = useMcTooltip()
 const selectedIdx = ref<number | null>(null)
 
@@ -140,8 +140,8 @@ const SLOTS: readonly PassGuiSlot[] = [
       '',
       '[click] &f選擇操作'
     ].join('\n'),
-    anchor: 'public-warp',
-    actionLabel: '跳至公共傳點 ↓'
+    link: '/mechanics/pass/public-warp',
+    actionLabel: '前往公共傳點 →'
   },
   {
     x: 117,
@@ -166,21 +166,6 @@ watch(isMobileView, (mobile) => {
   }
 })
 
-function hasAnchorTarget(anchor?: string): boolean {
-  return Boolean(anchor && typeof document !== 'undefined' && document.getElementById(anchor))
-}
-
-function scrollToAnchor(anchor?: string) {
-  if (!anchor || typeof document === 'undefined') return
-  const el = document.getElementById(anchor)
-  if (!el) return
-  el.scrollIntoView({ behavior: 'smooth', block: 'center' })
-  el.classList.remove('mc-highlight-target')
-  void el.offsetWidth
-  el.classList.add('mc-highlight-target')
-  setTimeout(() => el.classList.remove('mc-highlight-target'), 2000)
-}
-
 function onSlotHover(event: MouseEvent | FocusEvent, slot: PassGuiSlot) {
   if (isMobileView.value || !slot.title) return
   showTooltip(event as MouseEvent, slot.title, slot.lore)
@@ -195,9 +180,9 @@ function onSlotClick(idx: number) {
     return
   }
 
-  if (slot.anchor) {
+  if (slot.link) {
     hideTooltip()
-    scrollToAnchor(slot.anchor)
+    router.go(withBase(slot.link))
   }
 }
 </script>

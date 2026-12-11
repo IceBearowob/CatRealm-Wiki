@@ -215,7 +215,7 @@ const VIEW_MAP: Record<ResolvedLandGuiView, LandGuiViewConfig> = {
         alt: '主世界 / 0 / 0（一格空島）',
         title: '&f主世界 / 0 / 0',
         lore: '&f所屬群組 群組 1\n[click] 選擇操作',
-        anchor: 'one-block-island',
+        link: '/mechanics/land/one-block-island',
         actionLabel: '跳至一格空島 ↓'
       },
       {
