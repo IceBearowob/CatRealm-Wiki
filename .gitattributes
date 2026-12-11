@@ -1,0 +1,33 @@
+# 統一倉庫內文字檔換行符為 LF（不受各平台 core.autocrlf 設定影響）
+* text=auto eol=lf
+
+# 原始碼與文件
+*.md        text eol=lf
+*.ts        text eol=lf
+*.mts       text eol=lf
+*.mjs       text eol=lf
+*.js        text eol=lf
+*.vue       text eol=lf
+*.css       text eol=lf
+*.json      text eol=lf
+*.yml       text eol=lf
+*.yaml      text eol=lf
+*.mcmeta    text eol=lf
+
+# Windows 專用腳本保留 CRLF
+*.bat       text eol=crlf
+*.cmd       text eol=crlf
+*.ps1       text eol=crlf
+
+# 二進位資產（貼圖、音效、圖示）不做換行轉換與文字 diff
+*.png       binary
+*.jpg       binary
+*.jpeg      binary
+*.gif       binary
+*.webp      binary
+*.ico       binary
+*.mp3       binary
+*.ogg       binary
+
+# 鎖定檔不參與 diff 統計，合併時保留整份差異
+package-lock.json  -diff linguist-generated

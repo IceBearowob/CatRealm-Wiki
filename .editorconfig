@@ -1,0 +1,18 @@
+# https://editorconfig.org
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+indent_style = space
+indent_size = 2
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+# Markdown 行尾雙空白代表強制換行，不自動刪除
+[*.md]
+trim_trailing_whitespace = false
+
+# Windows 專用腳本
+[*.{bat,cmd,ps1}]
+end_of_line = crlf
