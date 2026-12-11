@@ -1,10 +1,6 @@
----
-dataVersion: '26.12.17'
----
-
 # 知識指導
 
-「知識指導」是 **system_cat** 的個人獨立問答房間。玩家可點擊主選單「更多」右下角的 <img :src="withBase('/textures/item/menu/root/knowledge.png')" width="18" alt="知識" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> **知識** 或輸入 `/knowledge` 進入房間，在內向 `system_cat` 提問或觀看各項機制的現場示範。
+「知識指導」是 **system_cat** 的個人獨立問答房間。玩家可點擊主選單「更多」右下角的 <img :src="withBase('/textures/item/menu/root/knowledge.png')" width="18" alt="知識" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> **知識** 或輸入 `/knowledge` 進入房間，在內向 `system_cat` 提問、觀看各項機制的現場示範，或請牠透過看板進行選單教學。
 
 <figure style="text-align:center;margin:20px 0;">
   <img :src="withBase('/images/knowledge/system_cat.png')" alt="知識指導房間中的 system_cat" style="max-width:560px;width:100%;border-radius:8px;display:block;margin:0 auto;border:1px solid var(--vp-c-divider);" />
@@ -15,7 +11,7 @@ dataVersion: '26.12.17'
 
 - **進入房間**：點擊主選單「更多」右下角的 <img :src="withBase('/textures/item/menu/root/knowledge.png')" width="18" alt="知識" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> **知識**，或直接輸入 `/knowledge`。
 - **個人獨立房間**：房間內只會有玩家本人，所有示範都不會對玩家造成傷害或影響。
-- **離開房間**：走到背後的「**離開**」區域等待倒數完成（倒數時 `system_cat` 會揮手道別，道別的話會浮在牠頭上），或再次輸入 `/knowledge` 離開。
+- **離開房間**：走到背後的「**離開**」區域等待倒數完成（倒數時 `system_cat` 會揮手道別，道別內容也會留在聊天欄），或再次輸入 `/knowledge` 離開。
 
 ## 提問方式與回答範圍
 
@@ -41,7 +37,7 @@ dataVersion: '26.12.17'
     8. 你會示範什麼？
     9. 再說一次
   - **後續自動更新**：每次回答完畢後，詢問卡會自動更換為 `system_cat` 建議接著詢問的問題（最多 **9 題**）。
-- **使用特性**：透過詢問卡提出的問題**不會出現在聊天欄**；卡片拿在手上時**不會擋住畫面**，也**無法帶出房間**。
+- **使用特性**：透過詢問卡發問時，卡上的問題會由玩家自己在**區域頻道**說出來並顯示於聊天欄，`system_cat` 再照常回答；卡片拿在手上時**不會擋住畫面**，也**無法帶出房間**。
 
 ## 現場示範
 
@@ -56,10 +52,30 @@ dataVersion: '26.12.17'
 - **示範控制**：示範進行中，可隨時在聊天欄輸入「**先停**」、「**繼續**」、「**再來一次**」、「**從頭**」或「**不看了**」。
 - **語速與重聽**：一般對話若覺得講太快可說「**講慢一點**」，沒聽清楚可說「**再說一次**」。
 
+## 選單教學
+
+向 `system_cat` 詢問某個功能在哪裡、怎麼打開時，牠會在房間的看板上依照玩家**目前的主選單**一頁一頁畫出來，並走到看板旁用**紅色雷射**一格一格指向對應位置、邊指邊說明。
+
+- **操作提示**：要按的那一格會閃爍**黃色框**；不需自行打開選單，看板上畫出來的即是玩家自己的選單。
+- **課程清單（目前共 11 堂）**：
+  1. 主選單上的圖示
+  2. 去「地獄」與「終界」
+  3. 商店與「鑽泉」
+  4. 加朋友
+  5. 邀請朋友進房間
+  6. 換模式與列隊
+  7. 給朋友領地權限
+  8. 抽「隨機領地」
+  9. 關掉或打開公共頻道
+  10. 回領地與傳送到朋友身邊
+  11. 簽到與任務
+- **教學控制**：教到一半同樣可在聊天欄輸入「**先停**」、「**繼續**」、「**再來一次**」或「**不看了**」。
+
 ## 互動細節與機制
 
 - **進房招呼**：進入房間時，`system_cat` 會等畫面載入完成後才打招呼。
 - **主動提示**：打完招呼後若一直沒有發問，`system_cat` 會主動提示可以問什麼（最多 **3 句**）；一旦說過話或點過詢問卡便不再提示。
+- **聊天欄紀錄**：`system_cat` 的打招呼、主動提示、示範時的講解與道別，現在皆與一般回答一樣會留在聊天欄。
 - **連續發問**：連續發問時，`system_cat` 會將正在說的那一句講完就接著回答新的問題，不必等上一個回答全部講完。
 - **回覆逾時保護**：若回答一直沒有回來，最多 **60 秒**後便會請玩家再問一次，不會一直等下去。
 

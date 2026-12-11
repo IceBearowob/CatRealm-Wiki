@@ -1,7 +1,3 @@
----
-dataVersion: '26.12.17'
----
-
 # 頻道
 
 在貓域伺服器中，聊天訊息的**第一個字元**決定了發送的聊天頻道；若沒有手動填入前綴字元，則預設發送至**區域頻道**。玩家也可於主選單中的 <img :src="withBase('/textures/item/menu/root/channel.png')" width="18" alt="頻道" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> **頻道**查看各頻道說明與目前屏蔽廣告狀態。

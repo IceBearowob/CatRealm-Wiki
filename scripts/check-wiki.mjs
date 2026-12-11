@@ -40,7 +40,17 @@ function loadTsModule(entryPath) {
 
 const errors = []
 
-// 1. 驗證所有 Markdown 頁面的 YAML frontmatter dataVersion
+// 1. 驗證全站設定檔的 themeConfig.dataVersion，並確認 Markdown 頁面未重複設定獨立 dataVersion
+const configPath = path.join(docsDir, '.vitepress/config.mts')
+const configContent = fs.readFileSync(configPath, 'utf8')
+const siteVersionMatch = configContent.match(/^\s*dataVersion:\s*(['"])([^'"]+)\1\s*,?\s*(?:\/\/.*)?$/m)
+const siteDataVersion = siteVersionMatch?.[2]?.trim() || ''
+if (!siteDataVersion) {
+  errors.push(
+    `[Config] docs/.vitepress/config.mts: 缺少或未使用引號包覆的全站 themeConfig.dataVersion（例如 dataVersion: '26.12.24'）`
+  )
+}
+
 const mdFiles = walkFiles(docsDir, new Set(['public', 'dist', 'cache', 'node_modules'])).filter((file) =>
   file.endsWith('.md')
 )
@@ -49,13 +59,8 @@ for (const mdFile of mdFiles) {
   const relPath = path.relative(rootDir, mdFile).replace(/\\/g, '/')
   const content = fs.readFileSync(mdFile, 'utf8')
   const fmMatch = content.match(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/)
-  if (!fmMatch) {
-    errors.push(`[Frontmatter] ${relPath}: 缺少 YAML frontmatter`)
-    continue
-  }
-  const versionMatch = fmMatch[1].match(/^dataVersion:\s*(['"])([^'"]+)\1\s*$/m)
-  if (!versionMatch || !versionMatch[2].trim()) {
-    errors.push(`[Frontmatter] ${relPath}: 缺少或未使用引號包覆的 dataVersion（例如 dataVersion: '26.12.2'）`)
+  if (fmMatch && /^dataVersion\s*:/m.test(fmMatch[1])) {
+    errors.push(`[Frontmatter] ${relPath}: 請移除單頁 dataVersion（全站版本已改由 docs/.vitepress/config.mts 統一管理）`)
   }
 }
 
@@ -173,5 +178,5 @@ const soundCount = publicFiles.filter((file) => file.startsWith('/sounds/')).len
 const imageCount = publicFiles.filter((file) => file.startsWith('/images/')).length
 
 console.log(
-  `Wiki check passed: ${mdFiles.length} pages, ${FIELD_GUIDE_LIST.length} guides (${totalGuideItems} items), ${textureCount} textures, ${soundCount} sounds, ${imageCount} images (0 missing, 0 unused).`
+  `Wiki check passed: ${mdFiles.length} pages (version ${siteDataVersion}), ${FIELD_GUIDE_LIST.length} guides (${totalGuideItems} items), ${textureCount} textures, ${soundCount} sounds, ${imageCount} images (0 missing, 0 unused).`
 )

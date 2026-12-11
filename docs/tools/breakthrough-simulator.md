@@ -1,7 +1,3 @@
----
-dataVersion: '26.12.17'
----
-
 # 突破模擬器
 
 互動式突破模擬器；詳細規則與各附魔參數請參閱 **[突破機制](/mechanics/breakthrough)** 與 **[突破圖鑑](/guide/enchant)**。

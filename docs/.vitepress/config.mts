@@ -1,7 +1,11 @@
-import { defineConfig } from 'vitepress'
+import { defineConfigWithTheme, type DefaultTheme } from 'vitepress'
+
+interface CatRealmThemeConfig extends DefaultTheme.Config {
+  dataVersion: string
+}
 
 // https://vitepress.dev/reference/site-config
-export default defineConfig({
+export default defineConfigWithTheme<CatRealmThemeConfig>({
   base: process.env.BASE_PATH || '/CatRealm-Wiki/',
   title: "貓域 Wiki",
   description: "貓域伺服器 (CatRealm) 非官方百科",
@@ -24,6 +28,9 @@ export default defineConfig({
     'mechanics/advancements.md'
   ],
   themeConfig: {
+    // 全站統一顯示的資料版本（由 CatRealmPageVersion.vue 顯示於各頁頂部）
+    dataVersion: '26.12.24',
+
     // 頂部導覽列（待更多分類就緒後啟用）
     // nav: [
     //   { text: '⚙️ 機制與系統', link: '/mechanics/breakthrough' }

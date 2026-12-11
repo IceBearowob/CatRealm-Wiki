@@ -1,7 +1,6 @@
 ---
 layout: doc
 title: CatRealm Wiki
-dataVersion: '26.12.17'
 ---
 
 # CatRealm Wiki

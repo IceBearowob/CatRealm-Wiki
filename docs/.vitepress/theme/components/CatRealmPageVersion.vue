@@ -11,10 +11,10 @@
 import { computed } from 'vue'
 import { useData } from 'vitepress'
 
-const { frontmatter } = useData()
+const { theme } = useData<{ dataVersion?: string }>()
 
 const versionText = computed(() => {
-  const raw = frontmatter.value?.dataVersion
+  const raw = theme.value?.dataVersion
   if (raw === undefined || raw === null) return ''
   return String(raw).trim()
 })

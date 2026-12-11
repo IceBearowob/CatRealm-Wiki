@@ -1,7 +1,3 @@
----
-dataVersion: '26.12.17'
----
-
 # 月卡
 
 玩家可透過主選單中的 <img :src="withBase('/textures/item/menu/root/pass.png')" width="18" alt="月卡" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> **月卡**或 `/pass` 開啟月卡介面，購買月卡並查看月卡福利與操作 **[公共傳點](/mechanics/pass/public-warp)**。
