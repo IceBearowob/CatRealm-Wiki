@@ -18,7 +18,6 @@ export default defineConfigWithTheme<CatRealmThemeConfig>({
     'mechanics/raffle.md',
     'mechanics/buff.md',
     'mechanics/config.md',
-    'mechanics/mode.md',
     'mechanics/mail.md',
     'mechanics/friend.md',
     'mechanics/task.md',
@@ -83,7 +82,24 @@ export default defineConfigWithTheme<CatRealmThemeConfig>({
           },
           { text: '頻道', link: '/mechanics/channel' },
           { text: '知識指導', link: '/mechanics/knowledge' },
-          { text: '陪玩', link: '/mechanics/companion' }
+          { text: '陪玩', link: '/mechanics/companion' },
+          {
+            text: '模式',
+            link: '/mechanics/mode/index',
+            collapsed: true,
+            items: [
+              { text: '首領試煉', link: '/mechanics/mode/boss-trial' },
+              { text: '迷宮遠征（實驗性）', link: '/mechanics/mode/infinite-labyrinth' },
+              { text: '小遊戲場', link: '/mechanics/mode/mini-games' },
+              { text: '對戰訓練', link: '/mechanics/mode/pvp-training' },
+              { text: '日本麻將', link: '/mechanics/mode/japanese-mahjong' },
+              { text: '緊急任務', link: '/mechanics/mode/emergency-task' },
+              { text: '悠閒釣魚', link: '/mechanics/mode/leisure-fishing' },
+              { text: '休閒跑酷', link: '/mechanics/mode/leisure-parkour' },
+              { text: '周年快樂', link: '/mechanics/mode/happy-anniversary' },
+              { text: '聖誕快樂', link: '/mechanics/mode/merry-christmas' }
+            ]
+          }
           // 以下頁面尚未完成，完成後移除 srcExclude 對應項目並取消註解：
           // { text: '賽季與牌位', link: '/mechanics/season-rank' },
           // { text: '信標', link: '/mechanics/beacon' },
@@ -91,7 +107,6 @@ export default defineConfigWithTheme<CatRealmThemeConfig>({
           // { text: '抽獎', link: '/mechanics/raffle' },
           // { text: '輔助', link: '/mechanics/buff' },
           // { text: '設定', link: '/mechanics/config' },
-          // { text: '模式', link: '/mechanics/mode' },
           // { text: '信件', link: '/mechanics/mail' },
           // { text: '朋友', link: '/mechanics/friend' },
           // { text: '任務', link: '/mechanics/task' },
