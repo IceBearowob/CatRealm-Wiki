@@ -27,6 +27,7 @@ export interface RaffleSpinPlan {
   strip: RafflePrizeItem[]
   finalHeadIndex: number
   stepDelaysMs: number[]
+  claimDelaysMs: number[]
   hasExtraHop: boolean
   extraHopPauseMs: number
   totalDurationMs: number
@@ -40,6 +41,7 @@ export const COIN_DRAW_COST = 50
 export const COIN_PITY_THRESHOLD = 400
 export const EXTRA_HOP_CHANCE = 0.35
 export const RESULT_REVEAL_DELAY_MS = 280
+export const MULTI_CLAIM_INTERVAL_MS = 300
 export const AUTO_LOOP_DELAY_MS = 1200
 export const AUTO_LOOP_SKIP_DELAY_MS = 260
 
@@ -254,47 +256,40 @@ export function buildRaffleSpinPlan(
   }
 
   const finalHeadIndex = stepDelaysMs.length
-  const resultDelayMs = elapsed + RESULT_REVEAL_DELAY_MS
+  const firstResultDelayMs = elapsed + RESULT_REVEAL_DELAY_MS
+  const claimDelaysMs =
+    drawCount > 1
+      ? Array.from({ length: drawCount }, (_, idx) => firstResultDelayMs + idx * MULTI_CLAIM_INTERVAL_MS)
+      : []
+  const resultDelayMs =
+    claimDelaysMs.length > 0 ? claimDelaysMs[claimDelaysMs.length - 1] : firstResultDelayMs
 
-  const stripLength = finalHeadIndex + 9
+  const stripLength = finalHeadIndex + drawCount + 8
   const strip: RafflePrizeItem[] = new Array(stripLength)
   for (let i = 0; i < stripLength; i += 1) {
     strip[i] = rollRaffleOutcome(pool, rng).item
   }
 
   if (drawCount === 1) {
-    strip[finalHeadIndex + 4] = headlineOutcome.item
+    strip[finalHeadIndex + 4] = outcomes[0].item
     if (hasExtraHop) {
       const fakeStopIdx = finalHeadIndex + 3
       let guard = 0
-      while (strip[fakeStopIdx].id === headlineOutcome.item.id && guard < 24) {
+      while (strip[fakeStopIdx].id === outcomes[0].item.id && guard < 24) {
         strip[fakeStopIdx] = rollRaffleOutcome(pool, rng).item
         guard += 1
       }
     }
   } else {
-    const headlineIdx = outcomes.indexOf(headlineOutcome)
-    const remainingItems = outcomes
-      .filter((_, idx) => idx !== headlineIdx)
-      .map((entry) => entry.item)
-    const sideOffsets = [0, 1, 2, 3, 5, 6, 7, 8]
-
-    strip[finalHeadIndex + 4] = headlineOutcome.item
-    sideOffsets.forEach((offset, idx) => {
-      if (remainingItems[idx]) {
-        strip[finalHeadIndex + offset] = remainingItems[idx]
-      }
-    })
-
-    if (hasExtraHop && strip[finalHeadIndex + 3].id === headlineOutcome.item.id) {
-      for (const offset of sideOffsets) {
-        if (offset === 3) continue
-        if (strip[finalHeadIndex + offset].id !== headlineOutcome.item.id) {
-          const temp = strip[finalHeadIndex + 3]
-          strip[finalHeadIndex + 3] = strip[finalHeadIndex + offset]
-          strip[finalHeadIndex + offset] = temp
-          break
-        }
+    for (let offset = 0; offset < outcomes.length; offset += 1) {
+      strip[finalHeadIndex + 4 + offset] = outcomes[offset].item
+    }
+    if (hasExtraHop) {
+      const fakeStopIdx = finalHeadIndex + 3
+      let guard = 0
+      while (strip[fakeStopIdx].id === outcomes[0].item.id && guard < 24) {
+        strip[fakeStopIdx] = rollRaffleOutcome(pool, rng).item
+        guard += 1
       }
     }
   }
@@ -306,6 +301,7 @@ export function buildRaffleSpinPlan(
     strip,
     finalHeadIndex,
     stepDelaysMs,
+    claimDelaysMs,
     hasExtraHop,
     extraHopPauseMs,
     totalDurationMs: resultDelayMs,

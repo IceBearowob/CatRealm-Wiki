@@ -24,6 +24,7 @@
             'has-item': Boolean(slot.item),
             'is-center': slot.col === 4,
             'is-spinning': isDrawing,
+            'is-claiming': slot.col === 4 && isDrawing && multiClaimIndex !== null,
             selected: !isDrawing && isMobileView && selectedSlotKey === slot.key
           }"
           :style="{
@@ -190,14 +191,39 @@
         role="status"
         aria-live="polite"
       >
-        <div class="mc-sim-outcome-title">{{ drawingStatusTitle }}</div>
-        <div class="mc-sim-outcome-desc">
-          {{
-            autoLoop
-              ? '自動循環開啟中，可隨時點擊「跳過」揭曉本次結果，或關閉自動循環。'
-              : '正在隨機轉動獎池（本次耗時隨機），可隨時點擊「跳過」直接查看結果。'
-          }}
-        </div>
+        <template v-if="claimingProgressOutcomes.length > 0 && activePlan">
+          <div class="mc-sim-outcome-title">
+            鑽石方塊 9 連抽領取中（{{ claimingProgressOutcomes.length }} / {{ activePlan.outcomes.length }}）…
+          </div>
+          <div class="mc-sim-outcome-desc">
+            正在依序將抽中的 9 項獎品拿下來，可隨時點擊「跳過」立即全部揭曉。
+          </div>
+          <div class="mc-raffle-multi-grid">
+            <div
+              v-for="(entry, idx) in claimingProgressOutcomes"
+              :key="`claiming-${idx}-${entry.item.id}`"
+              class="mc-raffle-multi-cell"
+              :class="`tier-${entry.tier}`"
+            >
+              <img
+                :src="withBase(entry.item.icon)"
+                :alt="entry.item.rawName"
+                class="mc-raffle-multi-icon"
+              />
+              <span class="mc-raffle-multi-name">{{ entry.item.rawName }}</span>
+            </div>
+          </div>
+        </template>
+        <template v-else>
+          <div class="mc-sim-outcome-title">{{ drawingStatusTitle }}</div>
+          <div class="mc-sim-outcome-desc">
+            {{
+              autoLoop
+                ? '自動循環開啟中，可隨時點擊「跳過」揭曉本次結果，或關閉自動循環。'
+                : '正在隨機轉動獎池（本次耗時隨機），可隨時點擊「跳過」直接查看結果。'
+            }}
+          </div>
+        </template>
       </div>
 
       <div
@@ -731,6 +757,7 @@ const prizeFilter = ref<PrizeFilterId>('all')
 const activePlan = ref<RaffleSpinPlan | null>(null)
 const batchReelItems = ref<(RafflePrizeItem | null)[] | null>(null)
 const headIndex = ref(0)
+const multiClaimIndex = ref<number | null>(null)
 const lastResult = ref<ResultBannerRecord | null>(null)
 
 const pityProgress = ref(0)
@@ -947,6 +974,15 @@ const reelSlots = computed<ReelSlotView[]>(() => {
     }))
   }
 
+  if (plan.outcomes.length > 1 && multiClaimIndex.value !== null) {
+    const claimIdx = multiClaimIndex.value
+    return Array.from({ length: 9 }, (_, col) => ({
+      col,
+      key: `slot-${col}`,
+      item: col < 4 ? null : (plan.strip[plan.finalHeadIndex + claimIdx + col] ?? null)
+    }))
+  }
+
   const start = Math.max(0, Math.min(headIndex.value, plan.finalHeadIndex))
   const windowItems = plan.strip.slice(start, start + 9)
   return Array.from({ length: 9 }, (_, col) => ({
@@ -956,14 +992,27 @@ const reelSlots = computed<ReelSlotView[]>(() => {
   }))
 })
 
+const claimingProgressOutcomes = computed<RafflePoolEntry[]>(() => {
+  if (!isDrawing.value || multiClaimIndex.value === null) return []
+  const plan = activePlan.value
+  if (!plan || plan.outcomes.length <= 1) return []
+  return plan.outcomes.slice(0, multiClaimIndex.value + 1)
+})
+
 function buildSlotTooltip(slot: ReelSlotView): { title: string; lore: string } | null {
   if (!slot.item) return null
   if (!isDrawing.value && lastResult.value) {
     const result = lastResult.value
     if (result.kind === 'multi9') {
+      if (slot.col === 4) {
+        return {
+          title: slot.item.name,
+          lore: `&a本次 9 連抽第 9 抽\n\n${slot.item.lore}`
+        }
+      }
       return {
         title: slot.item.name,
-        lore: `&a本次 9 連抽獎品之一\n\n${slot.item.lore}`
+        lore: slot.item.lore
       }
     }
     if (slot.col === 4 && result.headline.item.id === slot.item.id) {
@@ -1163,6 +1212,9 @@ function finalizeDraw(plan: RaffleSpinPlan) {
   isDrawing.value = false
   batchReelItems.value = null
   headIndex.value = plan.finalHeadIndex
+  if (plan.outcomes.length > 1) {
+    multiClaimIndex.value = plan.outcomes.length - 1
+  }
 
   let pityEarned = 0
   for (const entry of plan.outcomes) {
@@ -1201,6 +1253,7 @@ function startDraw(fromAutoLoop = false) {
   clearDrawTimers()
   selectedSlotKey.value = null
   batchReelItems.value = null
+  multiClaimIndex.value = null
   hideTooltip()
   ensureAudioPreloaded()
 
@@ -1227,12 +1280,31 @@ function startDraw(fromAutoLoop = false) {
     )
   })
 
-  drawTimers.push(
-    window.setTimeout(() => {
-      if (!isDrawing.value) return
-      finalizeDraw(plan)
-    }, plan.resultDelayMs)
-  )
+  if (plan.claimDelaysMs.length > 1) {
+    for (let claimIdx = 0; claimIdx < plan.claimDelaysMs.length - 1; claimIdx += 1) {
+      drawTimers.push(
+        window.setTimeout(() => {
+          if (!isDrawing.value) return
+          headIndex.value = plan.finalHeadIndex
+          multiClaimIndex.value = claimIdx
+          audioPlayer.play('result', 1.0)
+        }, plan.claimDelaysMs[claimIdx])
+      )
+    }
+    drawTimers.push(
+      window.setTimeout(() => {
+        if (!isDrawing.value) return
+        finalizeDraw(plan)
+      }, plan.claimDelaysMs[plan.claimDelaysMs.length - 1])
+    )
+  } else {
+    drawTimers.push(
+      window.setTimeout(() => {
+        if (!isDrawing.value) return
+        finalizeDraw(plan)
+      }, plan.resultDelayMs)
+    )
+  }
 }
 
 function skipCurrentDraw() {
@@ -1287,6 +1359,7 @@ function runBatchDraws(count: 10 | 100) {
   stopAutoLoop()
   clearDrawTimers()
   selectedSlotKey.value = null
+  multiClaimIndex.value = null
   hideTooltip()
   ensureAudioPreloaded()
 
@@ -1324,6 +1397,7 @@ function resetStats() {
   activePlan.value = null
   batchReelItems.value = null
   headIndex.value = 0
+  multiClaimIndex.value = null
   lastResult.value = null
   selectedSlotKey.value = null
   prizeFilter.value = 'all'
@@ -1554,6 +1628,11 @@ function onPrizesClick() {
 
 .mc-draw-slot.is-spinning {
   pointer-events: none;
+}
+
+.mc-draw-slot.is-claiming {
+  box-shadow: inset 0 0 0 2px rgba(62, 232, 224, 0.9);
+  background-color: rgba(62, 232, 224, 0.2);
 }
 
 .mc-draw-btn {
