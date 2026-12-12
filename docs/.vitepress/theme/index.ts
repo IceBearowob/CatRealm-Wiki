@@ -14,6 +14,8 @@ import CatRealmPassGui from './components/CatRealmPassGui.vue'
 import CatRealmPublicWarps from './components/CatRealmPublicWarps.vue'
 import CatRealmCompanionGui from './components/CatRealmCompanionGui.vue'
 import CatRealmModeGui from './components/CatRealmModeGui.vue'
+import CatRealmRaffleGui from './components/CatRealmRaffleGui.vue'
+import CatRealmRafflePrizes from './components/CatRealmRafflePrizes.vue'
 import type { Theme } from 'vitepress'
 
 export default {
@@ -37,5 +39,7 @@ export default {
     app.component('CatRealmPublicWarps', CatRealmPublicWarps)
     app.component('CatRealmCompanionGui', CatRealmCompanionGui)
     app.component('CatRealmModeGui', CatRealmModeGui)
+    app.component('CatRealmRaffleGui', CatRealmRaffleGui)
+    app.component('CatRealmRafflePrizes', CatRealmRafflePrizes)
   }
 } satisfies Theme

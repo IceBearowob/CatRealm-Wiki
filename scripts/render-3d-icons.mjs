@@ -271,6 +271,16 @@ function loadTexture(ref) {
   if (textureCache.has(ref)) return textureCache.get(ref)
   const filePath = resolveAsset('textures', ref, '.png')
   const png = readPng(filePath)
+  if (fs.existsSync(`${filePath}.mcmeta`) && png.height > png.width) {
+    const frameH = png.width
+    const sliced = {
+      width: png.width,
+      height: frameH,
+      data: png.data.subarray(0, png.width * frameH * 4)
+    }
+    textureCache.set(ref, sliced)
+    return sliced
+  }
   textureCache.set(ref, png)
   return png
 }
@@ -758,6 +768,33 @@ function rasterizeScene(quads, gui, guiLight, size) {
 // Target Registry & CLI
 // ============================================================================
 
+const STYLE_HEADGEAR_GROUPS = [
+  'angel_circle',
+  'cat_ear',
+  'deer_horn',
+  'demon_corner',
+  'rabbit_ear'
+]
+
+const DYE_COLORS = [
+  'white',
+  'light_gray',
+  'gray',
+  'black',
+  'brown',
+  'red',
+  'orange',
+  'yellow',
+  'lime',
+  'green',
+  'cyan',
+  'light_blue',
+  'blue',
+  'purple',
+  'magenta',
+  'pink'
+]
+
 const TARGETS = [
   {
     id: 'grass_block',
@@ -782,7 +819,15 @@ const TARGETS = [
     id: 'shield',
     kind: 'shield',
     out: 'textures/item/shield.png'
-  }
+  },
+  ...STYLE_HEADGEAR_GROUPS.flatMap((group) =>
+    DYE_COLORS.map((color) => ({
+      id: `style_${group}_${color}`,
+      kind: 'block',
+      model: `minecraft:item/style/${group}/${color}`,
+      out: `textures/item/style/${group}/${color}.png`
+    }))
+  )
 ]
 
 function parseArgs(argv) {

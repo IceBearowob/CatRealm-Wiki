@@ -15,7 +15,6 @@ export default defineConfigWithTheme<CatRealmThemeConfig>({
     'mechanics/season-rank.md',
     'mechanics/beacon.md',
     'mechanics/shop.md',
-    'mechanics/raffle.md',
     'mechanics/buff.md',
     'mechanics/config.md',
     'mechanics/mail.md',
@@ -99,12 +98,20 @@ export default defineConfigWithTheme<CatRealmThemeConfig>({
               { text: '周年快樂', link: '/mechanics/mode/happy-anniversary' },
               { text: '聖誕快樂', link: '/mechanics/mode/merry-christmas' }
             ]
+          },
+          {
+            text: '抽獎',
+            link: '/mechanics/raffle/index',
+            collapsed: true,
+            items: [
+              { text: '鑽石抽獎', link: '/mechanics/raffle/diamond' },
+              { text: '貓幣抽獎', link: '/mechanics/raffle/coin' }
+            ]
           }
           // 以下頁面尚未完成，完成後移除 srcExclude 對應項目並取消註解：
           // { text: '賽季與牌位', link: '/mechanics/season-rank' },
           // { text: '信標', link: '/mechanics/beacon' },
           // { text: '商店', link: '/mechanics/shop' },
-          // { text: '抽獎', link: '/mechanics/raffle' },
           // { text: '輔助', link: '/mechanics/buff' },
           // { text: '設定', link: '/mechanics/config' },
           // { text: '信件', link: '/mechanics/mail' },

@@ -76,14 +76,10 @@ export function useMcTooltip() {
 
     tooltip.title = title
     tooltip.lore = lore
-    tooltip.placement = 'top'
-    tooltip.x = rect.left + rect.width / 2
-    tooltip.y = rect.top - 8
-    tooltip.visible = true
 
     await nextTick()
 
-    if (callId !== activeCallId || !tooltip.visible || typeof window === 'undefined') return
+    if (callId !== activeCallId || typeof window === 'undefined') return
     const tipEl = tooltipRef.value
     if (!tipEl) return
 
@@ -106,6 +102,8 @@ export function useMcTooltip() {
       tooltip.placement = 'top'
       tooltip.y = rect.top - 8
     }
+
+    tooltip.visible = true
   }
 
   return {
