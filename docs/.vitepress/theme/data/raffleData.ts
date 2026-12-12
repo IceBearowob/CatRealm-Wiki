@@ -45,7 +45,7 @@ function paginateItems(items: RafflePrizeItem[], pageSize = 45): RafflePrizeItem
 
 const diamondPlushAll: FieldGuideItem[] = [...plushPage1, ...plushPage2]
 
-const DIAMOND_RAFFLE_ITEMS: RafflePrizeItem[] = [
+export const DIAMOND_RAFFLE_ITEMS: RafflePrizeItem[] = [
   createRafflePrize(
     diamondPlushAll[0].id,
     '&d',
@@ -215,7 +215,7 @@ const coinHeadgearPrizes: RafflePrizeItem[] = COIN_HEADGEAR_SEEDS.map(([id, rawN
   createRafflePrize(id, '&f', rawName, icon, '1.20%')
 )
 
-const COIN_RAFFLE_ITEMS: RafflePrizeItem[] = [...coinAccessoryPrizes, ...coinHeadgearPrizes]
+export const COIN_RAFFLE_ITEMS: RafflePrizeItem[] = [...coinAccessoryPrizes, ...coinHeadgearPrizes]
 
 export const COIN_RAFFLE_PAGES: RafflePrizeItem[][] = paginateItems(COIN_RAFFLE_ITEMS)
 

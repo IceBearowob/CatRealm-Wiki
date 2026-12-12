@@ -129,6 +129,8 @@ export default defineConfigWithTheme<CatRealmThemeConfig>({
         items: [
           { text: '突破模擬器', link: '/tools/breakthrough-simulator' },
           { text: '領地抽選模擬器', link: '/tools/land-draw-simulator' },
+          { text: '鑽石抽獎模擬器', link: '/tools/diamond-raffle-simulator' },
+          { text: '貓幣抽獎模擬器', link: '/tools/coin-raffle-simulator' },
           { text: '公傳點列表', link: '/tools/public-warps' }
         ]
       }

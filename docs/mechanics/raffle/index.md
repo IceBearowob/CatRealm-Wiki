@@ -2,6 +2,8 @@
 
 玩家可透過主選單中的 <img :src="withBase('/textures/item/menu/root/raffle.png')" width="18" alt="抽獎" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> **抽獎**，或輸入 `/raffle` 開啟抽獎選單，依照使用的貨幣與獎池選擇進入 **[鑽石抽獎](/mechanics/raffle/diamond)** 或 **[貓幣抽獎](/mechanics/raffle/coin)**。
 
+若想直接體驗抽選動畫與模擬機率統計，可前往 **[鑽石抽獎模擬器](/tools/diamond-raffle-simulator)** 或 **[貓幣抽獎模擬器](/tools/coin-raffle-simulator)**。
+
 ## 抽獎選單介面
 
 將滑鼠懸浮或手機點擊左右兩側橫幅可查看對應規則，點擊即可前往該抽獎子頁面：
