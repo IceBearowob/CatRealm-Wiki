@@ -4,6 +4,15 @@ import {
   type LandOddsItem,
   type LandOddsKind
 } from '../data/landOddsData'
+import {
+  EXTRA_HOP_CHANCE,
+  RESULT_REVEAL_DELAY_MS,
+  buildReelSpinSchedule,
+  buildReelStrip,
+  type ReelSpinSchedule
+} from './reelSpin'
+
+export { EXTRA_HOP_CHANCE, RESULT_REVEAL_DELAY_MS }
 
 export type LandIslandSize = 'medium' | 'large'
 
@@ -12,20 +21,12 @@ export interface LandDrawOutcome {
   size: LandIslandSize
 }
 
-export interface LandSpinPlan {
+export interface LandSpinPlan extends ReelSpinSchedule {
   outcome: LandDrawOutcome
   strip: LandOddsItem[]
-  finalHeadIndex: number
-  stepDelaysMs: number[]
-  hasExtraHop: boolean
-  extraHopPauseMs: number
-  totalDurationMs: number
-  resultDelayMs: number
 }
 
 export const LAND_DRAW_COST = 1000
-export const EXTRA_HOP_CHANCE = 0.35
-export const RESULT_REVEAL_DELAY_MS = 280
 
 export const ALL_LAND_ODDS_ITEMS: readonly LandOddsItem[] = LAND_ODDS_PAGES.flat()
 
@@ -79,10 +80,6 @@ const END_STRUCTURE_ITEMS = ALL_LAND_ODDS_ITEMS.filter(
   (item) => item.dimension === 'end' && item.kind === 'structure'
 )
 
-function randomIntInclusive(min: number, max: number, rng: () => number): number {
-  return min + Math.floor(rng() * (max - min + 1))
-}
-
 function pickRandomItem(pool: readonly LandOddsItem[], rng: () => number): LandOddsItem {
   const index = Math.min(pool.length - 1, Math.floor(rng() * pool.length))
   return pool[index]
@@ -130,64 +127,17 @@ export function rollLandDrawOutcome(rng: () => number = Math.random): LandDrawOu
  */
 export function buildLandSpinPlan(rng: () => number = Math.random): LandSpinPlan {
   const outcome = rollLandDrawOutcome(rng)
-
-  const fastSteps = randomIntInclusive(20, 50, rng)
-  const decelSteps = randomIntInclusive(9, 13, rng)
-  const decelEndIntervalMs = randomIntInclusive(360, 460, rng)
-  const hasExtraHop = rng() < EXTRA_HOP_CHANCE
-  const extraHopPauseMs = hasExtraHop ? randomIntInclusive(580, 780, rng) : 0
-
-  const intervalsMs: number[] = []
-  for (let i = 0; i < fastSteps; i += 1) {
-    intervalsMs.push(50)
-  }
-
-  for (let i = 0; i < decelSteps; i += 1) {
-    const progress = decelSteps > 1 ? i / (decelSteps - 1) : 1
-    const eased = Math.pow(progress, 2.2)
-    const interval = Math.round(65 + (decelEndIntervalMs - 65) * eased)
-    intervalsMs.push(interval)
-  }
-
-  if (hasExtraHop) {
-    intervalsMs.push(extraHopPauseMs)
-  }
-
-  const stepDelaysMs: number[] = []
-  let elapsed = 0
-  for (const interval of intervalsMs) {
-    elapsed += interval
-    stepDelaysMs.push(elapsed)
-  }
-
-  const finalHeadIndex = stepDelaysMs.length
-  const resultDelayMs = elapsed + RESULT_REVEAL_DELAY_MS
-
-  const stripLength = finalHeadIndex + 9
-  const strip: LandOddsItem[] = new Array(stripLength)
-  for (let i = 0; i < stripLength; i += 1) {
-    strip[i] = rollLandDrawOutcome(rng).item
-  }
-
-  strip[finalHeadIndex + 4] = outcome.item
-
-  if (hasExtraHop) {
-    const fakeStopIdx = finalHeadIndex + 3
-    let guard = 0
-    while (strip[fakeStopIdx].id === outcome.item.id && guard < 24) {
-      strip[fakeStopIdx] = rollLandDrawOutcome(rng).item
-      guard += 1
-    }
-  }
+  const schedule = buildReelSpinSchedule(1, rng)
+  const strip = buildReelStrip(
+    schedule,
+    1,
+    [outcome.item],
+    () => rollLandDrawOutcome(rng).item
+  )
 
   return {
+    ...schedule,
     outcome,
-    strip,
-    finalHeadIndex,
-    stepDelaysMs,
-    hasExtraHop,
-    extraHopPauseMs,
-    totalDurationMs: resultDelayMs,
-    resultDelayMs
+    strip
   }
 }

@@ -1,143 +1,41 @@
 <template>
-  <div class="mc-gui-wrapper">
-    <div class="mc-land-container">
-      <!-- 領地權限介面切換分頁 -->
-      <div v-if="props.view === 'license'" class="mc-land-tabs" role="tablist" aria-label="領地權限類型切換">
-        <button
-          v-for="tab in LICENSE_TABS"
-          :key="tab.id"
-          type="button"
-          role="tab"
-          :aria-selected="licenseMode === tab.id"
-          class="mc-land-tab-btn"
-          :class="{ active: licenseMode === tab.id }"
-          @click="setLicenseMode(tab.id)"
-        >
-          {{ tab.label }}
-        </button>
-      </div>
-
-      <div
-        role="region"
-        :aria-label="currentView.label"
-        class="mc-land-canvas"
-        :style="{
-          aspectRatio: `${currentView.width} / ${currentView.height}`,
-          backgroundImage: `url(${withBase(currentView.bg)})`
-        }"
-      >
-        <div
-          v-for="(slot, idx) in currentView.slots"
-          :key="`${resolvedViewKey}-${idx}`"
-          :role="currentView.interactive ? 'button' : undefined"
-          :tabindex="currentView.interactive ? 0 : undefined"
-          :aria-label="currentView.interactive ? slot.alt : undefined"
-          :aria-disabled="slot.disabled ? 'true' : undefined"
-          :aria-hidden="!currentView.interactive ? 'true' : undefined"
-          class="mc-pos-item mc-land-slot"
-          :class="{
-            'is-interactive': currentView.interactive,
-            'is-clickable': currentView.interactive && !slot.disabled && !!(slot.link || slot.anchor),
-            'is-disabled': !!slot.disabled,
-            'is-non-interactive': !currentView.interactive,
-            'is-full-bleed': !!slot.fullBleed,
-            selected: currentView.interactive && isMobileView && selectedIdx === idx
-          }"
-          :style="{
-            left: (slot.x / currentView.width * 100) + '%',
-            top: (slot.y / currentView.height * 100) + '%',
-            width: ((slot.w ?? 18) / currentView.width * 100) + '%',
-            height: ((slot.h ?? 18) / currentView.height * 100) + '%'
-          }"
-          @mouseenter="onSlotHover($event, slot)"
-          @mouseleave="currentView.interactive && hideTooltip()"
-          @focus="onSlotHover($event, slot)"
-          @blur="currentView.interactive && hideTooltip()"
-          @click="onSlotClick(idx)"
-          @keydown.enter.prevent="onSlotClick(idx)"
-          @keydown.space.prevent="onSlotClick(idx)"
-        >
-          <div v-if="currentView.interactive && !slot.disabled" class="mc-slot-highlight"></div>
-          <img :src="withBase(slot.icon)" :alt="slot.alt" class="mc-pixel-icon" />
-        </div>
-      </div>
-
-      <!-- 手機版點擊詳情卡 / 操作提示 -->
-      <div v-if="currentView.interactive && isMobileView && selectedSlot" class="mc-mobile-detail-card">
-        <div class="mc-detail-header">
-          <img :src="withBase(selectedSlot.icon)" :alt="selectedSlot.alt" class="mc-detail-icon" />
-          <div class="mc-detail-title" v-html="formatLandText(selectedSlot.title ?? selectedSlot.alt)"></div>
-          <button
-            type="button"
-            class="mc-detail-close"
-            aria-label="關閉詳情"
-            @click="selectedIdx = null"
-          >✕</button>
-        </div>
-        <div v-if="selectedSlot.lore" class="mc-detail-lore" v-html="formatLandText(selectedSlot.lore)"></div>
-        <div v-if="selectedSlot.link || hasAnchorTarget(selectedSlot.anchor)" class="mc-detail-actions">
-          <a
-            v-if="selectedSlot.link"
-            :href="withBase(selectedSlot.link)"
-            class="mc-detail-action"
-          >
-            {{ selectedSlot.actionLabel ?? '前往頁面 →' }}
-          </a>
-          <button
-            v-else-if="hasAnchorTarget(selectedSlot.anchor)"
-            type="button"
-            class="mc-detail-action"
-            @click="scrollToAnchor(selectedSlot.anchor)"
-          >
-            {{ selectedSlot.actionLabel ?? '跳至詳細說明 ↓' }}
-          </button>
-        </div>
-      </div>
-      <div v-else-if="currentView.interactive && isMobileView" class="mc-mobile-hint">
-        {{ currentView.mobileHint }}
-      </div>
-    </div>
-
-    <!-- Minecraft 經典黑紫 Tooltip 懸浮窗 -->
-    <div
-      v-if="currentView.interactive"
-      ref="tooltipRef"
-      class="mc-floating-tooltip mc-land-tooltip"
-      :class="{ visible: tooltip.visible, 'placement-bottom': tooltip.placement === 'bottom' }"
-      :style="{ left: tooltip.x + 'px', top: tooltip.y + 'px' }"
-    >
-      <div class="tooltip-title" v-html="formatLandText(tooltip.title)"></div>
-      <div v-if="tooltip.lore" class="tooltip-lore" v-html="formatLandText(tooltip.lore)"></div>
-    </div>
-  </div>
+  <McReelPreviewGui
+    :bg="currentView.bg"
+    :label="currentView.label"
+    :width="currentView.width"
+    :height="currentView.height"
+    :slots="currentView.slots"
+    :interactive="currentView.interactive"
+    :mobile-hint="currentView.mobileHint"
+    :tabs="props.view === 'license' ? LICENSE_TABS : undefined"
+    :active-tab="licenseMode"
+    tabs-label="領地權限類型切換"
+    :emoji-map="inlineEmojiMap"
+    default-anchor-label="跳至詳細說明 ↓"
+    :reset-key="resolvedViewKey"
+    @update:active-tab="setLicenseMode($event as LicenseMode)"
+  />
 </template>
 
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue'
-import { useRouter, withBase } from 'vitepress'
-import { LAND_ODDS_PAGES } from '../data/landOddsData'
-import { formatMinecraftText, type InlineEmojiEntry } from '../utils/minecraftText'
-import { useMcTooltip } from '../utils/useMcTooltip'
+import { computed, ref } from 'vue'
+import { withBase } from 'vitepress'
+import type { InlineEmojiEntry } from '../utils/minecraftText'
+import {
+  DEFAULT_IDLE_REEL_IDS,
+  LAND_DRAW_COST,
+  LAND_ODDS_BY_ID
+} from '../utils/landDrawSimulator'
+import {
+  buildReelPreviewSlots,
+  type McGuiPreviewSlot,
+  type McReelPreviewItem
+} from '../utils/mcReelGui'
+import McReelPreviewGui from './McReelPreviewGui.vue'
 
 type LandGuiView = 'main' | 'config' | 'draw' | 'license' | 'license-everyone' | 'license-player'
 type ResolvedLandGuiView = 'main' | 'config' | 'draw' | 'license-everyone' | 'license-player'
 type LicenseMode = 'everyone' | 'player'
-
-interface LandGuiSlot {
-  x: number
-  y: number
-  w?: number
-  h?: number
-  fullBleed?: boolean
-  icon: string
-  alt: string
-  title?: string
-  lore?: string
-  link?: string
-  anchor?: string
-  actionLabel?: string
-  disabled?: boolean
-}
 
 interface LandGuiViewConfig {
   width: number
@@ -146,7 +44,7 @@ interface LandGuiViewConfig {
   label: string
   interactive: boolean
   mobileHint?: string
-  slots: LandGuiSlot[]
+  slots: McGuiPreviewSlot[]
 }
 
 const LICENSE_TABS: readonly { id: LicenseMode; label: string }[] = [
@@ -158,9 +56,6 @@ const props = defineProps<{
   view: LandGuiView
 }>()
 
-const router = useRouter()
-const { tooltipRef, tooltip, isMobileView, showTooltip, hideTooltip } = useMcTooltip()
-const selectedIdx = ref<number | null>(null)
 const licenseMode = ref<LicenseMode>('everyone')
 
 const inlineEmojiMap: Record<string, InlineEmojiEntry> = {
@@ -181,13 +76,11 @@ const inlineEmojiMap: Record<string, InlineEmojiEntry> = {
   cfg_do_snowpack: { src: withBase('/textures/item/menu/land/config/do_snowpack_on.png'), alt: '自然積雪：開啟', className: 'mc-inline-emoji-tight' }
 }
 
-function formatLandText(text: string): string {
-  return formatMinecraftText(text, inlineEmojiMap)
-}
-
-const LAND_ODDS_LORE_BY_ID = new Map(
-  LAND_ODDS_PAGES.flat().map((item) => [item.id, item.lore])
-)
+const drawPreviewItems: McReelPreviewItem[] = DEFAULT_IDLE_REEL_IDS.flatMap((id) => {
+  if (!id) return []
+  const item = LAND_ODDS_BY_ID.get(id)
+  return item ? [item] : []
+})
 
 const VIEW_MAP: Record<ResolvedLandGuiView, LandGuiViewConfig> = {
   main: {
@@ -276,21 +169,14 @@ const VIEW_MAP: Record<ResolvedLandGuiView, LandGuiViewConfig> = {
     interactive: true,
     mobileHint: '點擊上方圖示查看說明或前往抽選機率介面',
     slots: [
-      { x: 7, y: 23, icon: '/textures/item/field_guide/island/ice_spikes.png', alt: '冰刺', title: '&f冰刺', lore: LAND_ODDS_LORE_BY_ID.get('ice_spikes') ?? '' },
-      { x: 25, y: 23, icon: '/textures/item/random_island/structure/swamp_hut.png', alt: '沼澤小屋', title: '&f沼澤小屋', lore: LAND_ODDS_LORE_BY_ID.get('swamp_hut') ?? '' },
-      { x: 43, y: 23, icon: '/textures/item/random_island/structure/ancient_city.png', alt: '遠古城市', title: '&f遠古城市', lore: LAND_ODDS_LORE_BY_ID.get('ancient_city') ?? '' },
-      { x: 61, y: 23, icon: '/textures/item/random_island/structure/trail_ruins.png', alt: '古蹟廢墟', title: '&f古蹟廢墟', lore: LAND_ODDS_LORE_BY_ID.get('trail_ruins') ?? '' },
-      { x: 97, y: 23, icon: '/textures/item/field_guide/island/deep_dark.png', alt: '深淵', title: '&f深淵', lore: LAND_ODDS_LORE_BY_ID.get('deep_dark') ?? '' },
-      { x: 115, y: 23, icon: '/textures/item/field_guide/island/sunflower_plains.png', alt: '向日葵平原', title: '&f向日葵平原', lore: LAND_ODDS_LORE_BY_ID.get('sunflower_plains') ?? '' },
-      { x: 133, y: 23, icon: '/textures/item/random_island/structure/monument.png', alt: '海底神殿', title: '&f海底神殿', lore: LAND_ODDS_LORE_BY_ID.get('monument') ?? '' },
-      { x: 151, y: 23, icon: '/textures/item/random_island/structure/stronghold.png', alt: '要塞', title: '&f要塞', lore: LAND_ODDS_LORE_BY_ID.get('stronghold') ?? '' },
+      ...buildReelPreviewSlots(drawPreviewItems),
       {
         x: 79,
         y: 41,
         icon: '/textures/item/menu/ticket_on.png',
         alt: '生成新的隨機領地',
         title: '[click] &f生成新的隨機領地',
-        lore: '&61,000 [currency] &f/ 每次'
+        lore: `&6${LAND_DRAW_COST.toLocaleString('en-US')} [currency] &f/ 每次`
       },
       {
         x: 151,
@@ -649,169 +535,8 @@ const resolvedViewKey = computed<ResolvedLandGuiView>(() => {
 })
 
 const currentView = computed(() => VIEW_MAP[resolvedViewKey.value])
-const selectedSlot = computed<LandGuiSlot | null>(() => {
-  if (!currentView.value.interactive || selectedIdx.value === null) return null
-  return currentView.value.slots[selectedIdx.value] ?? null
-})
 
-function setLicenseMode(mode: LicenseMode) {
+function setLicenseMode(mode: LicenseMode): void {
   licenseMode.value = mode
-  selectedIdx.value = null
-  hideTooltip()
-}
-
-watch(isMobileView, (mobile) => {
-  if (!mobile) {
-    selectedIdx.value = null
-  }
-})
-
-watch(
-  () => props.view,
-  () => {
-    selectedIdx.value = null
-    hideTooltip()
-  }
-)
-
-function hasAnchorTarget(anchor?: string): boolean {
-  return Boolean(anchor && typeof document !== 'undefined' && document.getElementById(anchor))
-}
-
-function scrollToAnchor(anchor?: string) {
-  if (!anchor || typeof document === 'undefined') return
-  const el = document.getElementById(anchor)
-  if (!el) return
-  el.scrollIntoView({ behavior: 'smooth', block: 'center' })
-  el.classList.remove('mc-highlight-target')
-  void el.offsetWidth
-  el.classList.add('mc-highlight-target')
-  setTimeout(() => el.classList.remove('mc-highlight-target'), 2000)
-}
-
-function onSlotHover(event: MouseEvent | FocusEvent, slot: LandGuiSlot) {
-  if (!currentView.value.interactive || isMobileView.value || !slot.title) return
-  showTooltip(event as MouseEvent, slot.title, slot.lore ?? '')
-}
-
-function onSlotClick(idx: number) {
-  const slot = currentView.value.slots[idx]
-  if (!currentView.value.interactive || !slot) return
-
-  if (isMobileView.value) {
-    selectedIdx.value = selectedIdx.value === idx ? null : idx
-    return
-  }
-
-  if (slot.disabled) return
-  if (slot.link) {
-    hideTooltip()
-    router.go(withBase(slot.link))
-    return
-  }
-  if (slot.anchor) {
-    hideTooltip()
-    scrollToAnchor(slot.anchor)
-  }
 }
 </script>
-
-<style scoped>
-.mc-land-container {
-  width: 100%;
-  max-width: 528px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.mc-land-tabs {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px;
-  margin-bottom: 12px;
-}
-
-.mc-land-tab-btn {
-  padding: 6px 14px;
-  border-radius: 6px;
-  border: 1px solid var(--vp-c-divider);
-  background: var(--vp-c-bg-soft);
-  color: var(--vp-c-text-2);
-  font-size: 13px;
-  cursor: pointer;
-  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
-}
-
-.mc-land-tab-btn:hover {
-  border-color: var(--vp-c-brand-1);
-}
-
-.mc-land-tab-btn.active {
-  background: var(--vp-c-brand-soft);
-  border-color: var(--vp-c-brand-1);
-  color: var(--vp-c-brand-1);
-  font-weight: 600;
-}
-
-.mc-land-canvas {
-  position: relative;
-  width: 100%;
-  max-width: 528px;
-  height: auto;
-  background-size: 100% 100%;
-  background-repeat: no-repeat;
-  image-rendering: pixelated;
-  image-rendering: crisp-edges;
-  filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.45));
-}
-
-.mc-land-slot.is-interactive {
-  cursor: default;
-}
-
-.mc-land-slot.is-clickable {
-  cursor: pointer;
-}
-
-.mc-land-slot.is-disabled {
-  cursor: not-allowed;
-}
-
-.mc-land-slot.is-non-interactive {
-  cursor: default;
-  pointer-events: none;
-}
-
-.mc-land-slot.is-full-bleed .mc-pixel-icon {
-  width: 100%;
-  height: 100%;
-}
-
-.mc-land-slot.is-full-bleed .mc-slot-highlight {
-  inset: 0;
-}
-
-.mc-land-slot.selected .mc-slot-highlight {
-  opacity: 1;
-  background-color: rgba(255, 255, 255, 0.35);
-  box-shadow: inset 0 0 0 2px #ffaa00;
-}
-
-@media (hover: hover) {
-  .mc-land-slot.is-interactive:not(.is-disabled):hover .mc-slot-highlight {
-    opacity: 1;
-  }
-}
-
-@media (max-width: 768px), (hover: none), (pointer: coarse) {
-  .mc-land-slot.is-interactive {
-    cursor: pointer;
-  }
-}
-
-.mc-land-tooltip .tooltip-lore {
-  margin-top: 10px;
-}
-</style>

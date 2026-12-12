@@ -1,175 +1,41 @@
 <template>
-  <div class="mc-gui-wrapper">
-    <div class="mc-raffle-container">
-      <!-- 貓幣抽獎狀態切換分頁 -->
-      <div
-        v-if="props.view === 'coin'"
-        class="mc-raffle-tabs"
-        role="tablist"
-        aria-label="貓幣抽獎模式切換"
-      >
-        <button
-          v-for="tab in COIN_DRAW_TABS"
-          :key="tab.id"
-          type="button"
-          role="tab"
-          :aria-selected="coinDrawMode === tab.id"
-          class="mc-raffle-tab-btn"
-          :class="{ active: coinDrawMode === tab.id }"
-          @click="setCoinDrawMode(tab.id)"
-        >
-          {{ tab.label }}
-        </button>
-      </div>
-
-      <div
-        role="region"
-        :aria-label="currentView.label"
-        class="mc-raffle-canvas"
-        :style="{
-          aspectRatio: `${GUI_WIDTH} / ${GUI_HEIGHT}`,
-          '--mc-gui-bg': `url(${withBase(currentView.bg)})`
-        }"
-      >
-        <div
-          v-for="(slot, idx) in currentView.slots"
-          :key="`${props.view}-${slot.key ?? idx}`"
-          role="button"
-          tabindex="0"
-          :aria-label="slot.alt"
-          class="mc-pos-item mc-raffle-slot"
-          :class="{
-            'is-clickable': !!(slot.link || slot.anchor || slot.onToggle),
-            'is-full-bleed': !!slot.fullBleed,
-            selected: isMobileView && selectedIdx === idx
-          }"
-          :style="{
-            left: (slot.x / GUI_WIDTH * 100) + '%',
-            top: (slot.y / GUI_HEIGHT * 100) + '%',
-            width: ((slot.w ?? 18) / GUI_WIDTH * 100) + '%',
-            height: ((slot.h ?? 18) / GUI_HEIGHT * 100) + '%'
-          }"
-          @mouseenter="onSlotHover($event, slot)"
-          @mouseleave="hideTooltip()"
-          @focus="onSlotHover($event, slot)"
-          @blur="hideTooltip()"
-          @click="onSlotClick($event, idx)"
-          @keydown.enter.prevent="onSlotClick($event, idx)"
-          @keydown.space.prevent="onSlotClick($event, idx)"
-        >
-          <div class="mc-slot-highlight"></div>
-          <img
-            v-if="slot.icon"
-            :src="withBase(slot.icon)"
-            :alt="slot.alt"
-            class="mc-pixel-icon"
-          />
-        </div>
-      </div>
-
-      <!-- 手機版點擊詳情卡 / 操作提示 -->
-      <div v-if="isMobileView && selectedSlot" class="mc-mobile-detail-card">
-        <div class="mc-detail-header">
-          <img
-            :src="withBase(selectedSlot.detailIcon ?? selectedSlot.icon ?? '/textures/item/menu/root/raffle.png')"
-            :alt="selectedSlot.alt"
-            class="mc-detail-icon"
-          />
-          <div class="mc-detail-title" v-html="formatRaffleText(selectedSlot.title)"></div>
-          <button
-            type="button"
-            class="mc-detail-close"
-            aria-label="關閉詳情"
-            @click="selectedIdx = null"
-          >✕</button>
-        </div>
-        <div
-          v-if="selectedSlot.lore"
-          class="mc-detail-lore"
-          v-html="formatRaffleText(selectedSlot.lore)"
-        ></div>
-        <div
-          v-if="selectedSlot.link || hasAnchorTarget(selectedSlot.anchor)"
-          class="mc-detail-actions"
-        >
-          <a
-            v-if="selectedSlot.link"
-            :href="withBase(selectedSlot.link)"
-            class="mc-detail-action"
-          >
-            {{ selectedSlot.actionLabel ?? '前往頁面 →' }}
-          </a>
-          <button
-            v-else-if="hasAnchorTarget(selectedSlot.anchor)"
-            type="button"
-            class="mc-detail-action"
-            @click="scrollToAnchor(selectedSlot.anchor)"
-          >
-            {{ selectedSlot.actionLabel ?? '跳至獎品清單 ↓' }}
-          </button>
-        </div>
-      </div>
-      <div v-else-if="isMobileView" class="mc-mobile-hint">
-        {{ currentView.mobileHint }}
-      </div>
-    </div>
-
-    <!-- Minecraft 經典黑紫 Tooltip 懸浮窗 -->
-    <div
-      ref="tooltipRef"
-      class="mc-floating-tooltip mc-raffle-tooltip"
-      :class="{ visible: tooltip.visible, 'placement-bottom': tooltip.placement === 'bottom' }"
-      :style="{ left: tooltip.x + 'px', top: tooltip.y + 'px' }"
-    >
-      <div class="tooltip-title" v-html="formatRaffleText(tooltip.title)"></div>
-      <div v-if="tooltip.lore" class="tooltip-lore" v-html="formatRaffleText(tooltip.lore)"></div>
-    </div>
-  </div>
+  <McReelPreviewGui
+    :bg="currentView.bg"
+    :label="currentView.label"
+    :slots="currentView.slots"
+    :mobile-hint="currentView.mobileHint"
+    :tabs="props.view === 'coin' ? COIN_DRAW_TABS : undefined"
+    :active-tab="coinDrawMode"
+    tabs-label="貓幣抽獎模式切換"
+    :emoji-map="inlineEmojiMap"
+    default-detail-icon="/textures/item/menu/root/raffle.png"
+    default-anchor-label="跳至獎品清單 ↓"
+    :reset-key="props.view"
+    @update:active-tab="setCoinDrawMode($event as CoinDrawMode)"
+  />
 </template>
 
 <script setup lang="ts">
-import { computed, nextTick, ref, watch } from 'vue'
-import { useRouter, withBase } from 'vitepress'
+import { computed, ref } from 'vue'
+import { withBase } from 'vitepress'
 import {
   COIN_REEL_PREVIEW_ITEMS,
-  DIAMOND_REEL_PREVIEW_ITEMS,
-  type RafflePrizeItem
+  DIAMOND_REEL_PREVIEW_ITEMS
 } from '../data/raffleData'
-import { formatMinecraftText, type InlineEmojiEntry } from '../utils/minecraftText'
-import { useMcTooltip } from '../utils/useMcTooltip'
+import type { InlineEmojiEntry } from '../utils/minecraftText'
+import { buildReelPreviewSlots, type McGuiPreviewSlot } from '../utils/mcReelGui'
+import McReelPreviewGui from './McReelPreviewGui.vue'
 
 type RaffleGuiView = 'select' | 'diamond' | 'coin'
 type DiamondDrawMode = 'diamond' | 'block'
 type CoinDrawMode = 'paid' | 'free'
 
-interface RaffleGuiSlot {
-  key?: string
-  x: number
-  y: number
-  w?: number
-  h?: number
-  fullBleed?: boolean
-  icon?: string
-  detailIcon?: string
-  alt: string
-  title: string
-  lore: string
-  link?: string
-  anchor?: string
-  actionLabel?: string
-  onToggle?: () => void
-}
-
 interface RaffleGuiViewConfig {
   bg: string
   label: string
   mobileHint: string
-  slots: RaffleGuiSlot[]
+  slots: McGuiPreviewSlot[]
 }
-
-const GUI_WIDTH = 176
-const GUI_HEIGHT = 72
-const REEL_SLOT_XS = [7, 25, 43, 61, 97, 115, 133, 151] as const
 
 const COIN_DRAW_TABS: readonly { id: CoinDrawMode; label: string }[] = [
   { id: 'paid', label: '一般付費（50 貓幣）' },
@@ -180,9 +46,6 @@ const props = defineProps<{
   view: RaffleGuiView
 }>()
 
-const router = useRouter()
-const { tooltipRef, tooltip, isMobileView, showTooltip, hideTooltip } = useMcTooltip()
-const selectedIdx = ref<number | null>(null)
 const autoLoop = ref(false)
 const diamondMode = ref<DiamondDrawMode>('diamond')
 const coinDrawMode = ref<CoinDrawMode>('paid')
@@ -203,26 +66,7 @@ const inlineEmojiMap: Record<string, InlineEmojiEntry> = {
   }
 }
 
-function formatRaffleText(text: string): string {
-  return formatMinecraftText(text, inlineEmojiMap)
-}
-
-function buildReelSlots(items: RafflePrizeItem[]): RaffleGuiSlot[] {
-  return REEL_SLOT_XS.map((x, idx) => {
-    const item = items[idx]
-    return {
-      key: `reel-${idx}`,
-      x,
-      y: 23,
-      icon: item.icon,
-      alt: item.rawName,
-      title: item.name,
-      lore: item.lore
-    }
-  })
-}
-
-function buildAutoLoopSlot(): RaffleGuiSlot {
+function buildAutoLoopSlot(): McGuiPreviewSlot {
   return {
     key: 'auto-loop',
     x: 7,
@@ -294,7 +138,7 @@ const currentView = computed<RaffleGuiViewConfig>(() => {
       label: '鑽石抽獎介面預覽',
       mobileHint: '點擊按鈕切換狀態、查看說明或跳至獎品清單',
       slots: [
-        ...buildReelSlots(DIAMOND_REEL_PREVIEW_ITEMS),
+        ...buildReelPreviewSlots(DIAMOND_REEL_PREVIEW_ITEMS),
         buildAutoLoopSlot(),
         {
           key: 'diamond-mode',
@@ -346,7 +190,7 @@ const currentView = computed<RaffleGuiViewConfig>(() => {
     label: '貓幣抽獎介面預覽',
     mobileHint: '點擊按鈕切換狀態、查看說明或跳至獎品清單',
     slots: [
-      ...buildReelSlots(COIN_REEL_PREVIEW_ITEMS),
+      ...buildReelPreviewSlots(COIN_REEL_PREVIEW_ITEMS),
       buildAutoLoopSlot(),
       {
         key: 'coin-draw',
@@ -376,180 +220,7 @@ const currentView = computed<RaffleGuiViewConfig>(() => {
   }
 })
 
-const selectedSlot = computed<RaffleGuiSlot | null>(() => {
-  if (selectedIdx.value === null) return null
-  return currentView.value.slots[selectedIdx.value] ?? null
-})
-
-watch(isMobileView, (mobile) => {
-  if (!mobile) {
-    selectedIdx.value = null
-  }
-})
-
-watch(
-  () => props.view,
-  () => {
-    selectedIdx.value = null
-    hideTooltip()
-  }
-)
-
-function setCoinDrawMode(mode: CoinDrawMode) {
+function setCoinDrawMode(mode: CoinDrawMode): void {
   coinDrawMode.value = mode
-  selectedIdx.value = null
-  hideTooltip()
-}
-
-function hasAnchorTarget(anchor?: string): boolean {
-  return Boolean(anchor && typeof document !== 'undefined' && document.getElementById(anchor))
-}
-
-function scrollToAnchor(anchor?: string) {
-  if (!anchor || typeof document === 'undefined') return
-  const el = document.getElementById(anchor)
-  if (!el) return
-  el.scrollIntoView({ behavior: 'smooth', block: 'center' })
-  el.classList.remove('mc-highlight-target')
-  void el.offsetWidth
-  el.classList.add('mc-highlight-target')
-  setTimeout(() => el.classList.remove('mc-highlight-target'), 2000)
-}
-
-function onSlotHover(event: MouseEvent | FocusEvent, slot: RaffleGuiSlot) {
-  if (isMobileView.value) return
-  showTooltip(event as MouseEvent, slot.title, slot.lore)
-}
-
-async function onSlotClick(event: MouseEvent | KeyboardEvent, idx: number) {
-  const slot = currentView.value.slots[idx]
-  if (!slot) return
-
-  if (slot.onToggle) {
-    slot.onToggle()
-    if (isMobileView.value) {
-      selectedIdx.value = idx
-      return
-    }
-    await nextTick()
-    const updatedSlot = currentView.value.slots[idx]
-    if (updatedSlot) {
-      showTooltip(event as MouseEvent, updatedSlot.title, updatedSlot.lore)
-    }
-    return
-  }
-
-  if (isMobileView.value) {
-    selectedIdx.value = selectedIdx.value === idx ? null : idx
-    return
-  }
-
-  if (slot.link) {
-    hideTooltip()
-    router.go(withBase(slot.link))
-    return
-  }
-
-  if (slot.anchor) {
-    hideTooltip()
-    scrollToAnchor(slot.anchor)
-  }
 }
 </script>
-
-<style scoped>
-.mc-raffle-container {
-  width: 100%;
-  max-width: 528px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.mc-raffle-tabs {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px;
-  margin-bottom: 12px;
-}
-
-.mc-raffle-tab-btn {
-  padding: 6px 14px;
-  border-radius: 6px;
-  border: 1px solid var(--vp-c-divider);
-  background: var(--vp-c-bg-soft);
-  color: var(--vp-c-text-2);
-  font-size: 13px;
-  cursor: pointer;
-  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
-}
-
-.mc-raffle-tab-btn:hover {
-  border-color: var(--vp-c-brand-1);
-}
-
-.mc-raffle-tab-btn.active {
-  background: var(--vp-c-brand-soft);
-  border-color: var(--vp-c-brand-1);
-  color: var(--vp-c-brand-1);
-  font-weight: 600;
-}
-
-.mc-raffle-canvas {
-  position: relative;
-  isolation: isolate;
-  width: 100%;
-  max-width: 528px;
-  height: auto;
-}
-
-.mc-raffle-canvas::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background-image: var(--mc-gui-bg);
-  background-size: 100% 100%;
-  background-repeat: no-repeat;
-  image-rendering: pixelated;
-  image-rendering: crisp-edges;
-  filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.45));
-}
-
-.mc-raffle-slot {
-  z-index: 1;
-  cursor: default;
-}
-
-.mc-raffle-slot.is-clickable {
-  cursor: pointer;
-}
-
-.mc-raffle-slot.is-full-bleed .mc-slot-highlight {
-  inset: 0;
-}
-
-.mc-raffle-slot.selected .mc-slot-highlight {
-  opacity: 1;
-  background-color: rgba(255, 255, 255, 0.35);
-  box-shadow: inset 0 0 0 2px #ffaa00;
-}
-
-@media (hover: hover) {
-  .mc-raffle-slot:hover .mc-slot-highlight {
-    opacity: 1;
-  }
-}
-
-@media (max-width: 768px), (hover: none), (pointer: coarse) {
-  .mc-raffle-slot {
-    cursor: pointer;
-  }
-}
-
-.mc-raffle-tooltip .tooltip-lore {
-  margin-top: 10px;
-}
-</style>

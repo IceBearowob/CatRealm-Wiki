@@ -1,3 +1,11 @@
+export interface McAudioPlayer<K extends string> {
+  play(key: K, pitch?: number): void
+  preload(keys?: readonly K[]): void
+  setVolume(vol01: number): void
+  stopAll(): void
+  dispose(): void
+}
+
 export type BreakthroughSoundKey =
   | 'refine_start'
   | 'refining'
@@ -16,14 +24,12 @@ export const BREAKTHROUGH_SOUND_PATHS: Record<BreakthroughSoundKey, string> = {
   deny: '/sounds/enchant_breakthrough/deny.mp3',
 }
 
-const ALL_SOUND_KEYS = Object.keys(BREAKTHROUGH_SOUND_PATHS) as BreakthroughSoundKey[]
+export type ReelDrawSoundKey = 'tick' | 'result'
 
-export interface BreakthroughAudioPlayer {
-  play(key: BreakthroughSoundKey, pitch?: number): void
-  preload(keys?: readonly BreakthroughSoundKey[]): void
-  setVolume(vol01: number): void
-  stopAll(): void
-  dispose(): void
+// Explicit literal paths so scripts/check-wiki.mjs can statically track all /sounds/ assets.
+export const REEL_DRAW_SOUND_PATHS: Record<ReelDrawSoundKey, string> = {
+  tick: '/sounds/land_draw/raffle_tick.mp3',
+  result: '/sounds/land_draw/raffle_result.mp3',
 }
 
 type WebAudioCtor = typeof AudioContext
@@ -59,15 +65,17 @@ function resetAudioElement(audio: HTMLAudioElement): void {
   }
 }
 
-export function createBreakthroughAudioPlayer(
+export function createMcAudioPlayer<K extends string>(
+  soundPaths: Readonly<Record<K, string>>,
   resolvePath: (path: string) => string
-): BreakthroughAudioPlayer {
+): McAudioPlayer<K> {
+  const allSoundKeys = Object.keys(soundPaths) as K[]
   let volume = 0.7
   let generation = 0
   let disposed = false
   let audioCtx: AudioContext | null = null
   let masterGain: GainNode | null = null
-  const bufferCache = new Map<BreakthroughSoundKey, Promise<AudioBuffer | null>>()
+  const bufferCache = new Map<K, Promise<AudioBuffer | null>>()
   const activeSources = new Set<AudioBufferSourceNode>()
   const activeFallbackAudios = new Set<HTMLAudioElement>()
 
@@ -91,14 +99,11 @@ export function createBreakthroughAudioPlayer(
     }
   }
 
-  function getOrLoadBuffer(
-    key: BreakthroughSoundKey,
-    ctx: AudioContext
-  ): Promise<AudioBuffer | null> {
+  function getOrLoadBuffer(key: K, ctx: AudioContext): Promise<AudioBuffer | null> {
     const cached = bufferCache.get(key)
     if (cached) return cached
 
-    const url = resolvePath(BREAKTHROUGH_SOUND_PATHS[key])
+    const url = resolvePath(soundPaths[key])
     const pending = fetch(url)
       .then((res) => {
         if (!res.ok) {
@@ -118,11 +123,11 @@ export function createBreakthroughAudioPlayer(
     return pending
   }
 
-  function playFallback(key: BreakthroughSoundKey, rate: number): void {
+  function playFallback(key: K, rate: number): void {
     if (typeof window === 'undefined' || typeof Audio === 'undefined') return
     if (disposed || volume <= 0) return
 
-    const audio = new Audio(resolvePath(BREAKTHROUGH_SOUND_PATHS[key])) as PitchableAudioElement
+    const audio = new Audio(resolvePath(soundPaths[key])) as PitchableAudioElement
     if ('preservesPitch' in audio) audio.preservesPitch = false
     if ('mozPreservesPitch' in audio) audio.mozPreservesPitch = false
     if ('webkitPreservesPitch' in audio) audio.webkitPreservesPitch = false
@@ -145,7 +150,7 @@ export function createBreakthroughAudioPlayer(
     }
   }
 
-  function preload(keys: readonly BreakthroughSoundKey[] = ALL_SOUND_KEYS): void {
+  function preload(keys: readonly K[] = allSoundKeys): void {
     if (typeof window === 'undefined' || disposed || volume <= 0) return
     const engine = ensureContext()
     if (!engine) return
@@ -165,7 +170,7 @@ export function createBreakthroughAudioPlayer(
     }
   }
 
-  function play(key: BreakthroughSoundKey, pitch = 1): void {
+  function play(key: K, pitch = 1): void {
     if (typeof window === 'undefined' || disposed || volume <= 0) return
     const rate = clampPitch(pitch)
     const engine = ensureContext()

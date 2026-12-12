@@ -1,6 +1,7 @@
 import { h } from 'vue'
 import DefaultTheme from 'vitepress/theme'
 import './mc-style.css'
+import './mc-simulator.css'
 import CatRealmPageVersion from './components/CatRealmPageVersion.vue'
 import CatRealmFieldGuideMenu from './components/CatRealmFieldGuideMenu.vue'
 import CatRealmFieldGuideGrid from './components/CatRealmFieldGuideGrid.vue'

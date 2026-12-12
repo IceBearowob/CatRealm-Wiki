@@ -1,196 +1,49 @@
 <template>
-  <div class="mc-gui-wrapper">
-    <div class="mc-raffle-sim-container">
-      <!-- 畫布：176x72 官方抽獎介面，3 倍像素比 (528x216) -->
-      <div
-        role="region"
-        :aria-label="props.pool === 'diamond' ? '鑽石抽獎模擬器介面' : '貓幣抽獎模擬器介面'"
-        class="mc-raffle-sim-canvas"
-        :style="{
-          '--mc-gui-bg': `url(${withBase(
-            props.pool === 'diamond' ? '/textures/gui/raffle_diamond.png' : '/textures/gui/raffle.png'
-          )})`
-        }"
-      >
-        <!-- 上方 9 格轉輪槽位 -->
-        <div
-          v-for="slot in reelSlots"
-          :key="`reel-${slot.col}`"
-          :role="slot.item && !isDrawing ? 'button' : undefined"
-          :tabindex="slot.item && !isDrawing ? 0 : undefined"
-          :aria-label="slot.item ? slot.item.rawName : '待抽獎格'"
-          class="mc-pos-item mc-draw-slot"
-          :class="{
-            'has-item': Boolean(slot.item),
-            'is-center': slot.col === 4,
-            'is-spinning': isDrawing,
-            'is-claiming': slot.col === 4 && isDrawing && multiClaimIndex !== null,
-            selected: !isDrawing && isMobileView && selectedSlotKey === slot.key
-          }"
-          :style="{
-            left: ((7 + slot.col * 18) / 176) * 100 + '%',
-            top: (23 / 72) * 100 + '%',
-            width: (18 / 176) * 100 + '%',
-            height: (18 / 72) * 100 + '%'
-          }"
-          @mouseenter="onReelSlotHover($event, slot)"
-          @mouseleave="hideTooltip"
-          @focus="onReelSlotHover($event, slot)"
-          @blur="hideTooltip"
-          @click="onReelSlotClick(slot)"
-          @keydown.enter.prevent="onReelSlotClick(slot)"
-          @keydown.space.prevent="onReelSlotClick(slot)"
-        >
-          <div v-if="slot.item && !isDrawing" class="mc-slot-highlight"></div>
-          <img
-            v-if="slot.item"
-            :src="withBase(slot.item.icon)"
-            :alt="slot.item.rawName"
-            class="mc-pixel-icon"
-          />
-        </div>
-
-        <!-- 下方左側：自動循環切換 -->
-        <div
-          role="button"
-          tabindex="0"
-          :aria-pressed="autoLoop"
-          :aria-label="autoLoop ? '自動循環（開啟）' : '自動循環（關閉）'"
-          class="mc-pos-item mc-draw-btn"
-          :class="{ selected: isMobileView && selectedSlotKey === 'auto-loop' }"
-          :style="{
-            left: (7 / 176) * 100 + '%',
-            top: (41 / 72) * 100 + '%',
-            width: (18 / 176) * 100 + '%',
-            height: (18 / 72) * 100 + '%'
-          }"
-          @mouseenter="onAutoLoopHover($event)"
-          @mouseleave="hideTooltip"
-          @focus="onAutoLoopHover($event)"
-          @blur="hideTooltip"
-          @click="onAutoLoopClick($event)"
-          @keydown.enter.prevent="onAutoLoopClick($event)"
-          @keydown.space.prevent="onAutoLoopClick($event)"
-        >
-          <div class="mc-slot-highlight"></div>
-          <img
-            :src="
-              withBase(
-                autoLoop
-                  ? '/textures/item/menu/raffle/auto_loop_on.png'
-                  : '/textures/item/menu/raffle/auto_loop_off.png'
-              )
-            "
-            :alt="autoLoop ? '自動循環（開啟）' : '自動循環（關閉）'"
-            class="mc-pixel-icon"
-          />
-        </div>
-
-        <!-- 鑽石抽獎專用：抽獎模式切換 -->
-        <div
-          v-if="props.pool === 'diamond'"
-          role="button"
-          :tabindex="isDrawing ? -1 : 0"
-          :aria-disabled="isDrawing ? 'true' : undefined"
-          aria-label="抽獎模式"
-          class="mc-pos-item mc-draw-btn"
-          :class="{
-            'is-disabled': isDrawing,
-            selected: !isDrawing && isMobileView && selectedSlotKey === 'diamond-mode'
-          }"
-          :style="{
-            left: (25 / 176) * 100 + '%',
-            top: (41 / 72) * 100 + '%',
-            width: (18 / 176) * 100 + '%',
-            height: (18 / 72) * 100 + '%'
-          }"
-          @mouseenter="onDiamondModeHover($event)"
-          @mouseleave="hideTooltip"
-          @focus="onDiamondModeHover($event)"
-          @blur="hideTooltip"
-          @click="onDiamondModeClick($event)"
-          @keydown.enter.prevent="onDiamondModeClick($event)"
-          @keydown.space.prevent="onDiamondModeClick($event)"
-        >
-          <div v-if="!isDrawing" class="mc-slot-highlight"></div>
-          <img
-            :src="withBase('/textures/item/menu/raffle/diamond_mode.png')"
-            alt="抽獎模式"
-            class="mc-pixel-icon"
-          />
-        </div>
-
-        <!-- 下方中央：開始抽獎按鈕 -->
-        <div
-          role="button"
-          :tabindex="isDrawing ? -1 : 0"
-          :aria-disabled="isDrawing ? 'true' : undefined"
-          :aria-label="isDrawing ? '抽獎進行中' : primaryDrawLabel"
-          class="mc-pos-item mc-draw-btn"
-          :class="{
-            'is-disabled': isDrawing,
-            selected: !isDrawing && isMobileView && selectedSlotKey === 'ticket'
-          }"
-          :style="{
-            left: (79 / 176) * 100 + '%',
-            top: (41 / 72) * 100 + '%',
-            width: (18 / 176) * 100 + '%',
-            height: (18 / 72) * 100 + '%'
-          }"
-          @mouseenter="onTicketHover($event)"
-          @mouseleave="hideTooltip"
-          @focus="onTicketHover($event)"
-          @blur="hideTooltip"
-          @click="onTicketClick"
-          @keydown.enter.prevent="onTicketClick"
-          @keydown.space.prevent="onTicketClick"
-        >
-          <div v-if="!isDrawing" class="mc-slot-highlight"></div>
-          <img
-            :src="withBase(isDrawing ? '/textures/item/menu/ticket_off.png' : '/textures/item/menu/ticket_on.png')"
-            :alt="isDrawing ? '抽獎進行中' : primaryDrawLabel"
-            class="mc-pixel-icon"
-          />
-        </div>
-
-        <!-- 下方右側：獎品清單按鈕 -->
-        <div
-          role="button"
-          tabindex="0"
-          :aria-expanded="showPrizesPanel"
-          aria-label="展開或收合獎品清單"
-          class="mc-pos-item mc-draw-btn"
-          :class="{ selected: isMobileView && selectedSlotKey === 'prizes' }"
-          :style="{
-            left: (151 / 176) * 100 + '%',
-            top: (41 / 72) * 100 + '%',
-            width: (18 / 176) * 100 + '%',
-            height: (18 / 72) * 100 + '%'
-          }"
-          @mouseenter="onPrizesHover($event)"
-          @mouseleave="hideTooltip"
-          @focus="onPrizesHover($event)"
-          @blur="hideTooltip"
-          @click="onPrizesClick"
-          @keydown.enter.prevent="onPrizesClick"
-          @keydown.space.prevent="onPrizesClick"
-        >
-          <div class="mc-slot-highlight"></div>
-          <img
-            :src="withBase('/textures/item/menu/list_on.png')"
-            alt="獎品清單"
-            class="mc-pixel-icon"
-          />
-        </div>
-      </div>
-
-      <!-- 狀態 / 抽獎結果橫幅 -->
-      <div
-        v-if="isDrawing"
-        class="mc-sim-outcome is-drawing"
-        role="status"
-        aria-live="polite"
-      >
+  <McReelSimulatorShell
+    ref="shellRef"
+    v-model:skip-animation="skipAnimation"
+    v-model:show-list-panel="showPrizesPanel"
+    v-model:selected-slot-key="selectedSlotKey"
+    :active-filter="prizeFilter"
+    @update:active-filter="prizeFilter = $event as PrizeFilterId"
+    :bg="props.pool === 'diamond' ? '/textures/gui/raffle_diamond.png' : '/textures/gui/raffle.png'"
+    :canvas-label="props.pool === 'diamond' ? '鑽石抽獎模擬器介面' : '貓幣抽獎模擬器介面'"
+    :reel-slots="reelSlots"
+    empty-reel-slot-label="待抽獎格"
+    :bottom-buttons="bottomButtons"
+    :is-drawing="isDrawing"
+    :claiming-center="multiClaimIndex !== null"
+    :primary-label="primaryDrawLabel"
+    drawing-label="抽獎中…"
+    :effective-volume="effectiveVolume"
+    :is-muted="isMuted"
+    :volume-icon="volumeIcon"
+    audio-mute-label="靜音抽獎音效"
+    audio-unmute-label="開啟抽獎音效"
+    audio-slider-label="抽獎音效音量"
+    :emoji-map="inlineEmojiMap"
+    :get-reel-slot-tooltip="buildSlotTooltip"
+    :mobile-hint="
+      props.pool === 'diamond'
+        ? '點擊上方抽獎券或下方按鈕模擬鑽石抽獎；點擊各獎品可查看出現機率'
+        : '點擊上方抽獎券或下方按鈕模擬貓幣抽獎；點擊各獎品可查看出現機率'
+    "
+    :list-panel-title="props.pool === 'diamond' ? '全部 90 項鑽石抽獎獎品清單' : '全部 178 項貓幣抽獎獎品清單'"
+    :list-panel-aria-label="props.pool === 'diamond' ? '全部 90 項鑽石抽獎獎品清單' : '全部 178 項貓幣抽獎獎品清單'"
+    :total-draws="stats.totalDraws"
+    stats-title="累計抽獎統計"
+    :stats-grid-class="props.pool === 'coin' ? 'is-coin-grid' : undefined"
+    collected-title="抽到的獎品"
+    filter-group-label="篩選抽到的獎品稀有度"
+    :filter-tabs="filterTabs"
+    @start-draw="startDraw()"
+    @skip-draw="skipCurrentDraw"
+    @toggle-mute="toggleMute"
+    @volume-input="onVolumeInput"
+    @reset-stats="resetStats"
+  >
+    <template #drawing-status>
+      <div class="mc-sim-outcome is-drawing" role="status" aria-live="polite">
         <template v-if="claimingProgressOutcomes.length > 0 && activePlan">
           <div class="mc-sim-outcome-title">
             鑽石方塊 9 連抽領取中（{{ claimingProgressOutcomes.length }} / {{ activePlan.outcomes.length }}）…
@@ -225,9 +78,11 @@
           </div>
         </template>
       </div>
+    </template>
 
+    <template #result-banner>
       <div
-        v-else-if="lastResult"
+        v-if="lastResult"
         :key="lastResult.id"
         class="mc-sim-outcome is-result"
         :class="`tier-${lastResult.headline.tier}`"
@@ -279,7 +134,7 @@
                 </span>
               </div>
               <div class="mc-sim-outcome-desc">
-                本次消耗 64 個鑽石方塊（576 顆鑽石），共抽得 9 項獎品：
+                本次消耗 {{ DIAMOND_BLOCK_COST }} 個鑽石方塊（{{ DIAMOND_BLOCK_COST * 9 }} 顆鑽石），共抽得 9 項獎品：
               </div>
             </div>
           </div>
@@ -327,328 +182,183 @@
           </div>
         </template>
       </div>
+    </template>
 
-      <!-- 操作控制列 -->
-      <div class="mc-sim-controls">
-        <div class="mc-sim-actions-row">
-          <button
-            type="button"
-            class="mc-bt-tab-btn mc-sim-primary-btn"
-            :disabled="isDrawing"
-            @click="startDraw()"
-          >
-            {{ isDrawing ? '抽獎中…' : primaryDrawLabel }}
-          </button>
-
-          <button
-            type="button"
-            class="mc-bt-tab-btn mc-sim-skip-btn"
-            :disabled="!isDrawing"
-            @click="skipCurrentDraw"
-          >
-            跳過
-          </button>
-
-          <button
-            v-if="autoLoop"
-            type="button"
-            class="mc-bt-tab-btn mc-sim-autoloop-stop"
-            @click="stopAutoLoop"
-          >
-            停止自動循環
-          </button>
-
-          <label class="mc-sim-toggle">
-            <input v-model="skipAnimation" type="checkbox" />
-            <span>跳過動畫</span>
-          </label>
-
-          <div class="mc-sim-audio">
-            <button
-              type="button"
-              class="mc-sim-audio-btn"
-              :aria-label="isMuted || effectiveVolume === 0 ? '開啟抽獎音效' : '靜音抽獎音效'"
-              :aria-pressed="isMuted || effectiveVolume === 0"
-              @click="toggleMute"
-            >
-              {{ volumeIcon }}
-            </button>
-            <input
-              type="range"
-              min="0"
-              max="100"
-              step="5"
-              class="mc-sim-audio-slider"
-              aria-label="抽獎音效音量"
-              :value="effectiveVolume"
-              @input="onVolumeInput"
-            />
-            <span class="mc-sim-audio-value">{{ effectiveVolume }}%</span>
-          </div>
-        </div>
-
-        <div class="mc-sim-actions-row">
-          <template v-if="props.pool === 'diamond'">
-            <button
-              type="button"
-              class="mc-bt-tab-btn"
-              :class="{ active: diamondMode === 'diamond' }"
-              :disabled="isDrawing"
-              @click="setDiamondMode('diamond')"
-            >
-              鑽石模式（1 抽）
-            </button>
-            <button
-              type="button"
-              class="mc-bt-tab-btn"
-              :class="{ active: diamondMode === 'block' }"
-              :disabled="isDrawing"
-              @click="setDiamondMode('block')"
-            >
-              鑽石方塊模式（9 連抽）
-            </button>
-          </template>
-
-          <button
-            type="button"
-            class="mc-bt-tab-btn"
-            :disabled="isDrawing"
-            @click="runBatchDraws(10)"
-          >
-            快速 10 抽
-          </button>
-
-          <button
-            type="button"
-            class="mc-bt-tab-btn"
-            :disabled="isDrawing"
-            @click="runBatchDraws(100)"
-          >
-            快速 100 抽
-          </button>
-        </div>
-      </div>
-
-      <!-- 手機版點擊詳情卡 / 操作提示 -->
-      <div v-if="!isDrawing && isMobileView && selectedDetail" class="mc-mobile-detail-card">
-        <div class="mc-detail-header">
-          <img
-            :src="withBase(selectedDetail.icon)"
-            :alt="selectedDetail.rawName"
-            class="mc-detail-icon"
-          />
-          <div class="mc-detail-title" v-html="formatRaffleText(selectedDetail.title)"></div>
-          <button
-            type="button"
-            class="mc-detail-close"
-            aria-label="關閉詳情"
-            @click="selectedSlotKey = null"
-          >✕</button>
-        </div>
-        <div v-if="selectedDetail.lore" class="mc-detail-lore" v-html="formatRaffleText(selectedDetail.lore)"></div>
-        <div v-if="selectedDetail.actionLabel" class="mc-detail-actions">
-          <button
-            type="button"
-            class="mc-detail-action"
-            @click="selectedDetail.onAction?.()"
-          >
-            {{ selectedDetail.actionLabel }}
-          </button>
-        </div>
-      </div>
-      <div v-else-if="isMobileView" class="mc-mobile-hint">
-        {{
-          props.pool === 'diamond'
-            ? '點擊上方抽獎券或下方按鈕模擬鑽石抽獎；點擊各獎品可查看出現機率'
-            : '點擊上方抽獎券或下方按鈕模擬貓幣抽獎；點擊各獎品可查看出現機率'
-        }}
-      </div>
-
-      <!-- 可折疊獎品清單面板 -->
-      <div
-        v-if="showPrizesPanel"
-        class="mc-draw-odds-panel"
-        role="region"
-        :aria-label="props.pool === 'diamond' ? '全部 90 項鑽石抽獎獎品清單' : '全部 178 項貓幣抽獎獎品清單'"
+    <template #primary-actions-extra>
+      <button
+        v-if="autoLoop"
+        type="button"
+        class="mc-bt-tab-btn mc-sim-autoloop-stop"
+        @click="stopAutoLoop"
       >
-        <div class="mc-draw-odds-header">
-          <span class="mc-draw-odds-title">
-            {{ props.pool === 'diamond' ? '全部 90 項鑽石抽獎獎品清單' : '全部 178 項貓幣抽獎獎品清單' }}
-          </span>
+        停止自動循環
+      </button>
+    </template>
+
+    <template #secondary-actions>
+      <div class="mc-sim-actions-row">
+        <template v-if="props.pool === 'diamond'">
           <button
             type="button"
-            class="mc-bt-tab-btn mc-draw-odds-close"
-            @click="showPrizesPanel = false"
-          >
-            收合
-          </button>
-        </div>
-
-        <CatRealmRafflePrizes :pool="props.pool" />
-      </div>
-
-      <!-- 累計模擬統計卡片 -->
-      <div v-if="stats.totalDraws > 0" class="mc-sim-stats">
-        <div class="mc-sim-stats-header">
-          <span class="mc-sim-stats-title">累計抽獎統計</span>
-          <button
-            type="button"
-            class="mc-bt-tab-btn mc-sim-stats-reset"
+            class="mc-bt-tab-btn"
+            :class="{ active: diamondMode === 'diamond' }"
             :disabled="isDrawing"
-            @click="resetStats"
+            @click="setDiamondMode('diamond')"
           >
-            重置統計
+            鑽石模式（1 抽）
           </button>
-        </div>
+          <button
+            type="button"
+            class="mc-bt-tab-btn"
+            :class="{ active: diamondMode === 'block' }"
+            :disabled="isDrawing"
+            @click="setDiamondMode('block')"
+          >
+            鑽石方塊模式（9 連抽）
+          </button>
+        </template>
 
-        <div
-          class="mc-sim-stats-grid"
-          :class="{ 'is-coin-grid': props.pool === 'coin' }"
+        <button
+          type="button"
+          class="mc-bt-tab-btn"
+          :disabled="isDrawing"
+          @click="runBatchDraws(10)"
         >
-          <template v-if="props.pool === 'diamond'">
-            <div class="mc-sim-stat-item">
-              <div class="mc-sim-stat-label">抽獎次數</div>
-              <div class="mc-sim-stat-value">{{ stats.totalDraws.toLocaleString('en-US') }} 次</div>
-              <div class="mc-sim-stat-sub">
-                特獎 {{ stats.mythicCount }} · 傳說 {{ stats.legendaryCount }} · 稀有 {{ stats.rareCount }} · 一般 {{ stats.commonCount }}
-              </div>
-            </div>
+          快速 10 抽
+        </button>
 
-            <div class="mc-sim-stat-item">
-              <div class="mc-sim-stat-label">累計花費</div>
-              <div class="mc-sim-stat-value">{{ totalDiamondSpent.toLocaleString('en-US') }} 鑽石</div>
-              <div class="mc-sim-stat-sub">
-                折合鑽石方塊 {{ formattedBlockEquivalent }} 個
-              </div>
-            </div>
+        <button
+          type="button"
+          class="mc-bt-tab-btn"
+          :disabled="isDrawing"
+          @click="runBatchDraws(100)"
+        >
+          快速 100 抽
+        </button>
+      </div>
+    </template>
 
-            <div class="mc-sim-stat-item">
-              <div class="mc-sim-stat-label">已抽到獎品種數</div>
-              <div class="mc-sim-stat-value">
-                {{ uniquePrizeCount }} / {{ totalPoolSize }} 種
-              </div>
-              <div class="mc-sim-stat-sub">
-                玩偶圖鑑 {{ uniquePlushCount }} / 89 種
-              </div>
-            </div>
-          </template>
+    <template #list-panel>
+      <CatRealmRafflePrizes :pool="props.pool" />
+    </template>
 
-          <template v-else>
-            <div class="mc-sim-stat-item">
-              <div class="mc-sim-stat-label">抽獎次數</div>
-              <div class="mc-sim-stat-value">{{ stats.totalDraws.toLocaleString('en-US') }} 次</div>
-              <div class="mc-sim-stat-sub">
-                頭獎 {{ stats.jackpotCount }} · 極稀有 {{ stats.specialCount }} · 造型 {{ stats.styleCount }} · 頭飾 {{ stats.headgearCount }}
-              </div>
-            </div>
-
-            <div class="mc-sim-stat-item">
-              <div class="mc-sim-stat-label">累計花費</div>
-              <div class="mc-sim-stat-value">
-                {{ (stats.totalDraws * COIN_DRAW_COST).toLocaleString('en-US') }} 貓幣
-              </div>
-              <div class="mc-sim-stat-sub">
-                每抽 {{ COIN_DRAW_COST }} 貓幣
-              </div>
-            </div>
-
-            <div class="mc-sim-stat-item">
-              <div class="mc-sim-stat-label">保底券</div>
-              <div class="mc-sim-stat-value">累計 {{ pityTickets }} 張</div>
-              <div class="mc-sim-stat-sub">
-                再 {{ remainingForPity }} 抽送 1 張
-              </div>
-            </div>
-
-            <div class="mc-sim-stat-item">
-              <div class="mc-sim-stat-label">已抽到獎品種數</div>
-              <div class="mc-sim-stat-value">
-                {{ uniquePrizeCount }} / {{ totalPoolSize }} 種
-              </div>
-              <div class="mc-sim-stat-sub">
-                飾品圖鑑 {{ uniqueAccessoryCount }} / 98 種
-              </div>
-            </div>
-          </template>
+    <template #stats-grid>
+      <template v-if="props.pool === 'diamond'">
+        <div class="mc-sim-stat-item">
+          <div class="mc-sim-stat-label">抽獎次數</div>
+          <div class="mc-sim-stat-value">{{ stats.totalDraws.toLocaleString('en-US') }} 次</div>
+          <div class="mc-sim-stat-sub">
+            特獎 {{ stats.mythicCount }} · 傳說 {{ stats.legendaryCount }} · 稀有 {{ stats.rareCount }} · 一般 {{ stats.commonCount }}
+          </div>
         </div>
 
-        <!-- 抽到的獎品統計清單 -->
-        <div class="mc-draw-island-stats">
-          <div class="mc-draw-island-stats-header">
-            <span class="mc-draw-island-stats-title">抽到的獎品</span>
-            <div class="mc-draw-filter-group" role="group" aria-label="篩選抽到的獎品稀有度">
-              <button
-                v-for="tab in filterTabs"
-                :key="tab.id"
-                type="button"
-                class="mc-bt-tab-btn mc-draw-filter-btn"
-                :class="{ active: prizeFilter === tab.id }"
-                @click="prizeFilter = tab.id"
-              >
-                {{ tab.label }} ({{ tab.count }})
-              </button>
-            </div>
+        <div class="mc-sim-stat-item">
+          <div class="mc-sim-stat-label">累計花費</div>
+          <div class="mc-sim-stat-value">{{ totalDiamondSpent.toLocaleString('en-US') }} 鑽石</div>
+          <div class="mc-sim-stat-sub">
+            折合鑽石方塊 {{ formattedBlockEquivalent }} 個
           </div>
+        </div>
 
-          <div v-if="filteredPrizeStats.length > 0" class="mc-draw-island-list">
+        <div class="mc-sim-stat-item">
+          <div class="mc-sim-stat-label">已抽到獎品種數</div>
+          <div class="mc-sim-stat-value">
+            {{ uniquePrizeCount }} / {{ totalPoolSize }} 種
+          </div>
+          <div class="mc-sim-stat-sub">
+            玩偶圖鑑 {{ uniquePlushCount }} / 89 種
+          </div>
+        </div>
+      </template>
+
+      <template v-else>
+        <div class="mc-sim-stat-item">
+          <div class="mc-sim-stat-label">抽獎次數</div>
+          <div class="mc-sim-stat-value">{{ stats.totalDraws.toLocaleString('en-US') }} 次</div>
+          <div class="mc-sim-stat-sub">
+            頭獎 {{ stats.jackpotCount }} · 極稀有 {{ stats.specialCount }} · 造型 {{ stats.styleCount }} · 頭飾 {{ stats.headgearCount }}
+          </div>
+        </div>
+
+        <div class="mc-sim-stat-item">
+          <div class="mc-sim-stat-label">累計花費</div>
+          <div class="mc-sim-stat-value">
+            {{ (stats.totalDraws * COIN_DRAW_COST).toLocaleString('en-US') }} 貓幣
+          </div>
+          <div class="mc-sim-stat-sub">
+            每抽 {{ COIN_DRAW_COST }} 貓幣
+          </div>
+        </div>
+
+        <div class="mc-sim-stat-item">
+          <div class="mc-sim-stat-label">保底券</div>
+          <div class="mc-sim-stat-value">累計 {{ pityTickets }} 張</div>
+          <div class="mc-sim-stat-sub">
+            再 {{ remainingForPity }} 抽送 1 張
+          </div>
+        </div>
+
+        <div class="mc-sim-stat-item">
+          <div class="mc-sim-stat-label">已抽到獎品種數</div>
+          <div class="mc-sim-stat-value">
+            {{ uniquePrizeCount }} / {{ totalPoolSize }} 種
+          </div>
+          <div class="mc-sim-stat-sub">
+            飾品圖鑑 {{ uniqueAccessoryCount }} / 98 種
+          </div>
+        </div>
+      </template>
+    </template>
+
+    <template #stats-list>
+      <div v-if="filteredPrizeStats.length > 0" class="mc-draw-island-list">
+        <div
+          v-for="entry in filteredPrizeStats"
+          :key="entry.item.id"
+          class="mc-draw-island-row"
+        >
+          <img
+            :src="withBase(entry.item.icon)"
+            :alt="entry.item.rawName"
+            class="mc-draw-island-icon"
+          />
+          <div class="mc-draw-island-info">
+            <div class="mc-draw-island-name-line">
+              <span class="mc-draw-island-name">{{ entry.item.rawName }}</span>
+              <span class="mc-raffle-tier-badge" :class="`tier-${entry.tier}`">
+                {{ TIER_LABELS[entry.tier] }}
+              </span>
+            </div>
             <div
-              v-for="entry in filteredPrizeStats"
-              :key="entry.item.id"
-              class="mc-draw-island-row"
+              v-if="getItemSubtitle(entry.item)"
+              class="mc-draw-island-size-line"
             >
-              <img
-                :src="withBase(entry.item.icon)"
-                :alt="entry.item.rawName"
-                class="mc-draw-island-icon"
-              />
-              <div class="mc-draw-island-info">
-                <div class="mc-draw-island-name-line">
-                  <span class="mc-draw-island-name">{{ entry.item.rawName }}</span>
-                  <span class="mc-raffle-tier-badge" :class="`tier-${entry.tier}`">
-                    {{ TIER_LABELS[entry.tier] }}
-                  </span>
-                </div>
-                <div
-                  v-if="getItemSubtitle(entry.item)"
-                  class="mc-draw-island-size-line"
-                >
-                  {{ getItemSubtitle(entry.item) }}
-                </div>
-              </div>
-              <div class="mc-draw-island-metrics">
-                <div class="mc-draw-island-count">
-                  ×{{ entry.count }}
-                  <span class="mc-draw-island-pct">({{ formatSharePercent(entry.count) }}%)</span>
-                </div>
-                <div class="mc-draw-island-theory">理論 {{ entry.item.rate }}</div>
-              </div>
+              {{ getItemSubtitle(entry.item) }}
             </div>
           </div>
-          <div v-else class="mc-draw-island-empty">
-            此分類目前尚未抽到任何獎品
+          <div class="mc-draw-island-metrics">
+            <div class="mc-draw-island-count">
+              ×{{ entry.count }}
+              <span class="mc-draw-island-pct">({{ formatSharePercent(entry.count) }}%)</span>
+            </div>
+            <div class="mc-draw-island-theory">理論 {{ entry.item.rate }}</div>
           </div>
         </div>
       </div>
-    </div>
-
-    <!-- Minecraft 經典黑紫 Tooltip 懸浮窗 -->
-    <div
-      ref="tooltipRef"
-      class="mc-floating-tooltip mc-draw-tooltip"
-      :class="{ visible: tooltip.visible, 'placement-bottom': tooltip.placement === 'bottom' }"
-      :style="{ left: tooltip.x + 'px', top: tooltip.y + 'px' }"
-    >
-      <div class="tooltip-title" v-html="formatRaffleText(tooltip.title)"></div>
-      <div v-if="tooltip.lore" class="tooltip-lore" v-html="formatRaffleText(tooltip.lore)"></div>
-    </div>
-  </div>
+      <div v-else class="mc-draw-island-empty">
+        此分類目前尚未抽到任何獎品
+      </div>
+    </template>
+  </McReelSimulatorShell>
 </template>
 
 <script setup lang="ts">
-import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue'
 import { withBase } from 'vitepress'
 import type { RafflePoolId, RafflePrizeItem } from '../data/raffleData'
-import { createLandDrawAudioPlayer } from '../utils/landDrawAudio'
+import { REEL_DRAW_SOUND_PATHS } from '../utils/mcAudio'
+import { useMcAudio } from '../utils/useMcAudio'
+import { useReelPlayback } from '../utils/useReelPlayback'
 import {
   AUTO_LOOP_DELAY_MS,
   AUTO_LOOP_SKIP_DELAY_MS,
@@ -669,12 +379,14 @@ import {
   type RaffleSpinPlan,
   type RaffleTier
 } from '../utils/raffleSimulator'
-import { formatMinecraftText, type InlineEmojiEntry } from '../utils/minecraftText'
-import { useMcTooltip } from '../utils/useMcTooltip'
+import type { InlineEmojiEntry } from '../utils/minecraftText'
+import McReelSimulatorShell, {
+  type ReelBottomButton,
+  type ReelDisplaySlot,
+  type ReelFilterTab
+} from './McReelSimulatorShell.vue'
 
-interface ReelSlotView {
-  col: number
-  key: string
+interface ReelSlotView extends ReelDisplaySlot {
   item: RafflePrizeItem | null
 }
 
@@ -708,15 +420,6 @@ interface PrizeStatRecord {
   lastOrder: number
 }
 
-interface MobileSelectedDetail {
-  icon: string
-  rawName: string
-  title: string
-  lore: string
-  actionLabel?: string
-  onAction?: () => void
-}
-
 type PrizeFilterId =
   | 'all'
   | 'mythic'
@@ -727,26 +430,29 @@ type PrizeFilterId =
   | 'style'
   | 'headgear'
 
-const AUDIO_STORAGE_KEY = 'catrealm-raffle-sim-audio'
-const TICK_SOUND_PITCH = 1.0
-
 const props = defineProps<{
   pool: RafflePoolId
 }>()
 
-const { tooltipRef, tooltip, isMobileView, showTooltip, hideTooltip } = useMcTooltip()
-const audioPlayer = createLandDrawAudioPlayer(withBase)
+const shellRef = ref<InstanceType<typeof McReelSimulatorShell> | null>(null)
+const {
+  player: audioPlayer,
+  isMuted,
+  effectiveVolume,
+  volumeIcon,
+  toggleMute,
+  onVolumeInput
+} = useMcAudio(REEL_DRAW_SOUND_PATHS, withBase)
 
-const volume = ref(70)
-const isMuted = ref(false)
-const effectiveVolume = computed(() => (isMuted.value ? 0 : volume.value))
-const volumeIcon = computed(() => {
-  if (isMuted.value || volume.value === 0) return '🔇'
-  if (volume.value < 50) return '🔉'
-  return '🔊'
-})
+const {
+  isDrawing,
+  headIndex,
+  multiClaimIndex,
+  playSpinPlan,
+  skipCurrent: skipCurrentDraw,
+  resetPlayback
+} = useReelPlayback<RaffleSpinPlan>(audioPlayer)
 
-const isDrawing = ref(false)
 const autoLoop = ref(false)
 const skipAnimation = ref(false)
 const diamondMode = ref<DiamondDrawMode>('diamond')
@@ -756,15 +462,12 @@ const prizeFilter = ref<PrizeFilterId>('all')
 
 const activePlan = ref<RaffleSpinPlan | null>(null)
 const batchReelItems = ref<(RafflePrizeItem | null)[] | null>(null)
-const headIndex = ref(0)
-const multiClaimIndex = ref<number | null>(null)
 const lastResult = ref<ResultBannerRecord | null>(null)
 
 const pityProgress = ref(0)
 const pityTickets = ref(0)
 
 let drawSeq = 0
-let drawTimers: number[] = []
 let autoLoopTimer: number | null = null
 let audioPreloaded = false
 const preloadedPools = new Set<RafflePoolId>()
@@ -798,10 +501,6 @@ const inlineEmojiMap: Record<string, InlineEmojiEntry> = {
   }
 }
 
-function formatRaffleText(text: string): string {
-  return formatMinecraftText(text, inlineEmojiMap)
-}
-
 const remainingForPity = computed(() => COIN_PITY_THRESHOLD - pityProgress.value)
 const totalPoolSize = computed(() => getPoolEntries(props.pool).length)
 const isBlockMode = computed(() => props.pool === 'diamond' && diamondMode.value === 'block')
@@ -824,57 +523,6 @@ const formattedBlockEquivalent = computed(() => {
   return Number.isInteger(blocks) ? blocks.toLocaleString('en-US') : blocks.toFixed(1)
 })
 
-function toggleMute() {
-  if (isMuted.value) {
-    isMuted.value = false
-    if (volume.value === 0) {
-      volume.value = 70
-    }
-  } else {
-    isMuted.value = true
-  }
-}
-
-function onVolumeInput(event: Event) {
-  const next = Number((event.target as HTMLInputElement).value)
-  if (!Number.isFinite(next)) return
-  const clamped = Math.max(0, Math.min(100, Math.round(next)))
-  if (clamped === 0) {
-    isMuted.value = true
-    return
-  }
-  volume.value = clamped
-  if (isMuted.value) {
-    isMuted.value = false
-  }
-}
-
-watch(
-  effectiveVolume,
-  (nextVol) => {
-    audioPlayer.setVolume(nextVol / 100)
-  },
-  { immediate: true }
-)
-
-watch([volume, isMuted], ([nextVol, nextMuted]) => {
-  if (typeof window === 'undefined') return
-  try {
-    window.localStorage.setItem(
-      AUDIO_STORAGE_KEY,
-      JSON.stringify({ volume: nextVol, muted: nextMuted })
-    )
-  } catch {
-    // Ignore storage quota or privacy mode errors.
-  }
-})
-
-watch(isMobileView, (mobile) => {
-  if (!mobile) {
-    selectedSlotKey.value = null
-  }
-})
-
 watch(skipAnimation, (shouldSkip) => {
   if (shouldSkip && isDrawing.value) {
     skipCurrentDraw()
@@ -890,23 +538,14 @@ watch(
   }
 )
 
-function clearDrawTimers() {
-  if (typeof window !== 'undefined') {
-    for (const id of drawTimers) {
-      window.clearTimeout(id)
-    }
-  }
-  drawTimers = []
-}
-
-function clearAutoLoopTimer() {
+function clearAutoLoopTimer(): void {
   if (autoLoopTimer !== null && typeof window !== 'undefined') {
     window.clearTimeout(autoLoopTimer)
   }
   autoLoopTimer = null
 }
 
-function preloadAssets(pool: RafflePoolId) {
+function preloadAssets(pool: RafflePoolId): void {
   if (typeof window === 'undefined' || typeof Image === 'undefined') return
   if (preloadedPools.has(pool)) return
   preloadedPools.add(pool)
@@ -931,29 +570,11 @@ function preloadAssets(pool: RafflePoolId) {
 }
 
 onMounted(() => {
-  if (typeof window === 'undefined') return
-  try {
-    const saved = window.localStorage.getItem(AUDIO_STORAGE_KEY)
-    if (saved) {
-      const parsed = JSON.parse(saved) as { volume?: unknown; muted?: unknown }
-      if (typeof parsed.volume === 'number' && Number.isFinite(parsed.volume)) {
-        volume.value = Math.max(0, Math.min(100, Math.round(parsed.volume)))
-      }
-      if (typeof parsed.muted === 'boolean') {
-        isMuted.value = parsed.muted
-      }
-    }
-  } catch {
-    // Ignore storage read errors.
-  }
-  audioPlayer.setVolume(effectiveVolume.value / 100)
   preloadAssets(props.pool)
 })
 
 onBeforeUnmount(() => {
-  clearDrawTimers()
   clearAutoLoopTimer()
-  audioPlayer.dispose()
 })
 
 const reelSlots = computed<ReelSlotView[]>(() => {
@@ -999,33 +620,34 @@ const claimingProgressOutcomes = computed<RafflePoolEntry[]>(() => {
   return plan.outcomes.slice(0, multiClaimIndex.value + 1)
 })
 
-function buildSlotTooltip(slot: ReelSlotView): { title: string; lore: string } | null {
+function buildSlotTooltip(slot: ReelDisplaySlot): { title: string; lore: string } | null {
   if (!slot.item) return null
+  const prizeItem = slot.item as RafflePrizeItem
   if (!isDrawing.value && lastResult.value) {
     const result = lastResult.value
     if (result.kind === 'multi9') {
       if (slot.col === 4) {
         return {
-          title: slot.item.name,
-          lore: `&a本次 9 連抽第 9 抽\n\n${slot.item.lore}`
+          title: prizeItem.name,
+          lore: `&a本次 9 連抽第 9 抽\n\n${prizeItem.lore}`
         }
       }
       return {
-        title: slot.item.name,
-        lore: slot.item.lore
+        title: prizeItem.name,
+        lore: prizeItem.lore
       }
     }
-    if (slot.col === 4 && result.headline.item.id === slot.item.id) {
+    if (slot.col === 4 && result.headline.item.id === prizeItem.id) {
       const prefix = result.kind === 'batch' ? '&a本次快速連抽最佳' : '&a本次抽中'
       return {
-        title: slot.item.name,
-        lore: `${prefix}\n\n${slot.item.lore}`
+        title: prizeItem.name,
+        lore: `${prefix}\n\n${prizeItem.lore}`
       }
     }
   }
   return {
-    title: slot.item.name,
-    lore: slot.item.lore
+    title: prizeItem.name,
+    lore: prizeItem.lore
   }
 }
 
@@ -1072,77 +694,84 @@ function getTicketTooltipContent(): { title: string; lore: string } {
   }
 }
 
-const selectedDetail = computed<MobileSelectedDetail | null>(() => {
-  if (!isMobileView.value || isDrawing.value || !selectedSlotKey.value) return null
+const bottomButtons = computed<ReelBottomButton[]>(() => {
+  const autoLoopContent = getAutoLoopTooltipContent()
+  const ticketContent = getTicketTooltipContent()
 
-  if (selectedSlotKey.value === 'auto-loop') {
-    const content = getAutoLoopTooltipContent()
-    return {
+  const buttons: ReelBottomButton[] = [
+    {
+      key: 'auto-loop',
+      x: 7,
       icon: autoLoop.value
         ? '/textures/item/menu/raffle/auto_loop_on.png'
         : '/textures/item/menu/raffle/auto_loop_off.png',
-      rawName: '自動循環',
-      title: content.title,
-      lore: content.lore,
-      actionLabel: autoLoop.value ? '關閉自動循環' : '開啟自動循環',
-      onAction: () => {
-        toggleAutoLoopState()
-      }
+      alt: autoLoop.value ? '自動循環（開啟）' : '自動循環（關閉）',
+      ariaLabel: autoLoop.value ? '自動循環（開啟）' : '自動循環（關閉）',
+      ariaPressed: autoLoop.value,
+      tooltipTitle: autoLoopContent.title,
+      tooltipLore: autoLoopContent.lore,
+      refreshTooltipOnClick: true,
+      onClick: () => toggleAutoLoopState(),
+      mobileActionLabel: autoLoop.value ? '關閉自動循環' : '開啟自動循環',
+      onMobileAction: () => toggleAutoLoopState()
     }
-  }
+  ]
 
-  if (selectedSlotKey.value === 'diamond-mode' && props.pool === 'diamond') {
-    const content = getDiamondModeTooltipContent()
-    return {
+  if (props.pool === 'diamond') {
+    const modeContent = getDiamondModeTooltipContent()
+    buttons.push({
+      key: 'diamond-mode',
+      x: 25,
       icon: '/textures/item/menu/raffle/diamond_mode.png',
-      rawName: '抽獎模式',
-      title: content.title,
-      lore: content.lore,
-      actionLabel: isBlockMode.value ? '切換為鑽石模式（1 抽）' : '切換為鑽石方塊模式（9 連抽）',
-      onAction: () => {
-        setDiamondMode(isBlockMode.value ? 'diamond' : 'block')
-      }
-    }
+      alt: '抽獎模式',
+      ariaLabel: '抽獎模式',
+      disabled: isDrawing.value,
+      tooltipTitle: modeContent.title,
+      tooltipLore: modeContent.lore,
+      refreshTooltipOnClick: true,
+      onClick: () => setDiamondMode(isBlockMode.value ? 'diamond' : 'block'),
+      mobileActionLabel: isBlockMode.value ? '切換為鑽石模式（1 抽）' : '切換為鑽石方塊模式（9 連抽）',
+      onMobileAction: () => setDiamondMode(isBlockMode.value ? 'diamond' : 'block')
+    })
   }
 
-  if (selectedSlotKey.value === 'ticket') {
-    const content = getTicketTooltipContent()
-    return {
-      icon: '/textures/item/menu/ticket_on.png',
-      rawName: primaryDrawLabel.value,
-      title: content.title,
-      lore: content.lore,
-      actionLabel: `${primaryDrawLabel.value} →`,
-      onAction: () => startDraw()
-    }
-  }
-
-  if (selectedSlotKey.value === 'prizes') {
-    return {
+  buttons.push(
+    {
+      key: 'ticket',
+      x: 79,
+      icon: isDrawing.value ? '/textures/item/menu/ticket_off.png' : '/textures/item/menu/ticket_on.png',
+      alt: isDrawing.value ? '抽獎進行中' : primaryDrawLabel.value,
+      ariaLabel: isDrawing.value ? '抽獎進行中' : primaryDrawLabel.value,
+      disabled: isDrawing.value,
+      tooltipTitle: ticketContent.title,
+      tooltipLore: ticketContent.lore,
+      onClick: () => startDraw(),
+      mobileActionLabel: `${primaryDrawLabel.value} →`,
+      onMobileAction: () => startDraw()
+    },
+    {
+      key: 'prizes',
+      x: 151,
       icon: '/textures/item/menu/list_on.png',
-      rawName: '獎品清單',
-      title: '[click] &f獎品清單',
-      lore: `&7點擊展開／收合全部 ${totalPoolSize.value} 項獎品清單`,
-      actionLabel: showPrizesPanel.value ? '收合獎品清單' : '展開獎品清單 ↓',
-      onAction: () => {
+      alt: '獎品清單',
+      ariaLabel: '展開或收合獎品清單',
+      ariaExpanded: showPrizesPanel.value,
+      tooltipTitle: '[click] &f獎品清單',
+      tooltipLore: `&7點擊展開／收合全部 ${totalPoolSize.value} 項獎品清單`,
+      onClick: () => {
+        showPrizesPanel.value = !showPrizesPanel.value
+      },
+      mobileActionLabel: showPrizesPanel.value ? '收合獎品清單' : '展開獎品清單 ↓',
+      onMobileAction: () => {
         showPrizesPanel.value = !showPrizesPanel.value
       }
     }
-  }
+  )
 
-  const slot = reelSlots.value.find((s) => s.key === selectedSlotKey.value)
-  if (!slot || !slot.item) return null
-  const content = buildSlotTooltip(slot)
-  if (!content) return null
-  return {
-    icon: slot.item.icon,
-    rawName: slot.item.rawName,
-    title: content.title,
-    lore: content.lore
-  }
+  return buttons
 })
 
-function ensureAudioPreloaded() {
+function ensureAudioPreloaded(): void {
   if (!audioPreloaded) {
     audioPreloaded = true
     audioPlayer.preload()
@@ -1196,7 +825,7 @@ function addOutcomeToStats(entry: RafflePoolEntry): number {
   return pityEarned
 }
 
-function scheduleNextAutoLoop() {
+function scheduleNextAutoLoop(): void {
   clearAutoLoopTimer()
   if (!autoLoop.value || typeof window === 'undefined') return
   const delay = skipAnimation.value ? AUTO_LOOP_SKIP_DELAY_MS : AUTO_LOOP_DELAY_MS
@@ -1207,14 +836,8 @@ function scheduleNextAutoLoop() {
   }, delay)
 }
 
-function finalizeDraw(plan: RaffleSpinPlan) {
-  clearDrawTimers()
-  isDrawing.value = false
+function finalizeDraw(plan: RaffleSpinPlan): void {
   batchReelItems.value = null
-  headIndex.value = plan.finalHeadIndex
-  if (plan.outcomes.length > 1) {
-    multiClaimIndex.value = plan.outcomes.length - 1
-  }
 
   let pityEarned = 0
   for (const entry of plan.outcomes) {
@@ -1245,80 +868,28 @@ function finalizeDraw(plan: RaffleSpinPlan) {
   }
 }
 
-function startDraw(fromAutoLoop = false) {
+function startDraw(fromAutoLoop = false): void {
   if (isDrawing.value) return
   if (!fromAutoLoop) {
     clearAutoLoopTimer()
   }
-  clearDrawTimers()
   selectedSlotKey.value = null
   batchReelItems.value = null
-  multiClaimIndex.value = null
-  hideTooltip()
+  shellRef.value?.hideTooltip()
   ensureAudioPreloaded()
 
   const drawCount: 1 | 9 = isBlockMode.value ? DIAMOND_BLOCK_DRAW_COUNT : 1
   const plan = buildRaffleSpinPlan(props.pool, drawCount)
   activePlan.value = plan
-
-  if (skipAnimation.value || typeof window === 'undefined') {
-    finalizeDraw(plan)
-    return
-  }
-
-  isDrawing.value = true
-  headIndex.value = 0
-
-  plan.stepDelaysMs.forEach((delayMs, idx) => {
-    const stepNumber = idx + 1
-    drawTimers.push(
-      window.setTimeout(() => {
-        if (!isDrawing.value) return
-        headIndex.value = stepNumber
-        audioPlayer.play('tick', TICK_SOUND_PITCH)
-      }, delayMs)
-    )
-  })
-
-  if (plan.claimDelaysMs.length > 1) {
-    for (let claimIdx = 0; claimIdx < plan.claimDelaysMs.length - 1; claimIdx += 1) {
-      drawTimers.push(
-        window.setTimeout(() => {
-          if (!isDrawing.value) return
-          headIndex.value = plan.finalHeadIndex
-          multiClaimIndex.value = claimIdx
-          audioPlayer.play('result', 1.0)
-        }, plan.claimDelaysMs[claimIdx])
-      )
-    }
-    drawTimers.push(
-      window.setTimeout(() => {
-        if (!isDrawing.value) return
-        finalizeDraw(plan)
-      }, plan.claimDelaysMs[plan.claimDelaysMs.length - 1])
-    )
-  } else {
-    drawTimers.push(
-      window.setTimeout(() => {
-        if (!isDrawing.value) return
-        finalizeDraw(plan)
-      }, plan.resultDelayMs)
-    )
-  }
+  playSpinPlan(plan, skipAnimation.value, finalizeDraw)
 }
 
-function skipCurrentDraw() {
-  if (!isDrawing.value || !activePlan.value) return
-  audioPlayer.stopAll()
-  finalizeDraw(activePlan.value)
-}
-
-function stopAutoLoop() {
+function stopAutoLoop(): void {
   autoLoop.value = false
   clearAutoLoopTimer()
 }
 
-function toggleAutoLoopState() {
+function toggleAutoLoopState(): void {
   autoLoop.value = !autoLoop.value
   if (autoLoop.value) {
     if (!isDrawing.value) {
@@ -1329,7 +900,7 @@ function toggleAutoLoopState() {
   }
 }
 
-function setDiamondMode(mode: DiamondDrawMode) {
+function setDiamondMode(mode: DiamondDrawMode): void {
   if (isDrawing.value || props.pool !== 'diamond') return
   diamondMode.value = mode
 }
@@ -1354,13 +925,12 @@ function buildBatchSummaryText(outcomes: readonly RafflePoolEntry[]): string {
   return `共抽 ${outcomes.length} 次（花費 ${(outcomes.length * COIN_DRAW_COST).toLocaleString('en-US')} 貓幣）：頭獎 ${counts.jackpot} · 極稀有 ${counts.special} · 造型 ${counts.style} · 頭飾 ${counts.headgear}`
 }
 
-function runBatchDraws(count: 10 | 100) {
+function runBatchDraws(count: 10 | 100): void {
   if (isDrawing.value) return
   stopAutoLoop()
-  clearDrawTimers()
+  resetPlayback()
   selectedSlotKey.value = null
-  multiClaimIndex.value = null
-  hideTooltip()
+  shellRef.value?.hideTooltip()
   ensureAudioPreloaded()
 
   const outcomes: RafflePoolEntry[] = []
@@ -1390,14 +960,12 @@ function runBatchDraws(count: 10 | 100) {
   audioPlayer.play('result', 1.0)
 }
 
-function resetStats() {
+function resetStats(): void {
   if (isDrawing.value) return
   stopAutoLoop()
-  clearDrawTimers()
+  resetPlayback()
   activePlan.value = null
   batchReelItems.value = null
-  headIndex.value = 0
-  multiClaimIndex.value = null
   lastResult.value = null
   selectedSlotKey.value = null
   prizeFilter.value = 'all'
@@ -1431,47 +999,47 @@ const uniqueAccessoryCount = computed(
   () => sortedPrizeStats.value.filter((entry) => entry.tier !== 'headgear').length
 )
 
-const filterTabs = computed(() => {
+const filterTabs = computed<ReelFilterTab[]>(() => {
   const all = sortedPrizeStats.value
   if (props.pool === 'diamond') {
     return [
-      { id: 'all' as PrizeFilterId, label: '全部', count: all.length },
+      { id: 'all', label: '全部', count: all.length },
       {
-        id: 'mythic' as PrizeFilterId,
+        id: 'mythic',
         label: '特獎',
         count: all.filter((e) => e.tier === 'mythic').length
       },
       {
-        id: 'legendary' as PrizeFilterId,
+        id: 'legendary',
         label: '傳說',
         count: all.filter((e) => e.tier === 'legendary').length
       },
       {
-        id: 'rare' as PrizeFilterId,
+        id: 'rare',
         label: '稀有',
         count: all.filter((e) => e.tier === 'rare').length
       },
       {
-        id: 'common' as PrizeFilterId,
+        id: 'common',
         label: '一般',
         count: all.filter((e) => e.tier === 'common').length
       }
     ]
   }
   return [
-    { id: 'all' as PrizeFilterId, label: '全部', count: all.length },
+    { id: 'all', label: '全部', count: all.length },
     {
-      id: 'coin-rare' as PrizeFilterId,
+      id: 'coin-rare',
       label: '頭獎與稀有',
       count: all.filter((e) => e.tier === 'jackpot' || e.tier === 'special').length
     },
     {
-      id: 'style' as PrizeFilterId,
+      id: 'style',
       label: '自訂造型',
       count: all.filter((e) => e.tier === 'style').length
     },
     {
-      id: 'headgear' as PrizeFilterId,
+      id: 'headgear',
       label: '仿系列頭飾',
       count: all.filter((e) => e.tier === 'headgear').length
     }
@@ -1492,210 +1060,9 @@ function formatSharePercent(count: number): string {
   if (stats.totalDraws <= 0) return '0.0'
   return ((count / stats.totalDraws) * 100).toFixed(1)
 }
-
-function onReelSlotHover(event: MouseEvent | FocusEvent, slot: ReelSlotView) {
-  if (isDrawing.value || isMobileView.value) {
-    hideTooltip()
-    return
-  }
-  const content = buildSlotTooltip(slot)
-  if (!content) {
-    hideTooltip()
-    return
-  }
-  showTooltip(event as MouseEvent, content.title, content.lore)
-}
-
-function onReelSlotClick(slot: ReelSlotView) {
-  if (isDrawing.value || !slot.item || !isMobileView.value) return
-  selectedSlotKey.value = selectedSlotKey.value === slot.key ? null : slot.key
-}
-
-function onAutoLoopHover(event: MouseEvent | FocusEvent) {
-  if (isMobileView.value) return
-  const content = getAutoLoopTooltipContent()
-  showTooltip(event as MouseEvent, content.title, content.lore)
-}
-
-async function onAutoLoopClick(event: MouseEvent | KeyboardEvent) {
-  if (isMobileView.value && selectedSlotKey.value !== 'auto-loop') {
-    selectedSlotKey.value = 'auto-loop'
-    return
-  }
-  toggleAutoLoopState()
-  if (!isMobileView.value) {
-    await nextTick()
-    const content = getAutoLoopTooltipContent()
-    showTooltip(event as MouseEvent, content.title, content.lore)
-  }
-}
-
-function onDiamondModeHover(event: MouseEvent | FocusEvent) {
-  if (isMobileView.value || props.pool !== 'diamond') return
-  const content = getDiamondModeTooltipContent()
-  showTooltip(event as MouseEvent, content.title, content.lore)
-}
-
-async function onDiamondModeClick(event: MouseEvent | KeyboardEvent) {
-  if (isDrawing.value || props.pool !== 'diamond') return
-  if (isMobileView.value && selectedSlotKey.value !== 'diamond-mode') {
-    selectedSlotKey.value = 'diamond-mode'
-    return
-  }
-  setDiamondMode(isBlockMode.value ? 'diamond' : 'block')
-  if (!isMobileView.value) {
-    await nextTick()
-    const content = getDiamondModeTooltipContent()
-    showTooltip(event as MouseEvent, content.title, content.lore)
-  }
-}
-
-function onTicketHover(event: MouseEvent | FocusEvent) {
-  if (isMobileView.value) return
-  const content = getTicketTooltipContent()
-  showTooltip(event as MouseEvent, content.title, content.lore)
-}
-
-function onTicketClick() {
-  if (isDrawing.value) return
-  if (isMobileView.value && selectedSlotKey.value !== 'ticket') {
-    selectedSlotKey.value = 'ticket'
-    return
-  }
-  startDraw()
-}
-
-function onPrizesHover(event: MouseEvent | FocusEvent) {
-  if (isMobileView.value) return
-  showTooltip(
-    event as MouseEvent,
-    '[click] &f獎品清單',
-    `&7點擊展開／收合全部 ${totalPoolSize.value} 項獎品清單`
-  )
-}
-
-function onPrizesClick() {
-  if (isMobileView.value && selectedSlotKey.value !== 'prizes') {
-    selectedSlotKey.value = 'prizes'
-    return
-  }
-  showPrizesPanel.value = !showPrizesPanel.value
-  hideTooltip()
-}
 </script>
 
 <style scoped>
-.mc-raffle-sim-container {
-  width: 100%;
-  max-width: 528px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-/* 核心畫布：176x72，3 倍像素比 (528x216) */
-.mc-raffle-sim-canvas {
-  position: relative;
-  isolation: isolate;
-  width: 100%;
-  max-width: 528px;
-  height: auto;
-  aspect-ratio: 176 / 72;
-}
-
-.mc-raffle-sim-canvas::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background-image: var(--mc-gui-bg);
-  background-size: 100% 100%;
-  background-repeat: no-repeat;
-  image-rendering: pixelated;
-  image-rendering: crisp-edges;
-  filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.45));
-}
-
-.mc-draw-slot,
-.mc-draw-btn {
-  z-index: 1;
-}
-
-.mc-draw-slot {
-  cursor: default;
-}
-
-.mc-draw-slot.is-spinning {
-  pointer-events: none;
-}
-
-.mc-draw-slot.is-claiming {
-  box-shadow: inset 0 0 0 2px rgba(62, 232, 224, 0.9);
-  background-color: rgba(62, 232, 224, 0.2);
-}
-
-.mc-draw-btn {
-  cursor: pointer;
-}
-
-.mc-draw-btn.is-disabled {
-  cursor: wait;
-}
-
-.mc-draw-slot.selected .mc-slot-highlight,
-.mc-draw-btn.selected .mc-slot-highlight {
-  opacity: 1;
-  background-color: rgba(255, 255, 255, 0.35);
-  box-shadow: inset 0 0 0 2px #ffaa00;
-}
-
-@media (hover: hover) {
-  .mc-draw-slot.has-item:not(.is-spinning):hover .mc-slot-highlight,
-  .mc-draw-btn:not(.is-disabled):hover .mc-slot-highlight {
-    opacity: 1;
-  }
-}
-
-@media (max-width: 768px), (hover: none), (pointer: coarse) {
-  .mc-draw-slot.has-item {
-    cursor: pointer;
-  }
-}
-
-.mc-draw-tooltip .tooltip-lore {
-  margin-top: 8px;
-}
-
-/* 狀態 / 結果橫幅 */
-.mc-sim-outcome {
-  width: 100%;
-  margin-top: 12px;
-  padding: 10px 14px;
-  border-radius: 8px;
-  border: 1px solid var(--vp-c-divider);
-  background: var(--vp-c-bg-soft);
-  box-sizing: border-box;
-  user-select: text;
-  animation: mc-outcome-in 0.18s ease-out;
-}
-
-@keyframes mc-outcome-in {
-  from {
-    opacity: 0;
-    transform: translateY(-4px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.mc-sim-outcome.is-drawing {
-  border-color: var(--vp-c-warning-1, #e5a93c);
-  background: var(--vp-c-warning-soft, rgba(229, 169, 60, 0.12));
-}
-
 .mc-sim-outcome.is-result.tier-mythic,
 .mc-sim-outcome.is-result.tier-jackpot {
   border-color: #ec4899;
@@ -1718,51 +1085,6 @@ function onPrizesClick() {
 .mc-sim-outcome.is-result.tier-headgear {
   border-color: var(--vp-c-green-1, #18a058);
   background: var(--vp-c-green-soft, rgba(24, 160, 88, 0.1));
-}
-
-.mc-draw-result-row {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.mc-draw-result-icon {
-  width: 36px;
-  height: 36px;
-  flex-shrink: 0;
-  object-fit: contain;
-  image-rendering: pixelated;
-  image-rendering: crisp-edges;
-}
-
-.mc-draw-result-body {
-  flex: 1;
-  min-width: 0;
-}
-
-.mc-sim-outcome-title {
-  font-size: 14px;
-  font-weight: 700;
-  line-height: 1.4;
-  color: var(--vp-c-text-1);
-}
-
-.mc-sim-outcome.is-drawing .mc-sim-outcome-title {
-  color: var(--vp-c-warning-1, #c68618);
-}
-
-.mc-draw-result-title {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px;
-}
-
-.mc-sim-outcome-desc {
-  margin-top: 3px;
-  font-size: 13px;
-  line-height: 1.5;
-  color: var(--vp-c-text-1);
 }
 
 .mc-raffle-pity-banner {
@@ -1870,77 +1192,6 @@ function onPrizesClick() {
   white-space: nowrap;
 }
 
-/* 控制列 */
-.mc-sim-controls {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  width: 100%;
-  margin-top: 12px;
-}
-
-.mc-sim-actions-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-}
-
-.mc-bt-tab-btn {
-  padding: 5px 12px;
-  border-radius: 6px;
-  border: 1px solid var(--vp-c-divider);
-  background: var(--vp-c-bg-soft);
-  color: var(--vp-c-text-2);
-  font-size: 13px;
-  font-weight: 500;
-  line-height: 1.4;
-  cursor: pointer;
-  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
-}
-
-.mc-bt-tab-btn:hover:not(:disabled) {
-  color: var(--vp-c-text-1);
-  border-color: var(--vp-c-brand-1);
-}
-
-.mc-bt-tab-btn.active {
-  background: var(--vp-c-brand-soft);
-  border-color: var(--vp-c-brand-1);
-  color: var(--vp-c-brand-1);
-  font-weight: 600;
-}
-
-.mc-bt-tab-btn:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
-}
-
-.mc-sim-primary-btn {
-  background: var(--vp-c-brand-1);
-  border-color: var(--vp-c-brand-1);
-  color: #ffffff;
-  font-weight: 600;
-}
-
-.mc-sim-primary-btn:hover:not(:disabled) {
-  background: var(--vp-c-brand-2, var(--vp-c-brand-1));
-  border-color: var(--vp-c-brand-2, var(--vp-c-brand-1));
-  color: #ffffff;
-}
-
-.mc-sim-skip-btn {
-  font-weight: 600;
-}
-
-.mc-sim-skip-btn:not(:disabled) {
-  border-color: #e5a93c;
-  color: #c68618;
-  background: rgba(229, 169, 60, 0.12);
-}
-
 .mc-sim-autoloop-stop {
   border-color: #e05a47;
   color: #e05a47;
@@ -1948,287 +1199,13 @@ function onPrizesClick() {
   font-weight: 600;
 }
 
-.mc-sim-toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 4px 10px;
-  border-radius: 6px;
-  border: 1px solid var(--vp-c-divider);
-  background: var(--vp-c-bg-soft);
-  font-size: 13px;
-  color: var(--vp-c-text-2);
-  cursor: pointer;
-}
-
-.mc-sim-toggle input {
-  margin: 0;
-  cursor: pointer;
-  accent-color: var(--vp-c-brand-1);
-}
-
-.mc-sim-audio {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 4px 10px;
-  border-radius: 6px;
-  border: 1px solid var(--vp-c-divider);
-  background: var(--vp-c-bg-soft);
-  font-size: 13px;
-  color: var(--vp-c-text-2);
-}
-
-.mc-sim-audio-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0;
-  width: 20px;
-  height: 20px;
-  border: none;
-  background: transparent;
-  font-size: 14px;
-  line-height: 1;
-  cursor: pointer;
-  color: inherit;
-}
-
-.mc-sim-audio-slider {
-  width: 76px;
-  margin: 0;
-  cursor: pointer;
-  accent-color: var(--vp-c-brand-1);
-}
-
-.mc-sim-audio-value {
-  min-width: 36px;
-  text-align: right;
-  font-size: 12px;
-  font-variant-numeric: tabular-nums;
-  color: var(--vp-c-text-2);
-}
-
-/* 展開式獎品清單面板 */
-.mc-draw-odds-panel {
-  width: 100%;
-  margin-top: 12px;
-  padding: 12px 14px 4px;
-  border-radius: 8px;
-  border: 1px solid var(--vp-c-divider);
-  background: var(--vp-c-bg-soft);
-  box-sizing: border-box;
-}
-
-.mc-draw-odds-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-.mc-draw-odds-title {
-  font-size: 13.5px;
-  font-weight: 700;
-  color: var(--vp-c-text-1);
-}
-
-.mc-draw-odds-close {
-  padding: 2px 9px;
-  font-size: 12px;
-}
-
-/* 累計模擬統計卡片 */
-.mc-sim-stats {
-  width: 100%;
-  margin-top: 12px;
-  padding: 12px 14px;
-  border-radius: 8px;
-  border: 1px solid var(--vp-c-divider);
-  background: var(--vp-c-bg-soft);
-  box-sizing: border-box;
-  user-select: text;
-}
-
-.mc-sim-stats-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 10px;
-}
-
-.mc-sim-stats-title {
-  font-size: 13.5px;
-  font-weight: 700;
-  color: var(--vp-c-text-1);
-}
-
-.mc-sim-stats-reset {
-  padding: 2px 9px;
-  font-size: 12px;
-}
-
-.mc-sim-stats-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-  gap: 8px;
-}
-
-.mc-sim-stats-grid.is-coin-grid {
+:deep(.mc-sim-stats-grid.is-coin-grid) {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 @media (max-width: 480px) {
-  .mc-sim-stats-grid.is-coin-grid {
+  :deep(.mc-sim-stats-grid.is-coin-grid) {
     grid-template-columns: 1fr;
   }
-}
-
-.mc-sim-stat-item {
-  padding: 8px 10px;
-  border-radius: 6px;
-  border: 1px solid var(--vp-c-divider);
-  background: var(--vp-c-bg);
-}
-
-.mc-sim-stat-label {
-  font-size: 12px;
-  color: var(--vp-c-text-2);
-}
-
-.mc-sim-stat-value {
-  margin-top: 2px;
-  font-size: 15px;
-  font-weight: 700;
-  color: var(--vp-c-text-1);
-  font-variant-numeric: tabular-nums;
-}
-
-.mc-sim-stat-sub {
-  margin-top: 2px;
-  font-size: 11.5px;
-  color: var(--vp-c-text-3);
-}
-
-/* 抽到的獎品列表 */
-.mc-draw-island-stats {
-  margin-top: 12px;
-  padding-top: 12px;
-  border-top: 1px solid var(--vp-c-divider);
-}
-
-.mc-draw-island-stats-header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 8px;
-}
-
-.mc-draw-island-stats-title {
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--vp-c-text-1);
-}
-
-.mc-draw-filter-group {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.mc-draw-filter-btn {
-  padding: 2px 8px;
-  font-size: 12px;
-}
-
-.mc-draw-island-list {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  max-height: 340px;
-  overflow-y: auto;
-  padding-right: 2px;
-}
-
-.mc-draw-island-row {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 7px 10px;
-  border-radius: 6px;
-  border: 1px solid var(--vp-c-divider);
-  background: var(--vp-c-bg);
-}
-
-.mc-draw-island-icon {
-  width: 26px;
-  height: 26px;
-  flex-shrink: 0;
-  object-fit: contain;
-  image-rendering: pixelated;
-  image-rendering: crisp-edges;
-}
-
-.mc-draw-island-info {
-  flex: 1;
-  min-width: 0;
-}
-
-.mc-draw-island-name-line {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px;
-}
-
-.mc-draw-island-name {
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--vp-c-text-1);
-}
-
-.mc-draw-island-size-line {
-  margin-top: 2px;
-  font-size: 11.5px;
-  color: var(--vp-c-text-2);
-  font-variant-numeric: tabular-nums;
-}
-
-.mc-draw-island-metrics {
-  text-align: right;
-  flex-shrink: 0;
-}
-
-.mc-draw-island-count {
-  font-size: 13.5px;
-  font-weight: 700;
-  color: var(--vp-c-text-1);
-  font-variant-numeric: tabular-nums;
-}
-
-.mc-draw-island-pct {
-  font-size: 12px;
-  font-weight: 500;
-  color: var(--vp-c-brand-1);
-}
-
-.mc-draw-island-theory {
-  margin-top: 2px;
-  font-size: 11px;
-  color: var(--vp-c-text-3);
-  font-variant-numeric: tabular-nums;
-}
-
-.mc-draw-island-empty {
-  padding: 14px 10px;
-  text-align: center;
-  font-size: 12.5px;
-  color: var(--vp-c-text-3);
-  border-radius: 6px;
-  border: 1px dashed var(--vp-c-divider);
-  background: var(--vp-c-bg);
 }
 </style>

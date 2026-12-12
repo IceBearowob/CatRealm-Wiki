@@ -6,6 +6,16 @@ import {
   type RafflePoolId,
   type RafflePrizeItem
 } from '../data/raffleData'
+import {
+  EXTRA_HOP_CHANCE,
+  MULTI_CLAIM_INTERVAL_MS,
+  RESULT_REVEAL_DELAY_MS,
+  buildReelSpinSchedule,
+  buildReelStrip,
+  type ReelSpinSchedule
+} from './reelSpin'
+
+export { EXTRA_HOP_CHANCE, MULTI_CLAIM_INTERVAL_MS, RESULT_REVEAL_DELAY_MS }
 
 export type DiamondDrawMode = 'diamond' | 'block'
 
@@ -20,18 +30,11 @@ export interface RafflePoolEntry {
   weight: number
 }
 
-export interface RaffleSpinPlan {
+export interface RaffleSpinPlan extends ReelSpinSchedule {
   pool: RafflePoolId
   outcomes: RafflePoolEntry[]
   headlineOutcome: RafflePoolEntry
   strip: RafflePrizeItem[]
-  finalHeadIndex: number
-  stepDelaysMs: number[]
-  claimDelaysMs: number[]
-  hasExtraHop: boolean
-  extraHopPauseMs: number
-  totalDurationMs: number
-  resultDelayMs: number
 }
 
 export const DIAMOND_DRAW_COST = 64
@@ -39,9 +42,6 @@ export const DIAMOND_BLOCK_COST = 64
 export const DIAMOND_BLOCK_DRAW_COUNT = 9
 export const COIN_DRAW_COST = 50
 export const COIN_PITY_THRESHOLD = 400
-export const EXTRA_HOP_CHANCE = 0.35
-export const RESULT_REVEAL_DELAY_MS = 280
-export const MULTI_CLAIM_INTERVAL_MS = 300
 export const AUTO_LOOP_DELAY_MS = 1200
 export const AUTO_LOOP_SKIP_DELAY_MS = 260
 
@@ -178,10 +178,6 @@ export function getIdleReelItems(pool: RafflePoolId): (RafflePrizeItem | null)[]
   ]
 }
 
-function randomIntInclusive(min: number, max: number, rng: () => number): number {
-  return min + Math.floor(rng() * (max - min + 1))
-}
-
 export function rollRaffleOutcome(
   pool: RafflePoolId,
   rng: () => number = Math.random
@@ -225,86 +221,19 @@ export function buildRaffleSpinPlan(
     outcomes.push(rollRaffleOutcome(pool, rng))
   }
   const headlineOutcome = pickHeadlineOutcome(outcomes)
-
-  const fastSteps = randomIntInclusive(20, 50, rng)
-  const decelSteps = randomIntInclusive(9, 13, rng)
-  const decelEndIntervalMs = randomIntInclusive(360, 460, rng)
-  const hasExtraHop = rng() < EXTRA_HOP_CHANCE
-  const extraHopPauseMs = hasExtraHop ? randomIntInclusive(580, 780, rng) : 0
-
-  const intervalsMs: number[] = []
-  for (let i = 0; i < fastSteps; i += 1) {
-    intervalsMs.push(50)
-  }
-
-  for (let i = 0; i < decelSteps; i += 1) {
-    const progress = decelSteps > 1 ? i / (decelSteps - 1) : 1
-    const eased = Math.pow(progress, 2.2)
-    const interval = Math.round(65 + (decelEndIntervalMs - 65) * eased)
-    intervalsMs.push(interval)
-  }
-
-  if (hasExtraHop) {
-    intervalsMs.push(extraHopPauseMs)
-  }
-
-  const stepDelaysMs: number[] = []
-  let elapsed = 0
-  for (const interval of intervalsMs) {
-    elapsed += interval
-    stepDelaysMs.push(elapsed)
-  }
-
-  const finalHeadIndex = stepDelaysMs.length
-  const firstResultDelayMs = elapsed + RESULT_REVEAL_DELAY_MS
-  const claimDelaysMs =
-    drawCount > 1
-      ? Array.from({ length: drawCount }, (_, idx) => firstResultDelayMs + idx * MULTI_CLAIM_INTERVAL_MS)
-      : []
-  const resultDelayMs =
-    claimDelaysMs.length > 0 ? claimDelaysMs[claimDelaysMs.length - 1] : firstResultDelayMs
-
-  const stripLength = finalHeadIndex + drawCount + 8
-  const strip: RafflePrizeItem[] = new Array(stripLength)
-  for (let i = 0; i < stripLength; i += 1) {
-    strip[i] = rollRaffleOutcome(pool, rng).item
-  }
-
-  if (drawCount === 1) {
-    strip[finalHeadIndex + 4] = outcomes[0].item
-    if (hasExtraHop) {
-      const fakeStopIdx = finalHeadIndex + 3
-      let guard = 0
-      while (strip[fakeStopIdx].id === outcomes[0].item.id && guard < 24) {
-        strip[fakeStopIdx] = rollRaffleOutcome(pool, rng).item
-        guard += 1
-      }
-    }
-  } else {
-    for (let offset = 0; offset < outcomes.length; offset += 1) {
-      strip[finalHeadIndex + 4 + offset] = outcomes[offset].item
-    }
-    if (hasExtraHop) {
-      const fakeStopIdx = finalHeadIndex + 3
-      let guard = 0
-      while (strip[fakeStopIdx].id === outcomes[0].item.id && guard < 24) {
-        strip[fakeStopIdx] = rollRaffleOutcome(pool, rng).item
-        guard += 1
-      }
-    }
-  }
+  const schedule = buildReelSpinSchedule(drawCount, rng)
+  const strip = buildReelStrip(
+    schedule,
+    drawCount,
+    outcomes.map((entry) => entry.item),
+    () => rollRaffleOutcome(pool, rng).item
+  )
 
   return {
+    ...schedule,
     pool,
     outcomes,
     headlineOutcome,
-    strip,
-    finalHeadIndex,
-    stepDelaysMs,
-    claimDelaysMs,
-    hasExtraHop,
-    extraHopPauseMs,
-    totalDurationMs: resultDelayMs,
-    resultDelayMs
+    strip
   }
 }

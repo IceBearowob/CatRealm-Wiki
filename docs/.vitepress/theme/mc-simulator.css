@@ -1,0 +1,377 @@
+/* 轉輪模擬器共用狀態、控制列與統計卡片樣式 */
+
+.mc-sim-outcome {
+  width: 100%;
+  margin-top: 12px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--vp-c-divider);
+  background: var(--vp-c-bg-soft);
+  box-sizing: border-box;
+  user-select: text;
+  animation: mc-outcome-in 0.18s ease-out;
+}
+
+@keyframes mc-outcome-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.mc-sim-outcome.is-drawing {
+  border-color: var(--vp-c-warning-1, #e5a93c);
+  background: var(--vp-c-warning-soft, rgba(229, 169, 60, 0.12));
+}
+
+.mc-draw-result-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.mc-draw-result-icon {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  object-fit: contain;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.mc-draw-result-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.mc-sim-outcome-title {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--vp-c-text-1);
+}
+
+.mc-sim-outcome.is-drawing .mc-sim-outcome-title {
+  color: var(--vp-c-warning-1, #c68618);
+}
+
+.mc-draw-result-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.mc-sim-outcome-desc {
+  margin-top: 3px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--vp-c-text-1);
+}
+
+/* 控制列 */
+.mc-sim-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  margin-top: 12px;
+}
+
+.mc-sim-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.mc-bt-tab-btn {
+  padding: 5px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--vp-c-divider);
+  background: var(--vp-c-bg-soft);
+  color: var(--vp-c-text-2);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.mc-bt-tab-btn:hover:not(:disabled) {
+  color: var(--vp-c-text-1);
+  border-color: var(--vp-c-brand-1);
+}
+
+.mc-bt-tab-btn.active {
+  background: var(--vp-c-brand-soft);
+  border-color: var(--vp-c-brand-1);
+  color: var(--vp-c-brand-1);
+  font-weight: 600;
+}
+
+.mc-bt-tab-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.mc-sim-primary-btn {
+  background: var(--vp-c-brand-1);
+  border-color: var(--vp-c-brand-1);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.mc-sim-primary-btn:hover:not(:disabled) {
+  background: var(--vp-c-brand-2, var(--vp-c-brand-1));
+  border-color: var(--vp-c-brand-2, var(--vp-c-brand-1));
+  color: #ffffff;
+}
+
+.mc-sim-skip-btn {
+  font-weight: 600;
+}
+
+.mc-sim-skip-btn:not(:disabled) {
+  border-color: #e5a93c;
+  color: #c68618;
+  background: rgba(229, 169, 60, 0.12);
+}
+
+.mc-sim-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--vp-c-divider);
+  background: var(--vp-c-bg-soft);
+  font-size: 13px;
+  color: var(--vp-c-text-2);
+  cursor: pointer;
+}
+
+.mc-sim-toggle input {
+  margin: 0;
+  cursor: pointer;
+  accent-color: var(--vp-c-brand-1);
+}
+
+/* 展開式清單面板 */
+.mc-draw-odds-panel {
+  width: 100%;
+  margin-top: 12px;
+  padding: 12px 14px 4px;
+  border-radius: 8px;
+  border: 1px solid var(--vp-c-divider);
+  background: var(--vp-c-bg-soft);
+  box-sizing: border-box;
+}
+
+.mc-draw-odds-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.mc-draw-odds-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--vp-c-text-1);
+}
+
+.mc-draw-odds-close {
+  padding: 2px 9px;
+  font-size: 12px;
+}
+
+/* 累計模擬統計卡片 */
+.mc-sim-stats {
+  width: 100%;
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--vp-c-divider);
+  background: var(--vp-c-bg-soft);
+  box-sizing: border-box;
+  user-select: text;
+}
+
+.mc-sim-stats-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.mc-sim-stats-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--vp-c-text-1);
+}
+
+.mc-sim-stats-reset {
+  padding: 2px 9px;
+  font-size: 12px;
+}
+
+.mc-sim-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 8px;
+}
+
+.mc-sim-stat-item {
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--vp-c-divider);
+  background: var(--vp-c-bg);
+}
+
+.mc-sim-stat-label {
+  font-size: 12px;
+  color: var(--vp-c-text-2);
+}
+
+.mc-sim-stat-value {
+  margin-top: 2px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--vp-c-text-1);
+  font-variant-numeric: tabular-nums;
+}
+
+.mc-sim-stat-sub {
+  margin-top: 2px;
+  font-size: 11.5px;
+  color: var(--vp-c-text-3);
+}
+
+/* 抽到的清單與篩選 */
+.mc-draw-island-stats {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--vp-c-divider);
+}
+
+.mc-draw-island-stats-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.mc-draw-island-stats-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--vp-c-text-1);
+}
+
+.mc-draw-filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.mc-draw-filter-btn {
+  padding: 2px 8px;
+  font-size: 12px;
+}
+
+.mc-draw-island-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 340px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+.mc-draw-island-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--vp-c-divider);
+  background: var(--vp-c-bg);
+}
+
+.mc-draw-island-icon {
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+  object-fit: contain;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.mc-draw-island-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.mc-draw-island-name-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.mc-draw-island-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--vp-c-text-1);
+}
+
+.mc-draw-island-size-line {
+  margin-top: 2px;
+  font-size: 11.5px;
+  color: var(--vp-c-text-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.mc-draw-island-metrics {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.mc-draw-island-count {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--vp-c-text-1);
+  font-variant-numeric: tabular-nums;
+}
+
+.mc-draw-island-pct {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--vp-c-brand-1);
+}
+
+.mc-draw-island-theory {
+  margin-top: 2px;
+  font-size: 11px;
+  color: var(--vp-c-text-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.mc-draw-island-empty {
+  padding: 14px 10px;
+  text-align: center;
+  font-size: 12.5px;
+  color: var(--vp-c-text-3);
+  border-radius: 6px;
+  border: 1px dashed var(--vp-c-divider);
+  background: var(--vp-c-bg);
+}

@@ -120,28 +120,16 @@
             <input v-model="skipAnimation" type="checkbox" />
             <span>跳過動畫</span>
           </label>
-          <div class="mc-sim-audio">
-            <button
-              type="button"
-              class="mc-sim-audio-btn"
-              :aria-label="isMuted || effectiveVolume === 0 ? '開啟突破音效' : '靜音突破音效'"
-              :aria-pressed="isMuted || effectiveVolume === 0"
-              @click="toggleMute"
-            >
-              {{ volumeIcon }}
-            </button>
-            <input
-              type="range"
-              min="0"
-              max="100"
-              step="5"
-              class="mc-sim-audio-slider"
-              aria-label="突破音效音量"
-              :value="effectiveVolume"
-              @input="onVolumeInput"
-            />
-            <span class="mc-sim-audio-value">{{ effectiveVolume }}%</span>
-          </div>
+          <McAudioControl
+            :effective-volume="effectiveVolume"
+            :is-muted="isMuted"
+            :volume-icon="volumeIcon"
+            mute-label="靜音突破音效"
+            unmute-label="開啟突破音效"
+            slider-label="突破音效音量"
+            @toggle-mute="toggleMute"
+            @volume-input="onVolumeInput"
+          />
           <button
             v-if="hasAnySelection || stats.attempts > 0"
             type="button"
@@ -338,8 +326,10 @@ import {
   getSuccessChance
 } from '../utils/breakthroughFormula'
 import { formatMinecraftText, type InlineEmojiEntry } from '../utils/minecraftText'
-import { createBreakthroughAudioPlayer, type BreakthroughSoundKey } from '../utils/breakthroughAudio'
+import { BREAKTHROUGH_SOUND_PATHS, type BreakthroughSoundKey } from '../utils/mcAudio'
+import { useMcAudio } from '../utils/useMcAudio'
 import { useMcTooltip } from '../utils/useMcTooltip'
+import McAudioControl from './McAudioControl.vue'
 
 type PickerType = 'plate' | 'gear' | 'stone'
 
@@ -439,61 +429,14 @@ const skipAnimation = ref(false)
 const lastOutcome = ref<AttemptOutcome | null>(null)
 let outcomeSeq = 0
 
-const AUDIO_STORAGE_KEY = 'catrealm-bt-sim-audio'
-const audioPlayer = createBreakthroughAudioPlayer(withBase)
-const volume = ref(70)
-const isMuted = ref(false)
-const effectiveVolume = computed(() => (isMuted.value ? 0 : volume.value))
-const volumeIcon = computed(() => {
-  if (isMuted.value || volume.value === 0) return '🔇'
-  if (volume.value < 50) return '🔉'
-  return '🔊'
-})
-
-function toggleMute() {
-  if (isMuted.value) {
-    isMuted.value = false
-    if (volume.value === 0) {
-      volume.value = 70
-    }
-  } else {
-    isMuted.value = true
-  }
-}
-
-function onVolumeInput(event: Event) {
-  const next = Number((event.target as HTMLInputElement).value)
-  if (!Number.isFinite(next)) return
-  const clamped = Math.max(0, Math.min(100, Math.round(next)))
-  if (clamped === 0) {
-    isMuted.value = true
-    return
-  }
-  volume.value = clamped
-  if (isMuted.value) {
-    isMuted.value = false
-  }
-}
-
-watch(
+const {
+  player: audioPlayer,
+  isMuted,
   effectiveVolume,
-  (nextVol) => {
-    audioPlayer.setVolume(nextVol / 100)
-  },
-  { immediate: true }
-)
-
-watch([volume, isMuted], ([nextVol, nextMuted]) => {
-  if (typeof window === 'undefined') return
-  try {
-    window.localStorage.setItem(
-      AUDIO_STORAGE_KEY,
-      JSON.stringify({ volume: nextVol, muted: nextMuted })
-    )
-  } catch {
-    // Ignore storage quota or privacy mode errors.
-  }
-})
+  volumeIcon,
+  toggleMute,
+  onVolumeInput
+} = useMcAudio(BREAKTHROUGH_SOUND_PATHS, withBase)
 
 const stats = reactive({
   attempts: 0,
@@ -591,21 +534,6 @@ function clearArrowResetTimer() {
 
 onMounted(() => {
   if (typeof window === 'undefined') return
-  try {
-    const saved = window.localStorage.getItem(AUDIO_STORAGE_KEY)
-    if (saved) {
-      const parsed = JSON.parse(saved) as { volume?: unknown; muted?: unknown }
-      if (typeof parsed.volume === 'number' && Number.isFinite(parsed.volume)) {
-        volume.value = Math.max(0, Math.min(100, Math.round(parsed.volume)))
-      }
-      if (typeof parsed.muted === 'boolean') {
-        isMuted.value = parsed.muted
-      }
-    }
-  } catch {
-    // Ignore storage read errors.
-  }
-  audioPlayer.setVolume(effectiveVolume.value / 100)
   preloadAssets()
   cycleTimer = window.setInterval(() => {
     cycleIdx.value += 1
@@ -619,7 +547,6 @@ onBeforeUnmount(() => {
   }
   clearRefineTimers()
   clearArrowResetTimer()
-  audioPlayer.dispose()
 })
 
 watch(isMobileView, (mobile) => {
@@ -1477,48 +1404,6 @@ function onSlotClick(slot: TableSlot) {
   margin: 0;
   cursor: pointer;
   accent-color: var(--vp-c-brand-1);
-}
-
-.mc-sim-audio {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 4px 10px;
-  border-radius: 6px;
-  border: 1px solid var(--vp-c-divider);
-  background: var(--vp-c-bg-soft);
-  font-size: 13px;
-  color: var(--vp-c-text-2);
-}
-
-.mc-sim-audio-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0;
-  width: 20px;
-  height: 20px;
-  border: none;
-  background: transparent;
-  font-size: 14px;
-  line-height: 1;
-  cursor: pointer;
-  color: inherit;
-}
-
-.mc-sim-audio-slider {
-  width: 76px;
-  margin: 0;
-  cursor: pointer;
-  accent-color: var(--vp-c-brand-1);
-}
-
-.mc-sim-audio-value {
-  min-width: 36px;
-  text-align: right;
-  font-size: 12px;
-  font-variant-numeric: tabular-nums;
-  color: var(--vp-c-text-2);
 }
 
 /* 展開式 Minecraft 格子選擇面板 */
