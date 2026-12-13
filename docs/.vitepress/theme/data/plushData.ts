@@ -60,13 +60,14 @@ const plushPage1Seeds: PlushSeed[] = [
   ['enderman', '終界使者'],
   ['fox', '狐狸'],
   ['frog', '青蛙'],
+  ['frostbite', '凍屍'],
   ['ghast', '地獄幽靈'],
   ['glow_squid', '螢光魷魚'],
-  ['goat', '山羊'],
-  ['guardian', '深海守衛']
+  ['goat', '山羊']
 ]
 
 const plushPage2Seeds: PlushSeed[] = [
+  ['guardian', '深海守衛'],
   ['hoglin', '豬布獸'],
   ['horse', '馬'],
   ['husk', '屍殼'],

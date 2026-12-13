@@ -27,7 +27,7 @@ export default defineConfigWithTheme<CatRealmThemeConfig>({
   ],
   themeConfig: {
     // 全站統一顯示的資料版本（由 CatRealmPageVersion.vue 顯示於各頁頂部）
-    dataVersion: '26.12.24',
+    dataVersion: '26.12.28',
 
     // 頂部導覽列（待更多分類就緒後啟用）
     // nav: [

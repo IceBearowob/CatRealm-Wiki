@@ -68,6 +68,7 @@ const islandPage1Seeds: IslandSeed[] = [
 
 const islandPage2Seeds: IslandSeed[] = [
   ['sulfur_caves', '硫磺洞窟', 'overworld'],
+  ['ice_caves', '寒冰洞窟', 'overworld'],
   ['deep_dark', '深淵', 'overworld'],
   ['crimson_forest', '緋紅森林', 'nether'],
   ['warped_forest', '扭曲森林', 'nether'],

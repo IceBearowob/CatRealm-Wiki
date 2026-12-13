@@ -40,7 +40,7 @@ function paginateItems(items: RafflePrizeItem[], pageSize = 45): RafflePrizeItem
 }
 
 // ============================================================================
-// 鑽石抽獎（共 90 項，分 2 頁：45 + 45）
+// 鑽石抽獎（共 91 項，分 3 頁：45 + 45 + 1）
 // ============================================================================
 
 const diamondPlushAll: FieldGuideItem[] = [...plushPage1, ...plushPage2]
@@ -68,7 +68,7 @@ export const DIAMOND_RAFFLE_ITEMS: RafflePrizeItem[] = [
     .map((item) => createRafflePrize(item.id, '&e', item.rawName, item.icon, '0.56%')),
   ...diamondPlushAll
     .slice(21)
-    .map((item) => createRafflePrize(item.id, '&f', item.rawName, item.icon, '1.32%'))
+    .map((item) => createRafflePrize(item.id, '&f', item.rawName, item.icon, '1.30%'))
 ]
 
 export const DIAMOND_RAFFLE_PAGES: RafflePrizeItem[][] = paginateItems(DIAMOND_RAFFLE_ITEMS)

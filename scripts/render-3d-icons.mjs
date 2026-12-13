@@ -820,6 +820,13 @@ const TARGETS = [
     kind: 'shield',
     out: 'textures/item/shield.png'
   },
+  {
+    id: 'plush_frostbite',
+    kind: 'block',
+    model: 'minecraft:item/plush/frostbite',
+    out: 'textures/item/plush/frostbite.png',
+    size: 32
+  },
   ...STYLE_HEADGEAR_GROUPS.flatMap((group) =>
     DYE_COLORS.map((color) => ({
       id: `style_${group}_${color}`,
@@ -831,7 +838,7 @@ const TARGETS = [
 ]
 
 function parseArgs(argv) {
-  let size = DEFAULT_SIZE
+  let size = null
   const selectedIds = []
   for (let i = 0; i < argv.length; i++) {
     const arg = argv[i]
@@ -899,8 +906,9 @@ function main() {
       : TARGETS
 
   for (const target of targets) {
-    const relOut = renderTarget(target, size)
-    console.log(`[render:3d] ${target.id} -> ${relOut} (${size}x${size})`)
+    const targetSize = size ?? target.size ?? DEFAULT_SIZE
+    const relOut = renderTarget(target, targetSize)
+    console.log(`[render:3d] ${target.id} -> ${relOut} (${targetSize}x${targetSize})`)
   }
 }
 

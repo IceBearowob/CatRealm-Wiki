@@ -61,6 +61,7 @@ const materialPage1Seeds: MaterialSeed[] = [
   ['vanilla', 'string', '線'],
   ['vanilla', 'feather', '羽毛'],
   ['vanilla', 'snowball', '雪球'],
+  ['vanilla', 'ice_ball', '冰球'],
   ['vanilla', 'egg', '雞蛋'],
   ['vanilla', 'brown_egg', '棕色雞蛋'],
   ['vanilla', 'blue_egg', '藍色雞蛋'],
@@ -77,11 +78,11 @@ const materialPage1Seeds: MaterialSeed[] = [
   ['vanilla', 'prismarine_shard', '海磷碎片'],
   ['vanilla', 'prismarine_crystals', '海磷晶體'],
   ['vanilla', 'nautilus_shell', '鸚鵡螺殼'],
-  ['vanilla', 'heart_of_the_sea', '海洋之心'],
-  ['vanilla', 'fire_charge', '火焰彈']
+  ['vanilla', 'heart_of_the_sea', '海洋之心']
 ]
 
 const materialPage2Seeds: MaterialSeed[] = [
+  ['vanilla', 'fire_charge', '火焰彈'],
   ['vanilla', 'blaze_rod', '烈焰桿'],
   ['vanilla', 'breeze_rod', '旋風桿'],
   ['vanilla', 'heavy_core', '沉重核心'],
@@ -125,11 +126,11 @@ const materialPage2Seeds: MaterialSeed[] = [
   ['vanilla', 'blaze_powder', '烈焰粉'],
   ['vanilla', 'sugar', '糖'],
   ['vanilla', 'rabbit_foot', '兔子腳'],
-  ['vanilla', 'glistering_melon_slice', '鑲金西瓜片'],
-  ['vanilla', 'spider_eye', '蜘蛛眼']
+  ['vanilla', 'glistering_melon_slice', '鑲金西瓜片']
 ]
 
 const materialPage3Seeds: MaterialSeed[] = [
+  ['vanilla', 'spider_eye', '蜘蛛眼'],
   ['vanilla', 'pufferfish', '河豚'],
   ['vanilla', 'magma_cream', '岩漿球'],
   ['vanilla', 'golden_carrot', '金胡蘿蔔'],
@@ -173,11 +174,11 @@ const materialPage3Seeds: MaterialSeed[] = [
   ['vanilla', 'sentry_armor_trim_smithing_template', '鍛造模板', '哨兵盔甲紋樣'],
   ['vanilla', 'vex_armor_trim_smithing_template', '鍛造模板', '惱鬼盔甲紋樣'],
   ['vanilla', 'wild_armor_trim_smithing_template', '鍛造模板', '荒野盔甲紋樣'],
-  ['vanilla', 'coast_armor_trim_smithing_template', '鍛造模板', '海岸盔甲紋樣'],
-  ['vanilla', 'dune_armor_trim_smithing_template', '鍛造模板', '沙丘盔甲紋樣']
+  ['vanilla', 'coast_armor_trim_smithing_template', '鍛造模板', '海岸盔甲紋樣']
 ]
 
 const materialPage4Seeds: MaterialSeed[] = [
+  ['vanilla', 'dune_armor_trim_smithing_template', '鍛造模板', '沙丘盔甲紋樣'],
   ['vanilla', 'wayfinder_armor_trim_smithing_template', '鍛造模板', '嚮導盔甲紋樣'],
   ['vanilla', 'raiser_armor_trim_smithing_template', '鍛造模板', '牧者盔甲紋樣'],
   ['vanilla', 'shaper_armor_trim_smithing_template', '鍛造模板', '工匠盔甲紋樣'],

@@ -92,6 +92,7 @@ const creaturePage1Seeds: CreatureSeed[] = [
 
 const creaturePage2Seeds: CreatureSeed[] = [
   ['vanilla', 'drowned', '沉屍'],
+  ['vanilla', 'frostbite', '凍屍'],
   ['vanilla', 'husk', '屍殼'],
   ['vanilla', 'parched', '枯骸'],
   ['vanilla', 'skeleton', '骷髏'],
@@ -134,11 +135,11 @@ const creaturePage2Seeds: CreatureSeed[] = [
   ['vanilla', 'shulker', '界伏蚌'],
   ['nekodragon', 'fire', '火焰龍'],
   ['nekodragon', 'ice', '冰凍龍'],
-  ['nekodragon', 'storm', '風暴龍'],
-  ['nekodragon', 'thunder', '雷暴龍']
+  ['nekodragon', 'storm', '風暴龍']
 ]
 
 const creaturePage3Seeds: CreatureSeed[] = [
+  ['nekodragon', 'thunder', '雷暴龍'],
   ['nekodragon', 'earth', '土石龍'],
   ['nekodragon', 'void', '虛空龍'],
   ['fishing', 'clam', '蛤蜊'],
@@ -182,11 +183,11 @@ const creaturePage3Seeds: CreatureSeed[] = [
   ['fishing', 'tuna', '鮪魚'],
   ['fishing', 'sailfish', '旗魚', '秋'],
   ['fishing', 'flying_fish', '飛魚', '春'],
-  ['fishing', 'sunfish', '翻車魚', '春'],
-  ['fishing', 'manta_ray', '鬼蝠魟']
+  ['fishing', 'sunfish', '翻車魚', '春']
 ]
 
 const creaturePage4Seeds: CreatureSeed[] = [
+  ['fishing', 'manta_ray', '鬼蝠魟'],
   ['fishing', 'sardine', '沙丁魚'],
   ['fishing', 'whale_shark', '鯨鯊'],
   ['fishing', 'hairtail', '白帶魚', '秋'],
@@ -230,11 +231,11 @@ const creaturePage4Seeds: CreatureSeed[] = [
   ['fishing', 'sea_pen', '海鰓'],
   ['fishing', 'hammerhead', '雙髻鯊'],
   ['fishing', 'thresher_shark', '長尾鯊'],
-  ['fishing', 'pomfret', '白鯧'],
-  ['fishing', 'saury', '秋刀魚']
+  ['fishing', 'pomfret', '白鯧']
 ]
 
 const creaturePage5Seeds: CreatureSeed[] = [
+  ['fishing', 'saury', '秋刀魚'],
   ['fishing', 'remora', '鮣魚'],
   ['fishing', 'sea_angel', '海天使'],
   ['fishing', 'velella', '帆水母'],

@@ -23,8 +23,8 @@
     :emoji-map="inlineEmojiMap"
     :get-reel-slot-tooltip="buildSlotTooltip"
     mobile-hint="點擊上方抽選券或下方「開始抽選」模擬領地抽選；點擊各空島可查看出現機率"
-    list-panel-title="全部 56 種空島抽選機率"
-    list-panel-aria-label="全部 56 種空島抽選機率"
+    list-panel-title="全部 57 種空島抽選機率"
+    list-panel-aria-label="全部 57 種空島抽選機率"
     :total-draws="stats.totalDraws"
     stats-title="累計抽選統計"
     collected-title="抽到的空島"
@@ -340,7 +340,7 @@ const bottomButtons = computed<ReelBottomButton[]>(() => [
     ariaLabel: '展開或收合抽選機率',
     ariaExpanded: showOddsPanel.value,
     tooltipTitle: '[click] &f抽選機率',
-    tooltipLore: '&7點擊展開／收合全部 56 種空島機率介面',
+    tooltipLore: '&7點擊展開／收合全部 57 種空島機率介面',
     onClick: () => {
       showOddsPanel.value = !showOddsPanel.value
     },

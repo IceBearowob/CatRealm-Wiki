@@ -14,7 +14,7 @@
 
 | 類型 | 單次花費 | 主要獎品 | 保底券機制 | 月卡每日免費 |
 | :--- | :--- | :--- | :--- | :---: |
-| **[鑽石抽獎](/mechanics/raffle/diamond)** | **64** <img :src="withBase('/textures/emoji/diamond.png')" width="16" alt="鑽石" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> 鑽石（或 **64** <img :src="withBase('/textures/emoji/diamond_block.png')" width="16" alt="鑽石方塊" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> 鑽石方塊連抽 **9 次**） | 89 種生物與系統貓玩偶、貓龍成長餐 | 不會累積 | ✗ |
+| **[鑽石抽獎](/mechanics/raffle/diamond)** | **64** <img :src="withBase('/textures/emoji/diamond.png')" width="16" alt="鑽石" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> 鑽石（或 **64** <img :src="withBase('/textures/emoji/diamond_block.png')" width="16" alt="鑽石方塊" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> 鑽石方塊連抽 **9 次**） | 90 種生物與系統貓玩偶、貓龍成長餐 | 不會累積 | ✗ |
 | **[貓幣抽獎](/mechanics/raffle/coin)** | **50** <img :src="withBase('/textures/emoji/currency.png')" width="16" alt="貓幣" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> 貓幣 | 造型裝備／工具／武器、仿系列頭飾（共 178 項） | 每累積 **400 抽**贈送 **1 張** | ✓（每日 1 次） |
 
 ## 相關指令
