@@ -20,7 +20,7 @@ export { EXTRA_HOP_CHANCE, MULTI_CLAIM_INTERVAL_MS, RESULT_REVEAL_DELAY_MS }
 export type DiamondDrawMode = 'diamond' | 'block'
 
 export type DiamondTier = 'mythic' | 'legendary' | 'rare' | 'common'
-export type CoinTier = 'jackpot' | 'special' | 'style' | 'headgear'
+export type CoinTier = 'coin-legendary' | 'coin-rare' | 'coin-common'
 export type RaffleTier = DiamondTier | CoinTier
 
 export interface RafflePoolEntry {
@@ -46,14 +46,13 @@ export const AUTO_LOOP_DELAY_MS = 1200
 export const AUTO_LOOP_SKIP_DELAY_MS = 260
 
 export const TIER_LABELS: Record<RaffleTier, string> = {
-  mythic: '粉紅特獎',
+  mythic: '頂級',
   legendary: '傳說玩偶',
   rare: '稀有玩偶',
   common: '一般玩偶',
-  jackpot: '頭獎',
-  special: '極稀有造型',
-  style: '自訂造型',
-  headgear: '仿系列頭飾'
+  'coin-legendary': '傳說',
+  'coin-rare': '稀有',
+  'coin-common': '普通'
 }
 
 export function getItemSubtitle(item: RafflePrizeItem): string | null {
@@ -129,23 +128,23 @@ function buildCoinPoolEntries(): RafflePoolEntry[] {
 
   return COIN_RAFFLE_ITEMS.map((item) => {
     if (item.id === 'style_meow_mallet') {
-      return { item, tier: 'jackpot', tierRank: 0, weight: 0.0001 }
+      return { item, tier: 'coin-legendary', tierRank: 0, weight: 0.0001 }
     }
     if (item.id === 'style_angel_wings' || item.id === 'style_demon_wings') {
-      return { item, tier: 'special', tierRank: 1, weight: wingWeight }
+      return { item, tier: 'coin-legendary', tierRank: 0, weight: wingWeight }
     }
     if (item.id.startsWith('style_cat_digging_')) {
-      return { item, tier: 'special', tierRank: 1, weight: diggingWeight }
+      return { item, tier: 'coin-legendary', tierRank: 0, weight: diggingWeight }
     }
     if (item.id.startsWith('style_shields_')) {
-      return { item, tier: 'special', tierRank: 1, weight: shieldWeight }
+      return { item, tier: 'coin-rare', tierRank: 1, weight: shieldWeight }
     }
     if (!item.name.startsWith('&f')) {
       const raw = styleRawWeights.get(item.id) ?? 0.04
       const weight = styleRawSum > 0 ? (raw / styleRawSum) * 0.035 : 0
-      return { item, tier: 'style', tierRank: 2, weight }
+      return { item, tier: 'coin-legendary', tierRank: 0, weight }
     }
-    return { item, tier: 'headgear', tierRank: 3, weight: headgearWeight }
+    return { item, tier: 'coin-common', tierRank: 2, weight: headgearWeight }
   })
 }
 

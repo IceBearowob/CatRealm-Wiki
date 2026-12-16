@@ -9,15 +9,6 @@
 
 <CatRealmRaffleGui view="diamond" />
 
-### 圖示與功能說明
-
-| 圖示 | 介面項目 | 說明 |
-| :---: | :--- | :--- |
-| <img :src="withBase('/textures/item/menu/raffle/auto_loop_off.png')" width="22" alt="自動循環關閉" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> <img :src="withBase('/textures/item/menu/raffle/auto_loop_on.png')" width="22" alt="自動循環開啟" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> | **自動循環** | 切換是否於抽獎動畫結束後自動繼續抽取 |
-| <img :src="withBase('/textures/item/menu/raffle/diamond_mode.png')" width="22" alt="抽獎模式" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> | **抽獎模式** | 切換 **鑽石模式**（64 鑽石抽 1 次）或 **鑽石方塊模式**（64 鑽石方塊連抽 9 次） |
-| <img :src="withBase('/textures/item/menu/ticket_on.png')" width="22" alt="開始抽獎" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> | **抽獎按鈕** | 依目前選定的抽獎模式消耗對應鑽石或鑽石方塊進行抽獎（**不會累積保底券**） |
-| <img :src="withBase('/textures/item/menu/list_on.png')" width="22" alt="獎品清單" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> | **獎品清單** | 開啟全部 91 項獎品的出現機率清單（見下方） |
-
 ## 消耗與規則
 
 - **花費與換算**：
@@ -32,15 +23,15 @@
 
 <CatRealmRafflePrizes pool="diamond" />
 
-## 稀有度與機率總覽
+## 獎池分類與機率總覽
 
-| 稀有度顏色 | 獎品項目 | 數量 | 單項出現機率 | 分類合計機率 |
-| :---: | :--- | :---: | :---: | :---: |
-| 粉紅 | **系統貓玩偶** | 1 項 | `0.01%` | **0.01%** |
-| 粉紅 | **貓龍成長餐** | 1 項 | `0.50%` | **0.50%** |
-| 青色 | **傳說玩偶**（遠古深海守衛、終界龍、伏守者、凋零怪） | 4 項 | 每種 `0.25%` | **1.00%** |
-| 黃色 | **稀有玩偶**（悅靈～殭屍鸚鵡螺） | 16 項 | 每種約 `0.56%` | **9.00%** |
-| 白色 | **一般玩偶**（犰狳～殭屍化豬布林） | 69 項 | 每種約 `1.30%` | **89.49%** |
+| 獎品項目 | 數量 | 單項出現機率 |
+| :--- | :---: | :---: |
+| **系統貓玩偶** | 1 項 | `0.01%` |
+| **貓龍成長餐** | 1 項 | `0.50%` |
+| **傳說玩偶**（遠古深海守衛、終界龍、伏守者、凋零怪） | 4 項 | 每種 `0.25%` |
+| **稀有玩偶**（悅靈～殭屍鸚鵡螺） | 16 項 | 每種約 `0.56%` |
+| **一般玩偶**（犰狳～殭屍化豬布林） | 69 項 | 每種約 `1.30%` |
 
 <script setup>
 import { withBase } from 'vitepress'

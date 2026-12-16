@@ -248,7 +248,7 @@
           <div class="mc-sim-stat-label">抽獎次數</div>
           <div class="mc-sim-stat-value">{{ stats.totalDraws.toLocaleString('en-US') }} 次</div>
           <div class="mc-sim-stat-sub">
-            特獎 {{ stats.mythicCount }} · 傳說 {{ stats.legendaryCount }} · 稀有 {{ stats.rareCount }} · 一般 {{ stats.commonCount }}
+            頂級 {{ stats.mythicCount }} · 傳說 {{ stats.legendaryCount }} · 稀有 {{ stats.rareCount }} · 一般 {{ stats.commonCount }}
           </div>
         </div>
 
@@ -276,7 +276,7 @@
           <div class="mc-sim-stat-label">抽獎次數</div>
           <div class="mc-sim-stat-value">{{ stats.totalDraws.toLocaleString('en-US') }} 次</div>
           <div class="mc-sim-stat-sub">
-            頭獎 {{ stats.jackpotCount }} · 極稀有 {{ stats.specialCount }} · 造型 {{ stats.styleCount }} · 頭飾 {{ stats.headgearCount }}
+            傳說 {{ stats.coinLegendaryCount }} · 稀有 {{ stats.coinRareCount }} · 普通 {{ stats.coinCommonCount }}
           </div>
         </div>
 
@@ -420,15 +420,7 @@ interface PrizeStatRecord {
   lastOrder: number
 }
 
-type PrizeFilterId =
-  | 'all'
-  | 'mythic'
-  | 'legendary'
-  | 'rare'
-  | 'common'
-  | 'coin-rare'
-  | 'style'
-  | 'headgear'
+type PrizeFilterId = 'all' | RaffleTier
 
 const props = defineProps<{
   pool: RafflePoolId
@@ -478,10 +470,9 @@ const stats = reactive({
   legendaryCount: 0,
   rareCount: 0,
   commonCount: 0,
-  jackpotCount: 0,
-  specialCount: 0,
-  styleCount: 0,
-  headgearCount: 0
+  coinLegendaryCount: 0,
+  coinRareCount: 0,
+  coinCommonCount: 0
 })
 
 const prizeStatsMap = ref<Record<string, PrizeStatRecord>>({})
@@ -787,10 +778,9 @@ function addOutcomeToStats(entry: RafflePoolEntry): number {
   else if (entry.tier === 'legendary') stats.legendaryCount += 1
   else if (entry.tier === 'rare') stats.rareCount += 1
   else if (entry.tier === 'common') stats.commonCount += 1
-  else if (entry.tier === 'jackpot') stats.jackpotCount += 1
-  else if (entry.tier === 'special') stats.specialCount += 1
-  else if (entry.tier === 'style') stats.styleCount += 1
-  else if (entry.tier === 'headgear') stats.headgearCount += 1
+  else if (entry.tier === 'coin-legendary') stats.coinLegendaryCount += 1
+  else if (entry.tier === 'coin-rare') stats.coinRareCount += 1
+  else if (entry.tier === 'coin-common') stats.coinCommonCount += 1
 
   if (props.pool === 'coin') {
     const nextProgress = pityProgress.value + 1
@@ -911,18 +901,17 @@ function buildBatchSummaryText(outcomes: readonly RafflePoolEntry[]): string {
     legendary: 0,
     rare: 0,
     common: 0,
-    jackpot: 0,
-    special: 0,
-    style: 0,
-    headgear: 0
+    'coin-legendary': 0,
+    'coin-rare': 0,
+    'coin-common': 0
   }
   for (const entry of outcomes) {
     counts[entry.tier] += 1
   }
   if (props.pool === 'diamond') {
-    return `共抽 ${outcomes.length} 次（花費 ${(outcomes.length * DIAMOND_DRAW_COST).toLocaleString('en-US')} 鑽石）：特獎 ${counts.mythic} · 傳說 ${counts.legendary} · 稀有 ${counts.rare} · 一般 ${counts.common}`
+    return `共抽 ${outcomes.length} 次（花費 ${(outcomes.length * DIAMOND_DRAW_COST).toLocaleString('en-US')} 鑽石）：頂級 ${counts.mythic} · 傳說 ${counts.legendary} · 稀有 ${counts.rare} · 一般 ${counts.common}`
   }
-  return `共抽 ${outcomes.length} 次（花費 ${(outcomes.length * COIN_DRAW_COST).toLocaleString('en-US')} 貓幣）：頭獎 ${counts.jackpot} · 極稀有 ${counts.special} · 造型 ${counts.style} · 頭飾 ${counts.headgear}`
+  return `共抽 ${outcomes.length} 次（花費 ${(outcomes.length * COIN_DRAW_COST).toLocaleString('en-US')} 貓幣）：傳說 ${counts['coin-legendary']} · 稀有 ${counts['coin-rare']} · 普通 ${counts['coin-common']}`
 }
 
 function runBatchDraws(count: 10 | 100): void {
@@ -976,10 +965,9 @@ function resetStats(): void {
   stats.legendaryCount = 0
   stats.rareCount = 0
   stats.commonCount = 0
-  stats.jackpotCount = 0
-  stats.specialCount = 0
-  stats.styleCount = 0
-  stats.headgearCount = 0
+  stats.coinLegendaryCount = 0
+  stats.coinRareCount = 0
+  stats.coinCommonCount = 0
   prizeStatsMap.value = {}
 }
 
@@ -996,7 +984,7 @@ const uniquePlushCount = computed(
   () => sortedPrizeStats.value.filter((entry) => entry.item.id.startsWith('plush_')).length
 )
 const uniqueAccessoryCount = computed(
-  () => sortedPrizeStats.value.filter((entry) => entry.tier !== 'headgear').length
+  () => sortedPrizeStats.value.filter((entry) => entry.tier !== 'coin-common').length
 )
 
 const filterTabs = computed<ReelFilterTab[]>(() => {
@@ -1006,7 +994,7 @@ const filterTabs = computed<ReelFilterTab[]>(() => {
       { id: 'all', label: '全部', count: all.length },
       {
         id: 'mythic',
-        label: '特獎',
+        label: '頂級',
         count: all.filter((e) => e.tier === 'mythic').length
       },
       {
@@ -1029,30 +1017,25 @@ const filterTabs = computed<ReelFilterTab[]>(() => {
   return [
     { id: 'all', label: '全部', count: all.length },
     {
+      id: 'coin-legendary',
+      label: '傳說',
+      count: all.filter((e) => e.tier === 'coin-legendary').length
+    },
+    {
       id: 'coin-rare',
-      label: '頭獎與稀有',
-      count: all.filter((e) => e.tier === 'jackpot' || e.tier === 'special').length
+      label: '稀有',
+      count: all.filter((e) => e.tier === 'coin-rare').length
     },
     {
-      id: 'style',
-      label: '自訂造型',
-      count: all.filter((e) => e.tier === 'style').length
-    },
-    {
-      id: 'headgear',
-      label: '仿系列頭飾',
-      count: all.filter((e) => e.tier === 'headgear').length
+      id: 'coin-common',
+      label: '普通',
+      count: all.filter((e) => e.tier === 'coin-common').length
     }
   ]
 })
 
 const filteredPrizeStats = computed<PrizeStatRecord[]>(() => {
   if (prizeFilter.value === 'all') return sortedPrizeStats.value
-  if (prizeFilter.value === 'coin-rare') {
-    return sortedPrizeStats.value.filter(
-      (entry) => entry.tier === 'jackpot' || entry.tier === 'special'
-    )
-  }
   return sortedPrizeStats.value.filter((entry) => entry.tier === prizeFilter.value)
 })
 
@@ -1064,27 +1047,26 @@ function formatSharePercent(count: number): string {
 
 <style scoped>
 .mc-sim-outcome.is-result.tier-mythic,
-.mc-sim-outcome.is-result.tier-jackpot {
+.mc-sim-outcome.is-result.tier-coin-legendary {
   border-color: #ec4899;
   background: rgba(236, 72, 153, 0.12);
 }
 
 .mc-sim-outcome.is-result.tier-legendary,
-.mc-sim-outcome.is-result.tier-special {
+.mc-sim-outcome.is-result.tier-coin-rare {
   border-color: #06b6d4;
   background: rgba(6, 182, 212, 0.11);
 }
 
-.mc-sim-outcome.is-result.tier-rare,
-.mc-sim-outcome.is-result.tier-style {
+.mc-sim-outcome.is-result.tier-rare {
   border-color: #eab308;
   background: rgba(234, 179, 8, 0.11);
 }
 
 .mc-sim-outcome.is-result.tier-common,
-.mc-sim-outcome.is-result.tier-headgear {
-  border-color: var(--vp-c-green-1, #18a058);
-  background: var(--vp-c-green-soft, rgba(24, 160, 88, 0.1));
+.mc-sim-outcome.is-result.tier-coin-common {
+  border-color: var(--vp-c-text-3, #9ca3af);
+  background: var(--vp-c-bg-soft);
 }
 
 .mc-raffle-pity-banner {
@@ -1108,27 +1090,26 @@ function formatSharePercent(count: number): string {
 }
 
 .mc-raffle-tier-badge.tier-mythic,
-.mc-raffle-tier-badge.tier-jackpot {
+.mc-raffle-tier-badge.tier-coin-legendary {
   border-color: rgba(236, 72, 153, 0.5);
   color: #ec4899;
 }
 
 .mc-raffle-tier-badge.tier-legendary,
-.mc-raffle-tier-badge.tier-special {
+.mc-raffle-tier-badge.tier-coin-rare {
   border-color: rgba(6, 182, 212, 0.5);
   color: #0891b2;
 }
 
-.mc-raffle-tier-badge.tier-rare,
-.mc-raffle-tier-badge.tier-style {
+.mc-raffle-tier-badge.tier-rare {
   border-color: rgba(234, 179, 8, 0.55);
   color: #ca8a04;
 }
 
 .mc-raffle-tier-badge.tier-common,
-.mc-raffle-tier-badge.tier-headgear {
-  border-color: rgba(24, 160, 88, 0.45);
-  color: var(--vp-c-green-1, #18a058);
+.mc-raffle-tier-badge.tier-coin-common {
+  border-color: var(--vp-c-divider);
+  color: var(--vp-c-text-2);
 }
 
 .mc-raffle-sub-tag {

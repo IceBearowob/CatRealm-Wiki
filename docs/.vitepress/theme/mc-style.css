@@ -282,3 +282,39 @@
   line-height: 1.45;
   color: var(--vp-c-text-2);
 }
+
+/* 全站 Markdown 表格排版最佳化（表頭與短欄單行不折行、長說明欄自然換行） */
+.vp-doc th,
+.vp-doc td {
+  padding: 8px 12px;
+  vertical-align: middle;
+}
+
+.vp-doc th {
+  white-space: nowrap;
+}
+
+.vp-doc td:first-child,
+.vp-doc td:is([style*="text-align:center" i], [style*="text-align: center" i]),
+.vp-doc tr:has(> td:first-child img) > td:not(:last-child) {
+  white-space: nowrap;
+}
+
+.vp-doc td code {
+  white-space: nowrap;
+}
+
+.vp-doc
+  tr:not(:has(> td:first-child img))
+  > td:not(:first-child):not(:last-child):not([style*="text-align:center" i]):not([style*="text-align: center" i]):not([style*="text-align:right" i]):not([style*="text-align: right" i]) {
+  min-width: 150px;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+.vp-doc
+  td:last-child:not([style*="text-align:center" i]):not([style*="text-align: center" i]):not([style*="text-align:right" i]):not([style*="text-align: right" i]) {
+  min-width: 240px;
+  word-break: normal;
+  overflow-wrap: break-word;
+}

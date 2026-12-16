@@ -105,6 +105,21 @@ function resolveCoinAccessorySpec(item: FieldGuideItem): {
   if (item.id.startsWith('style_cat_palm_stick_')) {
     return { colorCode: '&d', rate: '0.03%', subtitle: '獄髓劍' }
   }
+  if (
+    item.id.startsWith('style_cat_palm_glove_') ||
+    item.id.startsWith('style_litter_scoop_')
+  ) {
+    return { colorCode: '&d', rate: '0.03%' }
+  }
+  if (item.id.startsWith('style_tinned_cat_food_')) {
+    return { colorCode: '&d', rate: '0.09%' }
+  }
+  if (item.id === 'style_bamboo_broom') {
+    return { colorCode: '&d', rate: '0.18%' }
+  }
+  if (item.id.startsWith('style_cat_crossbow_')) {
+    return { colorCode: '&d', rate: '0.02%' }
+  }
   return { colorCode: '&d', rate: '0.04%' }
 }
 
