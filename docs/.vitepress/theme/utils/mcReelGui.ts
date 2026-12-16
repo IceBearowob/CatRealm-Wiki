@@ -11,6 +11,7 @@ export interface McGuiPreviewSlot {
   w?: number
   h?: number
   fullBleed?: boolean
+  bgIcon?: string
   icon?: string
   detailIcon?: string
   alt: string

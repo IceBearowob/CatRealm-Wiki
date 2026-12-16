@@ -15,7 +15,6 @@ export default defineConfigWithTheme<CatRealmThemeConfig>({
     'mechanics/season-rank.md',
     'mechanics/beacon.md',
     'mechanics/shop.md',
-    'mechanics/buff.md',
     'mechanics/config.md',
     'mechanics/mail.md',
     'mechanics/friend.md',
@@ -27,7 +26,7 @@ export default defineConfigWithTheme<CatRealmThemeConfig>({
   ],
   themeConfig: {
     // 全站統一顯示的資料版本（由 CatRealmPageVersion.vue 顯示於各頁頂部）
-    dataVersion: '26.12.28',
+    dataVersion: '26.12.32',
 
     // 頂部導覽列（待更多分類就緒後啟用）
     // nav: [
@@ -107,12 +106,12 @@ export default defineConfigWithTheme<CatRealmThemeConfig>({
               { text: '鑽石抽獎', link: '/mechanics/raffle/diamond' },
               { text: '貓幣抽獎', link: '/mechanics/raffle/coin' }
             ]
-          }
+          },
+          { text: '輔助', link: '/mechanics/buff' }
           // 以下頁面尚未完成，完成後移除 srcExclude 對應項目並取消註解：
           // { text: '賽季與牌位', link: '/mechanics/season-rank' },
           // { text: '信標', link: '/mechanics/beacon' },
           // { text: '商店', link: '/mechanics/shop' },
-          // { text: '輔助', link: '/mechanics/buff' },
           // { text: '設定', link: '/mechanics/config' },
           // { text: '信件', link: '/mechanics/mail' },
           // { text: '朋友', link: '/mechanics/friend' },

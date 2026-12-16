@@ -12,6 +12,7 @@ import CatRealmLandGui from './components/CatRealmLandGui.vue'
 import CatRealmLandOdds from './components/CatRealmLandOdds.vue'
 import CatRealmLandDrawSimulator from './components/CatRealmLandDrawSimulator.vue'
 import CatRealmPassGui from './components/CatRealmPassGui.vue'
+import CatRealmBuffGui from './components/CatRealmBuffGui.vue'
 import CatRealmPublicWarps from './components/CatRealmPublicWarps.vue'
 import CatRealmCompanionGui from './components/CatRealmCompanionGui.vue'
 import CatRealmModeGui from './components/CatRealmModeGui.vue'
@@ -38,6 +39,7 @@ export default {
     app.component('CatRealmLandOdds', CatRealmLandOdds)
     app.component('CatRealmLandDrawSimulator', CatRealmLandDrawSimulator)
     app.component('CatRealmPassGui', CatRealmPassGui)
+    app.component('CatRealmBuffGui', CatRealmBuffGui)
     app.component('CatRealmPublicWarps', CatRealmPublicWarps)
     app.component('CatRealmCompanionGui', CatRealmCompanionGui)
     app.component('CatRealmModeGui', CatRealmModeGui)

@@ -64,6 +64,13 @@
         >
           <div v-if="interactive && !slot.disabled" class="mc-slot-highlight"></div>
           <img
+            v-if="slot.bgIcon"
+            :src="withBase(slot.bgIcon)"
+            alt=""
+            aria-hidden="true"
+            class="mc-pixel-icon mc-preview-slot-bg"
+          />
+          <img
             v-if="slot.icon"
             :src="withBase(slot.icon)"
             :alt="slot.alt"
@@ -316,6 +323,12 @@ async function onSlotClick(event: MouseEvent | KeyboardEvent, idx: number): Prom
 
 .mc-preview-slot {
   z-index: 1;
+}
+
+.mc-preview-slot-bg {
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
 }
 
 .mc-preview-slot.is-interactive {
