@@ -6,3 +6,5 @@
 將滑鼠懸浮在槽位上方可查看遊戲內 Tooltip，點擊右下角箭頭可進行**分頁切換**：
 
 <CatRealmFieldGuide category="creature" />
+
+想了解 104 種海洋生物的捕獲方式與出現季節，請參閱 **[悠閒釣魚](/mechanics/mode/leisure-fishing)**。

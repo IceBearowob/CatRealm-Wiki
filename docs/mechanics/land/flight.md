@@ -4,12 +4,14 @@
 
 ## 飛行條件
 
-- 在擁有 <img :src="withBase('/textures/item/menu/land/license/fly_on.png')" width="18" alt="自由飛行" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> **自由飛行**權限的領地內，即可進行仿創造模式飛行（領地擁有者永遠擁有全部權限；所有人預設權限中的「自由飛行」預設為開啟）。
+- **權限要求**：在擁有 <img :src="withBase('/textures/item/menu/land/license/fly_on.png')" width="18" alt="自由飛行" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> **自由飛行**權限的領地內即可進行仿創造模式飛行（領地擁有者永遠擁有全部權限；所有人預設權限中的「自由飛行」預設為開啟）。
+- **起飛方式**：領地飛行**沒有切換指令**，在具備權限的領地內**連按兩下跳躍鍵**即可起飛。
 
 ## 領地飛行體力
 
 - **體力上限**：**10 分鐘**（飛行期間會持續消耗領地飛行體力）。
 - **恢復速率**：未飛行時每 **5 秒恢復 1 秒**。
+- **體力耗盡**：體力用完時會**立刻停止飛行並開始往下墜落**，在高空飛行時請務必留意剩餘體力。
 - **介面顯示**：可於 TAB 或主選單查看剩餘領地飛行體力，並可在設定中選擇簡化顯示剩餘時間。
 
 ## 月卡

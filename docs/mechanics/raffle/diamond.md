@@ -15,7 +15,8 @@
   - **鑽石模式**：每次消耗 **64** <img :src="withBase('/textures/emoji/diamond.png')" width="16" alt="鑽石" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> **鑽石**，抽 **1 次**（1 個 <img :src="withBase('/textures/emoji/diamond_block.png')" width="16" alt="鑽石方塊" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> **鑽石方塊**換算為 **9 顆鑽石**）。
   - **鑽石方塊模式**：每次消耗 **64** <img :src="withBase('/textures/emoji/diamond_block.png')" width="16" alt="鑽石方塊" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> **鑽石方塊**，連抽 **9 次**。
 - **扣除來源**：鑽石與鑽石方塊會從**背包**與**副手**扣除，放在**界伏盒**與**束口袋**裡的也會計入。
-- **無保底與無免費抽**：鑽石抽獎**不會累積保底券**，也不適用 **[月卡](/mechanics/pass/index)** 每日免費抽獎。
+- **無保底與無免費抽**：鑽石抽獎**不會累積保底券**，也不適用 **[月卡](/mechanics/pass/)** 每日免費抽獎。
+- **貓龍成長餐作用**：餵食後可讓貓龍體型變大並提升血量（上限 **50 份**；吃滿 **20 份**解鎖龍女型態、**40 份**解鎖龍型態、**50 份**龍態可使用大絕）。
 
 ## 獎品清單 {#diamond-raffle-prizes}
 

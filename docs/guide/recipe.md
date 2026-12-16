@@ -6,3 +6,5 @@
 將滑鼠懸浮在槽位上方可查看遊戲內 Tooltip，點擊右下角箭頭可進行**分頁切換**：
 
 <CatRealmFieldGuide category="recipe" />
+
+其中 104 道烤海洋生物料理的食材來源，請參閱 **[悠閒釣魚](/mechanics/mode/leisure-fishing)**。

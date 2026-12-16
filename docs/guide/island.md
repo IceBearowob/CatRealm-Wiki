@@ -7,4 +7,4 @@
 
 <CatRealmFieldGuide category="island" />
 
-想了解領地生成、群組設定、跨維度綁定與生物分離等詳細規則，請參閱 **[領地機制](/mechanics/land/)**。
+想了解領地生成、群組設定、跨維度綁定與生物分離等詳細規則，請參閱 **[領地機制](/mechanics/land/)**；查看各種空島的出現機率與尺寸分布，請參閱 **[領地抽選](/mechanics/land/odds)** 或前往 **[領地抽選模擬器](/tools/land-draw-simulator)**。

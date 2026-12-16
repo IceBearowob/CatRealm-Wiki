@@ -33,7 +33,7 @@
 ## 獎勵
 
 - **貓幣兌換**：時間結束時，背包裡的每 1 枚金幣都會換成 **1** <img :src="withBase('/textures/emoji/currency.png')" width="16" alt="貓幣" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> **貓幣**。
-- **參加固定獎勵**：**只要參加，每人固定獲得 [月卡](/mechanics/pass/index) 1 天**。
+- **參加固定獎勵**：**只要參加，每人固定獲得 [月卡](/mechanics/pass/) 1 天**。
 
 ## 小提示
 
