@@ -1,6 +1,6 @@
 # 專案架構與內部討論紀錄 (不公開推送到 Wiki 倉庫)
 ARCHITECTURE.md
-.agents/
+knowledge.json
 
 # Node 依賴與套件管理
 node_modules/
