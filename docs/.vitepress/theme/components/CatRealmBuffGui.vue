@@ -35,7 +35,7 @@ const SLOTS: readonly McGuiPreviewSlot[] = [
     icon: '/textures/item/menu/buff/forever_night_vision__off.png',
     alt: '永久夜視（預設關閉）',
     title: '[off] &c永久夜視',
-    lore: '[close] &7&m去喝夜視藥水吧！'
+    lore: '[close] &7&m獲得無限持續時間的夜視狀態效果。\n[check] &f去喝夜視藥水吧！'
   },
   {
     key: 'afk_protection',
@@ -45,7 +45,7 @@ const SLOTS: readonly McGuiPreviewSlot[] = [
     icon: '/textures/item/menu/buff/afk_protection__off.png',
     alt: '掛機保護（預設關閉）',
     title: '[off] &c掛機保護',
-    lore: '[close] &7&m掛機時需注意周圍怪物。'
+    lore: '[close] &7&m未移動超過 10 分鐘時受到任何傷害將暫時踢出伺服器。\n[check] &f掛機時需注意周圍怪物。'
   },
   {
     key: 'display_health',
@@ -65,7 +65,7 @@ const SLOTS: readonly McGuiPreviewSlot[] = [
     icon: '/textures/item/menu/buff/record_death_location__on.png',
     alt: '紀錄死亡位置（預設開啟）',
     title: '[on] &a紀錄死亡位置',
-    lore: '[check] &f死亡時在信標內留下一個死亡信標。'
+    lore: '[check] &f死亡時在信標內留下一個死亡信標。\n[close] &7&m去拿回生羅盤吧！'
   },
   {
     key: 'auto_restock',
@@ -195,7 +195,7 @@ const SLOTS: readonly McGuiPreviewSlot[] = [
     icon: '/textures/item/menu/buff/do_insomnia__on.png',
     alt: '生成夜魅（預設開啟）',
     title: '[on] &a生成夜魅',
-    lore: '[check] &f夜晚允許生成夜魅在頭上。'
+    lore: '[check] &f夜晚允許生成夜魅在頭上。\n[close] &7&m夜晚禁止生成夜魅在頭上。'
   },
   {
     key: 'quit_and_join_notify',
