@@ -1,6 +1,6 @@
 # 陪玩
 
-陪玩是讓老玩家帶新人熟悉伺服器的系統。玩家可點擊主選單中的 <img :src="withBase('/textures/item/menu/root/companion.png')" height="18" alt="陪玩" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> **陪玩**，或直接輸入 `/companion` 開啟陪玩選單。
+陪玩是讓老玩家帶新人熟悉伺服器的系統。玩家可點擊主選單中的 <img :src="withBase('/textures/item/menu/root/companion.png')" height="18" alt="陪玩" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> **陪玩** 開啟陪玩選單。
 
 ## 陪玩介面
 

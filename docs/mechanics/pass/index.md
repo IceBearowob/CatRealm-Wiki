@@ -1,6 +1,6 @@
 # 月卡
 
-玩家可透過主選單中的 <img :src="withBase('/textures/item/menu/root/pass.png')" width="18" alt="月卡" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> **月卡**或 `/pass` 開啟月卡介面，購買月卡並查看月卡福利與操作 **[公共傳點](/mechanics/pass/public-warp)**。
+玩家可透過主選單中的 <img :src="withBase('/textures/item/menu/root/pass.png')" width="18" alt="月卡" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> **月卡** 開啟月卡介面，購買月卡並查看月卡福利與操作 **[公共傳點](/mechanics/pass/public-warp)**。
 
 ## 月卡介面
 
@@ -11,9 +11,6 @@
 - **購買價格**：每 **30 天**需消耗 **3,000** <img :src="withBase('/textures/emoji/currency.png')" width="16" alt="貓幣" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> **貓幣**。
 - **天數疊加**：重複購買月卡可直接**疊加剩餘天數**。
 - **簽到獎勵**：常態簽到每累計簽到 **45 天**，即可獲得 **3 天月卡**。
-- **常用指令**：
-  - `/pass`：開啟月卡介面。
-  - `/pass effective`：查看目前月卡剩餘有效時間。
 
 ## 月卡福利
 
