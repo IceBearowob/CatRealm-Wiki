@@ -41,6 +41,17 @@ title: CatRealm Wiki
 | **[模式](/mechanics/mode/)** | 房間列隊系統，以及 PvE、PvP、任務與休閒、節慶共 10 種模式 |
 | **[抽獎](/mechanics/raffle/)** | **[鑽石抽獎](/mechanics/raffle/diamond)**（玩偶／貓龍成長餐）與 **[貓幣抽獎](/mechanics/raffle/coin)**（造型與 400 抽保底） |
 | **[輔助](/mechanics/buff)** | 18 項伺服器內建輔助功能、`/sort` 與 `/soul` 說明 |
+| **[賽季與牌位](/mechanics/season-rank)** | 每月積分賽季結算、7 階牌位點數與王者限定獎勵 |
+| **[信標](/mechanics/beacon)** | 個人位置傳送與追蹤記號、容量擴充及死亡位置自動紀錄 |
+| **[商店](/mechanics/shop)** | 零售特殊道具與靈魂、每週暗標競標、鑽泉交易池與錢包儲值 |
+| **[設定](/mechanics/config)** | 頭頂資訊、翻譯、通知、TAB 清單與經驗值定位條等 19 項個人偏好 |
+| **[信件](/mechanics/mail)** | 收發文字、貓幣與多達 9 樣物品附件，以及批次管理與翻譯功能 |
+| **[朋友](/mechanics/friend)** | 好友申請與容量、傳送至朋友身邊、位置追蹤與勿打擾設定 |
+| **[任務](/mechanics/task)** | 每日隨機任務條件、自動發放的貓幣與牌位點數獎勵 |
+| **[紀錄](/mechanics/log)** | 方塊、容器與實體變動歷史查詢與篩選條件說明 |
+| **[簽到](/mechanics/sign)** | 常態、月內、新手衝刺與王者奉獻四大簽到簿規則與獎勵 |
+| **[屏蔽](/mechanics/shield)** | 單方面屏蔽聊天、信件與陪玩配對，以及容量擴充說明 |
+| **[進度](/mechanics/advancements)** | 6 大進度分頁介面與貓域專屬簽到、跑酷、陪玩里程碑 |
 
 ### 🛠️ 小工具
 

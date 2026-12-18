@@ -816,6 +816,48 @@ const TARGETS = [
     out: 'textures/block/custom/enchant_breakthrough_table.png'
   },
   {
+    id: 'arrow_block__up__off',
+    kind: 'block',
+    model: 'minecraft:block/custom/arrow_block__up__off',
+    out: 'textures/block/custom/arrow_block__up__off.png'
+  },
+  {
+    id: 'command_proxy__off',
+    kind: 'block',
+    model: 'minecraft:block/custom/command_proxy__off',
+    out: 'textures/block/custom/command_proxy__off.png'
+  },
+  {
+    id: 'power_disable_alarm__off',
+    kind: 'block',
+    model: 'minecraft:block/custom/power_disable_alarm__off',
+    out: 'textures/block/custom/power_disable_alarm__off.png'
+  },
+  {
+    id: 'power_enable_alarm__off',
+    kind: 'block',
+    model: 'minecraft:block/custom/power_enable_alarm__off',
+    out: 'textures/block/custom/power_enable_alarm__off.png'
+  },
+  {
+    id: 'bat_exile_core__off',
+    kind: 'block',
+    model: 'minecraft:block/custom/bat_exile_core__off',
+    out: 'textures/block/custom/bat_exile_core__off.png'
+  },
+  {
+    id: 'landmark__off',
+    kind: 'block',
+    model: 'minecraft:block/custom/landmark__off',
+    out: 'textures/block/custom/landmark__off.png'
+  },
+  {
+    id: 'enderman_exile_core__off',
+    kind: 'block',
+    model: 'minecraft:block/custom/enderman_exile_core__off',
+    out: 'textures/block/custom/enderman_exile_core__off.png'
+  },
+  {
     id: 'shield',
     kind: 'shield',
     out: 'textures/item/shield.png'

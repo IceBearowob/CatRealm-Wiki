@@ -7,6 +7,11 @@
   display: none !important;
 }
 
+/* 放寬內文區寬度上限至 784px（維持預設 1440px 外框，用滿既有可用寬度） */
+.VPDoc.has-aside .container .content .content-container {
+  max-width: 784px;
+}
+
 /* Minecraft GUI 畫布共用基礎樣式 */
 .mc-gui-wrapper {
   width: 100%;

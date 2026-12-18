@@ -10,20 +10,7 @@ export default defineConfigWithTheme<CatRealmThemeConfig>({
   title: "貓域 Wiki",
   description: "貓域伺服器 (CatRealm) 非官方百科",
   lang: "zh-TW",
-  // 尚未完成的頁面暫時排除建置與搜尋（完成後移除此處並取消側邊欄註解）
-  srcExclude: [
-    'mechanics/season-rank.md',
-    'mechanics/beacon.md',
-    'mechanics/shop.md',
-    'mechanics/config.md',
-    'mechanics/mail.md',
-    'mechanics/friend.md',
-    'mechanics/task.md',
-    'mechanics/log.md',
-    'mechanics/sign.md',
-    'mechanics/shield.md',
-    'mechanics/advancements.md'
-  ],
+  srcExclude: [],
   themeConfig: {
     // 全站統一顯示的資料版本（由 CatRealmPageVersion.vue 顯示於各頁頂部）
     dataVersion: '26.12.32',
@@ -107,19 +94,18 @@ export default defineConfigWithTheme<CatRealmThemeConfig>({
               { text: '貓幣抽獎', link: '/mechanics/raffle/coin' }
             ]
           },
-          { text: '輔助', link: '/mechanics/buff' }
-          // 以下頁面尚未完成，完成後移除 srcExclude 對應項目並取消註解：
-          // { text: '賽季與牌位', link: '/mechanics/season-rank' },
-          // { text: '信標', link: '/mechanics/beacon' },
-          // { text: '商店', link: '/mechanics/shop' },
-          // { text: '設定', link: '/mechanics/config' },
-          // { text: '信件', link: '/mechanics/mail' },
-          // { text: '朋友', link: '/mechanics/friend' },
-          // { text: '任務', link: '/mechanics/task' },
-          // { text: '紀錄', link: '/mechanics/log' },
-          // { text: '簽到', link: '/mechanics/sign' },
-          // { text: '屏蔽', link: '/mechanics/shield' },
-          // { text: '進度', link: '/mechanics/advancements' }
+          { text: '輔助', link: '/mechanics/buff' },
+          { text: '賽季與牌位', link: '/mechanics/season-rank' },
+          { text: '信標', link: '/mechanics/beacon' },
+          { text: '商店', link: '/mechanics/shop' },
+          { text: '設定', link: '/mechanics/config' },
+          { text: '信件', link: '/mechanics/mail' },
+          { text: '朋友', link: '/mechanics/friend' },
+          { text: '任務', link: '/mechanics/task' },
+          { text: '紀錄', link: '/mechanics/log' },
+          { text: '簽到', link: '/mechanics/sign' },
+          { text: '屏蔽', link: '/mechanics/shield' },
+          { text: '進度', link: '/mechanics/advancements' }
         ]
       },
       {
