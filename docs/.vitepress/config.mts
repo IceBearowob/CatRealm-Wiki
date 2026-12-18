@@ -24,11 +24,12 @@ export default defineConfigWithTheme<CatRealmThemeConfig>({
     sidebar: [
       {
         text: '⚙️ 機制與系統',
-        collapsed: false,
+        link: '/mechanics/',
+        collapsed: true,
         items: [
           {
             text: '圖鑑',
-            link: '/guide/index',
+            link: '/guide/',
             collapsed: true,
             items: [
               { text: '生物圖鑑', link: '/guide/creature' },
@@ -43,7 +44,7 @@ export default defineConfigWithTheme<CatRealmThemeConfig>({
           { text: '突破', link: '/mechanics/breakthrough' },
           {
             text: '領地',
-            link: '/mechanics/land/index',
+            link: '/mechanics/land/',
             collapsed: true,
             items: [
               { text: '一格空島', link: '/mechanics/land/one-block-island' },
@@ -59,7 +60,7 @@ export default defineConfigWithTheme<CatRealmThemeConfig>({
           },
           {
             text: '月卡',
-            link: '/mechanics/pass/index',
+            link: '/mechanics/pass/',
             collapsed: true,
             items: [
               { text: '公共傳點', link: '/mechanics/pass/public-warp' }
@@ -70,7 +71,7 @@ export default defineConfigWithTheme<CatRealmThemeConfig>({
           { text: '陪玩', link: '/mechanics/companion' },
           {
             text: '模式',
-            link: '/mechanics/mode/index',
+            link: '/mechanics/mode/',
             collapsed: true,
             items: [
               { text: '首領試煉', link: '/mechanics/mode/boss-trial' },
@@ -87,7 +88,7 @@ export default defineConfigWithTheme<CatRealmThemeConfig>({
           },
           {
             text: '抽獎',
-            link: '/mechanics/raffle/index',
+            link: '/mechanics/raffle/',
             collapsed: true,
             items: [
               { text: '鑽石抽獎', link: '/mechanics/raffle/diamond' },
@@ -110,13 +111,23 @@ export default defineConfigWithTheme<CatRealmThemeConfig>({
       },
       {
         text: '🛠️ 小工具',
-        collapsed: false,
+        link: '/tools/',
+        collapsed: true,
         items: [
           { text: '突破模擬器', link: '/tools/breakthrough-simulator' },
           { text: '領地抽選模擬器', link: '/tools/land-draw-simulator' },
           { text: '鑽石抽獎模擬器', link: '/tools/diamond-raffle-simulator' },
           { text: '貓幣抽獎模擬器', link: '/tools/coin-raffle-simulator' },
           { text: '公傳點列表', link: '/tools/public-warps' }
+        ]
+      },
+      {
+        text: '🔗 外部連結',
+        collapsed: true,
+        items: [
+          { text: '官方 Discord 群組', link: 'https://discord.gg/XdGzTBvED7' },
+          { text: '公傳點網站', link: 'https://airdev.freedev.app/index.php' },
+          { text: '貓域新手手冊', link: 'https://drive.google.com/file/d/1Eh_P6hJIwS0n8759GS3Q-n7Hd2ERRSDs/view?usp=sharing' }
         ]
       }
     ],

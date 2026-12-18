@@ -1,4 +1,4 @@
-import { h } from 'vue'
+import { h, nextTick } from 'vue'
 import DefaultTheme from 'vitepress/theme'
 import './mc-style.css'
 import './mc-simulator.css'
@@ -19,7 +19,7 @@ import CatRealmModeGui from './components/CatRealmModeGui.vue'
 import CatRealmRaffleGui from './components/CatRealmRaffleGui.vue'
 import CatRealmRafflePrizes from './components/CatRealmRafflePrizes.vue'
 import CatRealmRaffleSimulator from './components/CatRealmRaffleSimulator.vue'
-import type { Theme } from 'vitepress'
+import { inBrowser, type Theme } from 'vitepress'
 
 export default {
   extends: DefaultTheme,
@@ -28,7 +28,7 @@ export default {
       'doc-before': () => h(CatRealmPageVersion)
     })
   },
-  enhanceApp({ app }) {
+  enhanceApp({ app, router }) {
     // 註冊全域 Minecraft 元件
     app.component('CatRealmFieldGuideMenu', CatRealmFieldGuideMenu)
     app.component('CatRealmFieldGuideGrid', CatRealmFieldGuideGrid)
@@ -46,5 +46,19 @@ export default {
     app.component('CatRealmRaffleGui', CatRealmRaffleGui)
     app.component('CatRealmRafflePrizes', CatRealmRafflePrizes)
     app.component('CatRealmRaffleSimulator', CatRealmRaffleSimulator)
+
+    if (inBrowser) {
+      const prevOnAfterRouteChange = router.onAfterRouteChange
+      router.onAfterRouteChange = async (to) => {
+        await prevOnAfterRouteChange?.(to)
+        await nextTick()
+        await nextTick()
+        document
+          .querySelectorAll<HTMLElement>(
+            '#VPSidebarNav .VPSidebarItem.collapsible:not(.collapsed):not(.is-active):not(.has-active) > .item > .caret'
+          )
+          .forEach((caret) => caret.click())
+      }
+    }
   }
 } satisfies Theme
