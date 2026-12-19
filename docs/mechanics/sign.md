@@ -40,7 +40,7 @@
 ### 新手衝刺
 
 - 共 **18 格**，領完不會重置。
-- 第 1 格 **100** 貓幣、第 2 格 **20** 貓幣、第 3～17 格各 **10** 貓幣、第 18 格 **100** 貓幣，合計 **370** <img :src="withBase('/textures/emoji/currency.png')" width="16" alt="貓幣" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> **貓幣**
+- 第 1 格 **100** <img :src="withBase('/textures/emoji/currency.png')" width="16" alt="貓幣" style="image-rendering:pixelated;display:inline;vertical-align:middle" />、第 2 格 **20** <img :src="withBase('/textures/emoji/currency.png')" width="16" alt="貓幣" style="image-rendering:pixelated;display:inline;vertical-align:middle" />、第 3～17 格各 **10** <img :src="withBase('/textures/emoji/currency.png')" width="16" alt="貓幣" style="image-rendering:pixelated;display:inline;vertical-align:middle" />、第 18 格 **100** <img :src="withBase('/textures/emoji/currency.png')" width="16" alt="貓幣" style="image-rendering:pixelated;display:inline;vertical-align:middle" />，合計 **370** <img :src="withBase('/textures/emoji/currency.png')" width="16" alt="貓幣" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> **貓幣**
 - 第 1、2、4 格各額外增加 **[朋友](/mechanics/friend)** 容量 **+2** 與 **[信標](/mechanics/beacon)** 容量 **+1**，第 6、8、10 格各額外增加 **[朋友](/mechanics/friend)** 容量 **+1**（合計朋友容量 **+9**、信標容量 **+3**）。
 
 ### 王者奉獻
