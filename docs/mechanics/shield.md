@@ -1,8 +1,6 @@
 # 屏蔽
 
-輸入 `/shield` 或點擊主選單「更多」第一排的 <img :src="withBase('/textures/item/menu/root/shield.png')" width="18" alt="屏蔽" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> **屏蔽**，或在任意玩家的資訊頁（`/player show <玩家>`）點擊「**加入屏蔽**」，即可將特定玩家加入屏蔽名單。
-
-## 屏蔽介面
+輸入 `/shield` 或點擊主選單「更多」第一排的 <img :src="withBase('/textures/item/menu/root/shield.png')" width="18" alt="屏蔽" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> **屏蔽**，可以開啟屏蔽介面
 
 <CatRealmShieldGui />
 

@@ -28,6 +28,7 @@ import CatRealmShopGui from './components/CatRealmShopGui.vue'
 import CatRealmAuctionGui from './components/CatRealmAuctionGui.vue'
 import CatRealmDiamondPoolGui from './components/CatRealmDiamondPoolGui.vue'
 import CatRealmWalletGui from './components/CatRealmWalletGui.vue'
+import CatRealmSignGui from './components/CatRealmSignGui.vue'
 import { inBrowser, type Theme } from 'vitepress'
 
 export default {
@@ -64,6 +65,7 @@ export default {
     app.component('CatRealmAuctionGui', CatRealmAuctionGui)
     app.component('CatRealmDiamondPoolGui', CatRealmDiamondPoolGui)
     app.component('CatRealmWalletGui', CatRealmWalletGui)
+    app.component('CatRealmSignGui', CatRealmSignGui)
 
     if (inBrowser) {
       const prevOnAfterRouteChange = router.onAfterRouteChange
