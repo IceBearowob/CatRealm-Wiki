@@ -6,66 +6,101 @@
     :width="176"
     :height="54"
     :slots="TAB_SLOTS"
-    mobile-hint="點擊上方分頁圖示查看說明"
+    mobile-hint="點擊上方分頁圖示切換並查看對應進度樹"
     :emoji-map="inlineEmojiMap"
   />
 
   <div v-else class="mc-gui-wrapper">
     <div class="mc-preview-container">
-      <!-- 頂部控制列：視角切換 + 框線狀態預覽 -->
+      <!-- 頂部分頁切換列 -->
       <div class="mc-adv-toolbar">
-        <div class="mc-adv-control-group" role="group" aria-label="進度樹視角切換">
+        <div class="mc-adv-control-group" role="tablist" aria-label="進度分頁切換">
           <button
+            v-for="tab in ADVANCEMENT_TABS"
+            :key="tab.id"
             type="button"
-            class="mc-preview-tab-btn"
-            :class="{ active: scrollRow === -1 }"
-            @click="setScrollRow(-1)"
+            role="tab"
+            :aria-selected="activeTabId === tab.id"
+            class="mc-preview-tab-btn mc-adv-tab-btn"
+            :class="{ active: activeTabId === tab.id }"
+            @click="selectTab(tab.id)"
           >
-            ▲ 檢視上方（天空遺跡）
-          </button>
-          <button
-            type="button"
-            class="mc-preview-tab-btn"
-            :class="{ active: scrollRow === 0 }"
-            @click="setScrollRow(0)"
-          >
-            ▼ 檢視下方（陪玩）
+            <img
+              :src="withBase(tab.icon)"
+              alt=""
+              aria-hidden="true"
+              class="mc-adv-tab-icon"
+            />
+            <span>{{ tab.label }}</span>
           </button>
         </div>
 
-        <div class="mc-adv-control-group" role="group" aria-label="進度框線狀態預覽">
+        <!-- 垂直捲動控制（僅當進度樹超過 6 列時顯示） -->
+        <div
+          v-if="canScroll"
+          class="mc-adv-control-group mc-adv-scroll-group"
+          role="group"
+          aria-label="進度樹視角捲動"
+        >
           <button
+            v-if="currentTree.totalRows > 10"
             type="button"
             class="mc-preview-tab-btn"
-            :class="{ active: showDone }"
-            @click="showDone = true"
+            :disabled="scrollRow <= currentTree.minScrollRow"
+            @click="setScrollRow(currentTree.minScrollRow)"
           >
-            已完成（金色框）
+            ⤒ 頂部
           </button>
           <button
             type="button"
             class="mc-preview-tab-btn"
-            :class="{ active: !showDone }"
-            @click="showDone = false"
+            :disabled="scrollRow <= currentTree.minScrollRow"
+            @click="stepScroll(-scrollStep)"
           >
-            未完成（灰色框）
+            ▲ 上移
+          </button>
+          <button
+            type="button"
+            class="mc-preview-tab-btn mc-adv-pos-btn"
+            title="回到根進度視角"
+            @click="setScrollRow(0)"
+          >
+            第 {{ visibleStartRow }}–{{ visibleEndRow }} / {{ currentTree.totalRows }} 列
+          </button>
+          <button
+            type="button"
+            class="mc-preview-tab-btn"
+            :disabled="scrollRow >= currentTree.maxScrollRow"
+            @click="stepScroll(scrollStep)"
+          >
+            ▼ 下移
+          </button>
+          <button
+            v-if="currentTree.totalRows > 10"
+            type="button"
+            class="mc-preview-tab-btn"
+            :disabled="scrollRow >= currentTree.maxScrollRow"
+            @click="setScrollRow(currentTree.maxScrollRow)"
+          >
+            ⤓ 底部
           </button>
         </div>
       </div>
 
       <div
         role="region"
-        aria-label="貓域進度樹介面預覽"
+        :aria-label="`${currentTab.label}進度樹介面預覽`"
         class="mc-preview-canvas mc-adv-canvas"
         :style="{
           aspectRatio: '176 / 144',
-          '--mc-gui-bg': `url(${withBase('/textures/gui/advancement_tree/white_wool.png')})`
+          '--mc-gui-bg': `url(${withBase(currentTab.bg)})`
         }"
       >
         <div
           ref="viewportRef"
           class="mc-adv-viewport"
           :class="{
+            'is-scrollable': canScroll,
             'is-dragging': isMouseDragging || isTouchDragging,
             'is-touch-drag-ready': isTouchDragging
           }"
@@ -82,23 +117,24 @@
           <div
             class="mc-adv-track"
             :style="{
-              transform: `translateY(${scrollRow === -1 ? '0%' : '-14.285714%'})`
+              height: `${(displayRows / ADVANCEMENT_VIEWPORT_ROWS) * 100}%`,
+              transform: `translateY(${-((scrollRow - trackStartRow) / displayRows) * 100}%)`
             }"
           >
             <div
-              v-for="cell in TREE_CELLS"
-              :key="cell.key"
+              v-for="cell in currentTree.cells"
+              :key="`${activeTabId}-${cell.key}`"
               class="mc-pos-item mc-adv-cell"
               :class="{
                 'has-node': !!cell.node,
-                'is-empty-nav': !cell.node && (cell.row === -1 || cell.row === 0 || cell.row === 5),
+                'is-empty-nav': canScroll && !cell.node && isEdgeNavRow(cell.row),
                 selected: isMobileView && selectedKey === cell.key
               }"
               :style="{
-                left: (cell.col / 9) * 100 + '%',
-                top: ((cell.row + 1) / 7) * 100 + '%',
-                width: (1 / 9) * 100 + '%',
-                height: (1 / 7) * 100 + '%'
+                left: (cell.col / ADVANCEMENT_VIEWPORT_COLS) * 100 + '%',
+                top: ((cell.row - trackStartRow) / displayRows) * 100 + '%',
+                width: (1 / ADVANCEMENT_VIEWPORT_COLS) * 100 + '%',
+                height: (1 / displayRows) * 100 + '%'
               }"
               :role="cell.node ? 'button' : undefined"
               :tabindex="cell.node ? 0 : undefined"
@@ -121,11 +157,11 @@
                 class="mc-adv-line"
               />
 
-              <!-- 進度框與圖示 -->
+              <!-- 金色進度框與圖示 -->
               <template v-if="cell.node">
                 <div class="mc-slot-highlight mc-adv-highlight"></div>
                 <img
-                  :src="withBase(getFrameTexture(cell.node.frame))"
+                  :src="withBase(DONE_FRAME_TEXTURES[cell.node.frame])"
                   alt=""
                   aria-hidden="true"
                   class="mc-adv-frame"
@@ -160,11 +196,7 @@
         <div class="mc-detail-lore" v-html="formatText(buildNodeLore(selectedNode))"></div>
       </div>
       <div v-else class="mc-adv-hint">
-        {{
-          isMobileView
-            ? '點擊進度查看說明；長按畫面並上下滑動（或點上方按鈕）可移動進度樹視角'
-            : '滑鼠懸浮查看說明；上下拖曳、滾輪或點擊上方按鈕可切換上下列進度'
-        }}
+        {{ hintText }}
       </div>
     </div>
 
@@ -187,27 +219,20 @@ import { withBase } from 'vitepress'
 import { formatMinecraftText, type InlineEmojiEntry } from '../utils/minecraftText'
 import type { McGuiPreviewSlot } from '../utils/mcReelGui'
 import { useMcTooltip } from '../utils/useMcTooltip'
+import {
+  ADVANCEMENT_TABS,
+  ADVANCEMENT_TREES,
+  ADVANCEMENT_VIEWPORT_COLS,
+  ADVANCEMENT_VIEWPORT_ROWS,
+  type AdvancementNode,
+  type AdvancementTabId,
+  type FrameType,
+  type LineDir,
+  type TreeCell
+} from '../data/advancementData'
 import McReelPreviewGui from './McReelPreviewGui.vue'
 
-type AdvancementsView = 'tabs' | 'catrealm'
-type LineDir = 'up' | 'down' | 'left' | 'right'
-type FrameType = 'task' | 'goal' | 'challenge'
-
-interface AdvancementNode {
-  alt: string
-  title: string
-  description: string
-  frame: FrameType
-  icon: string
-}
-
-interface TreeCell {
-  key: string
-  row: number
-  col: number
-  lines: readonly LineDir[]
-  node?: AdvancementNode
-}
+type AdvancementsView = 'tabs' | 'tree' | 'catrealm'
 
 const props = withDefaults(
   defineProps<{
@@ -218,68 +243,12 @@ const props = withDefaults(
   }
 )
 
+// 模組層級共用分頁狀態，讓上方「分頁總覽」與下方「進度樹」同步切換
+const activeTabId = ref<AdvancementTabId>('story')
+
 const inlineEmojiMap: Record<string, InlineEmojiEntry> = {
   click: { src: withBase('/textures/emoji/click.png'), alt: '點擊' }
 }
-
-const TAB_SLOTS: readonly McGuiPreviewSlot[] = [
-  {
-    key: 'tab_story',
-    x: 25,
-    y: 23,
-    icon: '/textures/block/grass_block.png',
-    alt: 'Minecraft（故事）分頁',
-    title: '&fMinecraft',
-    lore: '&7故事的起點與核心\n[click] 查看進度'
-  },
-  {
-    key: 'tab_nether',
-    x: 43,
-    y: 23,
-    icon: '/textures/block/nether_bricks.png',
-    alt: '地獄分頁',
-    title: '&f地獄',
-    lore: '&7帶著夏裝\n[click] 查看進度'
-  },
-  {
-    key: 'tab_end',
-    x: 61,
-    y: 23,
-    icon: '/textures/block/end_stone.png',
-    alt: '終界分頁',
-    title: '&f終界',
-    lore: '&7或者說開始？\n[click] 查看進度'
-  },
-  {
-    key: 'tab_adventure',
-    x: 97,
-    y: 23,
-    icon: '/textures/item/buried_treasure_map.png',
-    alt: '冒險分頁',
-    title: '&f冒險',
-    lore: '&7冒險、探索與戰鬥\n[click] 查看進度'
-  },
-  {
-    key: 'tab_husbandry',
-    x: 115,
-    y: 23,
-    icon: '/textures/block/hay_block.png',
-    alt: '農牧分頁',
-    title: '&f農牧',
-    lore: '&7世界充滿朋友與美食\n[click] 查看進度'
-  },
-  {
-    key: 'tab_catrealm',
-    x: 133,
-    y: 23,
-    icon: '/textures/item/menu/advancement/root.png',
-    alt: '貓域分頁',
-    title: '&f貓域',
-    lore: '&7catrealm.net 的專屬任務！\n[click] 查看進度',
-    anchor: 'catrealm-tree',
-    actionLabel: '查看貓域進度樹 ↓'
-  }
-]
 
 const LINE_TEXTURES: Record<LineDir, string> = {
   up: '/textures/gui/advancement_tree/tile/line_up.png',
@@ -288,288 +257,30 @@ const LINE_TEXTURES: Record<LineDir, string> = {
   right: '/textures/gui/advancement_tree/tile/line_right.png'
 }
 
-const FRAME_TEXTURES: Record<FrameType, { open: string; done: string }> = {
-  task: {
-    open: '/textures/gui/advancement_tree/tile/task.png',
-    done: '/textures/gui/advancement_tree/tile/task_done.png'
-  },
-  goal: {
-    open: '/textures/gui/advancement_tree/tile/goal.png',
-    done: '/textures/gui/advancement_tree/tile/goal_done.png'
-  },
-  challenge: {
-    open: '/textures/gui/advancement_tree/tile/challenge.png',
-    done: '/textures/gui/advancement_tree/tile/challenge_done.png'
-  }
+const DONE_FRAME_TEXTURES: Record<FrameType, string> = {
+  task: '/textures/gui/advancement_tree/tile/task_done.png',
+  goal: '/textures/gui/advancement_tree/tile/goal_done.png',
+  challenge: '/textures/gui/advancement_tree/tile/challenge_done.png'
 }
 
-const NODE_MAP = new Map<string, { lines: readonly LineDir[]; node?: AdvancementNode }>([
-  // row -1（最上方：點擊或往上拖曳可顯示）
-  ['-1,1', { lines: ['down', 'right'] }],
-  [
-    '-1,2',
-    {
-      lines: ['left'],
-      node: {
-        alt: '完美的「天空遺跡」跑酷',
-        title: '&f完美的「天空遺跡」跑酷',
-        description: '完全沒有使用傳送功能通關「休閒跑酷」的「天空遺跡」地圖',
-        frame: 'goal',
-        icon: '/textures/block/stone_bricks.png'
-      }
-    }
-  ],
-
-  // row 0
-  ['0,0', { lines: ['down', 'right'] }],
-  [
-    '0,1',
-    {
-      lines: ['left', 'up', 'right', 'down'],
-      node: {
-        alt: '矯若游龍',
-        title: '&5矯若游龍',
-        description: '完全沒有使用傳送功能通關「休閒跑酷」的所有地圖',
-        frame: 'challenge',
-        icon: '/textures/item/menu/advancement/perfect_parkours.png'
-      }
-    }
-  ],
-  [
-    '0,2',
-    {
-      lines: ['left'],
-      node: {
-        alt: '完美的「石柱簇」跑酷',
-        title: '&f完美的「石柱簇」跑酷',
-        description: '完全沒有使用傳送功能通關「休閒跑酷」的「石柱簇」地圖',
-        frame: 'goal',
-        icon: '/textures/block/stone.png'
-      }
-    }
-  ],
-
-  // row 1
-  ['1,0', { lines: ['up', 'down'] }],
-  ['1,1', { lines: ['up', 'down', 'right'] }],
-  [
-    '1,2',
-    {
-      lines: ['left'],
-      node: {
-        alt: '完美的「太空船」跑酷',
-        title: '&f完美的「太空船」跑酷',
-        description: '完全沒有使用傳送功能通關「休閒跑酷」的「太空船」地圖',
-        frame: 'goal',
-        icon: '/textures/block/sculk.png'
-      }
-    }
-  ],
-
-  // row 2
-  [
-    '2,0',
-    {
-      lines: ['up', 'down'],
-      node: {
-        alt: '貓域',
-        title: '&f貓域',
-        description: 'catrealm.net 的專屬任務！',
-        frame: 'task',
-        icon: '/textures/item/menu/advancement/root.png'
-      }
-    }
-  ],
-  ['2,1', { lines: ['up', 'right'] }],
-  [
-    '2,2',
-    {
-      lines: ['left'],
-      node: {
-        alt: '完美的「中型地下城」跑酷',
-        title: '&f完美的「中型地下城」跑酷',
-        description: '完全沒有使用傳送功能通關「休閒跑酷」的「中型地下城」地圖',
-        frame: 'goal',
-        icon: '/textures/block/mossy_cobblestone.png'
-      }
-    }
-  ],
-
-  // row 3：常態簽到進度線
-  ['3,0', { lines: ['up', 'down', 'right'] }],
-  [
-    '3,1',
-    {
-      lines: ['left', 'right'],
-      node: {
-        alt: '日復一日',
-        title: '&f日復一日',
-        description: '「常態簽到」累計 5 次',
-        frame: 'task',
-        icon: '/textures/item/menu/advancement/check_in_5d.png'
-      }
-    }
-  ],
-  [
-    '3,2',
-    {
-      lines: ['left', 'right'],
-      node: {
-        alt: '日積月累',
-        title: '&f日積月累',
-        description: '「常態簽到」累計 30 次',
-        frame: 'task',
-        icon: '/textures/item/menu/advancement/check_in_30d.png'
-      }
-    }
-  ],
-  [
-    '3,3',
-    {
-      lines: ['left', 'right'],
-      node: {
-        alt: '經年累月',
-        title: '&f經年累月',
-        description: '「常態簽到」累計 100 次',
-        frame: 'goal',
-        icon: '/textures/item/menu/advancement/check_in_100d.png'
-      }
-    }
-  ],
-  [
-    '3,4',
-    {
-      lines: ['left', 'right'],
-      node: {
-        alt: '初心不忘',
-        title: '&5初心不忘',
-        description: '「常態簽到」累計 300 次',
-        frame: 'challenge',
-        icon: '/textures/item/menu/advancement/check_in_300d.png'
-      }
-    }
-  ],
-  [
-    '3,5',
-    {
-      lines: ['left'],
-      node: {
-        alt: '歷久彌堅',
-        title: '&5歷久彌堅',
-        description: '「常態簽到」累計 1000 次',
-        frame: 'challenge',
-        icon: '/textures/item/menu/advancement/check_in_1000d.png'
-      }
-    }
-  ],
-
-  // row 4：結伴同行
-  ['4,0', { lines: ['up', 'down', 'right'] }],
-  [
-    '4,1',
-    {
-      lines: ['left'],
-      node: {
-        alt: '結伴同行',
-        title: '&f結伴同行',
-        description: '第一次有人真的陪你玩',
-        frame: 'task',
-        icon: '/textures/item/menu/advancement/companioned.png'
-      }
-    }
-  ],
-
-  // row 5：陪玩引路人進度線
-  ['5,0', { lines: ['up', 'right'] }],
-  [
-    '5,1',
-    {
-      lines: ['left', 'right'],
-      node: {
-        alt: '伸出援手',
-        title: '&f伸出援手',
-        description: '第一次真的陪到一位玩家（一起待滿 10 分鐘、彼此都有說話）',
-        frame: 'task',
-        icon: '/textures/item/menu/advancement/accompany_1.png'
-      }
-    }
-  ],
-  [
-    '5,2',
-    {
-      lines: ['left', 'right'],
-      node: {
-        alt: '熱心嚮導',
-        title: '&5熱心嚮導',
-        description: '真的陪過 5 位不同的玩家',
-        frame: 'challenge',
-        icon: '/textures/item/menu/advancement/accompany_5.png'
-      }
-    }
-  ],
-  [
-    '5,3',
-    {
-      lines: ['left', 'right'],
-      node: {
-        alt: '識途老貓',
-        title: '&5識途老貓',
-        description: '真的陪過 20 位不同的玩家',
-        frame: 'challenge',
-        icon: '/textures/item/menu/advancement/accompany_20.png'
-      }
-    }
-  ],
-  [
-    '5,4',
-    {
-      lines: ['left', 'right'],
-      node: {
-        alt: '良師益友',
-        title: '&5良師益友',
-        description: '真的陪過 50 位不同的玩家',
-        frame: 'challenge',
-        icon: '/textures/item/menu/advancement/accompany_50.png'
-      }
-    }
-  ],
-  [
-    '5,5',
-    {
-      lines: ['left'],
-      node: {
-        alt: '貓域引路人',
-        title: '&5貓域引路人',
-        description: '真的陪過 100 位不同的玩家',
-        frame: 'challenge',
-        icon: '/textures/item/menu/advancement/accompany_100.png'
-      }
-    }
-  ]
-])
-
-const TREE_CELLS: readonly TreeCell[] = (() => {
-  const cells: TreeCell[] = []
-  for (let row = -1; row <= 5; row++) {
-    for (let col = 0; col < 9; col++) {
-      const key = `${row},${col}`
-      const entry = NODE_MAP.get(key)
-      cells.push({
-        key,
-        row,
-        col,
-        lines: entry?.lines ?? [],
-        node: entry?.node
-      })
-    }
+const TAB_SLOTS: readonly McGuiPreviewSlot[] = ADVANCEMENT_TABS.map((tab) => ({
+  key: `tab_${tab.id}`,
+  x: tab.slotX,
+  y: 23,
+  icon: tab.icon,
+  alt: `${tab.label}分頁`,
+  title: tab.title,
+  lore: `&7${tab.subtitle}\n[click] 查看進度`,
+  anchor: 'advancement-tree',
+  actionLabel: `切換並查看「${tab.label}」進度樹 ↓`,
+  onSelect: () => {
+    activeTabId.value = tab.id
   }
-  return cells
-})()
+}))
 
 const { tooltipRef, tooltip, isMobileView, showTooltip, hideTooltip } = useMcTooltip()
 
-const scrollRow = ref<-1 | 0>(0)
-const showDone = ref(true)
+const scrollRow = ref(0)
 const selectedKey = ref<string | null>(null)
 const viewportRef = ref<HTMLElement | null>(null)
 
@@ -583,9 +294,47 @@ const isTouchDragging = ref(false)
 let touchHoldTimer: ReturnType<typeof setTimeout> | null = null
 let touchStartY = 0
 
+const currentTab = computed(
+  () => ADVANCEMENT_TABS.find((t) => t.id === activeTabId.value) ?? ADVANCEMENT_TABS[0]
+)
+
+const currentTree = computed(() => ADVANCEMENT_TREES[activeTabId.value])
+
+const trackStartRow = computed(() => Math.min(0, currentTree.value.minRow))
+const displayRows = computed(() =>
+  Math.max(ADVANCEMENT_VIEWPORT_ROWS, currentTree.value.totalRows)
+)
+const canScroll = computed(
+  () => currentTree.value.maxScrollRow > currentTree.value.minScrollRow
+)
+const scrollStep = computed(() => (currentTree.value.totalRows > 12 ? 3 : 1))
+
+const visibleStartRow = computed(() => scrollRow.value - currentTree.value.minRow + 1)
+const visibleEndRow = computed(() =>
+  Math.min(
+    currentTree.value.totalRows,
+    visibleStartRow.value + ADVANCEMENT_VIEWPORT_ROWS - 1
+  )
+)
+
 const selectedNode = computed<AdvancementNode | null>(() => {
   if (!selectedKey.value) return null
-  return NODE_MAP.get(selectedKey.value)?.node ?? null
+  return currentTree.value.nodeMap.get(selectedKey.value) ?? null
+})
+
+const hintText = computed(() => {
+  if (!canScroll.value) {
+    return isMobileView.value ? '點擊進度查看說明' : '滑鼠懸浮查看說明'
+  }
+  return isMobileView.value
+    ? '點擊進度查看說明；長按畫面並上下滑動（或點上方按鈕）可移動進度樹視角'
+    : '滑鼠懸浮查看說明；上下拖曳、滾輪或點擊上方按鈕可捲動檢視所有進度'
+})
+
+watch(activeTabId, () => {
+  scrollRow.value = 0
+  selectedKey.value = null
+  hideTooltip()
 })
 
 watch(isMobileView, (mobile) => {
@@ -594,22 +343,43 @@ watch(isMobileView, (mobile) => {
   }
 })
 
+function selectTab(tabId: AdvancementTabId): void {
+  if (activeTabId.value === tabId) return
+  activeTabId.value = tabId
+}
+
+function clampScrollRow(row: number): number {
+  const { minScrollRow, maxScrollRow } = currentTree.value
+  return Math.max(minScrollRow, Math.min(maxScrollRow, row))
+}
+
+function setScrollRow(row: number): void {
+  scrollRow.value = clampScrollRow(row)
+  hideTooltip()
+}
+
+function stepScroll(delta: number): void {
+  setScrollRow(scrollRow.value + delta)
+}
+
+function isEdgeNavRow(row: number): boolean {
+  return (
+    (row === scrollRow.value && scrollRow.value > currentTree.value.minScrollRow) ||
+    (row === scrollRow.value + ADVANCEMENT_VIEWPORT_ROWS - 1 &&
+      scrollRow.value < currentTree.value.maxScrollRow)
+  )
+}
+
 function formatText(text: string): string {
   return formatMinecraftText(text, inlineEmojiMap)
 }
 
-function getFrameTexture(frame: FrameType): string {
-  return showDone.value ? FRAME_TEXTURES[frame].done : FRAME_TEXTURES[frame].open
-}
-
 function buildNodeLore(node: AdvancementNode): string {
-  const status = showDone.value ? '&a已完成' : '&7未完成'
-  return `&7${node.description}\n${status}`
-}
-
-function setScrollRow(row: -1 | 0): void {
-  scrollRow.value = row
-  hideTooltip()
+  const color = node.frame === 'challenge' ? '&5' : '&a'
+  return node.description
+    .split('\n')
+    .map((line) => `${color}${line}`)
+    .join('\n')
 }
 
 function onNodeHover(event: MouseEvent | FocusEvent, node: AdvancementNode): void {
@@ -628,16 +398,20 @@ function onCellClick(cell: TreeCell): void {
     }
     return
   }
-  // 點擊最上／最下列空白格比照遊戲內移動視角
-  if (cell.row === 0 && scrollRow.value === 0) {
-    setScrollRow(-1)
-  } else if (cell.row === 4 && scrollRow.value === -1) {
-    setScrollRow(0)
+  if (!canScroll.value) return
+  // 點擊目前畫面最上／最下列空白格比照遊戲內移動視角
+  if (cell.row === scrollRow.value && scrollRow.value > currentTree.value.minScrollRow) {
+    stepScroll(-1)
+  } else if (
+    cell.row === scrollRow.value + ADVANCEMENT_VIEWPORT_ROWS - 1 &&
+    scrollRow.value < currentTree.value.maxScrollRow
+  ) {
+    stepScroll(1)
   }
 }
 
 function onPointerDown(e: PointerEvent): void {
-  if (e.pointerType !== 'mouse' || e.button !== 0) return
+  if (!canScroll.value || e.pointerType !== 'mouse' || e.button !== 0) return
   mouseStartY = e.clientY
   isMouseDragging.value = true
   suppressNextClick = false
@@ -645,16 +419,15 @@ function onPointerDown(e: PointerEvent): void {
 }
 
 function onPointerMove(e: PointerEvent): void {
-  if (e.pointerType !== 'mouse' || !isMouseDragging.value) return
+  if (!canScroll.value || e.pointerType !== 'mouse' || !isMouseDragging.value) return
   const dy = e.clientY - mouseStartY
-  if (Math.abs(dy) >= 12) {
-    suppressNextClick = true
-    if (dy > 0) {
-      setScrollRow(-1)
-    } else {
-      setScrollRow(0)
+  if (Math.abs(dy) >= 24) {
+    const steps = Math.trunc(dy / 24)
+    if (steps !== 0) {
+      suppressNextClick = true
+      stepScroll(-steps)
+      mouseStartY += steps * 24
     }
-    mouseStartY = e.clientY
   }
 }
 
@@ -667,12 +440,13 @@ function onPointerUp(e: PointerEvent): void {
 }
 
 function onWheel(e: WheelEvent): void {
-  if (e.deltaY < 0 && scrollRow.value > -1) {
+  if (!canScroll.value) return
+  if (e.deltaY < 0 && scrollRow.value > currentTree.value.minScrollRow) {
     e.preventDefault()
-    setScrollRow(-1)
-  } else if (e.deltaY > 0 && scrollRow.value < 0) {
+    stepScroll(-1)
+  } else if (e.deltaY > 0 && scrollRow.value < currentTree.value.maxScrollRow) {
     e.preventDefault()
-    setScrollRow(0)
+    stepScroll(1)
   }
 }
 
@@ -684,7 +458,7 @@ function clearTouchHold(): void {
 }
 
 function onTouchStart(e: TouchEvent): void {
-  if (e.touches.length !== 1) return
+  if (!canScroll.value || e.touches.length !== 1) return
   clearTouchHold()
   isTouchDragging.value = false
   touchStartY = e.touches[0].clientY
@@ -695,23 +469,21 @@ function onTouchStart(e: TouchEvent): void {
 }
 
 function onTouchMove(e: TouchEvent): void {
-  if (e.touches.length !== 1) return
+  if (!canScroll.value || e.touches.length !== 1) return
   const dy = e.touches[0].clientY - touchStartY
   if (!isTouchDragging.value) {
-    // 尚未進入長按模式就滑動（使用者在滑網頁），取消長按計時
     if (Math.abs(dy) > 8) {
       clearTouchHold()
     }
     return
   }
   e.preventDefault()
-  if (Math.abs(dy) >= 14) {
-    if (dy > 0) {
-      setScrollRow(-1)
-    } else {
-      setScrollRow(0)
+  if (Math.abs(dy) >= 24) {
+    const steps = Math.trunc(dy / 24)
+    if (steps !== 0) {
+      stepScroll(-steps)
+      touchStartY += steps * 24
     }
-    touchStartY = e.touches[0].clientY
   }
 }
 
@@ -738,8 +510,8 @@ function onTouchEnd(): void {
 .mc-adv-toolbar {
   width: 100%;
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
+  flex-direction: column;
+  align-items: center;
   gap: 8px;
   margin-bottom: 12px;
 }
@@ -758,12 +530,18 @@ function onTouchEnd(): void {
   background: var(--vp-c-bg-soft);
   color: var(--vp-c-text-2);
   font-size: 12.5px;
+  line-height: 1.3;
   cursor: pointer;
   transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
 }
 
-.mc-preview-tab-btn:hover {
+.mc-preview-tab-btn:hover:not(:disabled) {
   border-color: var(--vp-c-brand-1);
+}
+
+.mc-preview-tab-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
 }
 
 .mc-preview-tab-btn.active {
@@ -771,6 +549,28 @@ function onTouchEnd(): void {
   border-color: var(--vp-c-brand-1);
   color: var(--vp-c-brand-1);
   font-weight: 600;
+}
+
+.mc-adv-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+}
+
+.mc-adv-tab-icon {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  pointer-events: none;
+  flex-shrink: 0;
+}
+
+.mc-adv-pos-btn {
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
 }
 
 .mc-adv-canvas {
@@ -803,8 +603,11 @@ function onTouchEnd(): void {
   height: calc(108 / 144 * 100%);
   overflow: hidden;
   z-index: 1;
-  cursor: grab;
   touch-action: pan-y;
+}
+
+.mc-adv-viewport.is-scrollable {
+  cursor: grab;
 }
 
 .mc-adv-viewport.is-dragging {
@@ -818,7 +621,6 @@ function onTouchEnd(): void {
 .mc-adv-track {
   position: relative;
   width: 100%;
-  height: calc(7 / 6 * 100%);
   transition: transform 0.16s ease-out;
 }
 

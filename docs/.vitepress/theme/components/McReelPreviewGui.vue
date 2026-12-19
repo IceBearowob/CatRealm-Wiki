@@ -42,7 +42,7 @@
           class="mc-pos-item mc-preview-slot"
           :class="{
             'is-interactive': interactive,
-            'is-clickable': interactive && !slot.disabled && !!(slot.link || slot.anchor || slot.onToggle),
+            'is-clickable': interactive && !slot.disabled && !!(slot.link || slot.anchor || slot.onToggle || slot.onSelect),
             'is-disabled': !!slot.disabled,
             'is-non-interactive': !interactive,
             'is-full-bleed': !!slot.fullBleed,
@@ -119,7 +119,7 @@
             v-else-if="hasAnchorTarget(selectedSlot.anchor)"
             type="button"
             class="mc-detail-action"
-            @click="scrollToAnchor(selectedSlot.anchor)"
+            @click="onDetailAnchorClick(selectedSlot)"
           >
             {{ selectedSlot.actionLabel ?? defaultAnchorLabel }}
           </button>
@@ -157,7 +157,7 @@ const props = withDefaults(
     label: string
     width?: number
     height?: number
-    slots: McGuiPreviewSlot[]
+    slots: readonly McGuiPreviewSlot[]
     interactive?: boolean
     mobileHint?: string
     tabs?: readonly { id: string; label: string }[]
@@ -248,6 +248,7 @@ async function onSlotClick(event: MouseEvent | KeyboardEvent, idx: number): Prom
   }
 
   if (slot.disabled) return
+  slot.onSelect?.()
   if (slot.link) {
     hideTooltip()
     router.go(withBase(slot.link))
@@ -257,6 +258,11 @@ async function onSlotClick(event: MouseEvent | KeyboardEvent, idx: number): Prom
     hideTooltip()
     scrollToAnchor(slot.anchor)
   }
+}
+
+function onDetailAnchorClick(slot: McGuiPreviewSlot): void {
+  slot.onSelect?.()
+  scrollToAnchor(slot.anchor)
 }
 </script>
 

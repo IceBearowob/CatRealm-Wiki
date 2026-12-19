@@ -650,6 +650,200 @@ function buildShieldScene() {
   }
 }
 
+function buildChestScene() {
+  const baseModel = loadBlockModel('minecraft:item/chest')
+  const texture = loadTexture('minecraft:entity/chest/normal')
+
+  // Minecraft chest entity texture (64x64) uses bottom UV (0,19) for 14x10x14,
+  // lid UV (0,0) for 14x5x14, lock UV (0,0) for 2x4x1
+  const bottomQuads = buildBoxQuads(
+    [-7, -7, -7, 7, 3, 7],
+    {
+      up: [28, 19, 42, 33],
+      down: [14, 19, 28, 33],
+      south: [42, 33, 56, 43],
+      north: [14, 33, 28, 43],
+      east: [28, 33, 42, 43],
+      west: [0, 33, 14, 43]
+    },
+    texture
+  )
+
+  const lidQuads = buildBoxQuads(
+    [-7, 2, -7, 7, 7, 7],
+    {
+      up: [28, 0, 42, 14],
+      down: [14, 0, 28, 14],
+      south: [42, 14, 56, 19],
+      north: [14, 14, 28, 19],
+      east: [28, 14, 42, 19],
+      west: [0, 14, 14, 19]
+    },
+    texture
+  )
+
+  const lockQuads = buildBoxQuads(
+    [-1, 0, 7, 1, 4, 8],
+    {
+      up: [1, 0, 3, 1],
+      down: [3, 0, 5, 1],
+      south: [1, 1, 3, 5],
+      north: [4, 1, 6, 5],
+      east: [3, 1, 4, 5],
+      west: [0, 1, 1, 5]
+    },
+    texture
+  )
+
+  return {
+    quads: [...bottomQuads, ...lidQuads, ...lockQuads],
+    gui: {
+      rotation: baseModel.displayGui.rotation ?? [30, 45, 0],
+      translation: [0, 0, 0],
+      scale: baseModel.displayGui.scale ?? [0.625, 0.625, 0.625]
+    },
+    guiLight: 'side'
+  }
+}
+
+function buildDecoratedPotScene() {
+  const baseTex = loadTexture('minecraft:entity/decorated_pot/decorated_pot_base')
+  const sideTex = loadTexture('minecraft:entity/decorated_pot/decorated_pot_side')
+
+  // Body (14x16x14) using decorated_pot_side.png (16x16, central 14x16 region)
+  const bodyQuads = buildBoxQuads(
+    [-7, -8, -7, 7, 8, 7],
+    {
+      north: [1, 0, 15, 16],
+      south: [1, 0, 15, 16],
+      east: [1, 0, 15, 16],
+      west: [1, 0, 15, 16]
+    },
+    sideTex
+  )
+  // Top & bottom caps of body from decorated_pot_base.png (32x32)
+  const capQuads = buildBoxQuads(
+    [-7, -8, -7, 7, 8, 7],
+    {
+      up: [14, 13, 28, 27],
+      down: [0, 13, 14, 27]
+    },
+    baseTex
+  )
+  // Neck (6x3x6) from baseTex UV (0, 0)
+  const neckQuads = buildBoxQuads(
+    [-3, 8, -3, 3, 11, 3],
+    {
+      up: [6, 0, 12, 6],
+      down: [12, 0, 18, 6],
+      north: [6, 6, 12, 9],
+      south: [18, 6, 24, 9],
+      east: [12, 6, 18, 9],
+      west: [0, 6, 6, 9]
+    },
+    baseTex
+  )
+  // Rim (8x3x8) from baseTex UV (0, 0)
+  const rimQuads = buildBoxQuads(
+    [-4, 11, -4, 4, 14, 4],
+    {
+      up: [8, 0, 16, 8],
+      down: [16, 0, 24, 8],
+      north: [8, 8, 16, 11],
+      south: [24, 8, 32, 11],
+      east: [16, 8, 24, 11],
+      west: [0, 8, 8, 11]
+    },
+    baseTex
+  )
+
+  return {
+    quads: [...bodyQuads, ...capQuads, ...neckQuads, ...rimQuads],
+    gui: {
+      rotation: [30, 45, 0],
+      translation: [0, -1.5, 0],
+      scale: [0.55, 0.55, 0.55]
+    },
+    guiLight: 'side'
+  }
+}
+
+function buildRedBedScene() {
+  const headModel = loadBlockModel('minecraft:block/red_bed_head')
+  const footModel = loadBlockModel('minecraft:block/red_bed_foot')
+  const headQuads = buildBlockQuads(headModel, [])
+  const footQuads = buildBlockQuads(footModel, []).map((q) => ({
+    ...q,
+    verts: q.verts.map(([x, y, z]) => [x, y, z + 1])
+  }))
+  return {
+    quads: [...headQuads, ...footQuads],
+    gui: {
+      rotation: headModel.displayGui.rotation ?? [30, 340, 0],
+      translation: headModel.displayGui.translation ?? [2, 3, 0],
+      scale: headModel.displayGui.scale ?? [0.5325, 0.5325, 0.5325]
+    },
+    guiLight: 'side'
+  }
+}
+
+function buildBannerScene() {
+  const baseModel = loadBlockModel('minecraft:item/template_banner')
+  const baseTex = loadTexture('minecraft:entity/banner/banner_base')
+  const flagTex = loadTexture('minecraft:entity/banner/base')
+
+  // Entity banner geometry centered around origin, Y up, +Z front
+  // Pole: 2x42x2 -> scaled 0.55 to fit icon nicely
+  const poleQuads = buildBoxQuads(
+    [-1, -18, -1, 1, 20, 1],
+    {
+      up: [46, 0, 48, 2],
+      down: [48, 0, 50, 2],
+      west: [44, 2, 46, 40],
+      south: [46, 2, 48, 40],
+      east: [48, 2, 50, 40],
+      north: [50, 2, 52, 40]
+    },
+    baseTex
+  )
+  // Crossbar: 20x2x2
+  const barQuads = buildBoxQuads(
+    [-10, 18, -1, 10, 20, 1],
+    {
+      up: [2, 42, 22, 44],
+      down: [22, 42, 42, 44],
+      west: [0, 44, 2, 46],
+      south: [2, 44, 22, 46],
+      east: [22, 44, 24, 46],
+      north: [24, 44, 44, 46]
+    },
+    baseTex
+  )
+  // Hanging white cloth: 20x40x1 in front of crossbar
+  const clothQuads = buildBoxQuads(
+    [-10, -20, 1, 10, 20, 2],
+    {
+      up: [1, 0, 21, 1],
+      down: [21, 0, 41, 1],
+      west: [0, 1, 1, 41],
+      south: [1, 1, 21, 41],
+      east: [21, 1, 22, 41],
+      north: [22, 1, 42, 41]
+    },
+    flagTex
+  )
+
+  return {
+    quads: [...poleQuads, ...barQuads, ...clothQuads],
+    gui: {
+      rotation: baseModel.displayGui.rotation ?? [30, 20, 0],
+      translation: [0, 0, 0],
+      scale: [0.5, 0.5, 0.5]
+    },
+    guiLight: 'front'
+  }
+}
+
 const SIDE_LIGHT_0 = normalize([-0.5, 0.8, 0.33])
 const SIDE_LIGHT_1 = normalize([-0.1, 0.5, 0.86])
 const FRONT_LIGHT_0 = normalize([-0.25, 0.25, 0.95])
@@ -667,10 +861,27 @@ function edgeFunction(ax, ay, bx, by, px, py) {
   return (bx - ax) * (py - ay) - (by - ay) * (px - ax)
 }
 
+function textureHasTranslucency(tex) {
+  if (tex._hasTranslucency !== undefined) return tex._hasTranslucency
+  let has = false
+  for (let i = 3; i < tex.data.length; i += 4) {
+    const a = tex.data[i]
+    if (a > 0 && a < 255) {
+      has = true
+      break
+    }
+  }
+  tex._hasTranslucency = has
+  return has
+}
+
 function rasterizeScene(quads, gui, guiLight, size) {
   const colorBuf = new Uint8ClampedArray(size * size * 4)
   const zBuf = new Float32Array(size * size)
   zBuf.fill(-Infinity)
+
+  const opaqueList = []
+  const translucentList = []
 
   for (const quad of quads) {
     const viewVerts = quad.verts.map((v) => applyGuiTransform(v, gui))
@@ -678,6 +889,19 @@ function rasterizeScene(quads, gui, guiLight, size) {
 
     if (normal[2] <= 1e-6) continue
 
+    const avgZ = (viewVerts[0][2] + viewVerts[1][2] + viewVerts[2][2] + viewVerts[3][2]) / 4
+    const entry = { quad, viewVerts, normal, avgZ }
+    if (textureHasTranslucency(quad.texture)) {
+      translucentList.push(entry)
+    } else {
+      opaqueList.push(entry)
+    }
+  }
+
+  translucentList.sort((a, b) => a.avgZ - b.avgZ)
+  const ordered = [...opaqueList, ...translucentList]
+
+  for (const { quad, viewVerts, normal } of ordered) {
     const shade = computeLighting(normal, guiLight)
     const screenVerts = viewVerts.map((v, i) => [
       (v[0] + 0.5) * size,
@@ -755,7 +979,9 @@ function rasterizeScene(quads, gui, guiLight, size) {
             colorBuf[dstOff + 3] = Math.round(outA * 255)
           }
 
-          zBuf[pixelIdx] = Math.max(zBuf[pixelIdx], z)
+          if (srcA === 255) {
+            zBuf[pixelIdx] = Math.max(zBuf[pixelIdx], z)
+          }
         }
       }
     }
@@ -907,6 +1133,177 @@ const TARGETS = [
     model: 'minecraft:block/stone_bricks',
     out: 'textures/block/stone_bricks.png'
   },
+  // Advancement block & entity icons
+  {
+    id: 'beacon',
+    kind: 'block',
+    model: 'minecraft:block/beacon',
+    out: 'textures/block/beacon.png'
+  },
+  {
+    id: 'bee_nest',
+    kind: 'block',
+    model: 'minecraft:block/bee_nest_empty',
+    out: 'textures/block/bee_nest.png'
+  },
+  {
+    id: 'chiseled_bookshelf',
+    kind: 'block',
+    model: 'minecraft:block/chiseled_bookshelf_inventory',
+    out: 'textures/block/chiseled_bookshelf.png'
+  },
+  {
+    id: 'chiseled_tuff',
+    kind: 'block',
+    model: 'minecraft:block/chiseled_tuff',
+    out: 'textures/block/chiseled_tuff.png'
+  },
+  {
+    id: 'copper_bulb',
+    kind: 'block',
+    model: 'minecraft:block/copper_bulb',
+    out: 'textures/block/copper_bulb.png'
+  },
+  {
+    id: 'crafter',
+    kind: 'block',
+    model: 'minecraft:block/crafter',
+    out: 'textures/block/crafter.png'
+  },
+  {
+    id: 'creaking_heart',
+    kind: 'block',
+    model: 'minecraft:block/creaking_heart',
+    out: 'textures/block/creaking_heart.png'
+  },
+  {
+    id: 'crying_obsidian',
+    kind: 'block',
+    model: 'minecraft:block/crying_obsidian',
+    out: 'textures/block/crying_obsidian.png'
+  },
+  {
+    id: 'dragon_egg',
+    kind: 'block',
+    model: 'minecraft:block/dragon_egg',
+    out: 'textures/block/dragon_egg.png'
+  },
+  {
+    id: 'dried_ghast',
+    kind: 'block',
+    model: 'minecraft:block/dried_ghast_hydration_0',
+    out: 'textures/block/dried_ghast.png'
+  },
+  {
+    id: 'honey_block',
+    kind: 'block',
+    model: 'minecraft:block/honey_block',
+    out: 'textures/block/honey_block.png'
+  },
+  {
+    id: 'jukebox',
+    kind: 'block',
+    model: 'minecraft:block/jukebox',
+    out: 'textures/block/jukebox.png'
+  },
+  {
+    id: 'lightning_rod',
+    kind: 'block',
+    model: 'minecraft:block/lightning_rod',
+    out: 'textures/block/lightning_rod.png'
+  },
+  {
+    id: 'lodestone',
+    kind: 'block',
+    model: 'minecraft:block/lodestone',
+    out: 'textures/block/lodestone.png'
+  },
+  {
+    id: 'note_block',
+    kind: 'block',
+    model: 'minecraft:block/note_block',
+    out: 'textures/block/note_block.png'
+  },
+  {
+    id: 'obsidian',
+    kind: 'block',
+    model: 'minecraft:block/obsidian',
+    out: 'textures/block/obsidian.png'
+  },
+  {
+    id: 'polished_blackstone_bricks',
+    kind: 'block',
+    model: 'minecraft:block/polished_blackstone_bricks',
+    out: 'textures/block/polished_blackstone_bricks.png'
+  },
+  {
+    id: 'purpur_block',
+    kind: 'block',
+    model: 'minecraft:block/purpur_block',
+    out: 'textures/block/purpur_block.png'
+  },
+  {
+    id: 'red_nether_bricks',
+    kind: 'block',
+    model: 'minecraft:block/red_nether_bricks',
+    out: 'textures/block/red_nether_bricks.png'
+  },
+  {
+    id: 'respawn_anchor',
+    kind: 'block',
+    model: 'minecraft:block/respawn_anchor_0',
+    out: 'textures/block/respawn_anchor.png'
+  },
+  {
+    id: 'sculk_catalyst',
+    kind: 'block',
+    model: 'minecraft:block/sculk_catalyst',
+    out: 'textures/block/sculk_catalyst.png'
+  },
+  {
+    id: 'sculk_sensor',
+    kind: 'block',
+    model: 'minecraft:block/sculk_sensor_inactive',
+    out: 'textures/block/sculk_sensor.png'
+  },
+  {
+    id: 'target',
+    kind: 'block',
+    model: 'minecraft:block/target',
+    out: 'textures/block/target.png'
+  },
+  {
+    id: 'tnt',
+    kind: 'block',
+    model: 'minecraft:block/tnt',
+    out: 'textures/block/tnt.png'
+  },
+  {
+    id: 'verdant_froglight',
+    kind: 'block',
+    model: 'minecraft:block/verdant_froglight',
+    out: 'textures/block/verdant_froglight.png'
+  },
+  {
+    id: 'chest',
+    kind: 'chest',
+    out: 'textures/block/chest.png'
+  },
+  {
+    id: 'decorated_pot',
+    kind: 'decorated_pot',
+    out: 'textures/block/decorated_pot.png'
+  },
+  {
+    id: 'red_bed',
+    kind: 'red_bed',
+    out: 'textures/block/red_bed.png'
+  },
+  {
+    id: 'white_banner',
+    kind: 'banner',
+    out: 'textures/item/white_banner.png'
+  },
   {
     id: 'shield',
     kind: 'shield',
@@ -973,6 +1370,14 @@ function renderTarget(target, size) {
     }
   } else if (target.kind === 'shield') {
     scene = buildShieldScene()
+  } else if (target.kind === 'chest') {
+    scene = buildChestScene()
+  } else if (target.kind === 'decorated_pot') {
+    scene = buildDecoratedPotScene()
+  } else if (target.kind === 'red_bed') {
+    scene = buildRedBedScene()
+  } else if (target.kind === 'banner') {
+    scene = buildBannerScene()
   } else {
     throw new Error(`Unsupported target kind: ${target.kind}`)
   }

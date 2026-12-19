@@ -18,36 +18,34 @@ import McReelPreviewGui from './McReelPreviewGui.vue'
 
 const inlineEmojiMap: Record<string, InlineEmojiEntry> = {
   click: { src: withBase('/textures/emoji/click.png'), alt: '點擊' },
-  currency: { src: withBase('/textures/emoji/currency.png'), alt: '貓幣', className: 'mc-inline-emoji-coin' }
+  online: { src: withBase('/textures/emoji/online.png'), alt: '在線上', className: 'mc-inline-emoji-coin' },
+  copper_rank: { src: withBase('/textures/item/menu/rank/copper_rank.png'), alt: '銅牌' }
 }
 
-const GRID_SLOTS: readonly McGuiPreviewSlot[] = Array.from({ length: 45 }, (_, idx) => {
-  const row = Math.floor(idx / 9)
-  const col = idx % 9
-  const x = 7 + col * 18
-  const y = 23 + row * 18
-
-  if (idx < 9) {
+const GRID_SLOTS: readonly McGuiPreviewSlot[] = [
+  {
+    key: 'shield_slot_0',
+    x: 7,
+    y: 23,
+    icon: '/textures/emoji/mob/steve.png',
+    alt: 'Steve',
+    title: '[copper_rank] &rSteve [online]',
+    lore: '[click] &f選擇操作'
+  },
+  ...Array.from({ length: 36 }, (_, i): McGuiPreviewSlot => {
+    const idx = i + 9
+    const row = Math.floor(idx / 9)
+    const col = idx % 9
     return {
-      key: `shield_slot_${idx}`,
-      x,
-      y,
-      alt: `已解鎖屏蔽欄位（${idx + 1}/9）`,
-      title: '&a已解鎖屏蔽欄位',
-      lore: '&7初始屏蔽容量共 &f9 &7格\n&7已屏蔽玩家的訊息與信件將自動過濾／銷毀'
+      key: `shield_locked_${idx}`,
+      x: 7 + col * 18,
+      y: 23 + row * 18,
+      icon: '/textures/item/menu/locked.png',
+      alt: '購買屏蔽容量',
+      title: '[click] &f購買屏蔽容量'
     }
-  }
-
-  return {
-    key: `shield_locked_${idx}`,
-    x,
-    y,
-    icon: '/textures/item/menu/locked.png',
-    alt: '購買屏蔽容量',
-    title: '&f購買屏蔽容量',
-    lore: '&7花費 &e20 [currency] &7貓幣增加 &f1 &7格\n&7最高可擴充至 &f1,000 &7格'
-  }
-})
+  })
+]
 
 const SLOTS: readonly McGuiPreviewSlot[] = [
   ...GRID_SLOTS,
@@ -57,8 +55,7 @@ const SLOTS: readonly McGuiPreviewSlot[] = [
     y: 119,
     icon: '/textures/item/menu/add_on.png',
     alt: '加入屏蔽',
-    title: '[click] &f加入屏蔽',
-    lore: '&7輸入玩家名稱將對方加入屏蔽名單'
+    title: '[click] &f加入屏蔽'
   },
   {
     key: 'shield_prev_page',
@@ -66,8 +63,7 @@ const SLOTS: readonly McGuiPreviewSlot[] = [
     y: 119,
     icon: '/textures/item/menu/last_page_off.png',
     alt: '屏蔽上頁',
-    title: '&7屏蔽上頁',
-    lore: '&8目前位於第 1 頁',
+    title: '&8屏蔽上頁',
     disabled: true
   },
   {
@@ -76,8 +72,7 @@ const SLOTS: readonly McGuiPreviewSlot[] = [
     y: 119,
     icon: '/textures/item/menu/next_page_off.png',
     alt: '屏蔽下頁',
-    title: '&7屏蔽下頁',
-    lore: '&8沒有下一頁',
+    title: '&8屏蔽下頁',
     disabled: true
   }
 ]
