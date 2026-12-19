@@ -98,7 +98,17 @@ export default defineConfigWithTheme<CatRealmThemeConfig>({
           { text: '輔助', link: '/mechanics/buff' },
           { text: '賽季與牌位', link: '/mechanics/season-rank' },
           { text: '信標', link: '/mechanics/beacon' },
-          { text: '商店', link: '/mechanics/shop' },
+          {
+            text: '商店',
+            link: '/mechanics/shop/index',
+            collapsed: true,
+            items: [
+              { text: '競標', link: '/mechanics/shop/auction' },
+              { text: '零售', link: '/mechanics/shop/retail' }
+            ]
+          },
+          { text: '鑽泉', link: '/mechanics/diamond-pool' },
+          { text: '錢包', link: '/mechanics/wallet' },
           { text: '設定', link: '/mechanics/config' },
           { text: '信件', link: '/mechanics/mail' },
           { text: '朋友', link: '/mechanics/friend' },

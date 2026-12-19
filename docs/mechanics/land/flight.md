@@ -16,7 +16,7 @@
 
 ## 月卡
 
-- 持有**[月卡](/mechanics/pass/)**可享**無限的領地飛行體力**，於領地內飛行時不會消耗體力，體力會顯示無限。
+- 持有 **[月卡](/mechanics/pass/)** 可享 **無限的領地飛行體力**，於領地內飛行時不會消耗體力，體力會顯示無限。
 
 <script setup>
 import { withBase } from 'vitepress'

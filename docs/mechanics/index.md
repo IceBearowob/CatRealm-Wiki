@@ -16,7 +16,9 @@
 | **[輔助](/mechanics/buff)** | 18 項伺服器內建輔助功能、`/sort` 與 `/soul` 說明 |
 | **[賽季與牌位](/mechanics/season-rank)** | 每月積分賽季結算、7 階牌位點數與王者限定獎勵 |
 | **[信標](/mechanics/beacon)** | 個人位置傳送與追蹤記號、容量擴充及死亡位置自動紀錄 |
-| **[商店](/mechanics/shop)** | 零售特殊道具與靈魂、每週暗標競標、鑽泉交易池與錢包儲值 |
+| **[商店](/mechanics/shop/)** | **[競標](/mechanics/shop/auction)**（每週家具與劍座暗標）與 **[零售](/mechanics/shop/retail)**（貓幣直購特殊道具與靈魂） |
+| **[鑽泉](/mechanics/diamond-pool)** | 全服共用鑽石交易池，依庫存動態計價並支援買賣鑽石／鑽石方塊 |
+| **[錢包](/mechanics/wallet)** | 貓幣餘額、超商與 Tebex 儲值、滿額好禮及玩家交易注意事項 |
 | **[設定](/mechanics/config)** | 頭頂資訊、翻譯、通知、TAB 清單與經驗值定位條等 19 項個人偏好 |
 | **[信件](/mechanics/mail)** | 收發文字、貓幣與多達 9 樣物品附件，以及批次管理與翻譯功能 |
 | **[朋友](/mechanics/friend)** | 好友申請與容量、傳送至朋友身邊、位置追蹤與勿打擾設定 |

@@ -795,6 +795,14 @@ const DYE_COLORS = [
   'pink'
 ]
 
+const AUCTION_FURNITURE_IDS = [
+  'aquarium', 'sailfish_trophy', 'anchor', 'buoy_lamp', 'fishing_rack', 'frostvow',
+  'catnip_pot', 'paw_lamp', 'cat_tree', 'cat_feeder', 'cat_bed', 'pyreheart',
+  'christmas_tree', 'brick_fireplace', 'gingerbread_house', 'christmas_sleigh', 'voidmaw',
+  'beach_lounger', 'ship_wheel', 'ship_in_bottle', 'shell_lamp', 'lifebuoy_rack',
+  'anniversary_box', 'training_dummy', 'gorge_skull', 'tnt_run_tiers', 'gacha_machine'
+]
+
 const TARGETS = [
   {
     id: 'grass_block',
@@ -858,6 +866,48 @@ const TARGETS = [
     out: 'textures/block/custom/enderman_exile_core__off.png'
   },
   {
+    id: 'nether_bricks',
+    kind: 'block',
+    model: 'minecraft:block/nether_bricks',
+    out: 'textures/block/nether_bricks.png'
+  },
+  {
+    id: 'end_stone',
+    kind: 'block',
+    model: 'minecraft:block/end_stone',
+    out: 'textures/block/end_stone.png'
+  },
+  {
+    id: 'hay_block',
+    kind: 'block',
+    model: 'minecraft:block/hay_block',
+    out: 'textures/block/hay_block.png'
+  },
+  {
+    id: 'stone',
+    kind: 'block',
+    model: 'minecraft:block/stone',
+    out: 'textures/block/stone.png'
+  },
+  {
+    id: 'sculk',
+    kind: 'block',
+    model: 'minecraft:block/sculk',
+    out: 'textures/block/sculk.png'
+  },
+  {
+    id: 'mossy_cobblestone',
+    kind: 'block',
+    model: 'minecraft:block/mossy_cobblestone',
+    out: 'textures/block/mossy_cobblestone.png'
+  },
+  {
+    id: 'stone_bricks',
+    kind: 'block',
+    model: 'minecraft:block/stone_bricks',
+    out: 'textures/block/stone_bricks.png'
+  },
+  {
     id: 'shield',
     kind: 'shield',
     out: 'textures/item/shield.png'
@@ -876,7 +926,13 @@ const TARGETS = [
       model: `minecraft:item/style/${group}/${color}`,
       out: `textures/item/style/${group}/${color}.png`
     }))
-  )
+  ),
+  ...AUCTION_FURNITURE_IDS.map((id) => ({
+    id: `furniture_${id}`,
+    kind: 'block',
+    model: `minecraft:item/custom/furniture/${id}`,
+    out: `textures/item/custom/furniture/${id}.png`
+  }))
 ]
 
 function parseArgs(argv) {

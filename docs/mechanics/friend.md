@@ -2,6 +2,10 @@
 
 點擊主選單第三排的 <img :src="withBase('/textures/item/menu/root/friend.png')" width="18" alt="朋友" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> **朋友**，可開啟朋友清單管理好友、傳送至朋友身邊、追蹤位置或調整通知與勿打擾設定。
 
+## 朋友介面
+
+<CatRealmFriendGui />
+
 ## 成為朋友與容量限制
 
 - **朋友申請**：對玩家送出朋友申請後，對方會收到一封附帶指令的 **[信件](/mechanics/mail)**；對方執行同意即可成為朋友，執行拒絕或直接刪除該信件則為拒絕。**4 小時內**對同一位玩家重複發起申請不會再次寄信。

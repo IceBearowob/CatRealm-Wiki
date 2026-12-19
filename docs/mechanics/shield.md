@@ -2,6 +2,10 @@
 
 點擊主選單「更多」第一排的 <img :src="withBase('/textures/item/menu/root/shield.png')" width="18" alt="屏蔽" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> **屏蔽**，或在任意玩家的資訊頁點擊「**加入屏蔽**」，即可將特定玩家加入屏蔽名單。
 
+## 屏蔽介面
+
+<CatRealmShieldGui />
+
 ## 屏蔽效果
 
 將玩家加入屏蔽名單後，會同時套用以下限制：

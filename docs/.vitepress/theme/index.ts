@@ -19,6 +19,15 @@ import CatRealmModeGui from './components/CatRealmModeGui.vue'
 import CatRealmRaffleGui from './components/CatRealmRaffleGui.vue'
 import CatRealmRafflePrizes from './components/CatRealmRafflePrizes.vue'
 import CatRealmRaffleSimulator from './components/CatRealmRaffleSimulator.vue'
+import CatRealmAdvancementsGui from './components/CatRealmAdvancementsGui.vue'
+import CatRealmAwardGui from './components/CatRealmAwardGui.vue'
+import CatRealmFriendGui from './components/CatRealmFriendGui.vue'
+import CatRealmShieldGui from './components/CatRealmShieldGui.vue'
+import CatRealmBeaconGui from './components/CatRealmBeaconGui.vue'
+import CatRealmShopGui from './components/CatRealmShopGui.vue'
+import CatRealmAuctionGui from './components/CatRealmAuctionGui.vue'
+import CatRealmDiamondPoolGui from './components/CatRealmDiamondPoolGui.vue'
+import CatRealmWalletGui from './components/CatRealmWalletGui.vue'
 import { inBrowser, type Theme } from 'vitepress'
 
 export default {
@@ -46,6 +55,15 @@ export default {
     app.component('CatRealmRaffleGui', CatRealmRaffleGui)
     app.component('CatRealmRafflePrizes', CatRealmRafflePrizes)
     app.component('CatRealmRaffleSimulator', CatRealmRaffleSimulator)
+    app.component('CatRealmAdvancementsGui', CatRealmAdvancementsGui)
+    app.component('CatRealmAwardGui', CatRealmAwardGui)
+    app.component('CatRealmFriendGui', CatRealmFriendGui)
+    app.component('CatRealmShieldGui', CatRealmShieldGui)
+    app.component('CatRealmBeaconGui', CatRealmBeaconGui)
+    app.component('CatRealmShopGui', CatRealmShopGui)
+    app.component('CatRealmAuctionGui', CatRealmAuctionGui)
+    app.component('CatRealmDiamondPoolGui', CatRealmDiamondPoolGui)
+    app.component('CatRealmWalletGui', CatRealmWalletGui)
 
     if (inBrowser) {
       const prevOnAfterRouteChange = router.onAfterRouteChange

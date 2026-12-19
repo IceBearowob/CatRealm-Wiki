@@ -6,6 +6,8 @@
 
 ### 分頁總覽
 
+<CatRealmAdvancementsGui view="tabs" />
+
 進入進度選單的第一層共分為 **6 個分頁**：
 
 - **Minecraft（故事）**、**地獄**、**終界**、**冒險**、**農牧**，以及 <img :src="withBase('/textures/item/menu/advancement/root.png')" width="18" alt="貓域進度" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> **貓域**。
@@ -19,6 +21,10 @@
 - **可見範圍與更新時機**：介面只會繪製目前看得到的進度（已完成的進度往下可看見兩層，隱藏進度在完成前不會顯示）；若在進度畫面開啟期間達成新進度，畫面不會即時更新，關閉後重新開啟才會看到最新狀態。
 
 ## 貓域專屬進度一覽
+
+### 貓域專屬進度樹 {#catrealm-tree}
+
+<CatRealmAdvancementsGui view="catrealm" />
 
 貓域分頁收錄了伺服器專屬的簽到、休閒跑酷與陪玩等進度里程碑：
 
