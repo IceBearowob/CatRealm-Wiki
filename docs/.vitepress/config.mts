@@ -11,6 +11,11 @@ export default defineConfigWithTheme<CatRealmThemeConfig>({
   description: "貓域伺服器 (CatRealm) 非官方百科",
   lang: "zh-TW",
   srcExclude: [],
+  markdown: {
+    languageAlias: {
+      gradle: 'groovy'
+    }
+  },
   themeConfig: {
     // 全站統一顯示的資料版本（由 CatRealmPageVersion.vue 顯示於各頁頂部）
     dataVersion: '26.12.32',
@@ -129,6 +134,24 @@ export default defineConfigWithTheme<CatRealmThemeConfig>({
           { text: '鑽石抽獎模擬器', link: '/tools/diamond-raffle-simulator' },
           { text: '貓幣抽獎模擬器', link: '/tools/coin-raffle-simulator' },
           { text: '公傳點列表', link: '/tools/public-warps' }
+        ]
+      },
+      {
+        text: '🔌 API 文件',
+        link: '/api/',
+        collapsed: true,
+        items: [
+          { text: '網頁 API', link: '/api/public-http' },
+          {
+            text: '模組 API（草案）',
+            link: '/api/gateway/',
+            collapsed: true,
+            items: [
+              { text: '資料型別與模式進度', link: '/api/gateway/types' },
+              { text: '使用範例', link: '/api/gateway/examples' },
+              { text: '底層通訊協定', link: '/api/gateway/protocol' }
+            ]
+          }
         ]
       },
       {
