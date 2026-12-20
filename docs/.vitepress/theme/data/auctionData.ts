@@ -13,16 +13,10 @@ export interface AuctionLot {
   currency: AuctionCurrency
   /** 得標名額（一般家具 10 個、劍座 2 個） */
   slots: number
-  /** 是否為劍座 */
-  isSwordStand?: boolean
-  /** 選填：家具佔地格數（供未來歷史競標工具計算精確底價） */
+  /** 選填：家具佔地格數 */
   footprint?: number
-  /** 選填：精確底價（每格 64 鑽石或 100 貓幣） */
+  /** 選填：具體底價（未填入者顯示每格 64 鑽石或 100 貓幣） */
   floorPrice?: number
-  /** 選填：預留未來歷史競標紀錄（結標最高或最低錄取價） */
-  winningBid?: number
-  /** 選填：預留未來歷史競標紀錄（出價人數） */
-  bidders?: number
   /** 選填：補充備註 */
   note?: string
 }
@@ -38,16 +32,15 @@ export interface AuctionRound {
 }
 
 /**
- * 每週競標輪次資料表（目前收錄截圖中 5 輪共 27 件家具拍品）。
- * 後續若有第 6 輪（如 2027-01-10 模式紀念品）或歷史結標紀錄（winningBid / bidders），
- * 可直接於此處追加輪次或填入結標欄位，供競標 GUI 與未來的「歷史競標紀錄」小工具共用。
+ * 每週競標輪次資料表（目前收錄 6 輪共 32 件家具拍品）。
+ * 可直接於此處追加輪次或補齊底價資料，供競標 GUI 與「歷史競標紀錄」小工具共用。
  */
 export const AUCTION_ROUNDS: readonly AuctionRound[] = [
   {
     roundId: '2026-12-06',
     endDate: '2026-12-06',
     theme: '海邊與霜誓・天穹',
-    status: 'active',
+    status: 'ended',
     lots: [
       {
         id: 'aquarium',
@@ -67,7 +60,7 @@ export const AUCTION_ROUNDS: readonly AuctionRound[] = [
       },
       {
         id: 'anchor',
-        name: '&6船錨',
+        name: '&b船錨',
         rawName: '船錨',
         icon: '/textures/item/custom/furniture/anchor.png',
         currency: 'coin',
@@ -75,7 +68,7 @@ export const AUCTION_ROUNDS: readonly AuctionRound[] = [
       },
       {
         id: 'buoy_lamp',
-        name: '&6浮標燈',
+        name: '&b浮標燈',
         rawName: '浮標燈',
         icon: '/textures/item/custom/furniture/buoy_lamp.png',
         currency: 'coin',
@@ -83,7 +76,7 @@ export const AUCTION_ROUNDS: readonly AuctionRound[] = [
       },
       {
         id: 'fishing_rack',
-        name: '&6釣具架',
+        name: '&b釣具架',
         rawName: '釣具架',
         icon: '/textures/item/custom/furniture/fishing_rack.png',
         currency: 'coin',
@@ -91,12 +84,12 @@ export const AUCTION_ROUNDS: readonly AuctionRound[] = [
       },
       {
         id: 'frostvow',
-        name: '&b霜誓・天穹',
+        name: '&d霜誓・天穹',
         rawName: '霜誓・天穹',
         icon: '/textures/item/custom/furniture/frostvow.png',
         currency: 'coin',
         slots: 2,
-        isSwordStand: true
+        floorPrice: 300
       }
     ]
   },
@@ -104,7 +97,7 @@ export const AUCTION_ROUNDS: readonly AuctionRound[] = [
     roundId: '2026-12-13',
     endDate: '2026-12-13',
     theme: '貓咪家居與焚天・獄心',
-    status: 'upcoming',
+    status: 'ended',
     lots: [
       {
         id: 'catnip_pot',
@@ -124,7 +117,7 @@ export const AUCTION_ROUNDS: readonly AuctionRound[] = [
       },
       {
         id: 'cat_tree',
-        name: '&6貓跳台',
+        name: '&b貓跳台',
         rawName: '貓跳台',
         icon: '/textures/item/custom/furniture/cat_tree.png',
         currency: 'coin',
@@ -132,7 +125,7 @@ export const AUCTION_ROUNDS: readonly AuctionRound[] = [
       },
       {
         id: 'cat_feeder',
-        name: '&6貓耳碗架',
+        name: '&b貓耳碗架',
         rawName: '貓耳碗架',
         icon: '/textures/item/custom/furniture/cat_feeder.png',
         currency: 'coin',
@@ -140,7 +133,7 @@ export const AUCTION_ROUNDS: readonly AuctionRound[] = [
       },
       {
         id: 'cat_bed',
-        name: '&6貓耳籃窩',
+        name: '&b貓耳籃窩',
         rawName: '貓耳籃窩',
         icon: '/textures/item/custom/furniture/cat_bed.png',
         currency: 'coin',
@@ -148,12 +141,12 @@ export const AUCTION_ROUNDS: readonly AuctionRound[] = [
       },
       {
         id: 'pyreheart',
-        name: '&c焚天・獄心',
+        name: '&d焚天・獄心',
         rawName: '焚天・獄心',
         icon: '/textures/item/custom/furniture/pyreheart.png',
         currency: 'coin',
         slots: 2,
-        isSwordStand: true
+        floorPrice: 300
       }
     ]
   },
@@ -161,7 +154,7 @@ export const AUCTION_ROUNDS: readonly AuctionRound[] = [
     roundId: '2026-12-20',
     endDate: '2026-12-20',
     theme: '冬日聖誕與噬淵・魂顎',
-    status: 'upcoming',
+    status: 'active',
     lots: [
       {
         id: 'christmas_tree',
@@ -169,7 +162,8 @@ export const AUCTION_ROUNDS: readonly AuctionRound[] = [
         rawName: '聖誕樹',
         icon: '/textures/item/custom/furniture/christmas_tree.png',
         currency: 'diamond',
-        slots: 10
+        slots: 10,
+        floorPrice: 128
       },
       {
         id: 'brick_fireplace',
@@ -177,32 +171,35 @@ export const AUCTION_ROUNDS: readonly AuctionRound[] = [
         rawName: '紅磚壁爐',
         icon: '/textures/item/custom/furniture/brick_fireplace.png',
         currency: 'diamond',
-        slots: 10
+        slots: 10,
+        floorPrice: 128
       },
       {
         id: 'gingerbread_house',
-        name: '&6薑餅屋',
+        name: '&b薑餅屋',
         rawName: '薑餅屋',
         icon: '/textures/item/custom/furniture/gingerbread_house.png',
         currency: 'coin',
-        slots: 10
+        slots: 10,
+        floorPrice: 200
       },
       {
         id: 'christmas_sleigh',
-        name: '&6聖誕雪橇',
+        name: '&b聖誕雪橇',
         rawName: '聖誕雪橇',
         icon: '/textures/item/custom/furniture/christmas_sleigh.png',
         currency: 'coin',
-        slots: 10
+        slots: 10,
+        floorPrice: 200
       },
       {
         id: 'voidmaw',
-        name: '&5噬淵・魂顎',
+        name: '&d噬淵・魂顎',
         rawName: '噬淵・魂顎',
         icon: '/textures/item/custom/furniture/voidmaw.png',
         currency: 'coin',
         slots: 2,
-        isSwordStand: true
+        floorPrice: 300
       }
     ]
   },
@@ -218,7 +215,8 @@ export const AUCTION_ROUNDS: readonly AuctionRound[] = [
         rawName: '海灘躺椅',
         icon: '/textures/item/custom/furniture/beach_lounger.png',
         currency: 'diamond',
-        slots: 10
+        slots: 10,
+        floorPrice: 128
       },
       {
         id: 'ship_wheel',
@@ -226,31 +224,35 @@ export const AUCTION_ROUNDS: readonly AuctionRound[] = [
         rawName: '船舵',
         icon: '/textures/item/custom/furniture/ship_wheel.png',
         currency: 'diamond',
-        slots: 10
+        slots: 10,
+        floorPrice: 128
       },
       {
         id: 'ship_in_bottle',
-        name: '&6瓶中船',
+        name: '&b瓶中船',
         rawName: '瓶中船',
         icon: '/textures/item/custom/furniture/ship_in_bottle.png',
         currency: 'coin',
-        slots: 10
+        slots: 10,
+        floorPrice: 100
       },
       {
         id: 'shell_lamp',
-        name: '&6貝殼燈',
+        name: '&b貝殼燈',
         rawName: '貝殼燈',
         icon: '/textures/item/custom/furniture/shell_lamp.png',
         currency: 'coin',
-        slots: 10
+        slots: 10,
+        floorPrice: 100
       },
       {
         id: 'lifebuoy_rack',
-        name: '&6救生圈掛架',
+        name: '&b救生圈掛架',
         rawName: '救生圈掛架',
         icon: '/textures/item/custom/furniture/lifebuoy_rack.png',
         currency: 'coin',
-        slots: 10
+        slots: 10,
+        floorPrice: 200
       }
     ]
   },
@@ -266,7 +268,8 @@ export const AUCTION_ROUNDS: readonly AuctionRound[] = [
         rawName: '驚喜盒',
         icon: '/textures/item/custom/furniture/anniversary_box.png',
         currency: 'diamond',
-        slots: 10
+        slots: 10,
+        floorPrice: 64
       },
       {
         id: 'training_dummy',
@@ -274,31 +277,88 @@ export const AUCTION_ROUNDS: readonly AuctionRound[] = [
         rawName: '訓練假人',
         icon: '/textures/item/custom/furniture/training_dummy.png',
         currency: 'diamond',
-        slots: 10
+        slots: 10,
+        floorPrice: 128
       },
       {
         id: 'gorge_skull',
-        name: '&6獄顎頭骨',
+        name: '&b獄顎頭骨',
         rawName: '獄顎頭骨',
         icon: '/textures/item/custom/furniture/gorge_skull.png',
         currency: 'coin',
-        slots: 10
+        slots: 10,
+        floorPrice: 200
       },
       {
         id: 'tnt_run_tiers',
-        name: '&6TNT RUN 三層台',
+        name: '&bTNT RUN 三層台',
         rawName: 'TNT RUN 三層台',
         icon: '/textures/item/custom/furniture/tnt_run_tiers.png',
         currency: 'coin',
-        slots: 10
+        slots: 10,
+        floorPrice: 200
       },
       {
         id: 'gacha_machine',
-        name: '&6扭蛋機',
+        name: '&b扭蛋機',
         rawName: '扭蛋機',
         icon: '/textures/item/custom/furniture/gacha_machine.png',
         currency: 'coin',
-        slots: 10
+        slots: 10,
+        floorPrice: 200
+      }
+    ]
+  },
+  {
+    roundId: '2027-01-10',
+    endDate: '2027-01-10',
+    theme: '模式紀念品',
+    status: 'upcoming',
+    lots: [
+      {
+        id: 'labyrinth_chest',
+        name: '&b迷宮寶箱',
+        rawName: '迷宮寶箱',
+        icon: '/textures/item/custom/furniture/labyrinth_chest.png',
+        currency: 'diamond',
+        slots: 10,
+        floorPrice: 64
+      },
+      {
+        id: 'one_block_island',
+        name: '&b一格空島',
+        rawName: '一格空島',
+        icon: '/textures/item/custom/furniture/one_block_island.png',
+        currency: 'diamond',
+        slots: 10,
+        floorPrice: 128
+      },
+      {
+        id: 'boss_trophy',
+        name: '&b首領獎盃',
+        rawName: '首領獎盃',
+        icon: '/textures/item/custom/furniture/boss_trophy.png',
+        currency: 'coin',
+        slots: 10,
+        floorPrice: 200
+      },
+      {
+        id: 'mahjong_table',
+        name: '&b麻將桌',
+        rawName: '麻將桌',
+        icon: '/textures/item/custom/furniture/mahjong_table.png',
+        currency: 'coin',
+        slots: 10,
+        floorPrice: 100
+      },
+      {
+        id: 'mana_crystal_stand',
+        name: '&b魔力水晶座',
+        rawName: '魔力水晶座',
+        icon: '/textures/item/custom/furniture/mana_crystal_stand.png',
+        currency: 'coin',
+        slots: 10,
+        floorPrice: 200
       }
     ]
   }

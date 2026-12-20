@@ -26,6 +26,7 @@ import CatRealmShieldGui from './components/CatRealmShieldGui.vue'
 import CatRealmBeaconGui from './components/CatRealmBeaconGui.vue'
 import CatRealmShopGui from './components/CatRealmShopGui.vue'
 import CatRealmAuctionGui from './components/CatRealmAuctionGui.vue'
+import CatRealmAuctionHistory from './components/CatRealmAuctionHistory.vue'
 import CatRealmDiamondPoolGui from './components/CatRealmDiamondPoolGui.vue'
 import CatRealmWalletGui from './components/CatRealmWalletGui.vue'
 import CatRealmSignGui from './components/CatRealmSignGui.vue'
@@ -66,6 +67,7 @@ export default {
     app.component('CatRealmBeaconGui', CatRealmBeaconGui)
     app.component('CatRealmShopGui', CatRealmShopGui)
     app.component('CatRealmAuctionGui', CatRealmAuctionGui)
+    app.component('CatRealmAuctionHistory', CatRealmAuctionHistory)
     app.component('CatRealmDiamondPoolGui', CatRealmDiamondPoolGui)
     app.component('CatRealmWalletGui', CatRealmWalletGui)
     app.component('CatRealmSignGui', CatRealmSignGui)

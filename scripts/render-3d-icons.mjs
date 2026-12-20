@@ -1026,7 +1026,8 @@ const AUCTION_FURNITURE_IDS = [
   'catnip_pot', 'paw_lamp', 'cat_tree', 'cat_feeder', 'cat_bed', 'pyreheart',
   'christmas_tree', 'brick_fireplace', 'gingerbread_house', 'christmas_sleigh', 'voidmaw',
   'beach_lounger', 'ship_wheel', 'ship_in_bottle', 'shell_lamp', 'lifebuoy_rack',
-  'anniversary_box', 'training_dummy', 'gorge_skull', 'tnt_run_tiers', 'gacha_machine'
+  'anniversary_box', 'training_dummy', 'gorge_skull', 'tnt_run_tiers', 'gacha_machine',
+  'labyrinth_chest', 'one_block_island', 'boss_trophy', 'mahjong_table', 'mana_crystal_stand'
 ]
 
 const TARGETS = [

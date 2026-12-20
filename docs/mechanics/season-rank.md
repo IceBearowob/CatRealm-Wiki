@@ -1,5 +1,8 @@
 # 賽季與牌位
 
+> [!WARNING] 舊版資料
+> 本頁內容為舊版資料，部分規則與獎勵可能與目前遊戲內版本不同，待後續更新。
+
 點擊主選單第三排最左側的 <img :src="withBase('/textures/item/menu/rank/king_rank.png')" width="18" alt="牌位" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> **牌位**，即可查看本季的王者獎勵與購買牌位點數；主選單上也會顯示目前進行中的積分賽季編號。
 
 ## 牌位等級一覽

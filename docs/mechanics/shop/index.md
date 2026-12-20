@@ -8,13 +8,6 @@
 
 <CatRealmShopGui view="select" />
 
-## 商店類型一覽
-
-| 類型 | 使用貨幣 | 商品內容 | 特色說明 |
-| :--- | :--- | :--- | :--- |
-| **[競標](/mechanics/shop/auction)** | <img :src="withBase('/textures/emoji/diamond.png')" width="16" alt="鑽石" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> 鑽石（前 2 件）<br><img :src="withBase('/textures/emoji/currency.png')" width="16" alt="貓幣" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> 貓幣（其餘） | 每輪 **1～9 件**主題家具與限定武器座 | **每週日 20:30** 截標並開標；採暗標出價，錯過原則上不再復刻 |
-| **[零售](/mechanics/shop/retail)** | <img :src="withBase('/textures/emoji/currency.png')" width="16" alt="貓幣" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> 貓幣 | **15 項**特殊道具與 **8 種**擬人化盔甲座靈魂 | 依定價隨時直接購入，單次可購 **1 個**至該物品最大堆疊數 |
-
 ## 相關經濟系統
 
 - **[鑽泉](/mechanics/diamond-pool)**：全服共用的鑽石交易池，可將鑽石賣出換貓幣或以貓幣買入鑽石／鑽石方塊。

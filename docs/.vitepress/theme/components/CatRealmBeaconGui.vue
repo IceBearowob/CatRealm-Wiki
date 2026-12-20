@@ -19,30 +19,31 @@ import {
 } from '../utils/mcReelGui'
 import McReelPreviewGui from './McReelPreviewGui.vue'
 
-const inlineEmojiMap = pickMcEmojis(['click', 'currency'])
+const inlineEmojiMap = pickMcEmojis(['click'])
 
-const GRID_SLOTS: readonly McGuiPreviewSlot[] = buildGridSlots(45, (idx, { x, y }) => {
-  if (idx < 2) {
-    return {
-      key: `beacon_slot_${idx}`,
+const GRID_SLOTS: readonly McGuiPreviewSlot[] = [
+  {
+    key: 'beacon_slot_0',
+    x: 7,
+    y: 23,
+    icon: '/textures/item/apple.png',
+    alt: '範例信標（家）',
+    title: '&f家',
+    lore: '&f主世界 / 100 / 64 / -200\n\n[click] &f選擇操作'
+  },
+  ...buildGridSlots(
+    43,
+    (idx, { x, y }) => ({
+      key: `beacon_locked_${idx}`,
       x,
       y,
-      alt: `已解鎖信標欄位（${idx + 1}/2）`,
-      title: '&a已解鎖信標欄位',
-      lore: '&7初始信標容量共 &f2 &7格\n&7點擊已儲存的信標可傳送、改名、改圖示、寫備註或追蹤'
-    }
-  }
-
-  return {
-    key: `beacon_locked_${idx}`,
-    x,
-    y,
-    icon: '/textures/item/menu/locked.png',
-    alt: '購買信標容量',
-    title: '&f購買信標容量',
-    lore: '&7花費 &e100 [currency] &7貓幣增加 &f1 &7格\n&7最高可擴充至 &f1,000 &7格（新手衝刺簽到另贈 3 格）'
-  }
-})
+      icon: '/textures/item/menu/locked.png',
+      alt: '購買信標容量',
+      title: '[click] &f購買信標容量'
+    }),
+    2
+  )
+]
 
 const SLOTS: readonly McGuiPreviewSlot[] = [
   ...GRID_SLOTS,
@@ -52,16 +53,12 @@ const SLOTS: readonly McGuiPreviewSlot[] = [
     y: 119,
     icon: '/textures/item/menu/add_on.png',
     alt: '將當前位置加入信標',
-    title: '[click] &f將當前位置加入信標',
-    lore: '&7儲存目前站立的座標位置\n&7名稱不可含空白、最多 60 字，且須有領地「設置傳送點」權限'
+    title: '[click] &f將當前位置加入信標'
   },
   ...buildPageNavSlots({
     keyPrefix: 'beacon',
     prevLabel: '信標上頁',
-    nextLabel: '信標下頁',
-    disabledColor: '&7',
-    prevLore: '&8目前位於第 1 頁',
-    nextLore: '&8沒有下一頁'
+    nextLabel: '信標下頁'
   })
 ]
 </script>

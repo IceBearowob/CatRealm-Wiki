@@ -105,7 +105,7 @@ export default defineConfigWithTheme<CatRealmThemeConfig>({
           { text: '信標', link: '/mechanics/beacon' },
           {
             text: '商店',
-            link: '/mechanics/shop/index',
+            link: '/mechanics/shop/',
             collapsed: true,
             items: [
               { text: '競標', link: '/mechanics/shop/auction' },
@@ -133,6 +133,7 @@ export default defineConfigWithTheme<CatRealmThemeConfig>({
           { text: '領地抽選模擬器', link: '/tools/land-draw-simulator' },
           { text: '鑽石抽獎模擬器', link: '/tools/diamond-raffle-simulator' },
           { text: '貓幣抽獎模擬器', link: '/tools/coin-raffle-simulator' },
+          { text: '歷史競標紀錄', link: '/tools/auction-history' },
           { text: '公傳點列表', link: '/tools/public-warps' }
         ]
       },
