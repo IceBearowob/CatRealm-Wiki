@@ -1,41 +1,58 @@
 # 紀錄
 
-伺服器會完整記錄方塊、容器與實體的變動，所有玩家皆可透過主選單「更多」中的 <img :src="withBase('/textures/item/menu/root/log.png')" width="18" alt="紀錄" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> **紀錄** 或 `/log` 指令查詢，用來確認誰拿取過箱子物品或破壞過建築。
+輸入 `/log` 或點擊主選單「更多」的 <img :src="withBase('/textures/item/menu/root/log.png')" width="18" alt="紀錄" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> **紀錄**，可查詢伺服器記錄的方塊、容器與實體變動，確認誰拿取過箱子物品或破壞過建築。
 
-## 查詢方式與篩選參數
+<CatRealmLogGui />
 
-- **選單入口**：點擊主選單「更多」中的 **紀錄**，相當於直接查詢自身周圍半徑 **20 格**的變動紀錄（`/log 20`）。
-- **單格查詢**：準星對著 **4 格內**的方塊輸入 `/log`，即可查詢該格的紀錄（對著大箱子時會兩格一併查詢）。
-- **範圍查詢**：輸入 `/log <半徑>` 可查詢以該位置為中心、半徑 **1～128 格**內的紀錄。
-- **進階篩選**：在半徑後方可加上篩選條件（若有多個值可用半形逗號 `,` 分隔）：
+## 紀錄介面操作
+
+- 每頁最多顯示 **45 筆**（9×5），依時間**由新到舊**排列；滑鼠移至圖示上可檢視目標物品／方塊／實體名稱、行為類型、座標（`X / Y / Z`）、操作人、距今時間與精確時間戳記。
+- 查詢結果超過單頁時，可點擊右下角 <img :src="withBase('/textures/item/menu/last_page_on.png')" width="18" alt="搜尋結果上頁" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> **搜尋結果上頁**／<img :src="withBase('/textures/item/menu/next_page_on.png')" width="18" alt="搜尋結果下頁" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> **搜尋結果下頁** 翻頁，或點擊 <img :src="withBase('/textures/item/menu/dot.png')" width="18" alt="搜尋結果跳頁" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> **搜尋結果跳頁** 直接跳轉至指定頁數。
+
+## 指令查詢與篩選參數
+
+- 點擊主選單「更多」中的 **紀錄**，相當於查詢自身周圍半徑 **20 格**的變動紀錄（`/log 20`）。
+- 準星對著 **4 格內**的方塊輸入 `/log`，即可查詢該格的紀錄（對著大箱子時會兩格一併查詢）。
+- 輸入 `/log <半徑>` 可查詢以該位置為中心、半徑 **1～128 格**內的紀錄。
+- 在半徑後方可加上篩選條件（多個值以半形逗號 `,` 分隔）：
   - `-p <玩家>`：指定玩家名稱
   - `-t <類型>`：指定行為類型（詳見下表）
   - `-m <物品材質>`：指定方塊或物品材質
   - `-e <實體類型>`：指定實體類型
   - **查詢範例**：`/log 10 -t block_break,item_get -p Steve`
 
-## 常見紀錄類型對照
+## 紀錄類型對照
 
-| 類型代碼 | 中文說明 |
-| :--- | :--- |
-| `block_break` | 方塊破壞 |
-| `block_place` | 方塊放置 |
-| `block_update` | 方塊更新 |
-| `item_put` | 物品放入 |
-| `item_get` | 物品取出 |
-| `item_pickup` | 物品撿起 |
-| `item_drop` | 物品掉落 |
-| `entity_damage` | 實體傷害 |
-| `entity_spawn` | 實體生成 |
-| `entity_trade` | 實體交易 |
-| `chunk_regen` | 區塊重新生成 |
+| 分類 | 類型代碼 | 中文說明 |
+| :--- | :--- | :--- |
+| **方塊** | `block_break` | 方塊破壞 |
+| **方塊** | `block_place` | 方塊放置 |
+| **方塊** | `block_update` | 方塊更新 |
+| **方塊** | `block_execute` | 方塊執行 |
+| **方塊** | `sign_change` | 告示牌更動 |
+| **物品與容器** | `item_put` | 物品放入 |
+| **物品與容器** | `item_get` | 物品取出 |
+| **物品與容器** | `item_pickup` | 物品撿起 |
+| **物品與容器** | `item_drop` | 物品掉落 |
+| **實體與事件** | `entity_damage` | 實體傷害 |
+| **實體與事件** | `entity_spawn` | 實體生成 |
+| **實體與事件** | `entity_trade` | 實體交易 |
+| **實體與事件** | `entity_capture` | 實體捕捉 |
+| **實體與事件** | `entity_change` | 實體更改 |
+| **實體與事件** | `entity_drive` | 實體推動 |
+| **實體與事件** | `entity_lead` | 實體拴住 |
+| **實體與事件** | `entity_rename` | 實體改名 |
+| **實體與事件** | `trigger_raid` | 觸發突襲 |
+| **區塊** | `chunk_regen` | 區塊重新生成 |
+| **區塊** | `chunk_override` | 區塊資料覆蓋 |
+| **區塊** | `chunk_void` | 區塊恢復虛空 |
 
 ## 查詢上限與歸屬規則
 
-- **排序與上限**：查詢結果依**由新到舊**排列，單次最多回傳 **20,000 筆**紀錄，最早可追溯至 **2024 年 1 月 1 日**。
-- **家具紀錄方式**：擺放與打掉家具都會被記錄下來，記錄座標為家具**最下面那一格**的方塊放置／方塊破壞。
-- **間接行為歸屬**：由 **TNT**、**投擲物**或**寵物龍**造成的變動，會記錄在**出手的玩家**名下。
-- **模式場地限制**：在各模式的場地內查詢紀錄時，僅能查到該場次中的變動紀錄。
+- 查詢結果依**由新到舊**排列，單次最多回傳 **20,000 筆**紀錄，最早可追溯至 **2024 年 1 月 1 日**。
+- 擺放與打掉家具都會被記錄下來，記錄座標為家具**最下面那一格**的方塊放置／方塊破壞。
+- 由 **TNT**、**投擲物**或**貓龍**造成的變動，會記錄在**玩家**名下。
+- 在各模式的場地內查詢紀錄時，僅能查到該場次中的變動紀錄。
 
 <script setup>
 import { withBase } from 'vitepress'

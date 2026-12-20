@@ -1249,6 +1249,12 @@ const TARGETS = [
     out: 'textures/block/red_nether_bricks.png'
   },
   {
+    id: 'redstone_ore',
+    kind: 'block',
+    model: 'minecraft:block/redstone_ore',
+    out: 'textures/block/redstone_ore.png'
+  },
+  {
     id: 'respawn_anchor',
     kind: 'block',
     model: 'minecraft:block/respawn_anchor_0',
