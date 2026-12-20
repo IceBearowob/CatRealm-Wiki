@@ -15,7 +15,7 @@ import { pickMcEmojis } from '../utils/mcEmoji'
 import type { McGuiPreviewSlot } from '../utils/mcReelGui'
 import McReelPreviewGui from './McReelPreviewGui.vue'
 
-const inlineEmojiMap = pickMcEmojis(['click', 'currency', 'diamond', 'diamond_block'])
+const inlineEmojiMap = pickMcEmojis(['click', 'currency', 'diamond', 'diamond_block', 'warning'])
 
 const SLOTS: readonly McGuiPreviewSlot[] = [
   {
@@ -26,13 +26,22 @@ const SLOTS: readonly McGuiPreviewSlot[] = [
     h: 34,
     fullBleed: true,
     detailIcon: '/textures/item/menu/root/diamond_pool.png',
-    alt: '鑽泉即時庫存與交易紀錄',
-    title: '&b鑽泉狀態與交易紀錄',
-    lore:
-      '&f全服共用的鑽石交易池，價格隨池內庫存浮動\n' +
-      '&7有人賣出價格下跌、有人買入價格上漲\n' +
-      '&7每筆收 &e3% &7手續費，交易冷卻 &f3 秒\n' +
-      '&7可查看最近 &f200 筆 &7個人交易紀錄'
+    alt: '鑽泉',
+    title: '&f鑽泉',
+    lore: [
+      '&f用鑽石換貓幣，也能用貓幣買鑽石',
+      '&f鑽泉裡現有 &#2cbaa8268,962 [diamond] &f與 &613,274 [currency]',
+      '',
+      '&f賣 &#2cbaa81 [diamond]&f，約可得 &60.05 [currency]',
+      '&f買 &#2cbaa81 [diamond]&f，約要付 &60.05 [currency]',
+      '',
+      '[warning] &f有人賣出，價格就下跌；有人買入，價格就上漲',
+      '[warning] &f一次買賣的數量越多，平均每顆越不划算',
+      '[warning] &f每筆交易收 3% 手續費，上面的價格已經算進去',
+      '[warning] &f輸入數量後會先顯示實際價格，確定了才會成交',
+      '',
+      '[click] &f查看你最近 200 筆交易'
+    ].join('\n')
   },
   {
     key: 'pool-sell',
@@ -43,12 +52,17 @@ const SLOTS: readonly McGuiPreviewSlot[] = [
     fullBleed: true,
     detailIcon: '/textures/emoji/diamond.png',
     alt: '賣出鑽石',
-    title: '&b賣出鑽石',
-    lore:
-      '&f將 [diamond] 鑽石或 [diamond_block] 鑽石方塊賣入換取 [currency] 貓幣\n' +
-      '&7會從背包、副手與背包內的界伏盒／束口袋扣除\n' +
-      '&7不足時自動拆鑽石方塊找零，僅認原版鑽石\n\n' +
-      '[click] &f輸入賣出數量'
+    title: '&f賣出鑽石',
+    lore: [
+      '&f你有 &#2cbaa80 [diamond]&f（[diamond_block] &f算 &#2cbaa89 [diamond]&f）',
+      '&f賣 &#2cbaa81 [diamond]&f，約可得 &60.05 [currency]',
+      '&f至少要賣 &#2cbaa821 [diamond] &f才換得到 &61 [currency]',
+      '',
+      '[warning] &f會從背包、副手扣，界伏盒和束口袋裡的也算',
+      '[warning] &f鑽石不夠時會拆鑽石方塊，多的鑽石會還你',
+      '',
+      '[click] &f輸入數量'
+    ].join('\n')
   },
   {
     key: 'pool-buy-diamond',
@@ -59,11 +73,16 @@ const SLOTS: readonly McGuiPreviewSlot[] = [
     fullBleed: true,
     detailIcon: '/textures/emoji/diamond.png',
     alt: '買入鑽石',
-    title: '&b買入鑽石',
-    lore:
-      '&f使用 [currency] 貓幣買入 [diamond] 鑽石\n' +
-      '&7輸入數量後先顯示含手續費的實際報價\n\n' +
-      '[click] &f輸入買入數量'
+    title: '&f買入鑽石',
+    lore: [
+      '&f你的餘額 &60 [currency]',
+      '&f買 &#2cbaa81 [diamond]&f，約要付 &60.05 [currency]',
+      '&f你現在最多能買 &#2cbaa00 [diamond]',
+      '',
+      '[warning] &f背包放不下的會掉在你腳下',
+      '',
+      '[click] &f輸入數量'
+    ].join('\n')
   },
   {
     key: 'pool-buy-block',
@@ -74,11 +93,16 @@ const SLOTS: readonly McGuiPreviewSlot[] = [
     fullBleed: true,
     detailIcon: '/textures/emoji/diamond_block.png',
     alt: '買入鑽石方塊',
-    title: '&b買入鑽石方塊',
-    lore:
-      '&f使用 [currency] 貓幣買入 [diamond_block] 鑽石方塊\n' +
-      '&7背包放不下時物品會掉落於腳邊\n\n' +
-      '[click] &f輸入買入數量'
+    title: '&f買入鑽石方塊',
+    lore: [
+      '&f你的餘額 &60 [currency]',
+      '&f買 &#2cbaa81 [diamond_block]&f，約要付 &60.46 [currency]',
+      '&f你現在最多能買 &#2cbaa80 [diamond_block]',
+      '',
+      '[warning] &f背包放不下的會掉在你腳下',
+      '',
+      '[click] &f輸入數量'
+    ].join('\n')
   }
 ]
 </script>
