@@ -5,7 +5,7 @@
       <div
         role="region"
         :aria-label="ariaLabel"
-        class="mc-paged-grid-canvas"
+        class="mc-gui-canvas-bg mc-paged-grid-canvas"
         :style="{ '--mc-gui-bg': `url(${withBase(bg)})` }"
       >
         <!-- 9x5 = 45 個格子槽位 -->
@@ -216,7 +216,8 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
 import { useRouter, withBase } from 'vitepress'
-import { formatMinecraftText, type InlineEmojiEntry } from '../utils/minecraftText'
+import { formatMinecraftText } from '../utils/minecraftText'
+import { pickMcEmojis } from '../utils/mcEmoji'
 import { hasAnchorTarget, scrollToAnchor } from '../utils/mcReelGui'
 import { useMcTooltip } from '../utils/useMcTooltip'
 
@@ -311,9 +312,7 @@ const resolvedPageButtons = computed<McPagedGridPageButtons>(() => ({
   useHighlightBox: props.pageButtons.useHighlightBox ?? true
 }))
 
-const inlineEmojiMap: Record<string, InlineEmojiEntry> = {
-  click: { src: withBase('/textures/emoji/click.png'), alt: '點擊' }
-}
+const inlineEmojiMap = pickMcEmojis(['click'])
 
 function formatGridText(text: string): string {
   return formatMinecraftText(text, inlineEmojiMap)
@@ -466,26 +465,7 @@ function onExtraClick(extra: McPagedGridExtraSlot): void {
 }
 
 .mc-paged-grid-canvas {
-  position: relative;
-  isolation: isolate;
-  width: 100%;
-  max-width: 528px;
   aspect-ratio: 176 / 144;
-  height: auto;
-}
-
-.mc-paged-grid-canvas::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background-image: var(--mc-gui-bg);
-  background-size: 100% 100%;
-  background-repeat: no-repeat;
-  image-rendering: pixelated;
-  image-rendering: crisp-edges;
-  filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.45));
 }
 
 .mc-paged-grid-slot {

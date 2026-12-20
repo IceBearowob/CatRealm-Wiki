@@ -19,14 +19,14 @@
 
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { withBase } from 'vitepress'
-import type { InlineEmojiEntry } from '../utils/minecraftText'
+import { pickMcEmojis } from '../utils/mcEmoji'
 import {
   DEFAULT_IDLE_REEL_IDS,
   LAND_DRAW_COST,
   LAND_ODDS_BY_ID
 } from '../utils/landDrawSimulator'
 import {
+  buildPageNavSlots,
   buildReelPreviewSlots,
   type McGuiPreviewSlot,
   type McReelPreviewItem
@@ -58,23 +58,22 @@ const props = defineProps<{
 
 const licenseMode = ref<LicenseMode>('everyone')
 
-const inlineEmojiMap: Record<string, InlineEmojiEntry> = {
-  on: { src: withBase('/textures/emoji/on.png'), alt: '開啟' },
-  off: { src: withBase('/textures/emoji/off.png'), alt: '關閉' },
-  check: { src: withBase('/textures/emoji/check.png'), alt: '允許' },
-  close: { src: withBase('/textures/emoji/close.png'), alt: '關閉' },
-  click: { src: withBase('/textures/emoji/click.png'), alt: '點擊' },
-  currency: { src: withBase('/textures/emoji/currency.png'), alt: '貓幣', className: 'mc-inline-emoji-coin' },
-  cfg_safe_bound: { src: withBase('/textures/item/menu/land/config/safe_bound_on.png'), alt: '隔離的空間：開啟', className: 'mc-inline-emoji-tight' },
-  cfg_fire_tick: { src: withBase('/textures/item/menu/land/config/fire_tick_off.png'), alt: '火蔓延及自然熄滅：關閉', className: 'mc-inline-emoji-tight' },
-  cfg_do_insomnia: { src: withBase('/textures/item/menu/land/config/do_insomnia_on.png'), alt: '夜魅在夜晚生成：開啟', className: 'mc-inline-emoji-tight' },
-  cfg_mob_spawning: { src: withBase('/textures/item/menu/land/config/mob_spawning_on.png'), alt: '生物生成：開啟', className: 'mc-inline-emoji-tight' },
-  cfg_mob_build: { src: withBase('/textures/item/menu/land/config/mob_build_on.png'), alt: '生物建造：開啟', className: 'mc-inline-emoji-tight' },
-  cfg_mob_destroy: { src: withBase('/textures/item/menu/land/config/mob_destroy_on.png'), alt: '生物破壞：開啟', className: 'mc-inline-emoji-tight' },
-  cfg_do_explodes: { src: withBase('/textures/item/menu/land/config/do_explodes_off.png'), alt: '爆炸：關閉', className: 'mc-inline-emoji-tight' },
-  cfg_trample_farmland: { src: withBase('/textures/item/menu/land/config/trample_farmland_on.png'), alt: '踩踏耕地：開啟', className: 'mc-inline-emoji-tight' },
-  cfg_do_snowpack: { src: withBase('/textures/item/menu/land/config/do_snowpack_on.png'), alt: '自然積雪：開啟', className: 'mc-inline-emoji-tight' }
-}
+const inlineEmojiMap = pickMcEmojis(
+  ['on', 'off', 'check', 'close', 'click', 'currency'],
+  {
+    check: { alt: '允許' },
+    close: { alt: '關閉' },
+    cfg_safe_bound: { src: '/textures/item/menu/land/config/safe_bound_on.png', alt: '隔離的空間：開啟', className: 'mc-inline-emoji-tight' },
+    cfg_fire_tick: { src: '/textures/item/menu/land/config/fire_tick_off.png', alt: '火蔓延及自然熄滅：關閉', className: 'mc-inline-emoji-tight' },
+    cfg_do_insomnia: { src: '/textures/item/menu/land/config/do_insomnia_on.png', alt: '夜魅在夜晚生成：開啟', className: 'mc-inline-emoji-tight' },
+    cfg_mob_spawning: { src: '/textures/item/menu/land/config/mob_spawning_on.png', alt: '生物生成：開啟', className: 'mc-inline-emoji-tight' },
+    cfg_mob_build: { src: '/textures/item/menu/land/config/mob_build_on.png', alt: '生物建造：開啟', className: 'mc-inline-emoji-tight' },
+    cfg_mob_destroy: { src: '/textures/item/menu/land/config/mob_destroy_on.png', alt: '生物破壞：開啟', className: 'mc-inline-emoji-tight' },
+    cfg_do_explodes: { src: '/textures/item/menu/land/config/do_explodes_off.png', alt: '爆炸：關閉', className: 'mc-inline-emoji-tight' },
+    cfg_trample_farmland: { src: '/textures/item/menu/land/config/trample_farmland_on.png', alt: '踩踏耕地：開啟', className: 'mc-inline-emoji-tight' },
+    cfg_do_snowpack: { src: '/textures/item/menu/land/config/do_snowpack_on.png', alt: '自然積雪：開啟', className: 'mc-inline-emoji-tight' }
+  }
+)
 
 const drawPreviewItems: McReelPreviewItem[] = DEFAULT_IDLE_REEL_IDS.flatMap((id) => {
   if (!id) return []
@@ -141,24 +140,15 @@ const VIEW_MAP: Record<ResolvedLandGuiView, LandGuiViewConfig> = {
         link: '/mechanics/land/config',
         actionLabel: '前往領地設定 →'
       },
-      {
-        x: 115,
+      ...buildPageNavSlots({
+        keyPrefix: 'land',
         y: 95,
-        icon: '/textures/item/menu/last_page_off.png',
-        alt: '領地上頁',
-        title: '&#787878領地上頁',
-        lore: '',
-        disabled: true
-      },
-      {
-        x: 133,
-        y: 95,
-        icon: '/textures/item/menu/next_page_off.png',
-        alt: '領地下頁',
-        title: '&#787878領地下頁',
-        lore: '',
-        disabled: true
-      }
+        prevLabel: '領地上頁',
+        nextLabel: '領地下頁',
+        disabledColor: '&#787878',
+        prevLore: '',
+        nextLore: ''
+      })
     ]
   },
   draw: {

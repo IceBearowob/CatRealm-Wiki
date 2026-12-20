@@ -32,8 +32,7 @@
 
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { withBase } from 'vitepress'
-import type { InlineEmojiEntry } from '../utils/minecraftText'
+import { pickMcEmojis } from '../utils/mcEmoji'
 import type { McGuiPreviewSlot } from '../utils/mcReelGui'
 import {
   WELFARE_STATE_TABS,
@@ -56,12 +55,9 @@ const props = withDefaults(
   }
 )
 
-const inlineEmojiMap: Record<string, InlineEmojiEntry> = {
-  click: { src: withBase('/textures/emoji/click.png'), alt: '點擊' },
-  currency: { src: withBase('/textures/emoji/currency.png'), alt: '貓幣', className: 'mc-inline-emoji-coin' },
-  warning: { src: withBase('/textures/emoji/warning.png'), alt: '注意' },
-  check: { src: withBase('/textures/emoji/check.png'), alt: '已寄出' }
-}
+const inlineEmojiMap = pickMcEmojis(['click', 'currency', 'warning', 'check'], {
+  check: { alt: '已寄出' }
+})
 
 const MAIN_SLOTS: readonly McGuiPreviewSlot[] = [
   {

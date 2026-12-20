@@ -11,15 +11,11 @@
 </template>
 
 <script setup lang="ts">
-import { withBase } from 'vitepress'
-import type { InlineEmojiEntry } from '../utils/minecraftText'
+import { pickMcEmojis } from '../utils/mcEmoji'
 import type { McGuiPreviewSlot } from '../utils/mcReelGui'
 import McReelPreviewGui from './McReelPreviewGui.vue'
 
-const inlineEmojiMap: Record<string, InlineEmojiEntry> = {
-  currency: { src: withBase('/textures/emoji/currency.png'), alt: '貓幣', className: 'mc-inline-emoji-coin' },
-  rank: { src: withBase('/textures/emoji/rank.png'), alt: '牌位點數', className: 'mc-inline-emoji-coin' }
-}
+const inlineEmojiMap = pickMcEmojis(['currency', 'rank'])
 
 const SLOTS: readonly McGuiPreviewSlot[] = [
   {

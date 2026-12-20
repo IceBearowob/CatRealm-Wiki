@@ -5,7 +5,7 @@
       <div
         role="region"
         :aria-label="canvasLabel"
-        class="mc-reel-sim-canvas"
+        class="mc-gui-canvas-bg mc-reel-sim-canvas"
         :style="{ '--mc-gui-bg': `url(${withBase(bg)})` }"
       >
         <!-- 上方 9 格轉輪槽位 -->
@@ -447,26 +447,8 @@ async function onBottomBtnClick(
 
 /* 核心畫布：176x72，3 倍像素比 (528x216) */
 .mc-reel-sim-canvas {
-  position: relative;
-  isolation: isolate;
-  width: 100%;
-  max-width: 528px;
-  height: auto;
   aspect-ratio: 176 / 72;
-}
-
-.mc-reel-sim-canvas::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background-image: var(--mc-gui-bg);
-  background-size: 100% 100%;
-  background-repeat: no-repeat;
-  image-rendering: pixelated;
-  image-rendering: crisp-edges;
-  filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.45));
+  --mc-gui-shadow: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.45));
 }
 
 .mc-draw-slot,

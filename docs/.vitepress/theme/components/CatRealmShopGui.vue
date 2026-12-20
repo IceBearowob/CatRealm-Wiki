@@ -13,9 +13,8 @@
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import { withBase } from 'vitepress'
-import type { InlineEmojiEntry } from '../utils/minecraftText'
-import type { McGuiPreviewSlot } from '../utils/mcReelGui'
+import { pickMcEmojis } from '../utils/mcEmoji'
+import { buildPageNavSlots, gridSlotPos, type McGuiPreviewSlot } from '../utils/mcReelGui'
 import McReelPreviewGui from './McReelPreviewGui.vue'
 
 type ShopGuiView = 'select' | 'retail'
@@ -24,11 +23,7 @@ const props = defineProps<{
   view: ShopGuiView
 }>()
 
-const inlineEmojiMap: Record<string, InlineEmojiEntry> = {
-  click: { src: withBase('/textures/emoji/click.png'), alt: '點擊' },
-  currency: { src: withBase('/textures/emoji/currency.png'), alt: '貓幣', className: 'mc-inline-emoji-coin' },
-  diamond: { src: withBase('/textures/emoji/diamond.png'), alt: '鑽石', className: 'mc-inline-emoji-coin' }
-}
+const inlineEmojiMap = pickMcEmojis(['click', 'currency', 'diamond'])
 
 const SELECT_SLOTS: readonly McGuiPreviewSlot[] = [
   {
@@ -264,38 +259,26 @@ const RETAIL_ITEMS: readonly {
 
 const RETAIL_SLOTS: readonly McGuiPreviewSlot[] = [
   ...RETAIL_ITEMS.map((item, idx) => {
-    const row = Math.floor(idx / 9)
-    const col = idx % 9
+    const { x, y } = gridSlotPos(idx)
     return {
       key: `retail_${item.id}`,
-      x: 7 + col * 18,
-      y: 23 + row * 18,
+      x,
+      y,
       icon: item.icon,
       alt: `${item.rawName}（${item.price.toLocaleString()} 貓幣）`,
       title: item.name,
       lore: `&f每個 &6${item.price.toLocaleString()} [currency]\n&7${item.summary}\n[click] &f選擇購買數量`
     }
   }),
-  {
-    key: 'retail_prev_page',
-    x: 115,
+  ...buildPageNavSlots({
+    keyPrefix: 'retail',
     y: 101,
-    icon: '/textures/item/menu/last_page_off.png',
-    alt: '商店清單上頁',
-    title: '&7商店清單上頁',
-    lore: '&8目前位於第 1 頁',
-    disabled: true
-  },
-  {
-    key: 'retail_next_page',
-    x: 133,
-    y: 101,
-    icon: '/textures/item/menu/next_page_off.png',
-    alt: '商店清單下頁',
-    title: '&7商店清單下頁',
-    lore: '&8沒有下一頁',
-    disabled: true
-  }
+    prevLabel: '商店清單上頁',
+    nextLabel: '商店清單下頁',
+    disabledColor: '&7',
+    prevLore: '&8目前位於第 1 頁',
+    nextLore: '&8沒有下一頁'
+  })
 ]
 
 const currentView = computed(() => {

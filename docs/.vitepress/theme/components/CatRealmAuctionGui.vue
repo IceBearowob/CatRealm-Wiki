@@ -11,16 +11,12 @@
 </template>
 
 <script setup lang="ts">
-import { withBase } from 'vitepress'
 import { AUCTION_ROUNDS } from '../data/auctionData'
-import type { InlineEmojiEntry } from '../utils/minecraftText'
+import { pickMcEmojis } from '../utils/mcEmoji'
 import type { McGuiPreviewSlot } from '../utils/mcReelGui'
 import McReelPreviewGui from './McReelPreviewGui.vue'
 
-const inlineEmojiMap: Record<string, InlineEmojiEntry> = {
-  currency: { src: withBase('/textures/emoji/currency.png'), alt: '貓幣', className: 'mc-inline-emoji-coin' },
-  diamond: { src: withBase('/textures/emoji/diamond.png'), alt: '鑽石', className: 'mc-inline-emoji-coin' }
-}
+const inlineEmojiMap = pickMcEmojis(['currency', 'diamond'])
 
 const AUCTION_SLOTS: readonly McGuiPreviewSlot[] = AUCTION_ROUNDS.slice(0, 5).flatMap((round, rowIdx) => {
   const isFirstRow = rowIdx === 0

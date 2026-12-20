@@ -379,7 +379,7 @@ import {
   type RaffleSpinPlan,
   type RaffleTier
 } from '../utils/raffleSimulator'
-import type { InlineEmojiEntry } from '../utils/minecraftText'
+import { pickMcEmojis } from '../utils/mcEmoji'
 import McReelSimulatorShell, {
   type ReelBottomButton,
   type ReelDisplaySlot,
@@ -477,20 +477,13 @@ const stats = reactive({
 
 const prizeStatsMap = ref<Record<string, PrizeStatRecord>>({})
 
-const inlineEmojiMap: Record<string, InlineEmojiEntry> = {
-  click: { src: withBase('/textures/emoji/click.png'), alt: '點擊' },
-  close: { src: withBase('/textures/emoji/close.png'), alt: '無' },
-  check: { src: withBase('/textures/emoji/check.png'), alt: '已選擇' },
-  on: { src: withBase('/textures/emoji/on.png'), alt: '開啟' },
-  off: { src: withBase('/textures/emoji/off.png'), alt: '關閉' },
-  currency: { src: withBase('/textures/emoji/currency.png'), alt: '貓幣', className: 'mc-inline-emoji-coin' },
-  diamond: { src: withBase('/textures/emoji/diamond.png'), alt: '鑽石', className: 'mc-inline-emoji-coin' },
-  diamond_block: {
-    src: withBase('/textures/emoji/diamond_block.png'),
-    alt: '鑽石方塊',
-    className: 'mc-inline-emoji-coin'
+const inlineEmojiMap = pickMcEmojis(
+  ['click', 'close', 'check', 'on', 'off', 'currency', 'diamond', 'diamond_block'],
+  {
+    close: { alt: '無' },
+    check: { alt: '已選擇' }
   }
-}
+)
 
 const remainingForPity = computed(() => COIN_PITY_THRESHOLD - pityProgress.value)
 const totalPoolSize = computed(() => getPoolEntries(props.pool).length)

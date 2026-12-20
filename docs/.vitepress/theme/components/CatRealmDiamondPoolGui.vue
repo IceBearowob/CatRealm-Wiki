@@ -11,21 +11,11 @@
 </template>
 
 <script setup lang="ts">
-import { withBase } from 'vitepress'
-import type { InlineEmojiEntry } from '../utils/minecraftText'
+import { pickMcEmojis } from '../utils/mcEmoji'
 import type { McGuiPreviewSlot } from '../utils/mcReelGui'
 import McReelPreviewGui from './McReelPreviewGui.vue'
 
-const inlineEmojiMap: Record<string, InlineEmojiEntry> = {
-  click: { src: withBase('/textures/emoji/click.png'), alt: '點擊' },
-  currency: { src: withBase('/textures/emoji/currency.png'), alt: '貓幣', className: 'mc-inline-emoji-coin' },
-  diamond: { src: withBase('/textures/emoji/diamond.png'), alt: '鑽石', className: 'mc-inline-emoji-coin' },
-  diamond_block: {
-    src: withBase('/textures/emoji/diamond_block.png'),
-    alt: '鑽石方塊',
-    className: 'mc-inline-emoji-coin'
-  }
-}
+const inlineEmojiMap = pickMcEmojis(['click', 'currency', 'diamond', 'diamond_block'])
 
 const SLOTS: readonly McGuiPreviewSlot[] = [
   {

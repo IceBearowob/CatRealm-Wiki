@@ -11,17 +11,11 @@
 </template>
 
 <script setup lang="ts">
-import { withBase } from 'vitepress'
-import type { InlineEmojiEntry } from '../utils/minecraftText'
+import { pickMcEmojis } from '../utils/mcEmoji'
 import type { McGuiPreviewSlot } from '../utils/mcReelGui'
 import McReelPreviewGui from './McReelPreviewGui.vue'
 
-const inlineEmojiMap: Record<string, InlineEmojiEntry> = {
-  on: { src: withBase('/textures/emoji/on.png'), alt: '開啟' },
-  off: { src: withBase('/textures/emoji/off.png'), alt: '關閉' },
-  check: { src: withBase('/textures/emoji/check.png'), alt: '啟用' },
-  close: { src: withBase('/textures/emoji/close.png'), alt: '停用' }
-}
+const inlineEmojiMap = pickMcEmojis(['on', 'off', 'check', 'close'])
 
 const ON_BG = '/textures/item/menu/background/toggle_on.png'
 const OFF_BG = '/textures/item/menu/background/theme_light.png'

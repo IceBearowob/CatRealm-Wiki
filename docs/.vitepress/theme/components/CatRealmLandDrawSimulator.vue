@@ -177,7 +177,7 @@ import {
   type LandIslandSize,
   type LandSpinPlan
 } from '../utils/landDrawSimulator'
-import type { InlineEmojiEntry } from '../utils/minecraftText'
+import { pickMcEmojis } from '../utils/mcEmoji'
 import McReelSimulatorShell, {
   type ReelBottomButton,
   type ReelDisplaySlot,
@@ -247,10 +247,7 @@ const stats = reactive({
 
 const islandStatsMap = ref<Record<string, IslandStatRecord>>({})
 
-const inlineEmojiMap: Record<string, InlineEmojiEntry> = {
-  click: { src: withBase('/textures/emoji/click.png'), alt: '點擊' },
-  currency: { src: withBase('/textures/emoji/currency.png'), alt: '貓幣', className: 'mc-inline-emoji-coin' }
-}
+const inlineEmojiMap = pickMcEmojis(['click', 'currency'])
 
 watch(skipAnimation, (shouldSkip) => {
   if (shouldSkip && isDrawing.value) {

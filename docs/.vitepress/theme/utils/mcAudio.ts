@@ -35,7 +35,6 @@ export const REEL_DRAW_SOUND_PATHS: Record<ReelDrawSoundKey, string> = {
 type WebAudioCtor = typeof AudioContext
 
 interface PitchableAudioElement extends HTMLAudioElement {
-  preservesPitch?: boolean
   mozPreservesPitch?: boolean
   webkitPreservesPitch?: boolean
 }
@@ -52,7 +51,7 @@ function clampPitch(pitch: number): number {
 
 function getAudioContextCtor(): WebAudioCtor | null {
   if (typeof window === 'undefined') return null
-  const win = window as Window & { webkitAudioContext?: WebAudioCtor }
+  const win = window as typeof globalThis & { webkitAudioContext?: WebAudioCtor }
   return win.AudioContext || win.webkitAudioContext || null
 }
 

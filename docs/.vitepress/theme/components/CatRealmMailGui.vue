@@ -17,9 +17,12 @@
 
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { withBase } from 'vitepress'
-import type { InlineEmojiEntry } from '../utils/minecraftText'
-import type { McGuiPreviewSlot } from '../utils/mcReelGui'
+import { pickMcEmojis } from '../utils/mcEmoji'
+import {
+  SAMPLE_PLAYER_BADGE,
+  buildPageNavSlots,
+  type McGuiPreviewSlot
+} from '../utils/mcReelGui'
 import McReelPreviewGui from './McReelPreviewGui.vue'
 
 type MailGuiView = 'inbox' | 'detail'
@@ -45,21 +48,14 @@ function onDetailTabChange(id: string): void {
   activeDetailTab.value = id as MailDetailTab
 }
 
-const inlineEmojiMap: Record<string, InlineEmojiEntry> = {
-  click: { src: withBase('/textures/emoji/click.png'), alt: '點擊' },
-  paperclip: { src: withBase('/textures/emoji/paperclip.png'), alt: '附件' },
-  steve: { src: withBase('/textures/emoji/mob/steve.png'), alt: '玩家' },
-  copper_rank: { src: withBase('/textures/item/menu/rank/copper_rank.png'), alt: '銅牌' },
-  online: { src: withBase('/textures/emoji/online.png'), alt: '在線上', className: 'mc-inline-emoji-coin' },
-  currency: { src: withBase('/textures/emoji/currency.png'), alt: '貓幣', className: 'mc-inline-emoji-coin' },
-  on: { src: withBase('/textures/emoji/on.png'), alt: '開啟' },
-  check: { src: withBase('/textures/emoji/check.png'), alt: '啟用' },
-  close: { src: withBase('/textures/emoji/close.png'), alt: '停用' },
-  mail_unread: { src: withBase('/textures/item/menu/mail/entry_unread.png'), alt: '未讀' },
-  mail_attach_read: { src: withBase('/textures/item/menu/mail/entry_attach_read.png'), alt: '已讀-有附件' },
-  mail_attach_unread: { src: withBase('/textures/item/menu/mail/entry_attach_unread.png'), alt: '未讀-有附件' },
-  mail_cmd_done: { src: withBase('/textures/item/menu/mail/entry_command_read_received.png'), alt: '已讀-指令已執行' }
-}
+const inlineEmojiMap = pickMcEmojis(
+  ['click', 'paperclip', 'steve', 'copper_rank', 'online', 'currency', 'on', 'check', 'close', 'mail_unread'],
+  {
+    mail_attach_read: { src: '/textures/item/menu/mail/entry_attach_read.png', alt: '已讀-有附件' },
+    mail_attach_unread: { src: '/textures/item/menu/mail/entry_attach_unread.png', alt: '未讀-有附件' },
+    mail_cmd_done: { src: '/textures/item/menu/mail/entry_command_read_received.png', alt: '已讀-指令已執行' }
+  }
+)
 
 const INBOX_SLOTS: readonly McGuiPreviewSlot[] = [
   {
@@ -69,7 +65,7 @@ const INBOX_SLOTS: readonly McGuiPreviewSlot[] = [
     icon: '/textures/item/menu/mail/entry_unread.png',
     alt: '哈囉！',
     title: '&f哈囉！',
-    lore: '&7有空一起玩嗎？\n\n[steve] &f寄件人 [copper_rank] &rSteve [online]\n[mail_unread] &f未讀\n\n[click] &f顯示郵件'
+    lore: `&7有空一起玩嗎？\n\n[steve] &f寄件人 ${SAMPLE_PLAYER_BADGE}\n[mail_unread] &f未讀\n\n[click] &f顯示郵件`
   },
   {
     key: 'mail_sample_1',
@@ -78,7 +74,7 @@ const INBOX_SLOTS: readonly McGuiPreviewSlot[] = [
     icon: '/textures/item/menu/mail/entry_attach_unread.png',
     alt: '標題為空（含貓幣附件）',
     title: '&7&o標題為空',
-    lore: '[steve] &f寄件人 [copper_rank] &rSteve [online]\n[mail_attach_unread] &f未讀-有附件\n [paperclip] &6100 [currency]\n\n[click] &f顯示郵件'
+    lore: `[steve] &f寄件人 ${SAMPLE_PLAYER_BADGE}\n[mail_attach_unread] &f未讀-有附件\n [paperclip] &6100 [currency]\n\n[click] &f顯示郵件`
   },
   {
     key: 'mail_sample_2',
@@ -87,7 +83,7 @@ const INBOX_SLOTS: readonly McGuiPreviewSlot[] = [
     icon: '/textures/item/menu/mail/entry_command_read_received.png',
     alt: '邀請你加入他的房間',
     title: '&f邀請你加入他的房間',
-    lore: '&7如果你願意接受此邀請，請執行此郵件附帶的指令。\n\n[steve] &f寄件人 [copper_rank] &rSteve [online]\n[mail_cmd_done] &f已讀-指令已執行\n [paperclip] &6&m可執行指令\n\n[click] &f顯示郵件'
+    lore: `&7如果你願意接受此邀請，請執行此郵件附帶的指令。\n\n[steve] &f寄件人 ${SAMPLE_PLAYER_BADGE}\n[mail_cmd_done] &f已讀-指令已執行\n [paperclip] &6&m可執行指令\n\n[click] &f顯示郵件`
   },
   {
     key: 'mail_sample_3',
@@ -123,24 +119,11 @@ const INBOX_SLOTS: readonly McGuiPreviewSlot[] = [
     alt: '更多郵件操作',
     title: '[click] &f更多郵件操作'
   },
-  {
-    key: 'mail_prev_page',
-    x: 115,
-    y: 119,
-    icon: '/textures/item/menu/last_page_off.png',
-    alt: '收件箱上頁',
-    title: '&8收件箱上頁',
-    disabled: true
-  },
-  {
-    key: 'mail_next_page',
-    x: 133,
-    y: 119,
-    icon: '/textures/item/menu/next_page_off.png',
-    alt: '收件箱下頁',
-    title: '&8收件箱下頁',
-    disabled: true
-  }
+  ...buildPageNavSlots({
+    keyPrefix: 'mail',
+    prevLabel: '收件箱上頁',
+    nextLabel: '收件箱下頁'
+  })
 ]
 
 const COMPOSE_SLOTS: readonly McGuiPreviewSlot[] = [
@@ -227,7 +210,7 @@ const READ_SLOTS: readonly McGuiPreviewSlot[] = [
     y: 113,
     icon: '/textures/emoji/mob/steve.png',
     alt: '寄件人 Steve',
-    title: '[steve] &f寄件人 [copper_rank] &rSteve [online]',
+    title: `[steve] &f寄件人 ${SAMPLE_PLAYER_BADGE}`,
     lore: '[click] &f回覆郵件'
   }
 ]

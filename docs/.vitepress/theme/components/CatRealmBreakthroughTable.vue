@@ -18,47 +18,12 @@
       </div>
 
       <!-- 畫布：176x90 官方突破台材質，以 3 倍像素比 (528x270) 呈現 -->
-      <div
-        class="mc-bt-canvas"
-        :style="{ backgroundImage: `url(${withBase('/textures/gui/enchant_breakthrough.png')})` }"
-      >
-        <div
-          v-for="slot in visibleSlots"
-          :key="slot.key"
-          :role="slot.interactive !== false ? 'button' : undefined"
-          :tabindex="slot.interactive !== false ? 0 : undefined"
-          :aria-label="slot.interactive !== false ? slot.rawName : undefined"
-          :aria-hidden="slot.interactive === false ? 'true' : undefined"
-          class="mc-pos-item mc-bt-slot"
-          :class="{
-            'is-non-interactive': slot.interactive === false,
-            selected: slot.interactive !== false && isMobileView && selectedSlotKey === slot.key
-          }"
-          :style="{
-            left: (slot.x / 176 * 100) + '%',
-            top: (slot.y / 90 * 100) + '%',
-            width: (18 / 176 * 100) + '%',
-            height: (18 / 90 * 100) + '%'
-          }"
-          @mouseenter="slot.interactive !== false && onSlotHover($event, slot)"
-          @mouseleave="slot.interactive !== false && onSlotLeave()"
-          @focus="slot.interactive !== false && onSlotHover($event as unknown as MouseEvent, slot)"
-          @blur="slot.interactive !== false && onSlotLeave()"
-          @click="slot.interactive !== false && onSlotClick(slot)"
-          @keydown.enter.prevent="slot.interactive !== false && onSlotClick(slot)"
-          @keydown.space.prevent="slot.interactive !== false && onSlotClick(slot)"
-        >
-          <div v-if="slot.interactive !== false" class="mc-slot-highlight"></div>
-          <img
-            v-if="slot.icon"
-            :src="withBase(slot.icon)"
-            :alt="slot.rawName"
-            class="mc-pixel-icon"
-            :class="{ 'is-enchanted': slot.enchanted }"
-          />
-          <span v-if="slot.count" class="mc-item-count" aria-hidden="true">{{ slot.count }}</span>
-        </div>
-      </div>
+      <McBreakthroughCanvas
+        :slots="canvasSlots"
+        @slot-hover="onSlotHover"
+        @slot-leave="onSlotLeave"
+        @slot-click="onSlotClick"
+      />
 
       <!-- 手機版點擊詳情卡 / 操作提示 -->
       <div v-if="isMobileView && selectedSlot" class="mc-mobile-detail-card">
@@ -101,8 +66,10 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { withBase } from 'vitepress'
-import { formatMinecraftText, type InlineEmojiEntry } from '../utils/minecraftText'
+import { formatMinecraftText } from '../utils/minecraftText'
+import { pickMcEmojis } from '../utils/mcEmoji'
 import { useMcTooltip } from '../utils/useMcTooltip'
+import McBreakthroughCanvas, { type McBreakthroughSlot } from './McBreakthroughCanvas.vue'
 
 type TableMode = 'empty' | 'ready' | 'shortage'
 
@@ -229,15 +196,15 @@ watch(emptyCycleIdx, () => {
   }
 })
 
-const inlineEmojiMap: Record<string, InlineEmojiEntry> = {
-  diamond: { src: withBase('/textures/emoji/diamond.png'), alt: '鑽石' }
-}
+const inlineEmojiMap = pickMcEmojis(['diamond'], {
+  diamond: { className: undefined }
+})
 
 function formatTableText(text: string): string {
   return formatMinecraftText(text, inlineEmojiMap)
 }
 
-function onSlotHover(event: MouseEvent, slot: TableSlot) {
+function onSlotHover(event: MouseEvent, slot: McBreakthroughSlot) {
   hoveredSlotKey.value = slot.key
   showTooltip(event, slot.title, slot.lore)
 }
@@ -408,12 +375,19 @@ const visibleSlots = computed<TableSlot[]>(() => {
   ]
 })
 
+const canvasSlots = computed<McBreakthroughSlot[]>(() =>
+  visibleSlots.value.map((slot) => ({
+    ...slot,
+    selected: isMobileView.value && selectedSlotKey.value === slot.key
+  }))
+)
+
 const selectedSlot = computed<TableSlot | null>(() => {
   if (!selectedSlotKey.value) return null
   return visibleSlots.value.find((s) => s.key === selectedSlotKey.value && s.interactive !== false) ?? null
 })
 
-function onSlotClick(slot: TableSlot) {
+function onSlotClick(slot: McBreakthroughSlot) {
   if (!isMobileView.value || slot.interactive === false) return
   if (selectedSlotKey.value === slot.key) {
     selectedSlotKey.value = null
@@ -440,86 +414,5 @@ function onSlotClick(slot: TableSlot) {
   gap: 8px;
   margin-bottom: 12px;
   width: 100%;
-}
-
-.mc-bt-tab-btn {
-  padding: 5px 12px;
-  border-radius: 6px;
-  border: 1px solid var(--vp-c-divider);
-  background: var(--vp-c-bg-soft);
-  color: var(--vp-c-text-2);
-  font-size: 13px;
-  font-weight: 500;
-  line-height: 1.4;
-  cursor: pointer;
-  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
-}
-
-.mc-bt-tab-btn:hover {
-  color: var(--vp-c-text-1);
-  border-color: var(--vp-c-brand-1);
-}
-
-.mc-bt-tab-btn.active {
-  background: var(--vp-c-brand-soft);
-  border-color: var(--vp-c-brand-1);
-  color: var(--vp-c-brand-1);
-  font-weight: 600;
-}
-
-/* 核心畫布：176x90，3 倍像素比 (528x270) */
-.mc-bt-canvas {
-  position: relative;
-  width: 100%;
-  max-width: 528px;
-  height: auto;
-  aspect-ratio: 176 / 90;
-  background-size: 100% 100%;
-  background-repeat: no-repeat;
-  image-rendering: pixelated;
-  image-rendering: crisp-edges;
-  filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.45));
-}
-
-.mc-bt-slot {
-  cursor: pointer;
-}
-
-.mc-bt-slot.is-non-interactive {
-  cursor: default;
-  pointer-events: none;
-}
-
-.mc-bt-slot.selected .mc-slot-highlight {
-  opacity: 1;
-  background-color: rgba(255, 255, 255, 0.35);
-  box-shadow: inset 0 0 0 2px #ffaa00;
-}
-
-@media (hover: hover) {
-  .mc-bt-slot:not(.is-non-interactive):hover .mc-slot-highlight {
-    opacity: 1;
-  }
-}
-
-/* 附魔預覽紫色光澤 */
-.is-enchanted {
-  filter: sepia(0.35) hue-rotate(245deg) saturate(2.4) brightness(1.08)
-    drop-shadow(0 0 2px rgba(176, 126, 224, 0.75));
-}
-
-/* Minecraft 物品堆疊數量文字 */
-.mc-item-count {
-  position: absolute;
-  right: calc(1 / 18 * 100%);
-  bottom: 0;
-  z-index: 3;
-  pointer-events: none;
-  font-family: 'Minecraft', 'Noto Sans TC', 'Microsoft JhengHei', monospace;
-  font-size: clamp(11px, 3.3vw, 17px);
-  font-weight: 700;
-  line-height: 1;
-  color: #ffffff;
-  text-shadow: 2px 2px 0 #3f3f3f;
 }
 </style>

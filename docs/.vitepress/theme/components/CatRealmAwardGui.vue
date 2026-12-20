@@ -16,7 +16,7 @@
 
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import type { McGuiPreviewSlot } from '../utils/mcReelGui'
+import { buildPageNavSlots, type McGuiPreviewSlot } from '../utils/mcReelGui'
 import McReelPreviewGui from './McReelPreviewGui.vue'
 
 type SeasonId = 's1' | 's2' | 's3' | 's4'
@@ -172,30 +172,19 @@ const currentSlots = computed<McGuiPreviewSlot[]>(() => {
     )
   }
 
-  const navSlots: McGuiPreviewSlot[] = [
-    {
-      key: 'prev_season',
-      x: 115,
-      y: 41,
-      icon: hasPrev ? '/textures/item/menu/last_page_on.png' : '/textures/item/menu/last_page_off.png',
-      alt: '上個賽季',
-      title: hasPrev ? '&f上個賽季' : '&7上個賽季',
-      lore: hasPrev ? '&7點擊查看前一賽季的王者獎勵' : '&8已經是第 1 賽季',
-      disabled: !hasPrev,
-      onToggle: hasPrev ? () => stepSeason(-1) : undefined
-    },
-    {
-      key: 'next_season',
-      x: 133,
-      y: 41,
-      icon: hasNext ? '/textures/item/menu/next_page_on.png' : '/textures/item/menu/next_page_off.png',
-      alt: '下個賽季',
-      title: hasNext ? '&f下個賽季' : '&7下個賽季',
-      lore: hasNext ? '&7點擊查看下一賽季的王者獎勵' : '&8沒有更多賽季預覽',
-      disabled: !hasNext,
-      onToggle: hasNext ? () => stepSeason(1) : undefined
-    }
-  ]
+  const navSlots = buildPageNavSlots({
+    keyPrefix: 'award',
+    y: 41,
+    prevLabel: '上個賽季',
+    nextLabel: '下個賽季',
+    hasPrev,
+    hasNext,
+    disabledColor: '&7',
+    prevLore: hasPrev ? '&7點擊查看前一賽季的王者獎勵' : '&8已經是第 1 賽季',
+    nextLore: hasNext ? '&7點擊查看下一賽季的王者獎勵' : '&8沒有更多賽季預覽',
+    onPrev: () => stepSeason(-1),
+    onNext: () => stepSeason(1)
+  })
 
   return [...topSlots, ...navSlots]
 })

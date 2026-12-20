@@ -11,40 +11,31 @@
 </template>
 
 <script setup lang="ts">
-import { withBase } from 'vitepress'
-import type { InlineEmojiEntry } from '../utils/minecraftText'
-import type { McGuiPreviewSlot } from '../utils/mcReelGui'
+import { pickMcEmojis } from '../utils/mcEmoji'
+import {
+  buildGridSlots,
+  buildPageNavSlots,
+  buildSamplePlayerSlot,
+  type McGuiPreviewSlot
+} from '../utils/mcReelGui'
 import McReelPreviewGui from './McReelPreviewGui.vue'
 
-const inlineEmojiMap: Record<string, InlineEmojiEntry> = {
-  click: { src: withBase('/textures/emoji/click.png'), alt: '點擊' },
-  online: { src: withBase('/textures/emoji/online.png'), alt: '在線上', className: 'mc-inline-emoji-coin' },
-  copper_rank: { src: withBase('/textures/item/menu/rank/copper_rank.png'), alt: '銅牌' }
-}
+const inlineEmojiMap = pickMcEmojis(['click', 'online', 'copper_rank'])
 
 const GRID_SLOTS: readonly McGuiPreviewSlot[] = [
-  {
-    key: 'shield_slot_0',
-    x: 7,
-    y: 23,
-    icon: '/textures/emoji/mob/steve.png',
-    alt: 'Steve',
-    title: '[copper_rank] &rSteve [online]',
-    lore: '[click] &f選擇操作'
-  },
-  ...Array.from({ length: 36 }, (_, i): McGuiPreviewSlot => {
-    const idx = i + 9
-    const row = Math.floor(idx / 9)
-    const col = idx % 9
-    return {
+  buildSamplePlayerSlot('shield_slot_0'),
+  ...buildGridSlots(
+    36,
+    (idx, { x, y }) => ({
       key: `shield_locked_${idx}`,
-      x: 7 + col * 18,
-      y: 23 + row * 18,
+      x,
+      y,
       icon: '/textures/item/menu/locked.png',
       alt: '購買屏蔽容量',
       title: '[click] &f購買屏蔽容量'
-    }
-  })
+    }),
+    9
+  )
 ]
 
 const SLOTS: readonly McGuiPreviewSlot[] = [
@@ -57,23 +48,10 @@ const SLOTS: readonly McGuiPreviewSlot[] = [
     alt: '加入屏蔽',
     title: '[click] &f加入屏蔽'
   },
-  {
-    key: 'shield_prev_page',
-    x: 115,
-    y: 119,
-    icon: '/textures/item/menu/last_page_off.png',
-    alt: '屏蔽上頁',
-    title: '&8屏蔽上頁',
-    disabled: true
-  },
-  {
-    key: 'shield_next_page',
-    x: 133,
-    y: 119,
-    icon: '/textures/item/menu/next_page_off.png',
-    alt: '屏蔽下頁',
-    title: '&8屏蔽下頁',
-    disabled: true
-  }
+  ...buildPageNavSlots({
+    keyPrefix: 'shield',
+    prevLabel: '屏蔽上頁',
+    nextLabel: '屏蔽下頁'
+  })
 ]
 </script>

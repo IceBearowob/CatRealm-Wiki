@@ -4,7 +4,7 @@
       <div
         role="region"
         aria-label="簽到簿清單介面預覽"
-        class="mc-sign-select-canvas"
+        class="mc-gui-canvas-bg mc-sign-select-canvas"
         :style="{
           aspectRatio: '176 / 126',
           '--mc-gui-bg': `url(${withBase('/textures/gui/sign.png')})`
@@ -136,7 +136,8 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
 import { withBase } from 'vitepress'
-import { formatMinecraftText, type InlineEmojiEntry } from '../utils/minecraftText'
+import { formatMinecraftText } from '../utils/minecraftText'
+import { pickMcEmojis } from '../utils/mcEmoji'
 import { scrollToAnchor } from '../utils/mcReelGui'
 import { useMcTooltip } from '../utils/useMcTooltip'
 import {
@@ -166,13 +167,10 @@ const SHEET_TABS = SIGN_SHEETS.map((sheet) => ({
   label: sheet.label
 }))
 
-const inlineEmojiMap: Record<string, InlineEmojiEntry> = {
-  click: { src: withBase('/textures/emoji/click.png'), alt: '點擊' },
-  paperclip: { src: withBase('/textures/emoji/paperclip.png'), alt: '規則' },
-  mail: { src: withBase('/textures/item/menu/mail/entry_unread.png'), alt: '信件' },
-  currency: { src: withBase('/textures/emoji/currency.png'), alt: '貓幣', className: 'mc-inline-emoji-coin' },
-  rank: { src: withBase('/textures/emoji/rank.png'), alt: '牌位點數', className: 'mc-inline-emoji-coin' }
-}
+const inlineEmojiMap = pickMcEmojis(['click', 'paperclip', 'currency', 'rank'], {
+  paperclip: { alt: '規則' },
+  mail: { src: '/textures/item/menu/mail/entry_unread.png', alt: '信件' }
+})
 
 const { tooltipRef, tooltip, isMobileView, showTooltip, hideTooltip } = useMcTooltip()
 const selectedSheetId = ref<SignSheetId | null>(null)
@@ -223,28 +221,6 @@ function onTabChange(id: string): void {
   display: flex;
   flex-direction: column;
   align-items: center;
-}
-
-.mc-sign-select-canvas {
-  position: relative;
-  isolation: isolate;
-  width: 100%;
-  max-width: 528px;
-  height: auto;
-}
-
-.mc-sign-select-canvas::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background-image: var(--mc-gui-bg);
-  background-size: 100% 100%;
-  background-repeat: no-repeat;
-  image-rendering: pixelated;
-  image-rendering: crisp-edges;
-  filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.45));
 }
 
 .mc-sign-banner-slot {

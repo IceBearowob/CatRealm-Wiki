@@ -17,12 +17,11 @@
 
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { withBase } from 'vitepress'
 import {
   COIN_REEL_PREVIEW_ITEMS,
   DIAMOND_REEL_PREVIEW_ITEMS
 } from '../data/raffleData'
-import type { InlineEmojiEntry } from '../utils/minecraftText'
+import { pickMcEmojis } from '../utils/mcEmoji'
 import { buildReelPreviewSlots, type McGuiPreviewSlot } from '../utils/mcReelGui'
 import McReelPreviewGui from './McReelPreviewGui.vue'
 
@@ -50,21 +49,13 @@ const autoLoop = ref(false)
 const diamondMode = ref<DiamondDrawMode>('diamond')
 const coinDrawMode = ref<CoinDrawMode>('paid')
 
-const inlineEmojiMap: Record<string, InlineEmojiEntry> = {
-  click: { src: withBase('/textures/emoji/click.png'), alt: '點擊' },
-  close: { src: withBase('/textures/emoji/close.png'), alt: '無' },
-  check: { src: withBase('/textures/emoji/check.png'), alt: '已選擇' },
-  on: { src: withBase('/textures/emoji/on.png'), alt: '開啟' },
-  off: { src: withBase('/textures/emoji/off.png'), alt: '關閉' },
-  command: { src: withBase('/textures/emoji/command.png'), alt: '指令' },
-  currency: { src: withBase('/textures/emoji/currency.png'), alt: '貓幣', className: 'mc-inline-emoji-coin' },
-  diamond: { src: withBase('/textures/emoji/diamond.png'), alt: '鑽石', className: 'mc-inline-emoji-coin' },
-  diamond_block: {
-    src: withBase('/textures/emoji/diamond_block.png'),
-    alt: '鑽石方塊',
-    className: 'mc-inline-emoji-coin'
+const inlineEmojiMap = pickMcEmojis(
+  ['click', 'close', 'check', 'on', 'off', 'command', 'currency', 'diamond', 'diamond_block'],
+  {
+    close: { alt: '無' },
+    check: { alt: '已選擇' }
   }
-}
+)
 
 function buildAutoLoopSlot(): McGuiPreviewSlot {
   return {

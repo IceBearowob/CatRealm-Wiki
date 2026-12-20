@@ -90,7 +90,7 @@
       <div
         role="region"
         :aria-label="`${currentTab.label}進度樹介面預覽`"
-        class="mc-preview-canvas mc-adv-canvas"
+        class="mc-gui-canvas-bg mc-adv-canvas"
         :style="{
           aspectRatio: '176 / 144',
           '--mc-gui-bg': `url(${withBase(currentTab.bg)})`
@@ -216,7 +216,8 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
 import { withBase } from 'vitepress'
-import { formatMinecraftText, type InlineEmojiEntry } from '../utils/minecraftText'
+import { formatMinecraftText } from '../utils/minecraftText'
+import { pickMcEmojis } from '../utils/mcEmoji'
 import type { McGuiPreviewSlot } from '../utils/mcReelGui'
 import { useMcTooltip } from '../utils/useMcTooltip'
 import {
@@ -232,7 +233,7 @@ import {
 } from '../data/advancementData'
 import McReelPreviewGui from './McReelPreviewGui.vue'
 
-type AdvancementsView = 'tabs' | 'tree' | 'catrealm'
+type AdvancementsView = 'tabs' | 'tree'
 
 const props = withDefaults(
   defineProps<{
@@ -246,9 +247,7 @@ const props = withDefaults(
 // 模組層級共用分頁狀態，讓上方「分頁總覽」與下方「進度樹」同步切換
 const activeTabId = ref<AdvancementTabId>('story')
 
-const inlineEmojiMap: Record<string, InlineEmojiEntry> = {
-  click: { src: withBase('/textures/emoji/click.png'), alt: '點擊' }
-}
+const inlineEmojiMap = pickMcEmojis(['click'])
 
 const LINE_TEXTURES: Record<LineDir, string> = {
   up: '/textures/gui/advancement_tree/tile/line_up.png',
@@ -571,28 +570,6 @@ function onTouchEnd(): void {
 .mc-adv-pos-btn {
   font-variant-numeric: tabular-nums;
   cursor: pointer;
-}
-
-.mc-adv-canvas {
-  position: relative;
-  isolation: isolate;
-  width: 100%;
-  max-width: 528px;
-  height: auto;
-}
-
-.mc-adv-canvas::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background-image: var(--mc-gui-bg);
-  background-size: 100% 100%;
-  background-repeat: no-repeat;
-  image-rendering: pixelated;
-  image-rendering: crisp-edges;
-  filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.45));
 }
 
 .mc-adv-viewport {

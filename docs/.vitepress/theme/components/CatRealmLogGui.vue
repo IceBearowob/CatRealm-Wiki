@@ -11,16 +11,11 @@
 </template>
 
 <script setup lang="ts">
-import { withBase } from 'vitepress'
-import type { InlineEmojiEntry } from '../utils/minecraftText'
-import type { McGuiPreviewSlot } from '../utils/mcReelGui'
+import { pickMcEmojis } from '../utils/mcEmoji'
+import { buildPageNavSlots, type McGuiPreviewSlot } from '../utils/mcReelGui'
 import McReelPreviewGui from './McReelPreviewGui.vue'
 
-const inlineEmojiMap: Record<string, InlineEmojiEntry> = {
-  clock: { src: withBase('/textures/emoji/clock.png'), alt: '時間' },
-  online: { src: withBase('/textures/emoji/online.png'), alt: '在線上', className: 'mc-inline-emoji-coin' },
-  copper_rank: { src: withBase('/textures/item/menu/rank/copper_rank.png'), alt: '銅牌' }
-}
+const inlineEmojiMap = pickMcEmojis(['clock', 'online', 'copper_rank'])
 
 const OPERATOR_LINE = '&f操作人 [copper_rank] &fSteve [online]'
 
@@ -151,24 +146,11 @@ const SLOTS: readonly McGuiPreviewSlot[] = [
       `[clock] &f5 時 之前\n` +
       `&82026-12-20 07:15:03`
   },
-  {
-    key: 'log_prev_page',
-    x: 115,
-    y: 119,
-    icon: '/textures/item/menu/last_page_off.png',
-    alt: '搜尋結果上頁',
-    title: '&8搜尋結果上頁',
-    disabled: true
-  },
-  {
-    key: 'log_next_page',
-    x: 133,
-    y: 119,
-    icon: '/textures/item/menu/next_page_off.png',
-    alt: '搜尋結果下頁',
-    title: '&8搜尋結果下頁',
-    disabled: true
-  },
+  ...buildPageNavSlots({
+    keyPrefix: 'log',
+    prevLabel: '搜尋結果上頁',
+    nextLabel: '搜尋結果下頁'
+  }),
   {
     key: 'log_jump_page',
     x: 151,

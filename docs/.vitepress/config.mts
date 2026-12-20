@@ -4,9 +4,14 @@ interface CatRealmThemeConfig extends DefaultTheme.Config {
   dataVersion: string
 }
 
+const base = process.env.BASE_PATH || '/CatRealm-Wiki/'
+const FAVICON_PATH = '/images/favicon.png'
+const faviconHref = (base.endsWith('/') ? base : `${base}/`) + FAVICON_PATH.slice(1)
+
 // https://vitepress.dev/reference/site-config
 export default defineConfigWithTheme<CatRealmThemeConfig>({
-  base: process.env.BASE_PATH || '/CatRealm-Wiki/',
+  base,
+  head: [['link', { rel: 'icon', type: 'image/png', href: faviconHref }]],
   title: "貓域 Wiki",
   description: "貓域伺服器 (CatRealm) 非官方百科",
   lang: "zh-TW",
@@ -19,11 +24,6 @@ export default defineConfigWithTheme<CatRealmThemeConfig>({
   themeConfig: {
     // 全站統一顯示的資料版本（由 CatRealmPageVersion.vue 顯示於各頁頂部）
     dataVersion: '26.12.32',
-
-    // 頂部導覽列（待更多分類就緒後啟用）
-    // nav: [
-    //   { text: '⚙️ 機制與系統', link: '/mechanics/breakthrough' }
-    // ],
 
     // 左側側邊欄
     sidebar: [

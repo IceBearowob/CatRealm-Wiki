@@ -11,45 +11,40 @@
 </template>
 
 <script setup lang="ts">
-import { withBase } from 'vitepress'
-import type { InlineEmojiEntry } from '../utils/minecraftText'
-import type { McGuiPreviewSlot } from '../utils/mcReelGui'
+import { pickMcEmojis } from '../utils/mcEmoji'
+import {
+  buildGridSlots,
+  buildPageNavSlots,
+  buildSamplePlayerSlot,
+  type McGuiPreviewSlot
+} from '../utils/mcReelGui'
 import McReelPreviewGui from './McReelPreviewGui.vue'
 
-const inlineEmojiMap: Record<string, InlineEmojiEntry> = {
-  click: { src: withBase('/textures/emoji/click.png'), alt: '點擊' },
-  online: { src: withBase('/textures/emoji/online.png'), alt: '在線上', className: 'mc-inline-emoji-coin' },
-  copper_rank: { src: withBase('/textures/item/menu/rank/copper_rank.png'), alt: '銅牌' },
-  on: { src: withBase('/textures/emoji/on.png'), alt: '開啟' },
-  off: { src: withBase('/textures/emoji/off.png'), alt: '關閉' },
-  check: { src: withBase('/textures/emoji/check.png'), alt: '啟用' },
-  close: { src: withBase('/textures/emoji/close.png'), alt: '停用' },
-  command: { src: withBase('/textures/emoji/command.png'), alt: '指令' }
-}
+const inlineEmojiMap = pickMcEmojis([
+  'click',
+  'online',
+  'copper_rank',
+  'on',
+  'off',
+  'check',
+  'close',
+  'command'
+])
 
 const GRID_SLOTS: readonly McGuiPreviewSlot[] = [
-  {
-    key: 'friend_slot_0',
-    x: 7,
-    y: 23,
-    icon: '/textures/emoji/mob/steve.png',
-    alt: 'Steve',
-    title: '[copper_rank] &rSteve [online]',
-    lore: '[click] &f選擇操作'
-  },
-  ...Array.from({ length: 41 }, (_, i): McGuiPreviewSlot => {
-    const idx = i + 4
-    const row = Math.floor(idx / 9)
-    const col = idx % 9
-    return {
+  buildSamplePlayerSlot('friend_slot_0'),
+  ...buildGridSlots(
+    41,
+    (idx, { x, y }) => ({
       key: `friend_locked_${idx}`,
-      x: 7 + col * 18,
-      y: 23 + row * 18,
+      x,
+      y,
       icon: '/textures/item/menu/locked.png',
       alt: '購買朋友容量',
       title: '[click] &f購買朋友容量'
-    }
-  })
+    }),
+    4
+  )
 ]
 
 const SLOTS: readonly McGuiPreviewSlot[] = [
@@ -80,23 +75,10 @@ const SLOTS: readonly McGuiPreviewSlot[] = [
     title: '[off] &c朋友勿打擾模式',
     lore: '[close] &7&m朋友無法追蹤位置或 [command] /go 過來。\n[check] &f朋友可以追蹤位置或 [command] /go 過來。\n\n[click] &f切換狀態'
   },
-  {
-    key: 'friend_prev_page',
-    x: 115,
-    y: 119,
-    icon: '/textures/item/menu/last_page_off.png',
-    alt: '朋友上頁',
-    title: '&8朋友上頁',
-    disabled: true
-  },
-  {
-    key: 'friend_next_page',
-    x: 133,
-    y: 119,
-    icon: '/textures/item/menu/next_page_off.png',
-    alt: '朋友下頁',
-    title: '&8朋友下頁',
-    disabled: true
-  }
+  ...buildPageNavSlots({
+    keyPrefix: 'friend',
+    prevLabel: '朋友上頁',
+    nextLabel: '朋友下頁'
+  })
 ]
 </script>

@@ -1,4 +1,4 @@
-import type { McGuiPreviewSlot } from '../utils/mcReelGui'
+import { gridSlotPos, type McGuiPreviewSlot } from '../utils/mcReelGui'
 
 export type SignSheetId = 'normal' | 'monthly' | 'king' | 'newbie'
 
@@ -27,15 +27,14 @@ function createStampSlot(sheetLabel: string): McGuiPreviewSlot {
 const NORMAL_SLOTS: McGuiPreviewSlot[] = [
   ...Array.from({ length: 45 }, (_, idx): McGuiPreviewSlot => {
     const day = idx + 1
-    const col = idx % 9
-    const row = Math.floor(idx / 9)
+    const { x, y } = gridSlotPos(idx)
     const isDay45 = day === 45
     const isMilestone = day % 9 === 0
 
     return {
       key: `normal_${day}`,
-      x: 7 + col * 18,
-      y: 23 + row * 18,
+      x,
+      y,
       icon: isMilestone
         ? '/textures/item/menu/sign/gift_big_on.png'
         : '/textures/item/menu/sign/gift_small_on.png',
@@ -54,14 +53,13 @@ const NORMAL_SLOTS: McGuiPreviewSlot[] = [
 const MONTHLY_SLOTS: McGuiPreviewSlot[] = [
   ...Array.from({ length: 24 }, (_, idx): McGuiPreviewSlot => {
     const day = idx + 1
-    const col = idx % 9
-    const row = Math.floor(idx / 9)
+    const { x, y } = gridSlotPos(idx)
     const isGift = day % 6 === 0
 
     return {
       key: `monthly_${day}`,
-      x: 7 + col * 18,
-      y: 23 + row * 18,
+      x,
+      y,
       icon: isGift
         ? '/textures/item/menu/sign/gift_big_on.png'
         : '/textures/item/menu/sign/day_on.png',
@@ -78,15 +76,14 @@ const MONTHLY_SLOTS: McGuiPreviewSlot[] = [
 const KING_SLOTS: McGuiPreviewSlot[] = [
   ...Array.from({ length: 27 }, (_, idx): McGuiPreviewSlot => {
     const day = idx + 1
-    const col = idx % 9
-    const row = Math.floor(idx / 9)
+    const { x, y } = gridSlotPos(idx)
 
     const cost = Math.floor(200 + (300 * (day - 1)) / 26)
 
     return {
       key: `king_${day}`,
-      x: 7 + col * 18,
-      y: 23 + row * 18,
+      x,
+      y,
       icon: '/textures/item/menu/sign/gift_big_on.png',
       alt: `王者奉獻 第 ${day} 天`,
       title: `&f消耗 &c${cost} &f[rank] 兌換一次抽獎`,
@@ -101,8 +98,7 @@ const NEWBIE_BIG_DAYS = new Set([1, 2, 4, 6, 8, 10, 18])
 const NEWBIE_SLOTS: McGuiPreviewSlot[] = [
   ...Array.from({ length: 18 }, (_, idx): McGuiPreviewSlot => {
     const day = idx + 1
-    const col = idx % 9
-    const row = Math.floor(idx / 9)
+    const { x, y } = gridSlotPos(idx)
     const isBig = NEWBIE_BIG_DAYS.has(day)
 
     let title = '&610 &f[currency]'
@@ -120,8 +116,8 @@ const NEWBIE_SLOTS: McGuiPreviewSlot[] = [
 
     return {
       key: `newbie_${day}`,
-      x: 7 + col * 18,
-      y: 23 + row * 18,
+      x,
+      y,
       icon: isBig
         ? '/textures/item/menu/sign/gift_big_on.png'
         : '/textures/item/menu/sign/gift_small_on.png',

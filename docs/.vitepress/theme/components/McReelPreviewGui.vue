@@ -54,7 +54,7 @@
       <div
         role="region"
         :aria-label="label"
-        class="mc-preview-canvas"
+        class="mc-gui-canvas-bg mc-preview-canvas"
         :style="{
           aspectRatio: `${width} / ${height}`,
           '--mc-gui-bg': `url(${withBase(bg)})`
@@ -81,7 +81,9 @@
             left: (slot.x / width) * 100 + '%',
             top: (slot.y / height) * 100 + '%',
             width: ((slot.w ?? 18) / width) * 100 + '%',
-            height: ((slot.h ?? 18) / height) * 100 + '%'
+            height: ((slot.h ?? 18) / height) * 100 + '%',
+            '--mc-slot-w': slot.w ?? 18,
+            '--mc-slot-h': slot.h ?? 18
           }"
           @mouseenter="onSlotHover($event, slot)"
           @mouseleave="interactive && hideTooltip()"
@@ -355,28 +357,6 @@ function onDetailAnchorClick(slot: McGuiPreviewSlot): void {
   font-weight: 600;
 }
 
-.mc-preview-canvas {
-  position: relative;
-  isolation: isolate;
-  width: 100%;
-  max-width: 528px;
-  height: auto;
-}
-
-.mc-preview-canvas::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background-image: var(--mc-gui-bg);
-  background-size: 100% 100%;
-  background-repeat: no-repeat;
-  image-rendering: pixelated;
-  image-rendering: crisp-edges;
-  filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.45));
-}
-
 .mc-preview-slot {
   z-index: 1;
 }
@@ -402,6 +382,15 @@ function onDetailAnchorClick(slot: McGuiPreviewSlot): void {
 .mc-preview-slot.is-non-interactive {
   cursor: default;
   pointer-events: none;
+}
+
+.mc-preview-slot:not(.is-full-bleed) .mc-slot-highlight {
+  inset: calc(1 / var(--mc-slot-h, 18) * 100%) calc(1 / var(--mc-slot-w, 18) * 100%);
+}
+
+.mc-preview-slot:not(.is-full-bleed) .mc-pixel-icon {
+  width: calc((var(--mc-slot-w, 18) - 2) / var(--mc-slot-w, 18) * 100%);
+  height: calc((var(--mc-slot-h, 18) - 2) / var(--mc-slot-h, 18) * 100%);
 }
 
 .mc-preview-slot.is-full-bleed .mc-pixel-icon {

@@ -7,6 +7,7 @@
     "build": "vitepress build docs",
     "preview": "vitepress preview docs",
     "check": "node scripts/check-wiki.mjs",
+    "typecheck": "vue-tsc --noEmit",
     "render:3d": "node scripts/render-3d-icons.mjs"
   },
   "keywords": [
@@ -19,6 +20,9 @@
   "license": "MIT",
   "devDependencies": {
     "@types/node": "^26.6.5",
-    "vitepress": "^1.6.3"
+    "esbuild": "^0.21.5",
+    "typescript": "^6.0.3",
+    "vitepress": "^1.6.3",
+    "vue-tsc": "^3.4.3"
   }
 }

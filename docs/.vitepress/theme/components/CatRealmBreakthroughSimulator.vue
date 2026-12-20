@@ -2,55 +2,12 @@
   <div class="mc-gui-wrapper">
     <div class="mc-bt-container">
       <!-- 畫布：176x90 官方突破台材質，以 3 倍像素比 (528x270) 呈現 -->
-      <div
-        class="mc-bt-canvas"
-        :style="{ backgroundImage: `url(${withBase('/textures/gui/enchant_breakthrough.png')})` }"
-      >
-        <div
-          v-for="slot in visibleSlots"
-          :key="slot.key"
-          :data-slot="slot.key"
-          :role="slot.interactive !== false ? 'button' : undefined"
-          :tabindex="slot.interactive !== false ? 0 : undefined"
-          :aria-label="slot.interactive !== false ? slot.ariaLabel : undefined"
-          :aria-expanded="isPickerSlot(slot.key) ? openPicker === slot.key : undefined"
-          :aria-hidden="slot.interactive === false ? 'true' : undefined"
-          class="mc-pos-item mc-bt-slot"
-          :class="{
-            'is-non-interactive': slot.interactive === false,
-            'is-locked': isRefining && (isPickerSlot(slot.key) || slot.key === 'result'),
-            selected: slot.interactive !== false && (openPicker === slot.key || (isMobileView && selectedSlotKey === slot.key))
-          }"
-          :style="{
-            left: (slot.x / 176 * 100) + '%',
-            top: (slot.y / 90 * 100) + '%',
-            width: (18 / 176 * 100) + '%',
-            height: (18 / 90 * 100) + '%'
-          }"
-          @mouseenter="slot.interactive !== false && onSlotHover($event, slot)"
-          @mouseleave="slot.interactive !== false && onSlotLeave()"
-          @focus="slot.interactive !== false && onSlotHover($event as unknown as MouseEvent, slot)"
-          @blur="slot.interactive !== false && onSlotLeave()"
-          @click="slot.interactive !== false && onSlotClick(slot)"
-          @keydown.enter.prevent="slot.interactive !== false && onSlotClick(slot)"
-          @keydown.space.prevent="slot.interactive !== false && onSlotClick(slot)"
-        >
-          <div v-if="slot.interactive !== false" class="mc-slot-highlight"></div>
-          <img
-            v-if="slot.icon"
-            :src="withBase(slot.icon)"
-            :alt="slot.rawName"
-            class="mc-pixel-icon"
-            :class="{ 'is-enchanted': slot.enchanted }"
-          />
-          <span
-            v-if="slot.count"
-            class="mc-item-count"
-            :class="{ 'is-compact': slot.count.length >= 4 }"
-            aria-hidden="true"
-          >{{ slot.count }}</span>
-        </div>
-      </div>
+      <McBreakthroughCanvas
+        :slots="canvasSlots"
+        @slot-hover="onSlotHover"
+        @slot-leave="onSlotLeave"
+        @slot-click="onSlotClick"
+      />
 
       <!-- 精煉狀態 / 突破結果橫幅 -->
       <div
@@ -325,10 +282,12 @@ import {
   getLevelCost,
   getSuccessChance
 } from '../utils/breakthroughFormula'
-import { formatMinecraftText, type InlineEmojiEntry } from '../utils/minecraftText'
+import { formatMinecraftText } from '../utils/minecraftText'
+import { pickMcEmojis } from '../utils/mcEmoji'
 import { BREAKTHROUGH_SOUND_PATHS, type BreakthroughSoundKey } from '../utils/mcAudio'
 import { useMcAudio } from '../utils/useMcAudio'
 import { useMcTooltip } from '../utils/useMcTooltip'
+import McBreakthroughCanvas, { type McBreakthroughSlot } from './McBreakthroughCanvas.vue'
 import McAudioControl from './McAudioControl.vue'
 
 type PickerType = 'plate' | 'gear' | 'stone'
@@ -583,9 +542,9 @@ watch(cycleIdx, () => {
   }
 })
 
-const inlineEmojiMap: Record<string, InlineEmojiEntry> = {
-  diamond: { src: withBase('/textures/emoji/diamond.png'), alt: '鑽石' }
-}
+const inlineEmojiMap = pickMcEmojis(['diamond'], {
+  diamond: { className: undefined }
+})
 
 function formatTableText(text: string): string {
   return formatMinecraftText(text, inlineEmojiMap)
@@ -1098,6 +1057,15 @@ function onPickerItemClick(item: PickerEntry) {
   item.onSelect()
 }
 
+const canvasSlots = computed<McBreakthroughSlot[]>(() =>
+  visibleSlots.value.map((slot) => ({
+    ...slot,
+    locked: isRefining.value && (isPickerSlot(slot.key) || slot.key === 'result'),
+    expanded: isPickerSlot(slot.key) ? openPicker.value === slot.key : undefined,
+    selected: openPicker.value === slot.key || (isMobileView.value && selectedSlotKey.value === slot.key)
+  }))
+)
+
 const pickerTitle = computed(() => {
   const count = pickerItems.value.length
   if (openPicker.value === 'plate') return `選擇精煉板（${count}）`
@@ -1113,7 +1081,7 @@ const pickerCanRemove = computed(() => {
   return false
 })
 
-function onSlotHover(event: MouseEvent, slot: TableSlot) {
+function onSlotHover(event: MouseEvent, slot: McBreakthroughSlot) {
   hoveredSlotKey.value = slot.key
   showTooltip(event, slot.title, slot.lore)
 }
@@ -1128,7 +1096,7 @@ function onPickerHover(event: MouseEvent, title: string, lore: string) {
   showTooltip(event, title, lore)
 }
 
-function onSlotClick(slot: TableSlot) {
+function onSlotClick(slot: McBreakthroughSlot) {
   if (slot.interactive === false) return
   if (slot.key === 'result') {
     if (isRefining.value) return
@@ -1166,95 +1134,7 @@ function onSlotClick(slot: TableSlot) {
   align-items: center;
 }
 
-/* 核心畫布：176x90，3 倍像素比 (528x270) */
-.mc-bt-canvas {
-  position: relative;
-  width: 100%;
-  max-width: 528px;
-  height: auto;
-  aspect-ratio: 176 / 90;
-  background-size: 100% 100%;
-  background-repeat: no-repeat;
-  image-rendering: pixelated;
-  image-rendering: crisp-edges;
-  filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.45));
-}
-
-.mc-bt-slot {
-  cursor: pointer;
-}
-
-.mc-bt-slot.is-non-interactive {
-  cursor: default;
-  pointer-events: none;
-}
-
-.mc-bt-slot.is-locked {
-  cursor: wait;
-}
-
-.mc-bt-slot.selected .mc-slot-highlight {
-  opacity: 1;
-  background-color: rgba(255, 255, 255, 0.35);
-  box-shadow: inset 0 0 0 2px #ffaa00;
-}
-
-@media (hover: hover) {
-  .mc-bt-slot:not(.is-non-interactive):hover .mc-slot-highlight {
-    opacity: 1;
-  }
-}
-
-/* 附魔預覽紫色光澤 */
-.is-enchanted {
-  filter: sepia(0.35) hue-rotate(245deg) saturate(2.4) brightness(1.08)
-    drop-shadow(0 0 2px rgba(176, 126, 224, 0.75));
-}
-
-/* Minecraft 物品堆疊數量文字 */
-.mc-item-count {
-  position: absolute;
-  right: calc(1 / 18 * 100%);
-  bottom: 0;
-  z-index: 3;
-  pointer-events: none;
-  white-space: nowrap;
-  font-family: 'Minecraft', 'Noto Sans TC', 'Microsoft JhengHei', monospace;
-  font-size: clamp(11px, 3.3vw, 17px);
-  font-weight: 700;
-  line-height: 1;
-  color: #ffffff;
-  text-shadow: 2px 2px 0 #3f3f3f;
-}
-
-.mc-item-count.is-compact {
-  font-size: clamp(8px, 2.3vw, 12px);
-}
-
-/* 精煉狀態 / 結果提示橫幅 */
-.mc-sim-outcome {
-  width: 100%;
-  margin-top: 12px;
-  padding: 10px 14px;
-  border-radius: 8px;
-  border: 1px solid var(--vp-c-divider);
-  background: var(--vp-c-bg-soft);
-  box-sizing: border-box;
-  user-select: text;
-  animation: mc-outcome-in 0.18s ease-out;
-}
-
-@keyframes mc-outcome-in {
-  from {
-    opacity: 0;
-    transform: translateY(-4px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
+/* 精煉狀態 / 結果提示橫幅（基礎樣式由 mc-simulator.css 提供） */
 .mc-sim-outcome.is-refining {
   border-color: var(--vp-c-warning-1, #e5a93c);
   background: var(--vp-c-warning-soft, rgba(229, 169, 60, 0.12));
@@ -1270,13 +1150,6 @@ function onSlotClick(slot: TableSlot) {
   background: var(--vp-c-danger-soft, rgba(224, 82, 82, 0.14));
 }
 
-.mc-sim-outcome-title {
-  font-size: 14px;
-  font-weight: 700;
-  line-height: 1.4;
-  color: var(--vp-c-text-1);
-}
-
 .mc-sim-outcome.is-refining .mc-sim-outcome-title {
   color: var(--vp-c-warning-1, #c68618);
 }
@@ -1289,23 +1162,7 @@ function onSlotClick(slot: TableSlot) {
   color: var(--vp-c-danger-1, #e05252);
 }
 
-.mc-sim-outcome-desc {
-  margin-top: 3px;
-  font-size: 13px;
-  line-height: 1.5;
-  color: var(--vp-c-text-1);
-}
-
-/* 控制列與目標等級按鈕（沿用突破台按鈕風格） */
-.mc-sim-controls {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  width: 100%;
-  margin-top: 12px;
-}
-
+/* 控制列與目標等級按鈕（基礎樣式由 mc-simulator.css 提供） */
 .mc-sim-levels {
   display: flex;
   flex-wrap: wrap;
@@ -1334,44 +1191,6 @@ function onSlotClick(slot: TableSlot) {
   font-size: 13px;
   font-weight: 500;
   color: var(--vp-c-text-2);
-}
-
-.mc-sim-actions-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-}
-
-.mc-bt-tab-btn {
-  padding: 5px 12px;
-  border-radius: 6px;
-  border: 1px solid var(--vp-c-divider);
-  background: var(--vp-c-bg-soft);
-  color: var(--vp-c-text-2);
-  font-size: 13px;
-  font-weight: 500;
-  line-height: 1.4;
-  cursor: pointer;
-  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
-}
-
-.mc-bt-tab-btn:hover:not(:disabled) {
-  color: var(--vp-c-text-1);
-  border-color: var(--vp-c-brand-1);
-}
-
-.mc-bt-tab-btn.active {
-  background: var(--vp-c-brand-soft);
-  border-color: var(--vp-c-brand-1);
-  color: var(--vp-c-brand-1);
-  font-weight: 600;
-}
-
-.mc-bt-tab-btn:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
 }
 
 .mc-sim-refine-btn {

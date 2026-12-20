@@ -50,6 +50,34 @@
   display: block;
 }
 
+.mc-gui-canvas-bg {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  max-width: 528px;
+  height: auto;
+}
+
+.mc-gui-canvas-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: var(--mc-gui-bg);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  filter: var(--mc-gui-shadow, drop-shadow(0 8px 20px rgba(0, 0, 0, 0.45)));
+}
+
+/* 附魔預覽紫色光澤 */
+.is-enchanted {
+  filter: sepia(0.35) hue-rotate(245deg) saturate(2.4) brightness(1.08)
+    drop-shadow(0 0 2px rgba(176, 126, 224, 0.75));
+}
+
 /* Minecraft 經典黑紫 Tooltip（全站共用） */
 .mc-floating-tooltip {
   position: fixed;

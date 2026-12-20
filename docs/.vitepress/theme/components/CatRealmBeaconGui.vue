@@ -11,22 +11,17 @@
 </template>
 
 <script setup lang="ts">
-import { withBase } from 'vitepress'
-import type { InlineEmojiEntry } from '../utils/minecraftText'
-import type { McGuiPreviewSlot } from '../utils/mcReelGui'
+import { pickMcEmojis } from '../utils/mcEmoji'
+import {
+  buildGridSlots,
+  buildPageNavSlots,
+  type McGuiPreviewSlot
+} from '../utils/mcReelGui'
 import McReelPreviewGui from './McReelPreviewGui.vue'
 
-const inlineEmojiMap: Record<string, InlineEmojiEntry> = {
-  click: { src: withBase('/textures/emoji/click.png'), alt: '點擊' },
-  currency: { src: withBase('/textures/emoji/currency.png'), alt: '貓幣', className: 'mc-inline-emoji-coin' }
-}
+const inlineEmojiMap = pickMcEmojis(['click', 'currency'])
 
-const GRID_SLOTS: readonly McGuiPreviewSlot[] = Array.from({ length: 45 }, (_, idx) => {
-  const row = Math.floor(idx / 9)
-  const col = idx % 9
-  const x = 7 + col * 18
-  const y = 23 + row * 18
-
+const GRID_SLOTS: readonly McGuiPreviewSlot[] = buildGridSlots(45, (idx, { x, y }) => {
   if (idx < 2) {
     return {
       key: `beacon_slot_${idx}`,
@@ -60,25 +55,13 @@ const SLOTS: readonly McGuiPreviewSlot[] = [
     title: '[click] &f將當前位置加入信標',
     lore: '&7儲存目前站立的座標位置\n&7名稱不可含空白、最多 60 字，且須有領地「設置傳送點」權限'
   },
-  {
-    key: 'beacon_prev_page',
-    x: 115,
-    y: 119,
-    icon: '/textures/item/menu/last_page_off.png',
-    alt: '信標上頁',
-    title: '&7信標上頁',
-    lore: '&8目前位於第 1 頁',
-    disabled: true
-  },
-  {
-    key: 'beacon_next_page',
-    x: 133,
-    y: 119,
-    icon: '/textures/item/menu/next_page_off.png',
-    alt: '信標下頁',
-    title: '&7信標下頁',
-    lore: '&8沒有下一頁',
-    disabled: true
-  }
+  ...buildPageNavSlots({
+    keyPrefix: 'beacon',
+    prevLabel: '信標上頁',
+    nextLabel: '信標下頁',
+    disabledColor: '&7',
+    prevLore: '&8目前位於第 1 頁',
+    nextLore: '&8沒有下一頁'
+  })
 ]
 </script>
