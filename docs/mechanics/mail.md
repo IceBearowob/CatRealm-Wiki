@@ -2,6 +2,8 @@
 
 點擊主選單第三排的 <img :src="withBase('/textures/item/menu/root/mail.png')" width="18" alt="信箱" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> **信箱**，即可開啟信箱介面收發個人信件、系統獎勵、競標物品與朋友／房間邀請。
 
+<CatRealmMailGui view="inbox" />
+
 ## 信件規格與介面圖示
 
 每封信件可包含**標題**、**內文**、<img :src="withBase('/textures/emoji/currency.png')" width="16" alt="貓幣" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> **貓幣**以及最多 **9 樣物品**；系統或互動類信件（如朋友申請、房間邀請）還會附帶可直接執行的指令按鈕。
@@ -17,10 +19,15 @@
 
 ## 寄信與收件規則
 
-- **離線寄送**：不論收件人目前是否上線皆可正常寄出信件（純寄貓幣或純文字郵件不可寄給自己）。
-- **寫信流程**：於寫信介面填寫收件人、標題、內文與金額，並點擊背包中要附帶的物品，確認寄出後物品會立即從背包扣除。
-- **領取附件**：背包空間不足時，取出的物品會掉落於腳邊。**在部分模式的場地內禁止放入或取出物品附件**。
-- **信件翻譯**：閱讀其他語言玩家寄來的信件時，可在信件內選擇「**翻譯郵件標題**」或「**翻譯郵件內文**」（由系統自動進行機器翻譯，見 **[設定](/mechanics/config)**）。
+<CatRealmMailGui view="detail" />
+
+- 不論收件人目前是否上線皆可正常寄出信件
+- 純寄貓幣或純文字郵件不可寄給自己
+- 閱讀其他語言玩家寄來的信件時，可在信件內選擇「**翻譯郵件標題**」或「**翻譯郵件內文**」
+- **寫信流程**：點擊信箱左下角 **新郵件** 開啟撰寫介面，點選上方信紙編輯標題與內文、**編輯收件人**、**編輯要發送的金額**，並於中間 **9 格**附件欄點擊背包中要附帶的物品，確認後點擊 **發送郵件** 寄出（物品會立即從背包扣除）。
+- **領取附件**：於收信介面點擊左下方 <img :src="withBase('/textures/emoji/currency.png')" width="16" alt="貓幣" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> 可領取貓幣，物品附件則直接於中間 **9 格**取出；背包空間不足時會掉落於腳邊。
+> [!TIP]
+> 在部分模式的場地內禁止放入或取出物品附件
 
 ## 通知與批次管理
 
