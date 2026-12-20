@@ -23,8 +23,8 @@
     :emoji-map="inlineEmojiMap"
     :get-reel-slot-tooltip="buildSlotTooltip"
     mobile-hint="點擊上方抽選券或下方「開始抽選」模擬領地抽選；點擊各空島可查看出現機率"
-    list-panel-title="全部 57 種空島抽選機率"
-    list-panel-aria-label="全部 57 種空島抽選機率"
+    list-panel-title="全部 58 種空島抽選機率"
+    list-panel-aria-label="全部 58 種空島抽選機率"
     :total-draws="stats.totalDraws"
     stats-title="累計抽選統計"
     collected-title="抽到的空島"
@@ -84,7 +84,7 @@
         <div class="mc-sim-stat-label">抽選次數</div>
         <div class="mc-sim-stat-value">{{ stats.totalDraws.toLocaleString('en-US') }} 次</div>
         <div class="mc-sim-stat-sub">
-          生態域 {{ stats.biomeDraws }} / 結構 {{ stats.structureDraws }}
+          生態域 {{ stats.biomeDraws }} / 結構 {{ stats.structureDraws }} / 魔力 {{ stats.manaDraws }}
         </div>
       </div>
 
@@ -128,7 +128,7 @@
                 {{ DIMENSION_LABELS[entry.item.dimension] }}
               </span>
               <span class="mc-draw-kind-tag">
-                {{ entry.item.kind === 'structure' ? '結構' : '生態域' }}
+                {{ entry.item.kind === 'structure' ? '結構' : entry.item.kind === 'mana' ? '魔力' : '生態域' }}
               </span>
             </div>
             <div class="mc-draw-island-size-line">
@@ -202,7 +202,7 @@ interface IslandStatRecord {
   lastOrder: number
 }
 
-type IslandFilter = 'all' | 'structure' | 'biome'
+type IslandFilter = 'all' | 'structure' | 'biome' | 'mana'
 
 const shellRef = ref<InstanceType<typeof McReelSimulatorShell> | null>(null)
 const {
@@ -238,6 +238,7 @@ const stats = reactive({
   totalDraws: 0,
   biomeDraws: 0,
   structureDraws: 0,
+  manaDraws: 0,
   mediumDraws: 0,
   largeDraws: 0,
   overworldDraws: 0,
@@ -337,7 +338,7 @@ const bottomButtons = computed<ReelBottomButton[]>(() => [
     ariaLabel: '展開或收合抽選機率',
     ariaExpanded: showOddsPanel.value,
     tooltipTitle: '[click] &f抽選機率',
-    tooltipLore: '&7點擊展開／收合全部 57 種空島機率介面',
+    tooltipLore: '&7點擊展開／收合全部 58 種空島機率介面',
     onClick: () => {
       showOddsPanel.value = !showOddsPanel.value
     },
@@ -361,6 +362,8 @@ function recordOutcome(plan: LandSpinPlan): void {
   stats.totalDraws += 1
   if (item.kind === 'biome') {
     stats.biomeDraws += 1
+  } else if (item.kind === 'mana') {
+    stats.manaDraws += 1
   } else {
     stats.structureDraws += 1
   }
@@ -431,6 +434,7 @@ function resetStats(): void {
   stats.totalDraws = 0
   stats.biomeDraws = 0
   stats.structureDraws = 0
+  stats.manaDraws = 0
   stats.mediumDraws = 0
   stats.largeDraws = 0
   stats.overworldDraws = 0
@@ -453,11 +457,15 @@ const uniqueStructureCount = computed(
 const uniqueBiomeCount = computed(
   () => sortedIslandStats.value.filter((entry) => entry.item.kind === 'biome').length
 )
+const uniqueManaCount = computed(
+  () => sortedIslandStats.value.filter((entry) => entry.item.kind === 'mana').length
+)
 
 const filterTabs = computed<ReelFilterTab[]>(() => [
   { id: 'all', label: '全部', count: uniqueIslandCount.value },
   { id: 'structure', label: '結構空島', count: uniqueStructureCount.value },
-  { id: 'biome', label: '生態域空島', count: uniqueBiomeCount.value }
+  { id: 'biome', label: '生態域空島', count: uniqueBiomeCount.value },
+  { id: 'mana', label: '魔力空島', count: uniqueManaCount.value }
 ])
 
 const filteredIslandStats = computed<IslandStatRecord[]>(() => {

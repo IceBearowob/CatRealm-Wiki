@@ -1,4 +1,4 @@
-export type ModeCategoryId = 'pve' | 'pvp' | 'task' | 'festival'
+export type ModeCategoryId = 'pve' | 'pvp' | 'task' | 'limited' | 'festival'
 
 export interface ModeItemDefinition {
   id: string
@@ -24,7 +24,7 @@ export const MODE_CATEGORIES: readonly ModeCategoryDefinition[] = [
     id: 'pve',
     rawName: 'PvE',
     title: '&f&lPvE',
-    lore: '&f 挑戰怪物與關卡\n\n&7  首領試煉\n&7  迷宮遠征（實驗性）',
+    lore: '&f 挑戰怪物與關卡\n\n&7  首領試煉\n&7  迷宮遠征（測試中）',
     icon: '/textures/item/menu/root/mode/category/pve.png',
     modes: [
       {
@@ -38,8 +38,8 @@ export const MODE_CATEGORIES: readonly ModeCategoryDefinition[] = [
       },
       {
         id: 'infinite_labyrinth',
-        rawName: '迷宮遠征（實驗性）',
-        title: '&f迷宮遠征（實驗性）',
+        rawName: '迷宮遠征（測試中）',
+        title: '&f迷宮遠征（測試中）',
         tile0: '/textures/item/menu/root/mode/infinite_labyrinth__tile_0.png',
         tile1: '/textures/item/menu/root/mode/infinite_labyrinth__tile_1.png',
         link: '/mechanics/mode/infinite-labyrinth',
@@ -115,6 +115,33 @@ export const MODE_CATEGORIES: readonly ModeCategoryDefinition[] = [
         tile0: '/textures/item/menu/root/mode/leisure_parkour__tile_0.png',
         tile1: '/textures/item/menu/root/mode/leisure_parkour__tile_1.png',
         link: '/mechanics/mode/leisure-parkour',
+        ready: true
+      }
+    ]
+  },
+  {
+    id: 'limited',
+    rawName: '活動',
+    title: '&f&l活動',
+    lore: '&f 定期舉辦的比賽\n\n&7  天魔滅世（實驗性）\n&7  天魔滅世',
+    icon: '/textures/item/menu/root/mode/category/limited.png',
+    modes: [
+      {
+        id: 'armageddon_war_trial',
+        rawName: '天魔滅世（實驗性）',
+        title: '&f天魔滅世（實驗性）',
+        tile0: '/textures/item/menu/root/mode/armageddon_war_trial__tile_0.png',
+        tile1: '/textures/item/menu/root/mode/armageddon_war_trial__tile_1.png',
+        link: '/mechanics/mode/armageddon-trial',
+        ready: true
+      },
+      {
+        id: 'armageddon_war',
+        rawName: '天魔滅世',
+        title: '&f天魔滅世',
+        tile0: '/textures/item/menu/root/mode/armageddon_war__tile_0.png',
+        tile1: '/textures/item/menu/root/mode/armageddon_war__tile_1.png',
+        link: '/mechanics/mode/armageddon',
         ready: true
       }
     ]

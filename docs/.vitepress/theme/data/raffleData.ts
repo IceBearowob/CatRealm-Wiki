@@ -40,7 +40,7 @@ function paginateItems(items: RafflePrizeItem[], pageSize = 45): RafflePrizeItem
 }
 
 // ============================================================================
-// 鑽石抽獎（共 91 項，分 3 頁：45 + 45 + 1）
+// 鑽石抽獎（共 93 項，分 3 頁：45 + 45 + 3）
 // ============================================================================
 
 const diamondPlushAll: FieldGuideItem[] = [...plushPage1, ...plushPage2]
@@ -60,6 +60,20 @@ export const DIAMOND_RAFFLE_ITEMS: RafflePrizeItem[] = [
     '/textures/item/custom/nekodragon/feed.png',
     '0.50%'
   ),
+  createRafflePrize(
+    'key_mythic',
+    '&d',
+    '神話迷宮鑰匙',
+    '/textures/item/custom/infinite_labyrinth/key_mythic.png',
+    '0.25%'
+  ),
+  createRafflePrize(
+    'key_legendary',
+    '&b',
+    '傳說迷宮鑰匙',
+    '/textures/item/custom/infinite_labyrinth/key_legendary.png',
+    '2.00%'
+  ),
   ...diamondPlushAll
     .slice(1, 5)
     .map((item) => createRafflePrize(item.id, '&b', item.rawName, item.icon, '0.25%')),
@@ -68,7 +82,7 @@ export const DIAMOND_RAFFLE_ITEMS: RafflePrizeItem[] = [
     .map((item) => createRafflePrize(item.id, '&e', item.rawName, item.icon, '0.56%')),
   ...diamondPlushAll
     .slice(21)
-    .map((item) => createRafflePrize(item.id, '&f', item.rawName, item.icon, '1.30%'))
+    .map((item) => createRafflePrize(item.id, '&f', item.rawName, item.icon, '1.26%'))
 ]
 
 export const DIAMOND_RAFFLE_PAGES: RafflePrizeItem[][] = paginateItems(DIAMOND_RAFFLE_ITEMS)

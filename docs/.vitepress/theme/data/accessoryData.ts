@@ -1,16 +1,18 @@
 import type { FieldGuideItem } from './types'
 
-type AccessoryCategory = 'vanilla' | 'mini_games' | 'raffle'
+type AccessoryCategory = 'vanilla' | 'mini_games' | 'raffle' | 'labyrinth_relic'
 type AccessorySeed = readonly [
   category: AccessoryCategory,
   path: string,
-  rawName: string
+  rawName: string,
+  zone?: string
 ]
 
 const MINI_GAMES_SOURCE = '小遊戲場'
 const RAFFLE_SOURCE = '貓幣抽獎'
+const RELIC_USAGE = '放進物品展示框當擺飾'
 
-function createAccessoryItem([category, path, rawName]: AccessorySeed): FieldGuideItem {
+function createAccessoryItem([category, path, rawName, zone]: AccessorySeed): FieldGuideItem {
   if (category === 'vanilla') {
     return {
       id: path,
@@ -19,6 +21,18 @@ function createAccessoryItem([category, path, rawName]: AccessorySeed): FieldGui
       lore: '',
       icon: `/textures/item/${path}.png`,
       category
+    }
+  }
+  if (category === 'labyrinth_relic') {
+    const source = `迷宮遠征的${zone ?? ''}`
+    return {
+      id: `relic_${path.replace(/\//g, '_')}`,
+      name: `&f${rawName}`,
+      rawName,
+      lore: `&f${RELIC_USAGE}\n&7取得：${source}，成功撤離才帶得走`,
+      icon: `/textures/item/custom/infinite_labyrinth/relic/${path}.png`,
+      category,
+      source
     }
   }
   const source = category === 'mini_games' ? MINI_GAMES_SOURCE : RAFFLE_SOURCE
@@ -31,6 +45,14 @@ function createAccessoryItem([category, path, rawName]: AccessorySeed): FieldGui
     category,
     source
   }
+}
+
+function paginateItems<T>(items: T[], pageSize = 45): T[][] {
+  const pages: T[][] = []
+  for (let i = 0; i < items.length; i += pageSize) {
+    pages.push(items.slice(i, i + pageSize))
+  }
+  return pages
 }
 
 const accessoryPage1Seeds: AccessorySeed[] = [
@@ -196,11 +218,51 @@ const accessoryPage4Seeds: AccessorySeed[] = [
   ['raffle', 'cat_crossbow/ragdoll', '貓咪弩（布偶）'],
   ['raffle', 'cat_crossbow/red', '貓咪弩（紅虎斑）'],
   ['raffle', 'cat_crossbow/siamese', '貓咪弩（暹羅）'],
-  ['raffle', 'cat_crossbow/tabby', '貓咪弩（虎斑）']
+  ['raffle', 'cat_crossbow/tabby', '貓咪弩（虎斑）'],
+  // 迷宮遠征遺物：藏書迷廊（15 件）
+  ['labyrinth_relic', 'library/inkwell', '鵝毛筆墨水瓶', '藏書迷廊'],
+  ['labyrinth_relic', 'library/wax_seal', '封蠟印章', '藏書迷廊'],
+  ['labyrinth_relic', 'library/hand_bell', '館員的搖鈴', '藏書迷廊'],
+  ['labyrinth_relic', 'library/thread_spool', '金線線軸', '藏書迷廊'],
+  ['labyrinth_relic', 'library/bitten_book', '蛀蝕的典籍', '藏書迷廊'],
+  ['labyrinth_relic', 'library/card_drawer', '索引卡抽屜', '藏書迷廊'],
+  ['labyrinth_relic', 'library/scroll_pile', '古卷堆', '藏書迷廊'],
+  ['labyrinth_relic', 'library/book_press', '裝訂壓書架', '藏書迷廊'],
+  ['labyrinth_relic', 'library/cat_bookends', '黑貓書擋', '藏書迷廊'],
+  ['labyrinth_relic', 'library/hollow_helm', '守書傀儡的空盔', '藏書迷廊'],
+  ['labyrinth_relic', 'library/candelabra', '四臂燭台', '藏書迷廊'],
+  ['labyrinth_relic', 'library/chained_grimoire', '鎖鏈禁書', '藏書迷廊'],
+  ['labyrinth_relic', 'library/curator_halo', '典藏書環', '藏書迷廊'],
+  ['labyrinth_relic', 'library/grand_tome', '館長的巨典', '藏書迷廊'],
+  ['labyrinth_relic', 'library/mini_library', '迷廊縮影', '藏書迷廊'],
+  // 迷宮遠征遺物：根脈洞窟（13 件）
+  ['labyrinth_relic', 'roots/sap_lantern', '樹液燈籠', '根脈洞窟'],
+  ['labyrinth_relic', 'roots/lichen_stone', '螢光地衣石', '根脈洞窟'],
+  ['labyrinth_relic', 'roots/spore_sac', '孢子囊', '根脈洞窟'],
+  ['labyrinth_relic', 'roots/mushroom_trio', '林間菇叢', '根脈洞窟'],
+  ['labyrinth_relic', 'roots/stalactite_horn', '鐘乳石尖角', '根脈洞窟'],
+  ['labyrinth_relic', 'roots/root_claw', '根鬚掘者的根爪', '根脈洞窟'],
+  ['labyrinth_relic', 'roots/beetle_specimen', '苔甲蟲標本', '根脈洞窟'],
+  ['labyrinth_relic', 'roots/rune_tablet', '古根符文石碑', '根脈洞窟'],
+  ['labyrinth_relic', 'roots/morel_lamp', '網紗菇燈', '根脈洞窟'],
+  ['labyrinth_relic', 'roots/guardian_mask', '古根守衛的石面具', '根脈洞窟'],
+  ['labyrinth_relic', 'roots/cave_diorama', '洞窟縮影', '根脈洞窟'],
+  ['labyrinth_relic', 'roots/sap_heart', '樹液之心', '根脈洞窟'],
+  ['labyrinth_relic', 'roots/root_sapling', '世界根苗', '根脈洞窟']
 ]
 
-export const accessoryPage1: FieldGuideItem[] = accessoryPage1Seeds.map(createAccessoryItem)
-export const accessoryPage2: FieldGuideItem[] = accessoryPage2Seeds.map(createAccessoryItem)
-export const accessoryPage3: FieldGuideItem[] = accessoryPage3Seeds.map(createAccessoryItem)
-export const accessoryPage4: FieldGuideItem[] = accessoryPage4Seeds.map(createAccessoryItem)
-export const accessoryPages = [accessoryPage1, accessoryPage2, accessoryPage3, accessoryPage4]
+const allAccessoryItems: FieldGuideItem[] = [
+  ...accessoryPage1Seeds,
+  ...accessoryPage2Seeds,
+  ...accessoryPage3Seeds,
+  ...accessoryPage4Seeds
+].map(createAccessoryItem)
+
+export const accessoryPages = paginateItems(allAccessoryItems, 45)
+export const [
+  accessoryPage1,
+  accessoryPage2,
+  accessoryPage3,
+  accessoryPage4,
+  accessoryPage5
+] = accessoryPages

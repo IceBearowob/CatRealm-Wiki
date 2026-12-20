@@ -47,7 +47,7 @@ export const AUTO_LOOP_SKIP_DELAY_MS = 260
 
 export const TIER_LABELS: Record<RaffleTier, string> = {
   mythic: '頂級',
-  legendary: '傳說玩偶',
+  legendary: '傳說',
   rare: '稀有玩偶',
   common: '一般玩偶',
   'coin-legendary': '傳說',
@@ -63,13 +63,15 @@ export function getItemSubtitle(item: RafflePrizeItem): string | null {
 }
 
 function buildDiamondPoolEntries(): RafflePoolEntry[] {
-  const legendaryItems = DIAMOND_RAFFLE_ITEMS.filter((item) => item.name.startsWith('&b'))
+  const legendaryPlushItems = DIAMOND_RAFFLE_ITEMS.filter(
+    (item) => item.id.startsWith('plush_') && item.name.startsWith('&b')
+  )
   const rareItems = DIAMOND_RAFFLE_ITEMS.filter((item) => item.name.startsWith('&e'))
   const commonItems = DIAMOND_RAFFLE_ITEMS.filter((item) => item.name.startsWith('&f'))
 
-  const legendaryWeight = legendaryItems.length > 0 ? 0.01 / legendaryItems.length : 0
+  const legendaryPlushWeight = legendaryPlushItems.length > 0 ? 0.01 / legendaryPlushItems.length : 0
   const rareWeight = rareItems.length > 0 ? 0.09 / rareItems.length : 0
-  const commonWeight = commonItems.length > 0 ? 0.8949 / commonItems.length : 0
+  const commonWeight = commonItems.length > 0 ? 0.8724 / commonItems.length : 0
 
   return DIAMOND_RAFFLE_ITEMS.map((item) => {
     if (item.id === 'plush_system_cat') {
@@ -78,8 +80,14 @@ function buildDiamondPoolEntries(): RafflePoolEntry[] {
     if (item.id === 'nekodragon_feed') {
       return { item, tier: 'mythic', tierRank: 1, weight: 0.005 }
     }
+    if (item.id === 'key_mythic') {
+      return { item, tier: 'mythic', tierRank: 1, weight: 0.0025 }
+    }
+    if (item.id === 'key_legendary') {
+      return { item, tier: 'legendary', tierRank: 2, weight: 0.02 }
+    }
     if (item.name.startsWith('&b')) {
-      return { item, tier: 'legendary', tierRank: 2, weight: legendaryWeight }
+      return { item, tier: 'legendary', tierRank: 2, weight: legendaryPlushWeight }
     }
     if (item.name.startsWith('&e')) {
       return { item, tier: 'rare', tierRank: 3, weight: rareWeight }

@@ -28,8 +28,8 @@
         ? '點擊上方抽獎券或下方按鈕模擬鑽石抽獎；點擊各獎品可查看出現機率'
         : '點擊上方抽獎券或下方按鈕模擬貓幣抽獎；點擊各獎品可查看出現機率'
     "
-    :list-panel-title="props.pool === 'diamond' ? '全部 91 項鑽石抽獎獎品清單' : '全部 178 項貓幣抽獎獎品清單'"
-    :list-panel-aria-label="props.pool === 'diamond' ? '全部 91 項鑽石抽獎獎品清單' : '全部 178 項貓幣抽獎獎品清單'"
+    :list-panel-title="props.pool === 'diamond' ? '全部 93 項鑽石抽獎獎品清單' : '全部 178 項貓幣抽獎獎品清單'"
+    :list-panel-aria-label="props.pool === 'diamond' ? '全部 93 項鑽石抽獎獎品清單' : '全部 178 項貓幣抽獎獎品清單'"
     :total-draws="stats.totalDraws"
     stats-title="累計抽獎統計"
     :stats-grid-class="props.pool === 'coin' ? 'is-coin-grid' : undefined"

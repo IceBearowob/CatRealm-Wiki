@@ -1030,6 +1030,18 @@ const AUCTION_FURNITURE_IDS = [
   'labyrinth_chest', 'one_block_island', 'boss_trophy', 'mahjong_table', 'mana_crystal_stand'
 ]
 
+const LABYRINTH_RELIC_LIBRARY_IDS = [
+  'inkwell', 'wax_seal', 'hand_bell', 'thread_spool', 'bitten_book',
+  'card_drawer', 'scroll_pile', 'book_press', 'cat_bookends', 'hollow_helm',
+  'candelabra', 'chained_grimoire', 'curator_halo', 'grand_tome', 'mini_library'
+]
+
+const LABYRINTH_RELIC_ROOTS_IDS = [
+  'sap_lantern', 'lichen_stone', 'spore_sac', 'mushroom_trio', 'stalactite_horn',
+  'root_claw', 'beetle_specimen', 'rune_tablet', 'morel_lamp', 'guardian_mask',
+  'cave_diorama', 'sap_heart', 'root_sapling'
+]
+
 const TARGETS = [
   {
     id: 'grass_block',
@@ -1336,6 +1348,18 @@ const TARGETS = [
     kind: 'block',
     model: `minecraft:item/custom/furniture/${id}`,
     out: `textures/item/custom/furniture/${id}.png`
+  })),
+  ...LABYRINTH_RELIC_LIBRARY_IDS.map((id) => ({
+    id: `relic_library_${id}`,
+    kind: 'block',
+    model: `minecraft:item/custom/infinite_labyrinth/relic/library/${id}`,
+    out: `textures/item/custom/infinite_labyrinth/relic/library/${id}.png`
+  })),
+  ...LABYRINTH_RELIC_ROOTS_IDS.map((id) => ({
+    id: `relic_roots_${id}`,
+    kind: 'block',
+    model: `minecraft:item/custom/infinite_labyrinth/relic/roots/${id}`,
+    out: `textures/item/custom/infinite_labyrinth/relic/roots/${id}.png`
   }))
 ]
 

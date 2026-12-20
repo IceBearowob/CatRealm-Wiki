@@ -18,7 +18,7 @@
 ### PvE
 
 - **[首領試煉](/mechanics/mode/boss-trial)**：打倒隨機一組首領，開啟全隊共享的寶箱
-- **[迷宮遠征（實驗性）](/mechanics/mode/infinite-labyrinth)**：闖得越深，怪物越強、寶物也越好
+- **[迷宮遠征（測試中）](/mechanics/mode/infinite-labyrinth)**：闖得越深，怪物越強、寶物也越好
 
 ### PvP
 
@@ -32,7 +32,12 @@
 - **[悠閒釣魚](/mechanics/mode/leisure-fishing)**：在大海上抓海洋生物，帶回家養或煮來吃
 - **[休閒跑酷](/mechanics/mode/leisure-parkour)**：躍過重重阻礙，任一成員到終點就全隊通關
 
+### 活動
+
+- **[天魔滅世（實驗性）](/mechanics/mode/armageddon-trial)**：每週六、日舉行的隊伍生存戰，用風彈把對手逼下島，只發貓幣
+- **[天魔滅世](/mechanics/mode/armageddon)**：每月最後一個星期日舉行的正式場，冠軍房主可獲得無限耐久附魔石（目前僅開放管理員）
+
 ### 節慶
 
 - **[周年快樂](/mechanics/mode/happy-anniversary)**：開驚喜盒蒐集金幣，結束時全部換成貓幣
-- **[聖誕快樂](/mechanics/mode/merry-christmas)**：雪球打中聖誕貓就有禮物，金幣結束時全部換成貓幣
+- **[聖誕快樂](/mechanics/mode/merry-christmas)**：滾雪球吸收積雪，依積分比例瓜分貓幣，各分流第一名獲得小雪人

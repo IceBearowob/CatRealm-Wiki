@@ -78,7 +78,8 @@ const islandPage2Seeds: IslandSeed[] = [
   ['end_highlands', '終界高地', 'end'],
   ['small_end_islands', '終界小島', 'end', '暫無'],
   ['end_barrens', '終界荒地', 'end'],
-  ['end_midlands', '終界平地', 'end']
+  ['end_midlands', '終界平地', 'end'],
+  ['mana_island', '魔力空島', 'overworld']
 ]
 
 export const islandPage1: FieldGuideItem[] = islandPage1Seeds.map(createIslandItem)

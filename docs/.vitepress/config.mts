@@ -23,7 +23,7 @@ export default defineConfigWithTheme<CatRealmThemeConfig>({
   },
   themeConfig: {
     // 全站統一顯示的資料版本（由 CatRealmPageVersion.vue 顯示於各頁頂部）
-    dataVersion: '26.12.32',
+    dataVersion: '26.12.45',
 
     // 左側側邊欄
     sidebar: [
@@ -80,13 +80,15 @@ export default defineConfigWithTheme<CatRealmThemeConfig>({
             collapsed: true,
             items: [
               { text: '首領試煉', link: '/mechanics/mode/boss-trial' },
-              { text: '迷宮遠征（實驗性）', link: '/mechanics/mode/infinite-labyrinth' },
+              { text: '迷宮遠征（測試中）', link: '/mechanics/mode/infinite-labyrinth' },
               { text: '小遊戲場', link: '/mechanics/mode/mini-games' },
               { text: '對戰訓練', link: '/mechanics/mode/pvp-training' },
               { text: '日本麻將', link: '/mechanics/mode/japanese-mahjong' },
               { text: '緊急任務', link: '/mechanics/mode/emergency-task' },
               { text: '悠閒釣魚', link: '/mechanics/mode/leisure-fishing' },
               { text: '休閒跑酷', link: '/mechanics/mode/leisure-parkour' },
+              { text: '天魔滅世（實驗性）', link: '/mechanics/mode/armageddon-trial' },
+              { text: '天魔滅世', link: '/mechanics/mode/armageddon' },
               { text: '周年快樂', link: '/mechanics/mode/happy-anniversary' },
               { text: '聖誕快樂', link: '/mechanics/mode/merry-christmas' }
             ]

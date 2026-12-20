@@ -16,6 +16,7 @@
   - 於欲擴充的領地內消耗 <img :src="withBase('/textures/item/diamond.png')" width="18" alt="鑽石" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> **鑽石**逐隻購買額度。
   - 單價從 **32 鑽石／隻**起跳，**每購買滿 48 隻後單價翻倍一次**。
 - **鑽石扣除來源**：除背包與副手外，放置在**界伏盒與束口袋**內的鑽石也會計入扣除範圍。
+- **暫時背包限制**：在換上暫時背包的模式裡（例如 **[日本麻將](/mechanics/mode/japanese-mahjong)**），無法花鑽石提高領地的分離上限。
 
 > [!WARNING] 購買前請注意
 > 提高後的生物分離上限**永久有效**，但**僅適用於購買當下所在的該塊領地**；若日後刪除該領地，已購買的分離上限與鑽石皆**不會退還**。

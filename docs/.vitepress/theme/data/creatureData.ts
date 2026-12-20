@@ -1,35 +1,62 @@
 import type { FieldGuideItem } from './types'
 
-type CreatureCategory = 'vanilla' | 'nekodragon' | 'fishing'
+type CreatureCategory = 'vanilla' | 'labyrinth' | 'nekodragon' | 'fishing'
 type FishingSeason = '春' | '夏' | '秋' | '冬'
-type CreatureSeed = readonly [category: CreatureCategory, key: string, rawName: string, season?: FishingSeason]
+type LabyrinthTier = 'common' | 'rare' | 'legendary' | 'mythic'
+type CreatureSeed =
+  | readonly [category: 'vanilla', key: string, rawName: string]
+  | readonly [category: 'nekodragon', key: string, rawName: string]
+  | readonly [category: 'fishing', key: string, rawName: string, season?: FishingSeason]
+  | readonly [category: 'labyrinth', key: string, rawName: string, zone: string, tier: LabyrinthTier, shiny?: boolean]
 
+const LABYRINTH_USAGE = '用捕捉瓶裝起來、成功撤離後，可以放在自己的領地當裝飾'
+const LABYRINTH_SHINY_NOTE = '異色版比一般的少見得多'
 const NEKODRAGON_SOURCE = '龍蛋孵化機'
 const FISHING_SOURCE = '悠閒釣魚'
 const FISHING_USAGE = '抓到後可以放進有權限的領地養，或烤來吃'
 
-function createCreatureItem([category, key, rawName, season]: CreatureSeed): FieldGuideItem {
-  if (category === 'vanilla') {
+function createCreatureItem(seed: CreatureSeed): FieldGuideItem {
+  if (seed[0] === 'vanilla') {
+    const [, key, rawName] = seed
     return {
       id: key,
       name: `&f${rawName}`,
       rawName,
       lore: '',
       icon: `/textures/item/${key}_spawn_egg.png`,
-      category
+      category: 'vanilla'
     }
   }
-  if (category === 'nekodragon') {
+  if (seed[0] === 'labyrinth') {
+    const [, key, baseName, zone, tier, shiny] = seed
+    const rawName = shiny ? `異色${baseName}` : baseName
+    const source = `迷宮遠征的${zone}`
+    const lore = shiny
+      ? `&f${LABYRINTH_USAGE}\n&7出沒：${source}\n&7${LABYRINTH_SHINY_NOTE}`
+      : `&f${LABYRINTH_USAGE}\n&7出沒：${source}`
+    return {
+      id: shiny ? `labyrinth_${key}_shiny` : `labyrinth_${key}`,
+      name: `&f${rawName}`,
+      rawName,
+      lore,
+      icon: `/textures/item/custom/infinite_labyrinth/bottle_${tier}.png`,
+      category: 'labyrinth',
+      source
+    }
+  }
+  if (seed[0] === 'nekodragon') {
+    const [, key, rawName] = seed
     return {
       id: `nekodragon_${key}`,
       name: `&f${rawName}`,
       rawName,
       lore: `&7取得：${NEKODRAGON_SOURCE}`,
       icon: `/textures/item/custom/nekodragon/spawn_egg_${key}.png`,
-      category,
+      category: 'nekodragon',
       source: NEKODRAGON_SOURCE
     }
   }
+  const [, key, rawName, season] = seed
   const source = season ? `${FISHING_SOURCE}・${season}` : FISHING_SOURCE
   return {
     id: `fishing_${key}`,
@@ -37,10 +64,61 @@ function createCreatureItem([category, key, rawName, season]: CreatureSeed): Fie
     rawName,
     lore: `&f${FISHING_USAGE}\n&7出沒：${source}`,
     icon: `/textures/item/custom/leisure_fishing/${key}.png`,
-    category,
+    category: 'fishing',
     source
   }
 }
+
+function paginateItems<T>(items: T[], pageSize = 45): T[][] {
+  const pages: T[][] = []
+  for (let i = 0; i < items.length; i += pageSize) {
+    pages.push(items.slice(i, i + pageSize))
+  }
+  return pages
+}
+
+type LabyrinthSpeciesSeed = readonly [key: string, rawName: string, zone: string, tier: LabyrinthTier]
+
+const LABYRINTH_SPECIES_SEEDS: readonly LabyrinthSpeciesSeed[] = [
+  // 藏書迷廊
+  ['lantern_bat', '燈籠蝠', '藏書迷廊', 'common'],
+  ['pebble_armadillo', '碎石犰狳', '藏書迷廊', 'common'],
+  ['ash_rabbit', '灰燼兔', '藏書迷廊', 'common'],
+  ['crystal_cat', '水晶貓', '藏書迷廊', 'rare'],
+  // 根脈洞窟
+  ['moss_frog', '苔光蛙', '根脈洞窟', 'common'],
+  ['leafwing_parrot', '葉羽鸚鵡', '根脈洞窟', 'common'],
+  ['mushling_calf', '菇菇小牛', '根脈洞窟', 'rare'],
+  ['ruin_cat', '遺跡貓', '根脈洞窟', 'rare'],
+  // 齒輪機關
+  ['lichen_fox', '螢蘚狐', '齒輪機關', 'common'],
+  ['copper_armadillo', '銅鏽犰狳', '齒輪機關', 'rare'],
+  ['gem_frog', '寶石蛙', '齒輪機關', 'rare'],
+  ['goldvein_rabbit', '金脈兔', '齒輪機關', 'legendary'],
+  // 迴響墓穴
+  ['sculk_frog', '伏聆蛙', '迴響墓穴', 'rare'],
+  ['echo_bat', '迴響蝠', '迴響墓穴', 'rare'],
+  ['hush_allay', '靜默悅靈', '迴響墓穴', 'legendary'],
+  // 熔爐深處
+  ['ember_rabbit', '餘燼兔', '熔爐深處', 'rare'],
+  ['cozy_strider', '暖爐熾足獸', '熔爐深處', 'legendary'],
+  ['flamewing_parrot', '火羽鸚鵡', '熔爐深處', 'legendary'],
+  // 星海迴廊
+  ['void_allay', '虛空悅靈', '星海迴廊', 'legendary'],
+  ['stardust_fox', '星塵狐', '星海迴廊', 'legendary'],
+  ['tiny_happy_ghast', '迷你快樂幽靈', '星海迴廊', 'mythic'],
+  // 無光之境
+  ['shade_cat', '影子貓', '無光之境', 'legendary'],
+  ['dream_panda', '夢遊貓熊', '無光之境', 'mythic'],
+  ['ancient_snifflet', '遠古小嗅探獸', '無光之境', 'mythic']
+]
+
+const labyrinthCreatureSeeds: CreatureSeed[] = LABYRINTH_SPECIES_SEEDS.flatMap(
+  ([key, rawName, zone, tier]) => [
+    ['labyrinth', key, rawName, zone, tier, false] as const,
+    ['labyrinth', key, rawName, zone, tier, true] as const
+  ]
+)
 
 const creaturePage1Seeds: CreatureSeed[] = [
   ['vanilla', 'chicken', '雞'],
@@ -133,6 +211,7 @@ const creaturePage2Seeds: CreatureSeed[] = [
   ['vanilla', 'enderman', '終界使者'],
   ['vanilla', 'endermite', '終界蟎'],
   ['vanilla', 'shulker', '界伏蚌'],
+  ...labyrinthCreatureSeeds,
   ['nekodragon', 'fire', '火焰龍'],
   ['nekodragon', 'ice', '冰凍龍'],
   ['nekodragon', 'storm', '風暴龍']
@@ -251,12 +330,64 @@ const creaturePage5Seeds: CreatureSeed[] = [
   ['fishing', 'scaly_foot_snail', '鱗角腹足蝸牛'],
   ['fishing', 'sea_pig', '海豬'],
   ['fishing', 'alfonsino', '金目鯛'],
-  ['fishing', 'hagfish', '盲鰻']
+  ['fishing', 'hagfish', '盲鰻'],
+  ['fishing', 'goose_barnacle', '鵝頸藤壺'],
+  ['fishing', 'mussel', '淡菜'],
+  ['fishing', 'box_crab', '饅頭蟹'],
+  ['fishing', 'swimming_crab', '梭子蟹', '秋'],
+  ['fishing', 'boxer_crab', '拳擊蟹'],
+  ['fishing', 'ghost_crab', '沙蟹'],
+  ['fishing', 'blue_ringed_octopus', '藍環章魚'],
+  ['fishing', 'coconut_octopus', '椰子章魚'],
+  ['fishing', 'bobtail_squid', '短尾烏賊', '春'],
+  ['fishing', 'harlequin_shrimp', '小丑蝦'],
+  ['fishing', 'crown_of_thorns', '棘冠海星'],
+  ['fishing', 'sea_apple', '海蘋果'],
+  ['fishing', 'christmas_tree_worm', '聖誕樹蟲'],
+  ['fishing', 'leaf_sheep', '葉羊'],
+  ['fishing', 'murex', '骨螺'],
+  ['fishing', 'frogfish', '躄魚'],
+  ['fishing', 'mandarinfish', '麒麟魚'],
+  ['fishing', 'sea_robin', '角魚'],
+  ['fishing', 'filefish', '剝皮魚', '秋'],
+  ['fishing', 'eel', '鰻魚', '冬'],
+  ['fishing', 'wobbegong', '鬚鯊'],
+  ['fishing', 'fried_egg_jelly', '蛋黃水母', '夏'],
+  ['fishing', 'lions_mane', '獅鬃水母', '冬'],
+  ['fishing', 'argonaut', '船蛸'],
+  ['fishing', 'violet_snail', '紫螺', '夏'],
+  ['fishing', 'sakura_shrimp', '櫻花蝦', '春'],
+  ['fishing', 'megamouth_shark', '巨口鯊'],
+  ['fishing', 'giant_squid', '大王魷魚'],
+  ['fishing', 'piglet_squid', '小豬魷魚'],
+  ['fishing', 'frilled_shark', '皺鰓鯊'],
+  ['fishing', 'fangtooth', '尖牙魚'],
+  ['fishing', 'sea_spider', '海蜘蛛'],
+  ['fishing', 'flapjack_octopus', '煎餅章魚'],
+  ['fishing', 'flytrap_anemone', '捕蠅草海葵'],
+  ['fishing', 'trilobite', '三葉蟲'],
+  ['fishing', 'anomalocaris', '奇蝦'],
+  ['fishing', 'opabinia', '歐巴賓海蠍'],
+  ['fishing', 'eurypterid', '板足鱟'],
+  ['fishing', 'orthocone', '直角石'],
+  ['fishing', 'dunkleosteus', '鄧氏魚']
 ]
 
-export const creaturePage1: FieldGuideItem[] = creaturePage1Seeds.map(createCreatureItem)
-export const creaturePage2: FieldGuideItem[] = creaturePage2Seeds.map(createCreatureItem)
-export const creaturePage3: FieldGuideItem[] = creaturePage3Seeds.map(createCreatureItem)
-export const creaturePage4: FieldGuideItem[] = creaturePage4Seeds.map(createCreatureItem)
-export const creaturePage5: FieldGuideItem[] = creaturePage5Seeds.map(createCreatureItem)
-export const creaturePages = [creaturePage1, creaturePage2, creaturePage3, creaturePage4, creaturePage5]
+const allCreatureItems: FieldGuideItem[] = [
+  ...creaturePage1Seeds,
+  ...creaturePage2Seeds,
+  ...creaturePage3Seeds,
+  ...creaturePage4Seeds,
+  ...creaturePage5Seeds
+].map(createCreatureItem)
+
+export const creaturePages = paginateItems(allCreatureItems, 45)
+export const [
+  creaturePage1,
+  creaturePage2,
+  creaturePage3,
+  creaturePage4,
+  creaturePage5,
+  creaturePage6,
+  creaturePage7
+] = creaturePages

@@ -54,7 +54,8 @@ export const DIMENSION_LABELS: Record<LandOddsDimension, string> = {
 
 export const KIND_LABELS: Record<LandOddsKind, string> = {
   biome: '生態域空島',
-  structure: '結構空島'
+  structure: '結構空島',
+  mana: '魔力空島'
 }
 
 export const SIZE_LABELS: Record<LandIslandSize, string> = {
@@ -79,6 +80,9 @@ const NETHER_STRUCTURE_ITEMS = ALL_LAND_ODDS_ITEMS.filter(
 const END_STRUCTURE_ITEMS = ALL_LAND_ODDS_ITEMS.filter(
   (item) => item.dimension === 'end' && item.kind === 'structure'
 )
+const MANA_ISLAND_ITEMS = ALL_LAND_ODDS_ITEMS.filter(
+  (item) => item.kind === 'mana'
+)
 
 function pickRandomItem(pool: readonly LandOddsItem[], rng: () => number): LandOddsItem {
   const index = Math.min(pool.length - 1, Math.floor(rng() * pool.length))
@@ -94,21 +98,23 @@ export function getOutcomeSizeRate(item: LandOddsItem, size: LandIslandSize): st
 
 /**
  * 依伺服器領地抽選機率三階段抽選：
- * 1. 維度與類型（主世界生態域 46% / 主世界結構 46% / 地獄結構 6% / 終界結構 2%）
+ * 1. 維度與類型（主世界生態域 45.75% / 主世界結構 45.75% / 地獄結構 6% / 終界結構 2% / 主世界魔力空島 0.5%）
  * 2. 尺寸（中型 80% / 大型 20%）
  * 3. 從對應資格池均勻抽選（中型自動排除僅能大型的綠林府邸）
  */
 export function rollLandDrawOutcome(rng: () => number = Math.random): LandDrawOutcome {
   const groupRoll = rng()
   let groupPool: readonly LandOddsItem[]
-  if (groupRoll < 0.46) {
+  if (groupRoll < 0.4575) {
     groupPool = OVERWORLD_BIOME_ITEMS
-  } else if (groupRoll < 0.92) {
+  } else if (groupRoll < 0.915) {
     groupPool = OVERWORLD_STRUCTURE_ITEMS
-  } else if (groupRoll < 0.98) {
+  } else if (groupRoll < 0.975) {
     groupPool = NETHER_STRUCTURE_ITEMS
-  } else {
+  } else if (groupRoll < 0.995) {
     groupPool = END_STRUCTURE_ITEMS
+  } else {
+    groupPool = MANA_ISLAND_ITEMS
   }
 
   const size: LandIslandSize = rng() < 0.8 ? 'medium' : 'large'

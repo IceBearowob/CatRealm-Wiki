@@ -10,7 +10,7 @@
           backgroundImage: `url(${withBase('/textures/gui/root_mode.png')})`
         }"
       >
-        <!-- 左側 4 個分類分頁 -->
+        <!-- 左側 5 個分類分頁 -->
         <div role="tablist" aria-label="模式分類">
           <div
             v-for="(cat, idx) in MODE_CATEGORIES"

@@ -4,14 +4,14 @@
 
 | 項目 | 說明 |
 | :--- | :--- |
-| **[圖鑑](/guide/)** | 7 大分類、846 筆條目：生物、素材、食譜、突破、飾品、玩偶、空島 |
+| **[圖鑑](/guide/)** | 7 大分類、1,003 筆條目：生物、素材、食譜、突破、飾品、玩偶、空島 |
 | **[突破](/mechanics/breakthrough)** | 附魔突破台介面、消耗公式、成功率與 28 種特殊附魔參數 |
 | **[領地](/mechanics/land/)** | 一格空島、領地設定、領地綁定、區塊解鎖、領地飛行、足跡、生物分離、領地抽選與特殊空島 |
 | **[月卡](/mechanics/pass/)** | 月卡取得與 8 項福利、**[公共傳點](/mechanics/pass/public-warp)** 設定與限制 |
 | **[頻道](/mechanics/channel)** | 區域、房間、公共、Discord 語音文字、廣告與私人頻道前綴與密語說明 |
 | **[知識指導](/mechanics/knowledge)** | `system_cat` 問答房間、詢問卡、現場示範與選單教學 |
 | **[陪玩](/mechanics/companion)** | 老玩家帶新人制度、守則、貓幣獎勵與引路人獎盃 |
-| **[模式](/mechanics/mode/)** | 房間列隊系統，以及 PvE、PvP、任務與休閒、節慶共 10 種模式 |
+| **[模式](/mechanics/mode/)** | 房間列隊系統，以及 PvE、PvP、任務與休閒、活動、節慶共 12 種模式 |
 | **[抽獎](/mechanics/raffle/)** | **[鑽石抽獎](/mechanics/raffle/diamond)**（玩偶／貓龍成長餐）與 **[貓幣抽獎](/mechanics/raffle/coin)**（造型與 400 抽保底） |
 | **[輔助](/mechanics/buff)** | 18 項伺服器內建輔助功能、`/sort` 與 `/soul` 說明 |
 | **[賽季與牌位](/mechanics/season-rank)** | 每月積分賽季結算、7 階牌位點數與王者限定獎勵 |
