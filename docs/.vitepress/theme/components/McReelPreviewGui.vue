@@ -3,23 +3,52 @@
     <div class="mc-preview-container">
       <!-- 頂部分頁切換列 -->
       <div
-        v-if="tabs && tabs.length > 0"
+        v-if="(tabs && tabs.length > 0) || (secondaryTabs && secondaryTabs.length > 0)"
         class="mc-preview-tabs"
-        role="tablist"
-        :aria-label="tabsLabel"
       >
-        <button
-          v-for="tab in tabs"
-          :key="tab.id"
-          type="button"
-          role="tab"
-          :aria-selected="activeTab === tab.id"
-          class="mc-preview-tab-btn"
-          :class="{ active: activeTab === tab.id }"
-          @click="emit('update:activeTab', tab.id)"
+        <div
+          v-if="tabs && tabs.length > 0"
+          class="mc-preview-tabs-group"
+          role="tablist"
+          :aria-label="tabsLabel"
         >
-          {{ tab.label }}
-        </button>
+          <button
+            v-for="tab in tabs"
+            :key="tab.id"
+            type="button"
+            role="tab"
+            :aria-selected="activeTab === tab.id"
+            class="mc-preview-tab-btn"
+            :class="{ active: activeTab === tab.id }"
+            @click="emit('update:activeTab', tab.id)"
+          >
+            {{ tab.label }}
+          </button>
+        </div>
+        <span
+          v-if="tabs && tabs.length > 0 && secondaryTabs && secondaryTabs.length > 0"
+          class="mc-preview-tabs-divider"
+          aria-hidden="true"
+        ></span>
+        <div
+          v-if="secondaryTabs && secondaryTabs.length > 0"
+          class="mc-preview-tabs-group"
+          role="tablist"
+          :aria-label="secondaryTabsLabel"
+        >
+          <button
+            v-for="tab in secondaryTabs"
+            :key="tab.id"
+            type="button"
+            role="tab"
+            :aria-selected="activeSecondaryTab === tab.id"
+            class="mc-preview-tab-btn"
+            :class="{ active: activeSecondaryTab === tab.id }"
+            @click="emit('update:activeSecondaryTab', tab.id)"
+          >
+            {{ tab.label }}
+          </button>
+        </div>
       </div>
 
       <div
@@ -62,7 +91,7 @@
           @keydown.enter.prevent="onSlotClick($event, idx)"
           @keydown.space.prevent="onSlotClick($event, idx)"
         >
-          <div v-if="interactive && !slot.disabled" class="mc-slot-highlight"></div>
+          <div v-if="interactive && !slot.disabled && !slot.noHighlight" class="mc-slot-highlight"></div>
           <img
             v-if="slot.bgIcon"
             :src="withBase(slot.bgIcon)"
@@ -163,6 +192,9 @@ const props = withDefaults(
     tabs?: readonly { id: string; label: string }[]
     activeTab?: string
     tabsLabel?: string
+    secondaryTabs?: readonly { id: string; label: string }[]
+    activeSecondaryTab?: string
+    secondaryTabsLabel?: string
     emojiMap?: Record<string, InlineEmojiEntry>
     defaultDetailIcon?: string
     defaultAnchorLabel?: string
@@ -176,6 +208,9 @@ const props = withDefaults(
     tabs: undefined,
     activeTab: undefined,
     tabsLabel: '介面切換',
+    secondaryTabs: undefined,
+    activeSecondaryTab: undefined,
+    secondaryTabsLabel: '狀態切換',
     emojiMap: undefined,
     defaultDetailIcon: undefined,
     defaultAnchorLabel: '跳至詳細說明 ↓',
@@ -185,6 +220,7 @@ const props = withDefaults(
 
 const emit = defineEmits<{
   'update:activeTab': [id: string]
+  'update:activeSecondaryTab': [id: string]
 }>()
 
 const router = useRouter()
@@ -212,7 +248,7 @@ watch(isMobileView, (mobile) => {
 })
 
 watch(
-  () => [props.resetKey, props.activeTab],
+  () => [props.resetKey, props.activeTab, props.activeSecondaryTab],
   () => {
     selectedIdx.value = null
     hideTooltip()
@@ -279,8 +315,22 @@ function onDetailAnchorClick(slot: McGuiPreviewSlot): void {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
+  align-items: center;
   gap: 8px;
   margin-bottom: 12px;
+}
+
+.mc-preview-tabs-group {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.mc-preview-tabs-divider {
+  width: 1px;
+  height: 20px;
+  background: var(--vp-c-divider);
 }
 
 .mc-preview-tab-btn {

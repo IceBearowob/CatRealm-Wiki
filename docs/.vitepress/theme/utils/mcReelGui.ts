@@ -21,6 +21,7 @@ export interface McGuiPreviewSlot {
   anchor?: string
   actionLabel?: string
   disabled?: boolean
+  noHighlight?: boolean
   onSelect?: () => void
   onToggle?: () => void
 }

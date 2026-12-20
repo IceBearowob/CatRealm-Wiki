@@ -1,5 +1,20 @@
 <template>
-  <div class="mc-gui-wrapper">
+  <McReelPreviewGui
+    v-if="resolvedView === 'trophy'"
+    bg="/textures/gui/welfare/guide.png"
+    label="引路人獎盃進度介面預覽"
+    :width="176"
+    :height="72"
+    :slots="trophySlots"
+    :tabs="WELFARE_STATE_TABS"
+    :active-tab="trophyState"
+    tabs-label="進度條狀態切換"
+    :reset-key="trophyState"
+    mobile-hint="點擊上方禮物盒或進度條查看各階段引路人獎盃條件"
+    :emoji-map="trophyEmojiMap"
+    @update:active-tab="onTrophyStateChange"
+  />
+  <div v-else class="mc-gui-wrapper">
     <div class="mc-companion-container">
       <div
         role="region"
@@ -94,6 +109,14 @@ import { computed, ref, watch } from 'vue'
 import { withBase } from 'vitepress'
 import { formatMinecraftText, type InlineEmojiEntry } from '../utils/minecraftText'
 import { useMcTooltip } from '../utils/useMcTooltip'
+import {
+  WELFARE_STATE_TABS,
+  buildWelfareProgressSlots,
+  type WelfareBarTileKind,
+  type WelfareGiftSpec,
+  type WelfareProgressState
+} from '../utils/welfareBar'
+import McReelPreviewGui from './McReelPreviewGui.vue'
 
 type CompanionGuiView = 'main' | 'trophy'
 
@@ -137,6 +160,61 @@ const selectedIdx = ref<number | null>(null)
 const inlineEmojiMap: Record<string, InlineEmojiEntry> = {
   click: { src: withBase('/textures/emoji/click.png'), alt: '點擊' }
 }
+
+const trophyEmojiMap: Record<string, InlineEmojiEntry> = {
+  check: { src: withBase('/textures/emoji/check.png'), alt: '已寄出' }
+}
+
+const TROPHY_TILES: readonly WelfareBarTileKind[] = [
+  'start', 'mid', 'tick', 'mid', 'mid', 'tick', 'mid', 'mid', 'end'
+]
+
+const TROPHY_GIFTS: readonly WelfareGiftSpec[] = [
+  {
+    col: 2,
+    size: 'small',
+    alt: '引路人銅獎盃',
+    title: '&b引路人銅獎盃',
+    thresholdLore: '&f留下來的新人 1 位的贈禮',
+    detailIcon: '/textures/item/menu/companion/guide_trophy_bronze.png'
+  },
+  {
+    col: 5,
+    size: 'small',
+    alt: '引路人銀獎盃',
+    title: '&b引路人銀獎盃',
+    thresholdLore: '&f留下來的新人 3 位的贈禮',
+    detailIcon: '/textures/item/menu/companion/guide_trophy_silver.png'
+  },
+  {
+    col: 8,
+    size: 'big',
+    alt: '引路人金獎盃',
+    title: '&d引路人金獎盃',
+    thresholdLore: '&f留下來的新人 10 位的贈禮',
+    detailIcon: '/textures/item/menu/companion/guide_trophy_gold.png'
+  }
+]
+
+const trophyState = ref<WelfareProgressState>('zero')
+
+function onTrophyStateChange(id: string): void {
+  trophyState.value = id as WelfareProgressState
+}
+
+const trophySlots = computed(() =>
+  buildWelfareProgressSlots({
+    state: trophyState.value,
+    tiles: TROPHY_TILES,
+    gifts: TROPHY_GIFTS,
+    barTitle: trophyState.value === 'full' ? '&f留下來的新人 10 位' : '&f留下來的新人 0 位',
+    barAlt: '引路人獎盃進度條',
+    barDetailIcon:
+      trophyState.value === 'full'
+        ? '/textures/item/menu/companion/guide_trophy_gold.png'
+        : '/textures/item/menu/companion/guide_trophy_none.png'
+  })
+)
 
 function formatCompanionText(text: string): string {
   return formatMinecraftText(text, inlineEmojiMap)
