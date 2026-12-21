@@ -132,7 +132,15 @@ export default defineConfigWithTheme<CatRealmThemeConfig>({
               { text: '任務', link: '/mechanics/task' },
               { text: '信標', link: '/mechanics/beacon' },
               { text: '紀錄', link: '/mechanics/log' },
-              { text: '賽季與牌位', link: '/mechanics/season-rank' },
+              {
+                text: '牌位與直播',
+                link: '/mechanics/rank-live/',
+                collapsed: true,
+                items: [
+                  { text: '牌位', link: '/mechanics/rank-live/rank' },
+                  { text: '直播', link: '/mechanics/rank-live/live' }
+                ]
+              },
               { text: '知識指導', link: '/mechanics/knowledge' }
             ]
           },

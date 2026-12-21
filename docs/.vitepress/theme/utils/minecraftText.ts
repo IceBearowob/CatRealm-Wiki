@@ -27,8 +27,6 @@ function formatMinecraftLine(
   line: string,
   inlineEmojiMap?: Record<string, InlineEmojiEntry>
 ): string {
-  let escaped = line.replace(/</g, '&lt;').replace(/>/g, '&gt;')
-
   let color: string | null = null
   let bold = false
   let italic = false
@@ -51,9 +49,11 @@ function formatMinecraftLine(
     return parts.join('; ')
   }
 
-  escaped = escaped.replace(
-    /&(?:#([0-9a-f]{6})|([0-9a-fk-or]))|&/gi,
-    (_, hex?: string, code?: string) => {
+  let escaped = line.replace(
+    /&(?:#([0-9a-f]{6})|([0-9a-fk-or]))|[&<>]/gi,
+    (match, hex?: string, code?: string) => {
+      if (match === '<') return '&lt;'
+      if (match === '>') return '&gt;'
       if (hex) {
         color = `#${hex.toLowerCase()}`
         bold = false

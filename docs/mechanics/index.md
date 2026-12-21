@@ -33,7 +33,7 @@
 | **[任務](/mechanics/task)** | 每日隨機任務條件、自動發放的貓幣與牌位點數獎勵 |
 | **[信標](/mechanics/beacon)** | 個人位置傳送與追蹤記號、容量擴充及死亡位置自動紀錄 |
 | **[紀錄](/mechanics/log)** | 方塊、容器與實體變動歷史查詢與篩選條件說明 |
-| **[賽季與牌位](/mechanics/season-rank)** | 每月積分賽季結算、7 階牌位點數與王者限定獎勵 |
+| **[牌位與直播](/mechanics/rank-live/)** | **[牌位](/mechanics/rank-live/rank)**（7 階牌位點數、每月賽季結算與王者獎勵）與 **[直播](/mechanics/rank-live/live)**（允許上鏡設定、告知事項與系統貓互動） |
 | **[知識指導](/mechanics/knowledge)** | `system_cat` 問答房間、詢問卡、現場示範與選單教學 |
 
 ## 交易

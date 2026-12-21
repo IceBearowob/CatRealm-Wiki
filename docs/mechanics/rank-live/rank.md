@@ -1,9 +1,6 @@
-# 賽季與牌位
+# 牌位
 
-> [!WARNING] 舊版資料
-> 本頁內容為舊版資料，部分規則與獎勵可能與目前遊戲內版本不同，待後續更新。
-
-點擊主選單第三排最左側的 <img :src="withBase('/textures/item/menu/rank/king_rank.png')" width="18" alt="牌位" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> **牌位**，即可查看本季的王者獎勵與購買牌位點數；主選單上也會顯示目前進行中的積分賽季編號。
+點擊主選單第三排最左側的 <img :src="withBase('/textures/item/menu/rank/king_rank.png')" width="18" alt="牌位與直播" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> **牌位與直播** 圓球（固定顯示目前牌位，上鏡時亮紅燈），可選擇開啟 **[牌位與直播](/mechanics/rank-live/)** 或直接購買牌位點數；主選單上也會顯示目前進行中的積分賽季編號。
 
 ## 牌位等級一覽
 
@@ -28,7 +25,7 @@
 | **常態簽到** | **20** 點／次 | 見 **[簽到](/mechanics/sign)** |
 | **每日任務** | **20～80** 點／個 | 依任務項目而定，見 **[任務](/mechanics/task)** |
 | **緊急任務** | **50** 點／場 | 參加 **[緊急任務](/mechanics/mode/emergency-task)** 獲得 |
-| **貓幣購買** | **1～10,000** 點／次 | 於牌位介面購買，每點 **10** <img :src="withBase('/textures/emoji/currency.png')" width="16" alt="貓幣" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> 貓幣（付款前會再確認） |
+| **貓幣購買** | **1～10,000** 點／次 | 每點 **10** <img :src="withBase('/textures/emoji/currency.png')" width="16" alt="貓幣" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> 貓幣。透過 `/rank` 介面購買時付款前會再確認；直接輸入 `/rank buy <點數>` 則**不會再確認、立即扣款** |
 
 ### 扣減時機
 
@@ -58,7 +55,7 @@
 
 - **賽季週期**：每個月一季，固定於**每月 1 日**換季；**2026 年 10 月**為第 1 賽季，之後每月遞增 1。
 - **點數繼承規則**：換季結算時，**250 點以下**直接歸零；超過 250 點者先以 **3,500 點為上限**，再保留 **25%** 帶入下一季，因此最多可繼承 **875 點**進入新賽季。
-- **歷季紀錄**：上一季的點數、歷史最高牌位與歷季牌位紀錄皆會保存於玩家資訊頁中（可於 **[朋友](/mechanics/friend)** 介面或查看玩家狀態時檢視）。
+- **歷季紀錄**：上一季的點數、歷史最高牌位與歷季牌位紀錄皆會保存於玩家資訊頁中（可透過 `/player show <玩家>` 或於 **[朋友](/mechanics/friend)** 介面檢視）。
 
 ## 賽季王者結算獎勵
 

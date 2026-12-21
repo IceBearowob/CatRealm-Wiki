@@ -21,6 +21,7 @@ import CatRealmRafflePrizes from './components/CatRealmRafflePrizes.vue'
 import CatRealmRaffleSimulator from './components/CatRealmRaffleSimulator.vue'
 import CatRealmAdvancementsGui from './components/CatRealmAdvancementsGui.vue'
 import CatRealmAwardGui from './components/CatRealmAwardGui.vue'
+import CatRealmRankLiveGui from './components/CatRealmRankLiveGui.vue'
 import CatRealmFriendGui from './components/CatRealmFriendGui.vue'
 import CatRealmShieldGui from './components/CatRealmShieldGui.vue'
 import CatRealmBeaconGui from './components/CatRealmBeaconGui.vue'
@@ -62,6 +63,7 @@ export default {
     app.component('CatRealmRaffleSimulator', CatRealmRaffleSimulator)
     app.component('CatRealmAdvancementsGui', CatRealmAdvancementsGui)
     app.component('CatRealmAwardGui', CatRealmAwardGui)
+    app.component('CatRealmRankLiveGui', CatRealmRankLiveGui)
     app.component('CatRealmFriendGui', CatRealmFriendGui)
     app.component('CatRealmShieldGui', CatRealmShieldGui)
     app.component('CatRealmBeaconGui', CatRealmBeaconGui)

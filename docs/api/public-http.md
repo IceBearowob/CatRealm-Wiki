@@ -151,7 +151,7 @@ https://api.catrealm.net/discord/player/Steve
 
 ### 段位（rank） {#rank-values}
 
-由低至高依序排列，色碼為遊戲內段位的顏色。牌位門檻與賽季規則請參閱 **[賽季與牌位](/mechanics/season-rank)**：
+由低至高依序排列，色碼為遊戲內段位的顏色。牌位門檻與賽季規則請參閱 **[牌位](/mechanics/rank-live/rank)**：
 
 | 值 | 段位 | 色碼 |
 | :--- | :--- | :--- |
