@@ -1,6 +1,6 @@
 # 月卡
 
-玩家可透過主選單「更多」第一排的 <img :src="withBase('/textures/item/menu/root/pass.png')" width="18" alt="月卡" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> **月卡** 開啟月卡介面，購買月卡並查看月卡福利與操作 **[公共傳點](/mechanics/pass/public-warp)**。
+玩家可透過主選單「更多」第一排的 <img :src="withBase('/textures/item/menu/root/pass.png')" width="18" alt="月卡" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> **月卡** 開啟月卡介面，購買月卡並查看月卡福利與操作 **[公共傳點](/mechanics/public-warp)**。
 
 ## 月卡介面
 
@@ -23,7 +23,7 @@
 4. **每日任務數量提升**：每日任務可接取數量由 **2** 提升至 **3**。
 5. **每日免費抽獎 1 次**：每日可享有 1 次免費 **[貓幣抽獎](/mechanics/raffle/coin)**（**不會累積保底券**）。
 6. **遊戲暱稱與 Discord 暱稱同步**：遊戲內的顯示暱稱將與 Discord 暱稱保持同步。
-7. **設定 `/to by` 開放所有人傳送**：可設定個人專屬的公共傳送點供全服玩家傳送（詳見 **[公共傳點](/mechanics/pass/public-warp)**）。
+7. **設定 `/to by` 開放所有人傳送**：可設定個人專屬的公共傳送點供全服玩家傳送（詳見 **[公共傳點](/mechanics/public-warp)**）。
 8. **Discord 商店建立快速銷售**：可在 Discord 允許販售的頻道透過 `/sale amount:<價格>`（價格須 `> 0`）建立快速銷售（須持有月卡、綁定 Discord、人於遊戲內且**不在模式場地內**；會立即扣走慣用手該組物品並產生含縮圖與購買按鈕的訊息，買家須綁定 Discord 且人在遊戲內，物品直進背包、滿則掉腳邊，賣家自按為下架退還）。
 
 <script setup>

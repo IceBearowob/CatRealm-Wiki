@@ -46,106 +46,124 @@ export default defineConfigWithTheme<CatRealmThemeConfig>({
         link: '/mechanics/',
         collapsed: true,
         items: [
+          // 尚未完成的頁面仍由 srcExclude 排除，完成後移除 srcExclude 對應項目並取消註解：
           {
-            text: '圖鑑',
-            link: '/guide/',
+            text: '玩家與社交',
             collapsed: true,
             items: [
-              { text: '生物圖鑑', link: '/guide/creature' },
-              { text: '素材圖鑑', link: '/guide/material' },
-              { text: '食譜圖鑑', link: '/guide/recipe' },
-              { text: '突破圖鑑', link: '/guide/enchant' },
-              { text: '飾品圖鑑', link: '/guide/accessory' },
-              { text: '玩偶圖鑑', link: '/guide/plush' },
-              { text: '空島圖鑑', link: '/guide/island' }
-            ]
-          },
-          { text: '突破', link: '/mechanics/breakthrough' },
-          {
-            text: '領地',
-            link: '/mechanics/land/',
-            collapsed: true,
-            items: [
-              { text: '一格空島', link: '/mechanics/land/one-block-island' },
-              { text: '領地設定', link: '/mechanics/land/config' },
-              { text: '領地綁定', link: '/mechanics/land/bind' },
-              { text: '區塊解鎖', link: '/mechanics/land/chunk-unlock' },
-              { text: '領地飛行', link: '/mechanics/land/flight' },
-              { text: '足跡', link: '/mechanics/land/trail' },
-              { text: '生物分離', link: '/mechanics/land/detached' },
-              { text: '領地抽選', link: '/mechanics/land/odds' },
-              { text: '特殊空島', link: '/mechanics/land/special-islands' }
+              // { text: '玩家狀態', link: '/mechanics/player-status' },
+              { text: '朋友', link: '/mechanics/friend' },
+              { text: '屏蔽', link: '/mechanics/shield' },
+              { text: '信件', link: '/mechanics/mail' },
+              { text: '公共傳點', link: '/mechanics/public-warp' },
+              { text: '陪玩', link: '/mechanics/companion' },
+              { text: '頻道', link: '/mechanics/channel' },
+              // { text: '規則', link: '/mechanics/rules' },
+              // { text: '綁定', link: '/mechanics/binding' },
+              // { text: 'Discord 社群功能', link: '/mechanics/discord' }
             ]
           },
           {
-            text: '月卡',
-            link: '/mechanics/pass/',
+            text: '玩法與收集',
             collapsed: true,
             items: [
-              { text: '公共傳點', link: '/mechanics/pass/public-warp' }
+              {
+                text: '圖鑑',
+                link: '/guide/',
+                collapsed: true,
+                items: [
+                  { text: '生物圖鑑', link: '/guide/creature' },
+                  { text: '素材圖鑑', link: '/guide/material' },
+                  { text: '食譜圖鑑', link: '/guide/recipe' },
+                  { text: '突破圖鑑', link: '/guide/enchant' },
+                  { text: '飾品圖鑑', link: '/guide/accessory' },
+                  { text: '玩偶圖鑑', link: '/guide/plush' },
+                  { text: '空島圖鑑', link: '/guide/island' }
+                ]
+              },
+              {
+                text: '模式',
+                link: '/mechanics/mode/',
+                collapsed: true,
+                items: [
+                  { text: '首領試煉', link: '/mechanics/mode/boss-trial' },
+                  { text: '迷宮遠征（測試中）', link: '/mechanics/mode/infinite-labyrinth' },
+                  { text: '小遊戲場', link: '/mechanics/mode/mini-games' },
+                  { text: '對戰訓練', link: '/mechanics/mode/pvp-training' },
+                  { text: '日本麻將', link: '/mechanics/mode/japanese-mahjong' },
+                  { text: '緊急任務', link: '/mechanics/mode/emergency-task' },
+                  { text: '悠閒釣魚', link: '/mechanics/mode/leisure-fishing' },
+                  { text: '休閒跑酷', link: '/mechanics/mode/leisure-parkour' },
+                  { text: '天魔滅世（實驗性）', link: '/mechanics/mode/armageddon-trial' },
+                  { text: '天魔滅世', link: '/mechanics/mode/armageddon' },
+                  { text: '周年快樂', link: '/mechanics/mode/happy-anniversary' },
+                  { text: '聖誕快樂', link: '/mechanics/mode/merry-christmas' }
+                ]
+              },
+              // { text: '魔法', link: '/mechanics/magic' },
+              { text: '突破', link: '/mechanics/breakthrough' },
+              // { text: '特殊附魔', link: '/mechanics/special-enchants' },
+              { text: '進度', link: '/mechanics/advancements' }
             ]
           },
-          { text: '頻道', link: '/mechanics/channel' },
-          { text: '知識指導', link: '/mechanics/knowledge' },
-          { text: '陪玩', link: '/mechanics/companion' },
           {
-            text: '模式',
-            link: '/mechanics/mode/',
+            text: '系統',
             collapsed: true,
             items: [
-              { text: '首領試煉', link: '/mechanics/mode/boss-trial' },
-              { text: '迷宮遠征（測試中）', link: '/mechanics/mode/infinite-labyrinth' },
-              { text: '小遊戲場', link: '/mechanics/mode/mini-games' },
-              { text: '對戰訓練', link: '/mechanics/mode/pvp-training' },
-              { text: '日本麻將', link: '/mechanics/mode/japanese-mahjong' },
-              { text: '緊急任務', link: '/mechanics/mode/emergency-task' },
-              { text: '悠閒釣魚', link: '/mechanics/mode/leisure-fishing' },
-              { text: '休閒跑酷', link: '/mechanics/mode/leisure-parkour' },
-              { text: '天魔滅世（實驗性）', link: '/mechanics/mode/armageddon-trial' },
-              { text: '天魔滅世', link: '/mechanics/mode/armageddon' },
-              { text: '周年快樂', link: '/mechanics/mode/happy-anniversary' },
-              { text: '聖誕快樂', link: '/mechanics/mode/merry-christmas' }
+              { text: '輔助', link: '/mechanics/buff' },
+              { text: '設定', link: '/mechanics/config' },
+              {
+                text: '領地',
+                link: '/mechanics/land/',
+                collapsed: true,
+                items: [
+                  { text: '一格空島', link: '/mechanics/land/one-block-island' },
+                  { text: '領地設定', link: '/mechanics/land/config' },
+                  { text: '領地綁定', link: '/mechanics/land/bind' },
+                  { text: '區塊解鎖', link: '/mechanics/land/chunk-unlock' },
+                  { text: '領地飛行', link: '/mechanics/land/flight' },
+                  { text: '足跡', link: '/mechanics/land/trail' },
+                  { text: '生物分離', link: '/mechanics/land/detached' },
+                  { text: '領地抽選', link: '/mechanics/land/odds' },
+                  { text: '特殊空島', link: '/mechanics/land/special-islands' }
+                ]
+              },
+              { text: '簽到', link: '/mechanics/sign' },
+              { text: '任務', link: '/mechanics/task' },
+              { text: '信標', link: '/mechanics/beacon' },
+              { text: '紀錄', link: '/mechanics/log' },
+              { text: '賽季與牌位', link: '/mechanics/season-rank' },
+              { text: '知識指導', link: '/mechanics/knowledge' }
             ]
           },
           {
-            text: '抽獎',
-            link: '/mechanics/raffle/',
+            text: '交易',
             collapsed: true,
             items: [
-              { text: '鑽石抽獎', link: '/mechanics/raffle/diamond' },
-              { text: '貓幣抽獎', link: '/mechanics/raffle/coin' }
+              { text: '鑽泉', link: '/mechanics/diamond-pool' },
+              {
+                text: '商店',
+                link: '/mechanics/shop/',
+                collapsed: true,
+                items: [
+                  { text: '競標', link: '/mechanics/shop/auction' },
+                  { text: '零售', link: '/mechanics/shop/retail' }
+                ]
+              },
+              { text: '錢包', link: '/mechanics/wallet' },
+              {
+                text: '抽獎',
+                link: '/mechanics/raffle/',
+                collapsed: true,
+                items: [
+                  { text: '鑽石抽獎', link: '/mechanics/raffle/diamond' },
+                  { text: '貓幣抽獎', link: '/mechanics/raffle/coin' }
+                ]
+              },
+              { text: '月卡', link: '/mechanics/pass/' },
+              // { text: '貓幣', link: '/mechanics/cat-coin' }
             ]
-          },
-          { text: '輔助', link: '/mechanics/buff' },
-          { text: '賽季與牌位', link: '/mechanics/season-rank' },
-          { text: '信標', link: '/mechanics/beacon' },
-          {
-            text: '商店',
-            link: '/mechanics/shop/',
-            collapsed: true,
-            items: [
-              { text: '競標', link: '/mechanics/shop/auction' },
-              { text: '零售', link: '/mechanics/shop/retail' }
-            ]
-          },
-          { text: '鑽泉', link: '/mechanics/diamond-pool' },
-          { text: '錢包', link: '/mechanics/wallet' },
-          { text: '設定', link: '/mechanics/config' },
-          { text: '信件', link: '/mechanics/mail' },
-          { text: '朋友', link: '/mechanics/friend' },
-          { text: '任務', link: '/mechanics/task' },
-          { text: '紀錄', link: '/mechanics/log' },
-          { text: '簽到', link: '/mechanics/sign' },
-          { text: '屏蔽', link: '/mechanics/shield' },
-          { text: '進度', link: '/mechanics/advancements' }
-          // 以下頁面尚未完成，完成後移除 srcExclude 對應項目並取消註解：
-          // { text: '魔法', link: '/mechanics/magic' },
-          // { text: '規則', link: '/mechanics/rules' },
-          // { text: '玩家狀態', link: '/mechanics/player-status' },
-          // { text: '綁定', link: '/mechanics/binding' },
-          // { text: 'Discord 社群功能', link: '/mechanics/discord' },
-          // { text: '特殊附魔', link: '/mechanics/special-enchants' },
-          // { text: '貓幣', link: '/mechanics/cat-coin' }
+          }
         ]
       },
       // 以下分類尚未完成，完成後移除 srcExclude 對應項目並取消註解：

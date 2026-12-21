@@ -260,7 +260,7 @@ https://api.catrealm.net/discord/administrative
 
 `GET /publics`
 
-列出目前可透過 `/to by` 前往的公共傳送點（規則請參閱 **[月卡 — 公共傳點](/mechanics/pass/public-warp)**，亦可查看 Wiki 內的 **[公傳點列表](/tools/public-warps)**）。
+列出目前可透過 `/to by` 前往的公共傳送點（規則請參閱 **[公共傳點](/mechanics/public-warp)**，亦可查看 Wiki 內的 **[公傳點列表](/tools/public-warps)**）。
 
 ```text
 https://api.catrealm.net/publics

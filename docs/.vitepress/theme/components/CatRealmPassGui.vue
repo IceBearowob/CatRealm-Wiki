@@ -45,7 +45,7 @@ const SLOTS: readonly McGuiPreviewSlot[] = [
       '',
       '[click] &f選擇操作'
     ].join('\n'),
-    link: '/mechanics/pass/public-warp',
+    link: '/mechanics/public-warp',
     actionLabel: '前往公共傳點 →'
   },
   {
