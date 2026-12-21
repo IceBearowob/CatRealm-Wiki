@@ -11,8 +11,8 @@
 | **[頻道](/mechanics/channel)** | 區域、房間、公共、Discord 語音文字、廣告與私人頻道前綴與密語說明 |
 | **[知識指導](/mechanics/knowledge)** | `system_cat` 問答房間、詢問卡、現場示範與選單教學 |
 | **[陪玩](/mechanics/companion)** | 老玩家帶新人制度、守則、貓幣獎勵與引路人獎盃 |
-| **[模式](/mechanics/mode/)** | 房間列隊系統，以及 PvE、PvP、任務與休閒、活動、節慶共 12 種模式 |
-| **[抽獎](/mechanics/raffle/)** | **[鑽石抽獎](/mechanics/raffle/diamond)**（玩偶／貓龍成長餐）與 **[貓幣抽獎](/mechanics/raffle/coin)**（造型與 400 抽保底） |
+| **[模式](/mechanics/mode/)** | 房間列隊系統，以及 PvE、PvP、任務、活動、慶典共 12 種模式 |
+| **[抽獎](/mechanics/raffle/)** | **[鑽石抽獎](/mechanics/raffle/diamond)**（玩偶／貓龍成長餐／迷宮鑰匙）與 **[貓幣抽獎](/mechanics/raffle/coin)**（造型與 400 抽保底） |
 | **[輔助](/mechanics/buff)** | 18 項伺服器內建輔助功能、`/sort` 與 `/soul` 說明 |
 | **[賽季與牌位](/mechanics/season-rank)** | 每月積分賽季結算、7 階牌位點數與王者限定獎勵 |
 | **[信標](/mechanics/beacon)** | 個人位置傳送與追蹤記號、容量擴充及死亡位置自動紀錄 |

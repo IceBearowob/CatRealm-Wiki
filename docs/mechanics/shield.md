@@ -14,6 +14,9 @@
 - **購買屏蔽容量**：點擊清單中的 <img :src="withBase('/textures/item/menu/locked.png')" width="18" alt="購買屏蔽容量" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> **購買屏蔽容量**，每次花費 **20** <img :src="withBase('/textures/emoji/currency.png')" width="16" alt="貓幣" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> **貓幣**增加 **1 格**容量。
 - **切換頁數**：屏蔽名單超過單頁時，可點擊右下角「**屏蔽上頁**」／「**屏蔽下頁**」翻頁檢視。
 
+> [!TIP]
+> 若只想暫時不看非好友聊天訊息，可改用 **[設定](/mechanics/config)** 的「暫時屏蔽非好友訊息」。
+
 ## 屏蔽效果
 
 將玩家加入屏蔽名單後，會同時套用以下限制：

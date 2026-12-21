@@ -15,7 +15,21 @@ export default defineConfigWithTheme<CatRealmThemeConfig>({
   title: "貓域 Wiki",
   description: "貓域伺服器 (CatRealm) 非官方百科",
   lang: "zh-TW",
-  srcExclude: [],
+  // 尚未完成的頁面暫時排除建置與搜尋（完成後移除此處並取消側邊欄註解）
+  srcExclude: [
+    'items/**',
+    'creatures/**',
+    'commands/**',
+    'mechanics/magic.md',
+    'mechanics/rules.md',
+    'mechanics/player-status.md',
+    'mechanics/binding.md',
+    'mechanics/discord.md',
+    'mechanics/special-enchants.md',
+    'mechanics/cat-coin.md',
+    'tools/cumulative-furniture-history.md',
+    'tools/monthly-furniture-history.md'
+  ],
   markdown: {
     languageAlias: {
       gradle: 'groovy'
@@ -124,8 +138,62 @@ export default defineConfigWithTheme<CatRealmThemeConfig>({
           { text: '簽到', link: '/mechanics/sign' },
           { text: '屏蔽', link: '/mechanics/shield' },
           { text: '進度', link: '/mechanics/advancements' }
+          // 以下頁面尚未完成，完成後移除 srcExclude 對應項目並取消註解：
+          // { text: '魔法', link: '/mechanics/magic' },
+          // { text: '規則', link: '/mechanics/rules' },
+          // { text: '玩家狀態', link: '/mechanics/player-status' },
+          // { text: '綁定', link: '/mechanics/binding' },
+          // { text: 'Discord 社群功能', link: '/mechanics/discord' },
+          // { text: '特殊附魔', link: '/mechanics/special-enchants' },
+          // { text: '貓幣', link: '/mechanics/cat-coin' }
         ]
       },
+      // 以下分類尚未完成，完成後移除 srcExclude 對應項目並取消註解：
+      // {
+      //   text: '📦 物品與方塊',
+      //   link: '/items/',
+      //   collapsed: true,
+      //   items: [
+      //     { text: '龍蛋孵化機', link: '/items/nekodragon-incubator' },
+      //     { text: '貓龍成長餐', link: '/items/nekodragon-feed' },
+      //     { text: '龍哨子', link: '/items/nekodragon-whistle' },
+      //     { text: '魔法武器', link: '/items/magic-weapons' },
+      //     { text: '魔力水晶', link: '/items/mana-orb' },
+      //     { text: '造型武器裝備', link: '/items/style-gear' },
+      //     { text: '頭飾', link: '/items/headgear' },
+      //     { text: '遺物', link: '/items/labyrinth-relics' },
+      //     { text: '玩偶', link: '/items/plush' },
+      //     { text: '捕捉瓶', link: '/items/capture-bottle' },
+      //     { text: '能力卡', link: '/items/mimicry-card' },
+      //     { text: '家具', link: '/items/furniture' },
+      //     { text: '幸運草', link: '/items/lucky-clover' },
+      //     { text: '系統貓炮', link: '/items/systemcat-cannon' },
+      //     { text: '精煉板', link: '/items/refining-plates' },
+      //     { text: '附魔石', link: '/items/enchant-stones' },
+      //     { text: '迷宮鑰匙', link: '/items/labyrinth-keys' },
+      //     { text: '迷宮寶箱', link: '/items/labyrinth-chests' },
+      //     { text: '首領寶箱', link: '/items/boss-chests' }
+      //   ]
+      // },
+      // {
+      //   text: '🐾 生物',
+      //   link: '/creatures/',
+      //   collapsed: true,
+      //   items: [
+      //     { text: '奇幻生物', link: '/creatures/fantasy-creatures' },
+      //     { text: '首領試煉 Boss', link: '/creatures/boss-trial-bosses' },
+      //     { text: '迷宮遠征怪物', link: '/creatures/labyrinth-mobs' },
+      //     { text: '迷宮遠征 Boss', link: '/creatures/labyrinth-bosses' },
+      //     { text: '貓龍', link: '/creatures/nekodragon' },
+      //     { text: '休閒釣魚生物', link: '/creatures/leisure-fishing-creatures' }
+      //   ]
+      // },
+      // {
+      //   text: '⌨️ 指令',
+      //   link: '/commands/',
+      //   collapsed: true,
+      //   items: []
+      // },
       {
         text: '🛠️ 小工具',
         link: '/tools/',
@@ -136,6 +204,9 @@ export default defineConfigWithTheme<CatRealmThemeConfig>({
           { text: '鑽石抽獎模擬器', link: '/tools/diamond-raffle-simulator' },
           { text: '貓幣抽獎模擬器', link: '/tools/coin-raffle-simulator' },
           { text: '歷史競標紀錄', link: '/tools/auction-history' },
+          // 以下頁面尚未完成，完成後移除 srcExclude 對應項目並取消註解：
+          // { text: '歷史累儲家具紀錄', link: '/tools/cumulative-furniture-history' },
+          // { text: '歷史每月家具紀錄', link: '/tools/monthly-furniture-history' },
           { text: '公傳點列表', link: '/tools/public-warps' }
         ]
       },
@@ -162,6 +233,8 @@ export default defineConfigWithTheme<CatRealmThemeConfig>({
         collapsed: true,
         items: [
           { text: '官方 Discord 群組', link: 'https://discord.gg/XdGzTBvED7' },
+          { text: '貓域官網', link: 'https://catrealm.net/' },
+          { text: '貓草啟動器', link: 'https://catnip.live/' },
           { text: '公傳點網站', link: 'https://airdev.freedev.app/index.php' },
           { text: '貓域新手手冊', link: 'https://drive.google.com/file/d/1Eh_P6hJIwS0n8759GS3Q-n7Hd2ERRSDs/view?usp=sharing' }
         ]

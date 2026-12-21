@@ -14,7 +14,7 @@
 | :---: | :--- | :---: | :--- |
 | <img :src="withBase('/textures/item/menu/buff/forever_night_vision__on.png')" width="22" alt="永久夜視" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> | **永久夜視** | 關閉 | 獲得無限持續時間的夜視效果 |
 | <img :src="withBase('/textures/item/menu/buff/afk_protection__on.png')" width="22" alt="掛機保護" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> | **掛機保護** | 關閉 | 超過 **10 分鐘**未移動時受傷會取消該次傷害並暫時踢出伺服器（血量 **4** 以上時的飢餓扣血除外） |
-| <img :src="withBase('/textures/item/menu/buff/display_health__on.png')" width="22" alt="顯示血量" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> | **顯示血量** | 開啟 | 生物頭頂浮現剩餘血量條 |
+| <img :src="withBase('/textures/item/menu/buff/display_health__on.png')" width="22" alt="顯示血量" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> | **顯示血量** | 開啟 | 生物頭頂浮現剩餘血量條（生物密集時遠處標記分批更新、近處優先） |
 | <img :src="withBase('/textures/item/menu/buff/record_death_location__on.png')" width="22" alt="紀錄死亡位置" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> | **紀錄死亡位置** | 開啟 | 死亡時自動新增「`💀:x/y/z`」死亡信標（信標滿格、模式場地或無「設置傳送點」權限時不記錄） |
 | <img :src="withBase('/textures/item/menu/buff/auto_restock__on.png')" width="22" alt="自動補貨" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> | **自動補貨** | 關閉 | 物品用盡時自動從背包或背包內的界伏盒取出補充 |
 | <img :src="withBase('/textures/item/menu/buff/auto_fishing__on.png')" width="22" alt="自動釣魚" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> | **自動釣魚** | 開啟 | 魚咬鈎自動收竿並重拋，重登亦會重拋（**[悠閒釣魚](/mechanics/mode/leisure-fishing)** 同樣適用） |
@@ -24,8 +24,8 @@
 | <img :src="withBase('/textures/item/menu/buff/organize_backpack__on.png')" width="22" alt="整理背包" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> | **整理背包** | 開啟 | Java 版容器內按 `Shift + 右鍵` 排序；亦可直接使用 `/sort` |
 | <img :src="withBase('/textures/item/menu/buff/preview_food_info__on.png')" width="22" alt="預覽食物資訊" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> | **預覽食物資訊** | 開啟 | 提示食物補充的飢餓值與飽食度 |
 | <img :src="withBase('/textures/item/menu/buff/preview_shulker_box__on.png')" width="22" alt="預覽界伏盒內容物" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> | **預覽界伏盒內容物** | 關閉 | 提示界伏盒內的全部內容物 |
-| <img :src="withBase('/textures/item/menu/buff/handheld_light__on.png')" width="22" alt="手持光源" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> | **手持光源** | 開啟 | 手持發光物品（或配戴／手持仿天使環）時照亮周圍 |
-| <img :src="withBase('/textures/item/menu/buff/entity_perspective__on.png')" width="22" alt="生物透視" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> | **生物透視** | 關閉 | 隔牆也能看到生物類型 |
+| <img :src="withBase('/textures/item/menu/buff/handheld_light__on.png')" width="22" alt="手持光源" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> | **手持光源** | 開啟 | 手持發光物品時照亮周圍（仿天使環配戴或手持發出**亮度 8** 的光，僅開啟此項者看得到） |
+| <img :src="withBase('/textures/item/menu/buff/entity_perspective__on.png')" width="22" alt="生物透視" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> | **生物透視** | 關閉 | 隔牆也能看到生物類型（密集時遠處標記分批更新） |
 | <img :src="withBase('/textures/item/menu/buff/drop_perspective__on.png')" width="22" alt="掉落物透視" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> | **掉落物透視** | 關閉 | 隔牆也能看到掉落物材質 |
 | <img :src="withBase('/textures/item/menu/buff/soul_sighting__on.png')" width="22" alt="靈魂出竅" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> | **靈魂出竅** | 開啟 | 啟用快捷鍵切換觀察者模式並可預覽容器（亦可直接以 `/soul` 進出） |
 | <img :src="withBase('/textures/item/menu/buff/do_insomnia__on.png')" width="22" alt="生成夜魅" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> | **生成夜魅** | 開啟 | 個人開關，關閉後夜魅不會因自身而生成（與 **[領地設定](/mechanics/land/config)** 獨立） |

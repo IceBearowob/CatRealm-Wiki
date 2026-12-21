@@ -85,9 +85,9 @@ export const MODE_CATEGORIES: readonly ModeCategoryDefinition[] = [
   },
   {
     id: 'task',
-    rawName: '任務與休閒',
-    title: '&f&l任務與休閒',
-    lore: '&f 任務挑戰與休閒遊玩\n\n&7  緊急任務\n&7  悠閒釣魚\n&7  休閒跑酷',
+    rawName: '任務',
+    title: '&f&l任務',
+    lore: '&f 完成各種任務與挑戰\n\n&7  緊急任務\n&7  悠閒釣魚\n&7  休閒跑酷',
     icon: '/textures/item/menu/root/mode/category/task.png',
     modes: [
       {
@@ -148,9 +148,9 @@ export const MODE_CATEGORIES: readonly ModeCategoryDefinition[] = [
   },
   {
     id: 'festival',
-    rawName: '節慶',
-    title: '&f&l節慶',
-    lore: '&f 季節限定活動模式\n\n&7  周年快樂\n&7  聖誕快樂',
+    rawName: '慶典',
+    title: '&f&l慶典',
+    lore: '&f 只在節慶那一週開放的活動\n\n&7  周年快樂\n&7  聖誕快樂',
     icon: '/textures/item/menu/root/mode/category/festival.png',
     modes: [
       {

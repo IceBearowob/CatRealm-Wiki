@@ -17,6 +17,8 @@ title: CatRealm Wiki
 
 ### Bedrock 版（基岩版）
 
+基岩版玩家連入的同樣是 Java 版遊戲，紅石、戰鬥與生物規則皆照 Java 版運作，僅用戶端畫面與操作有所不同。
+
 - `be.catrealm.net` : `19132` — 使用「預設」線路
 - `cloudflare.be.catrealm.net` : `19132` · **預設**
 - ~~`tcpshield.be.catrealm.net` : `19132`~~ — 未來 TCPShield 將會棄用，目前還不確定基岩版能不能實現節點網。
@@ -24,12 +26,14 @@ title: CatRealm Wiki
 ## 群組與外部連結
 
 - **官方 Discord 群組**：[https://discord.gg/XdGzTBvED7](https://discord.gg/XdGzTBvED7)
+- **[貓域官網](https://catrealm.net/)**
+- **[貓草啟動器](https://catnip.live/)**
 - **[公傳點網站](https://airdev.freedev.app/index.php)**
 - **[貓域新手手冊](https://drive.google.com/file/d/1Eh_P6hJIwS0n8759GS3Q-n7Hd2ERRSDs/view?usp=sharing)**
 
 ## 新手起步
 
-首次進入伺服器閱讀並同意規則後，會先進入 **[知識指導](/mechanics/knowledge)** 房間，可直接在聊天欄向 `system_cat` 提問；準備就緒後走到後方離開標示或輸入 `/knowledge` 離開，回答是否有邀請人後便會傳送至個人的 **[一格空島](/mechanics/land/one-block-island)**。剛加入時也可搭配閱讀 **[貓域新手手冊](https://drive.google.com/file/d/1Eh_P6hJIwS0n8759GS3Q-n7Hd2ERRSDs/view?usp=sharing)** 快速上手。
+首次進入伺服器會收到「歡迎來到貓域！」信件（附件為綁定本人的**能力卡包**）。閱讀並同意規則後，會先進入 **[知識指導](/mechanics/knowledge)** 房間，可直接在聊天欄向 `system_cat` 提問；準備就緒後走到後方離開標示或輸入 `/knowledge` 離開，並回答是否有邀請人（規則、知識指導與邀請人階段皆為冒險模式與暫時背包，完成前不累積每日任務、不自動彈出簽到簿也不廣播進出，中途離線會從中斷步驟接續）。完成後便會傳送至個人的 **[一格空島](/mechanics/land/one-block-island)**，取得**選單書**（左右鍵皆可開啟主選單，也可用書＋金粒合成）並彈出簽到簿，關閉後會詢問一次是否找老玩家 **[陪玩](/mechanics/companion)**。剛加入時也可搭配閱讀 **[貓域新手手冊](https://drive.google.com/file/d/1Eh_P6hJIwS0n8759GS3Q-n7Hd2ERRSDs/view?usp=sharing)** 快速上手。
 
 ## 站內導覽
 

@@ -22,6 +22,16 @@
 | <img :src="withBase('/textures/item/menu/field_guide/plush.png')" width="24" alt="玩偶圖鑑" style="image-rendering:pixelated;display:inline" /> | **[玩偶圖鑑](./plush.md)** | 90 | 記錄伺服器內所有鑽石抽獎的生物與系統貓玩偶 |
 | <img :src="withBase('/textures/item/menu/field_guide/island.png')" width="24" alt="空島圖鑑" style="image-rendering:pixelated;display:inline" /> | **[空島圖鑑](./island.md)** | 58 | 記錄伺服器內所有主世界、地獄與終界的生態域空島及魔力空島 |
 
+## 解鎖與介面規則
+
+- **解鎖判定**：
+  - **生物**：出現在附近且畫面載入即解鎖（迷宮奇幻生物的一般與異色外觀分開記錄）。
+  - **素材／飾品**：首次取得原版物品本體進入背包即解鎖（含創造模式，但**造型自訂物品不會解鎖其原版底材**；迷宮遺物須**成功帶回家**才算）。
+  - **食譜**：吃下或喝下即可解鎖（**蛋糕須放在地上吃**）。
+  - **空島**：站在任何領地地面依腳下生態域解鎖（別人的領地也算；一格空島為平原，魔力空島踏上即解鎖）。
+  - **旁觀模式例外**：處於旁觀模式時拿到物品或踏上領地皆不會解鎖。
+- **介面與進度**：未解鎖條目顯示黑輪廓「`？？？`」（非原版條目未解鎖即會顯示用途或取得方式）；解鎖時動作欄提示並播放音效。單一分類全解鎖會換成金色裱框，全分類完成會更換主選單圖鑑圖示；**進度百分比採無條件捨去，全部解鎖才顯示 `100%`**。
+
 <script setup>
 import { withBase } from 'vitepress'
 </script>

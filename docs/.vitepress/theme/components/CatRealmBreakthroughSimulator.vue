@@ -554,8 +554,17 @@ function isPickerSlot(key: string): key is PickerType {
   return key === 'plate' || key === 'gear' || key === 'stone'
 }
 
+const RARE_STONE_IDS = new Set([
+  'stone_overclocking',
+  'stone_miniaturize',
+  'stone_giganticize',
+  'stone_multi_jump',
+  'stone_auto_repair'
+])
+
 function stoneTitle(stone: BtSimStone): string {
-  const color = stone.guide.name.startsWith('&6') ? '&6' : '&e'
+  const id = stone.guide.id
+  const color = id === 'stone_infinite_durability' ? '&d' : RARE_STONE_IDS.has(id) ? '&b' : '&e'
   return `${color}${stone.guide.rawName}附魔石`
 }
 
@@ -685,7 +694,8 @@ const visibleSlots = computed<TableSlot[]>(() => {
       const dCost = diamondCost.value
       const lCost = levelCost.value
       const chance = successChance.value
-      const previewLore = `&7${stone.guide.rawName} ${ROMAN[targetLevel.value - 1]}`
+      const enchantColor = stone.guide.name.startsWith('&6') ? '&6' : '&7'
+      const previewLore = `${enchantColor}${stone.guide.rawName} ${ROMAN[targetLevel.value - 1]}`
 
       slots.push(
         {
@@ -742,7 +752,7 @@ const visibleSlots = computed<TableSlot[]>(() => {
         rawName: gear.name,
         ariaLabel: `突破預覽：${gear.name}`,
         title: `&b${gear.name}`,
-        lore: `&7${stone.guide.rawName} ${ROMAN[stone.maxLevel - 1]}`
+        lore: `${stone.guide.name.startsWith('&6') ? '&6' : '&7'}${stone.guide.rawName} ${ROMAN[stone.maxLevel - 1]}`
       })
     }
   } else {
