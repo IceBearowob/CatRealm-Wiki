@@ -13,4 +13,4 @@
 
 ## 外部工具
 
-- **[公傳點網站](https://airdev.freedev.app/index.php)**：外部網頁版公共傳送點查詢網站
+如需使用外部網頁版的公共傳送點查詢服務，可前往 **[公傳點網站](https://airdev.freedev.app/index.php)**。
