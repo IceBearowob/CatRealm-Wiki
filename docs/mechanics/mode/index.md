@@ -29,7 +29,7 @@
 | 模式 | 說明 |
 | :--- | :--- |
 | **[首領試煉](/mechanics/mode/boss-trial)** | 打倒隨機一組首領，開啟全隊共享的寶箱 |
-| **[迷宮遠征（測試中）](/mechanics/mode/infinite-labyrinth)** | 闖得越深，怪物越強、寶物也越好 |
+| **[迷宮遠征](/mechanics/mode/infinite-labyrinth)** | 闖得越深，怪物越強、寶物也越好 |
 
 ### PvP
 
@@ -51,7 +51,7 @@
 
 | 模式 | 說明 |
 | :--- | :--- |
-| **[天魔滅世（實驗性）](/mechanics/mode/armageddon-trial)** | 每週六、日舉行的隊伍生存戰，用風彈把對手逼下島，只發貓幣 |
+| **[天魔滅世（測試中）](/mechanics/mode/armageddon-trial)** | 每週六、日舉行的隊伍生存戰，用法陣把對手推下島，只發貓幣 |
 | **[天魔滅世](/mechanics/mode/armageddon)** | 每月最後一個星期日舉行的正式場，冠軍房主可獲得無限耐久附魔石（目前僅開放管理員） |
 
 ### 慶典

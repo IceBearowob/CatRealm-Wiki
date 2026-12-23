@@ -9,7 +9,8 @@
     "check": "node scripts/check-wiki.mjs",
     "typecheck": "vue-tsc --noEmit",
     "render:3d": "node scripts/render-3d-icons.mjs",
-    "render:apng": "node scripts/build-apng-icons.mjs"
+    "render:apng": "node scripts/build-apng-icons.mjs",
+    "render:entity": "node scripts/render-entity-models.mjs"
   },
   "keywords": [
     "catrealm",

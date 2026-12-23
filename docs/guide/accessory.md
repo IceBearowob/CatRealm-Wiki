@@ -7,4 +7,4 @@
 
 <CatRealmFieldGuide category="accessory" />
 
-想了解造型取得方式與保底規則，請參閱 **[貓幣抽獎](/mechanics/raffle/coin)** 與 **[小遊戲場](/mechanics/mode/mini-games)**，或前往體驗 **[貓幣抽獎模擬器](/tools/coin-raffle-simulator)**；遺物擺飾取得方式請參閱 **[迷宮遠征（測試中）](/mechanics/mode/infinite-labyrinth)**。
+想了解造型取得方式與保底規則，請參閱 **[貓幣抽獎](/mechanics/raffle/coin)** 與 **[小遊戲場](/mechanics/mode/mini-games)**，或前往體驗 **[貓幣抽獎模擬器](/tools/coin-raffle-simulator)**；遺物擺飾取得方式請參閱 **[迷宮遠征](/mechanics/mode/infinite-labyrinth)**。

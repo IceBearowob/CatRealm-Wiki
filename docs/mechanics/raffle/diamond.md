@@ -1,7 +1,7 @@
 # 鑽石抽獎
 
 **鑽石抽獎**使用鑽石或鑽石方塊抽取玩偶、貓龍成長餐與迷宮鑰匙。  
-抽到的玩偶可以戴在頭上或放進物品展示框當裝飾，並解鎖對應的 **[玩偶圖鑑](/guide/plush)** 條目；抽到的迷宮鑰匙可用於 **[迷宮遠征（測試中）](/mechanics/mode/infinite-labyrinth)** 且**可以交易**。   
+抽到的玩偶可以戴在頭上或放進物品展示框當裝飾，並解鎖對應的 **[玩偶圖鑑](/guide/plush)** 條目；抽到的迷宮鑰匙可用於 **[迷宮遠征](/mechanics/mode/infinite-labyrinth)** 且**可以交易**。   
 若想實際體驗轉輪動畫、9 連抽與統計抽到的獎品，請前往 **[鑽石抽獎模擬器](/tools/diamond-raffle-simulator)**。
 
 <CatRealmRaffleGui view="diamond" />
