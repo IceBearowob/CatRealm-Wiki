@@ -15,11 +15,13 @@ outline: [2, 3]
 - 沒有安裝任何模組的玩家（包含所有基岩版玩家）不會收到資料，遊玩不受影響。
 - 資料只能讀。要改變資料（加朋友、改備註、傳送）請讓玩家執行原本的指令。
 
-本系列其他頁面：
+本系列其他頁面如下：
 
-- **[資料型別與模式進度](/api/gateway/types)**：`record`、列舉、模式鍵與 `ModeProgress` 完整欄位。
-- **[使用範例](/api/gateway/examples)**：朋友上線提示、領地判斷、模式進度、自訂物品／方塊、查詢生物與觸發指令等 Java 範例。
-- **[底層通訊協定](/api/gateway/protocol)**：給不使用 `CatrealmGateway`、需要自行接收封包的開發者。
+| 頁面 | 說明 |
+| :--- | :--- |
+| **[資料型別與模式進度](/api/gateway/types)** | `record`、列舉、模式鍵與 `ModeProgress` 完整欄位。 |
+| **[使用範例](/api/gateway/examples)** | 朋友上線提示、領地判斷、模式進度、自訂物品／方塊、查詢生物與觸發指令等 Java 範例。 |
+| **[底層通訊協定](/api/gateway/protocol)** | 給不使用 `CatrealmGateway`、需要自行接收封包的開發者。 |
 
 ## 加入專案
 
@@ -86,14 +88,14 @@ public class ExampleMod implements ClientModInitializer {
 
 ## 基本規則
 
-1. **入口**是 `CatrealmGateway.get()`，整個遊戲期間都是同一個實例。
-2. **讀之前先想到「沒有資料」**：沒有連在貓域、還沒收完，或切換伺服器之後，清單是空的，`Optional` 也是空的，不會丟例外。
-3. **每筆資料都不可變**。收到變動時會換成新的物件，不要長期留著舊的；要最新的就重新讀。
-4. **執行緒**：讀取可以在任何執行緒；監聽器與 `CompletableFuture` 的結果都在客戶端主執行緒，不要在裡面做會卡住的事。
-5. **監聽器登記一次就好**，在模組初始化時登記；切換伺服器不會取消。不再需要時呼叫回傳的 `Subscription.cancel()`。
-6. **時間**一律是 `java.time.Instant`。倒數與經過的時間已經換算成這台電腦的時鐘，會有一點誤差；只差一秒以內時不會呼叫 `onChanged`。
-7. **名稱**：`name` 是玩家名稱，`nick` 是暱稱（沒有時是 `null`）。分辨玩家用 `uuid`，不要用名稱。基岩版玩家的名稱以 `.` 開頭。
-8. 資料裡有玩家的座標、備註與朋友名單。**不要在玩家不知情時送到別的地方**。
+1. 入口是 `CatrealmGateway.get()`，整個遊戲期間都是同一個實例。
+2. 讀取前請先考慮「沒有資料」的情況；在沒有連在貓域、還沒收完，或切換伺服器之後，清單與 `Optional` 都會是空的，不會丟例外。
+3. 每筆資料都不可變，收到變動時會換成新的物件，請不要長期留著舊的；需要最新資料時重新讀取即可。
+4. 讀取操作可以在任何執行緒進行，但監聽器與 `CompletableFuture` 的結果都會在客戶端主執行緒執行，請勿在裡面做會卡住的事。
+5. 監聽器只要在模組初始化時登記一次即可，切換伺服器不會取消；不再需要時呼叫回傳的 `Subscription.cancel()` 取消登記。
+6. 時間型別一律是 `java.time.Instant`。倒數與經過的時間已經換算成這台電腦的時鐘，會有一點誤差；只差一秒以內時不會呼叫 `onChanged`。
+7. 玩家欄位中 `name` 是玩家名稱，`nick` 是暱稱（沒有時是 `null`），基岩版玩家的名稱以 `.` 開頭。分辨玩家請使用 `uuid`，不要用名稱。
+8. 資料內含玩家的座標、備註與朋友名單，**請勿在玩家不知情時送到別的地方**。
 
 ## 入口 CatrealmGateway
 
@@ -130,10 +132,13 @@ public class ExampleMod implements ClientModInitializer {
 | `Subscription onLoaded(Runnable)` | 每次收到完整資料時；登記時已經載入會立刻補一次 |
 | `CompletableFuture<Void> request()` | 向伺服器要一次完整資料；30 秒內重複呼叫共用同一次的結果 |
 
-`request()` 失敗的情況：
-- 沒有連上貓域，或等待途中離開、切換伺服器：`IllegalStateException`
-- 伺服器沒有提供這個類別：`UnsupportedOperationException`
-- 10 秒沒有回應：`TimeoutException`
+`request()` 可能在下列情況失敗：
+
+| 失敗情況 | 例外 |
+| :--- | :--- |
+| 沒有連上貓域，或等待途中離開、切換伺服器 | `IllegalStateException` |
+| 伺服器沒有提供這個類別 | `UnsupportedOperationException` |
+| 10 秒沒有回應 | `TimeoutException` |
 
 ### 按需請求的類別（`items`、`blocks`、`emojis`）
 
@@ -141,7 +146,7 @@ public class ExampleMod implements ClientModInitializer {
 - 切換伺服器後要重新 `request()`（可以在 `onReady` 裡呼叫）。
 - 清單很大（幾千個物品）時在背景執行緒解讀，完成後才一次換上，所以 `request()` 完成或 `onLoaded` 被呼叫時資料已經全部可以讀，監聽器照樣在主執行緒。
 - 壞掉的一筆（物品或方塊狀態解讀不了、網址不合規範等）只略過那一筆，記一行警告；`CustomItem.variants()` 裡壞的一個只略過那一個。
-- 數量上限：`items`、`blocks` 各 16,384 筆，`emojis` 8,192 筆（表情符號與貼圖合計），每個物品的款式 64 個；超過的部分略過。
+- 數量上限方面，`items`、`blocks` 各 16,384 筆，`emojis` 8,192 筆（表情符號與貼圖合計），每個物品的款式 64 個；超過的部分略過。
 
 ### ListSection（清單）
 
@@ -174,7 +179,10 @@ public class ExampleMod implements ClientModInitializer {
 - 同一個實體半秒內重複呼叫，共用同一次的結果，不會多送。
 - 每秒最多送出 40 個查詢；超過的排隊，等到有空檔照呼叫的順序再送。
 - 結果是空的 `Optional`：不是自訂生物，或自己看不到它。
-- 失敗的情況：
-  - 沒有連上貓域，或等待途中離開、切換伺服器：`IllegalStateException`
-  - 伺服器沒有提供這項查詢：`UnsupportedOperationException`
-  - 從呼叫時起 5 秒內沒有回應（包含排隊的時間）：`TimeoutException`
+`lookMob(UUID)` 查詢可能因下列情況失敗：
+
+| 失敗情況 | 例外 |
+| :--- | :--- |
+| 沒有連上貓域，或等待途中離開、切換伺服器 | `IllegalStateException` |
+| 伺服器沒有提供這項查詢 | `UnsupportedOperationException` |
+| 從呼叫時起 5 秒內沒有回應（包含排隊的時間） | `TimeoutException` |

@@ -25,7 +25,7 @@ title: CatRealm Wiki
 
 ## 群組與外部連結
 
-- **官方 Discord 群組**：[https://discord.gg/XdGzTBvED7](https://discord.gg/XdGzTBvED7)
+- **[官方 Discord 群組](https://discord.gg/XdGzTBvED7)**
 - **[貓域官網](https://catrealm.net/)**
 - **[貓草啟動器](https://catnip.live/)**
 - **[公傳點網站](https://airdev.freedev.app/index.php)**

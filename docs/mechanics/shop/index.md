@@ -10,8 +10,7 @@
 
 ## 相關經濟系統
 
-- **[鑽泉](/mechanics/diamond-pool)**：全服共用的鑽石交易池，可將鑽石賣出換貓幣或以貓幣買入鑽石／鑽石方塊。
-- **[錢包](/mechanics/wallet)**：檢視貓幣餘額與付費餘額、儲值滿額好禮進度，以及玩家間交易注意事項。
+與商店相關的經濟系統包含 **[鑽泉](/mechanics/diamond-pool)** 與 **[錢包](/mechanics/wallet)**。**鑽泉**為全服共用的鑽石交易池，可將鑽石賣出換貓幣或以貓幣買入鑽石／鑽石方塊；**錢包**則用於檢視貓幣餘額與付費餘額、儲值滿額好禮進度，以及玩家間交易注意事項。
 
 <script setup>
 import { withBase } from 'vitepress'

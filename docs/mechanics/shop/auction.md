@@ -19,8 +19,9 @@
 
 ## 名額與底價
 
-- **得標名額**：一般家具每件 **10 個**，劍座類每件 **2 個**（霜誓・天穹、焚天・獄心、噬淵・魂顎三座劍座上的劍會浮空旋轉，右鍵（冒險模式亦可）會翻一圈砸在台上）。
-- **底價計算**：依家具佔地格數計算，每格 **64 顆** <img :src="withBase('/textures/emoji/diamond.png')" width="16" alt="鑽石" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> 鑽石或 **100** <img :src="withBase('/textures/emoji/currency.png')" width="16" alt="貓幣" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> 貓幣。
+一般家具每件提供 **10 個**得標名額，劍座類則是每件 **2 個**。其中霜誓・天穹、焚天・獄心、噬淵・魂顎三座劍座上的劍會浮空旋轉，右鍵（冒險模式亦可）會翻一圈砸在台上。
+
+底價依家具佔地格數計算，每格為 **64 顆** <img :src="withBase('/textures/emoji/diamond.png')" width="16" alt="鑽石" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> 鑽石或 **100** <img :src="withBase('/textures/emoji/currency.png')" width="16" alt="貓幣" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> 貓幣。
 
 ## 家具擺放與拆除規則
 

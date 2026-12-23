@@ -6,28 +6,32 @@
 
 ## 朋友介面操作
 
-- **申請成為朋友**：點擊左下角 <img :src="withBase('/textures/item/menu/add_on.png')" width="18" alt="申請成為朋友" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> 選擇目標玩家，對方會收到一封附帶指令的 **[信件](/mechanics/mail)**；執行該指令即可成為朋友，刪除該信件則為拒絕。**4 小時內**對同一位玩家重複發起申請不會再次寄信。
+### 申請朋友與購買容量
+
+點擊左下角 <img :src="withBase('/textures/item/menu/add_on.png')" width="18" alt="申請成為朋友" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> 選擇目標玩家，對方會收到一封附帶指令的 **[信件](/mechanics/mail)**；執行該指令即可成為朋友，刪除該信件則為拒絕。**4 小時內**對同一位玩家重複發起申請不會再次寄信。
 
 > [!TIP]
 > 對方同意成為朋友時，**雙方的人數容量皆不可已滿**。
 
-- **購買朋友容量**：點擊清單中的 <img :src="withBase('/textures/item/menu/locked.png')" width="18" alt="購買朋友容量" style="image-rendering:pixelated;display:inline;vertical-align:middle" />，每次花費 **100** <img :src="withBase('/textures/emoji/currency.png')" width="16" alt="貓幣" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> **貓幣**增加 **1 格**容量
-- **選擇操作（管理已加入朋友）**：點擊清單中的玩家頭像可開啟操作選單
-  - **傳送到朋友身邊**（`/go <朋友>`）：
-    - 傳送前會倒數 **5 秒**，**倒數期間只要移動就會取消**。
-    - 僅限傳送到在線上的朋友（例外：**[陪玩](/mechanics/companion)** 中徵求者開著「允許傳送到身邊」時，受理者即使不是朋友也能 `/go` 過去）。
-    - 若對方開啟「**朋友勿打擾模式**」、任一方正在模式的場地內，或你在對方所在的領地沒有「**傳送到此處**」權限，皆無法傳送。
-  - **開始追蹤朋友／結束追蹤朋友**：同時最多可追蹤 **20 位**朋友；當朋友與你位於**同一塊領地**且距離超過 **26 格**時，畫面上會標出對方位置。
-  - **顯示玩家狀態**：開啟該玩家的資訊頁（`/player show <玩家>`，可在內申請朋友、加入屏蔽、發送私人訊息、寄信與邀請至組隊房間；另可用 `/player last <玩家>` 查詢最後上線時間）。
-  - **修改朋友備註**：替朋友撰寫個人備註。
-  - **移除朋友**：解除朋友關係（雙方名單會同時解除）。
-- **切換頁數**：朋友名單超過單頁時，可點擊右下角「**朋友上頁**」／「**朋友下頁**」翻頁檢視。
+點擊清單中的 <img :src="withBase('/textures/item/menu/locked.png')" width="18" alt="購買朋友容量" style="image-rendering:pixelated;display:inline;vertical-align:middle" />，每次可花費 **100** <img :src="withBase('/textures/emoji/currency.png')" width="16" alt="貓幣" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> **貓幣**增加 **1 格**容量。若朋友名單超過單頁，則可點擊右下角「**朋友上頁**」／「**朋友下頁**」翻頁檢視。
+
+### 管理已加入的朋友
+
+點擊清單中的玩家頭像可開啟操作選單，管理各項互動與資料。
+
+#### 傳送到朋友身邊（`/go <朋友>`）
+
+傳送前會倒數 **5 秒**，**倒數期間只要移動就會取消**。此功能僅限傳送到在線上的朋友（例外：**[陪玩](/mechanics/companion)** 中徵求者開著「允許傳送到身邊」時，受理者即使不是朋友也能 `/go` 過去）。若對方開啟「**朋友勿打擾模式**」、任一方正在模式的場地內，或你在對方所在的領地沒有「**傳送到此處**」權限，皆無法傳送。
+
+#### 追蹤與其他管理功能
+
+選擇「**開始追蹤朋友／結束追蹤朋友**」可追蹤朋友動向，同時最多可追蹤 **20 位**朋友；當朋友與你位於**同一塊領地**且距離超過 **26 格**時，畫面上會標出對方位置。
+
+選單另提供「**顯示玩家狀態**」以開啟該玩家的資訊頁（`/player show <玩家>`，可在內申請朋友、加入屏蔽、發送私人訊息、寄信與邀請至組隊房間；另可用 `/player last <玩家>` 查詢最後上線時間）、「**修改朋友備註**」替朋友撰寫個人備註，以及「**移除朋友**」解除朋友關係（雙方名單會同時解除）。
 
 ## 容量與擴充
 
-- **初始容量**：每位玩家一開始可加入 **4 位**朋友。
-- **擴充容量**：每次花費 **100** <img :src="withBase('/textures/emoji/currency.png')" width="16" alt="貓幣" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> **貓幣**增加 **1 格**，最高可擴充至 **500 格**。
-- **簽到贈送**：新手衝刺 **[簽到](/mechanics/sign)** 的前 10 格另會額外贈送共 **9 格**朋友容量。
+每位玩家一開始可加入 **4 位**朋友，之後每次花費 **100** <img :src="withBase('/textures/emoji/currency.png')" width="16" alt="貓幣" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> **貓幣**可增加 **1 格**容量，最高可擴充至 **500 格**。此外，新手衝刺 **[簽到](/mechanics/sign)** 的前 10 格另會額外贈送共 **9 格**朋友容量。
 
 ## 朋友偏好設定
 

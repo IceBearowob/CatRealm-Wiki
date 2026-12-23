@@ -10,8 +10,7 @@
 
 ## 子頁面導覽
 
-- **[牌位](/mechanics/rank-live/rank)**：7 階牌位門檻、點數取得與消耗、禮品代碼門檻、邀請新人獎勵，以及每月積分賽季結算與王者獎勵。
-- **[直播](/mechanics/rank-live/live)**：允許上鏡設定與告知事項、畫面可見／隱藏範圍、「快看我！」搖鈴狀態、綠色直播頻道與 `/liveguest` 互動，以及 AI 主播「系統貓」記憶管理。
+本頁分為兩個子頁面。**[牌位](/mechanics/rank-live/rank)** 介紹 7 階牌位門檻、點數取得與消耗、禮品代碼門檻、邀請新人獎勵，以及每月積分賽季結算與王者獎勵；**[直播](/mechanics/rank-live/live)** 則說明允許上鏡設定與告知事項、畫面可見／隱藏範圍、「快看我！」搖鈴狀態、綠色直播頻道與 `/liveguest` 互動，以及 AI 主播「系統貓」記憶管理。
 
 <script setup>
 import { withBase } from 'vitepress'

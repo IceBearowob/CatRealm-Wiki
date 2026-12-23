@@ -58,7 +58,7 @@ byte[]  body      這一段的內容，到封包結尾
 | `capacity` | `section`、`capacity` | 容量改變 |
 | `mob` | `id`、`data` | 查詢生物的回應，見[請求](#requests) |
 
-**生命週期順序**：`hello` → 每個自動類別各一則 `snapshot` → `ready` → 之後的變動。在 `ready` 之前也可能出現已經送過的類別的變動。
+訊息的生命週期依序為 `hello` → 每個自動類別各一則 `snapshot` → `ready` → 之後的變動。在 `ready` 之前也可能出現已經送過的類別的變動。
 
 `seq` 跳號代表有訊息沒有解讀成功：請用請求重新要已經載入的類別。離上次要不到 30 秒時，等滿了再要，不要放棄。
 
@@ -79,10 +79,13 @@ byte[]  body      這一段的內容，到封包結尾
 }
 ```
 
-- `sections`：會自動送來的類別。
-- `requestable`：要請求才會送的類別。請求過一次之後，這次連線裡內容有變動時會再送一則完整的 `snapshot`（沒有 `id`），不送 `added`、`updated`、`removed`。
-- 兩邊都沒有列出的類別，代表伺服器目前沒有提供。
-- `queries`：伺服器能回答的[請求](#requests)種類，現在只有 `mob`。沒有這個欄位時當成空的；沒有列出的查詢不要送。
+| 欄位 | 說明 |
+| :--- | :--- |
+| `sections` | 會自動送來的類別。 |
+| `requestable` | 要請求才會送的類別。請求過一次之後，這次連線裡內容有變動時會再送一則完整的 `snapshot`（沒有 `id`），不送 `added`、`updated`、`removed`。 |
+| `queries` | 伺服器能回答的[請求](#requests)種類，現在只有 `mob`。沒有這個欄位時當成空的；沒有列出的查詢不要送。 |
+
+`sections` 與 `requestable` 兩邊都沒有列出的類別，代表伺服器目前沒有提供。
 
 ### 變動
 
@@ -244,8 +247,7 @@ byte[]  body      這一段的內容，到封包結尾
 | `run` | `leisure_parkour` | `elapsed` 可為 null、`master` UUID |
 | `training` | `pvp_training` | `channel`、`players`、`capacity` 整數、`map` 與 `team` 文字可為 null、`spectating` 布林 |
 
-- `stage` 欄位：`prepare`、`running`、`final`、`break`、`ending`。
-- 風位欄位：`east`、`south`、`west`、`north`。
+其中 `stage` 欄位的值為 `prepare`、`running`、`final`、`break`、`ending`；風位欄位的值為 `east`、`south`、`west`、`north`。
 
 ```json
 {"seq": 41, "type": "updated", "section": "venue", "data": {"mode": "infinite_labyrinth", "started": true, "progress": {"type": "labyrinth", "floor": 12, "enemies": 7, "totalEnemies": 20}}}
@@ -253,9 +255,9 @@ byte[]  body      這一段的內容，到封包結尾
 
 ### `items`、`blocks`、`emojis` 共用規則（要請求）
 
-- 只有完整的 `snapshot`：回應請求時帶 `id`，之後內容改變時再送的沒有 `id`。收到時整個取代原本的。
+- 這三個類別只會送出完整的 `snapshot`（回應請求時帶 `id`，之後內容改變時再送的沒有 `id`），收到時整個取代原本的資料。
 - 清單可能很大（幾千筆，壓縮前幾 MiB），請不要在畫面執行緒解讀。
-- 筆數上限：`items`、`blocks` 各 `16,384` 筆，`emojis` `8,192` 筆，`variants` 每個物品 `64` 個。超過的部分略過。
+- 筆數上限為 `items`、`blocks` 各 `16,384` 筆，`emojis` `8,192` 筆，`variants` 每個物品 `64` 個，超過的部分略過。
 - 壞掉的一筆（物品、方塊狀態、網址不合規範，或缺欄位）略過那一筆；`variants` 裡壞的一個只略過那一個。
 
 ### `items`（清單，鍵是 `key`，要請求）
@@ -299,7 +301,7 @@ byte[]  body      這一段的內容，到封包結尾
 | `image` | 字串 | 靜態圖的網址，PNG 或 GIF |
 | `animation` | 字串，可為 null | GIF 的網址 |
 
-驗證規範：網址必須是 `https`，主機必須是 `cdn.discordapp.com` 或 `media.discordapp.net`，不能有帳號（`user@`）與埠（`:443`）。`message`、`image` 不符合時略過那一筆；`animation` 不符合時只有它當成 `null`。`id` 必須是 1～19 位數字、在 `long` 的範圍內；`name` 不能是空白。
+網址必須是 `https`，主機必須是 `cdn.discordapp.com` 或 `media.discordapp.net`，不能有帳號（`user@`）與埠（`:443`）。`message`、`image` 不符合時略過那一筆；`animation` 不符合時只有它當成 `null`。`id` 必須是 1～19 位數字、在 `long` 的範圍內；`name` 不能是空白。
 
 ```json
 {"seq": 52, "type": "snapshot", "section": "emojis", "data": [{"id": "1344341008397107311", "sticker": false, "name": "cat_wave", "tags": "", "message": "https://cdn.discordapp.com/emojis/1344341008397107311.webp?size=48&name=cat_wave", "image": "https://cdn.discordapp.com/emojis/1344341008397107311.png", "animation": "https://cdn.discordapp.com/emojis/1344341008397107311.gif"}, {"id": "1372931209462255687", "sticker": true, "name": "貓咪敬禮", "tags": "😺 🫡", "message": "https://media.discordapp.net/stickers/1372931209462255687.png?size=160", "image": "https://media.discordapp.net/stickers/1372931209462255687.png", "animation": null}]}
@@ -337,12 +339,12 @@ byte[]  body      這一段的內容，到封包結尾
 ### 請求通用規則
 
 - `id` 由客戶端自己編，`1`～`2,147,483,647`，同一次連線不重複。
-- `CatrealmGateway` 模組的做法：同一個實體半秒內只問一次；超過每秒 40 個的排隊，等到有空檔再送；從呼叫時起 5 秒沒有回應算逾時，之後才到的回應忽略；回應的 `data` 不合規範時當成沒有收到。
+- `CatrealmGateway` 模組對請求的處理方式為同一個實體半秒內只問一次，超過每秒 40 個的排隊等到有空檔再送；從呼叫時起 5 秒沒有回應算逾時（之後才到的回應忽略），回應的 `data` 不合規範時當成沒有收到。
 - 封包只能有一段、不壓縮，JSON 最多 `1,024` 位元組。
 - 超過上限、格式不對或不認得的請求，伺服器直接忽略，**不會回應**，也不會中斷連線。請自己設定等待的時限。
 - 請求只能讀資料，沒有任何請求可以改變伺服器上的東西。
 
 ## 相容性
 
-- 可能隨時增加：新的欄位、類別、訊息種類、模式的鍵、模式進度、列舉名稱。這些不算不相容，不認得的忽略。
+- 新的欄位、類別、訊息種類、模式的鍵、模式進度與列舉名稱可能隨時增加，這些不算不相容，不認得的忽略即可。
 - 移除、改名或改變意思時，會換成新的通道名稱，舊的通道並行一段時間。`hello` 的 `protocol` 只供記錄。

@@ -8,11 +8,11 @@
 
 ## 消耗、免費抽獎與保底機制
 
-- **抽獎花費**：每次消耗 **50** <img :src="withBase('/textures/emoji/currency.png')" width="16" alt="貓幣" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> **貓幣**。
-- **月卡每日免費抽獎**：持有 **[月卡](/mechanics/pass/)** 期間，每日可享有 **1 次**免費貓幣抽獎（介面按鈕顯示為「**本次免費！**」），免費抽獎**不會累積保底券**。
-- **保底券累積與兌換**：
-  - 每累積 **400 抽**（僅計入會累積保底券的抽獎）可獲得 **1 張保底券**。
-  - 持有保底券時，打開貓幣抽獎的「**獎品清單**」，可點擊清單內的**任意獎品**消耗 **1 張保底券**直接兌換。
+每次貓幣抽獎消耗 **50** <img :src="withBase('/textures/emoji/currency.png')" width="16" alt="貓幣" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> **貓幣**。持有 **[月卡](/mechanics/pass/)** 期間，每日可享有 **1 次**免費貓幣抽獎（介面按鈕顯示為「**本次免費！**」），免費抽獎**不會累積保底券**。
+
+### 保底券累積與兌換
+
+每累積 **400 抽**（僅計入會累積保底券的抽獎）可獲得 **1 張保底券**。持有保底券時，打開貓幣抽獎的「**獎品清單**」，可點擊清單內的**任意獎品**消耗 **1 張保底券**直接兌換。
 
 ## 獎品清單 {#coin-raffle-prizes}
 

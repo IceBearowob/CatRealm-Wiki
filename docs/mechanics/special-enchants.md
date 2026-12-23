@@ -52,10 +52,9 @@ pageClass: mc-wide-doc
 
 ### 共通規則與限制
 
-- **突破取得與材料**：須於[**附魔突破台**](/items/enchant-breakthrough-table)搭配對應[**精煉板**](/items/refining-plates)與[**附魔石**](/items/enchant-stones)突破；消耗公式、成功率與突破台操作詳見 **[突破](/mechanics/breakthrough)**，材料掉落機率與道具精煉板細節請參閱各物品頁。
-- **互斥與覆蓋**：同一裝備可同時突破多種不互斥的附魔；若與現有附魔衝突，突破**成功時會覆蓋舊附魔**，失敗則保留原有附魔。
-- **「所有能突破的裝備」範圍**：涵蓋 20 種原版分類（鎬、斧、鏟、鋤、剪刀、釣竿含胡蘿蔔／扭曲蕈菇釣竿、打火石、刷子、劍、矛、重錘、弓、弩、三叉戟、頭盔含海龜殼、胸甲、護腿、靴子、鞘翅、盾牌），以及**網子**與**魔法武器**（突破時視同剪刀）。
-- **金色附魔名稱**：<span class="mc-enchant-gold">**損毀救援**</span>、<span class="mc-enchant-gold">**不滅**</span>、<span class="mc-enchant-gold">**無限耐久**</span> 在裝備說明上以金色顯示。
+所有特殊附魔皆須於[**附魔突破台**](/items/enchant-breakthrough-table)搭配對應[**精煉板**](/items/refining-plates)與[**附魔石**](/items/enchant-stones)突破；消耗公式、成功率與突破台操作詳見 **[突破](/mechanics/breakthrough)**，材料掉落機率與道具精煉板細節請參閱各物品頁。同一裝備可同時突破多種不互斥的附魔，若與現有附魔衝突，突破**成功時會覆蓋舊附魔**，失敗則保留原有附魔。
+
+上表所稱的「所有能突破的裝備」涵蓋 20 種原版分類（鎬、斧、鏟、鋤、剪刀、釣竿含胡蘿蔔／扭曲蕈菇釣竿、打火石、刷子、劍、矛、重錘、弓、弩、三叉戟、頭盔含海龜殼、胸甲、護腿、靴子、鞘翅、盾牌），以及**網子**與**魔法武器**（突破時視同剪刀）。此外，<span class="mc-enchant-gold">**損毀救援**</span>、<span class="mc-enchant-gold">**不滅**</span> 與 <span class="mc-enchant-gold">**無限耐久**</span> 在裝備說明上會以金色顯示。
 
 > [!WARNING] 鐵砧與砂輪限制
 > - 特殊附魔**不可透過鐵砧合併、升級或轉移**。
