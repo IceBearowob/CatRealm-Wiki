@@ -1,16 +1,82 @@
 # 精煉板
 
-> [!NOTE]
-> 本頁面尚未完成，待後續補充。以下先彙整站內既有資料。
+精煉板是貓域伺服器 **[突破](/mechanics/breakthrough)** 系統的必要材料，共有 **17 種**，依欲突破的裝備類型搭配使用。
 
-## 總覽與取得方式
+## 基本資料
 
-- **取得來源**：可從 **[首領試煉](/mechanics/mode/boss-trial)** 的結算寶箱掉落，亦可由積分賽季的王者獎勵取得。
-- **種類數量（共 17 種）**：鎬、斧、鏟、鋤、劍、矛、重錘、弓、弩、三叉戟、頭盔、胸甲、護腿、靴子、鞘翅、盾牌各 **1 種**，**剪刀、釣竿（含胡蘿蔔釣竿、扭曲蕈菇釣竿）、打火石、刷子、網子與魔法武器**共用「**道具精煉板**」。
-- **通用限制**：弓、弩、三叉戟、釣竿、打火石、刷子僅能突破自動修補、損毀救援、不滅、無限耐久。
+- **種類數量**：共 **17 種**
+- **堆疊數量**：**1**（不可堆疊）
+- **耐久與限制**：不會損耗；不可於鐵砧或砂輪合併
 
-## 使用與物品規則
+## 獲取方式
 
-- 突破時放入與目標物品類型相符的精煉板；僅於**突破成功時消耗 ×1**，失敗不扣除。
-- **不可堆疊、不會損耗，不可於鐵砧或砂輪合併**。
-- 舊版剪刀／釣竿／打火石／刷子精煉板會自動轉換成道具精煉板。
+- **[首領試煉](/mechanics/mode/boss-trial)**：通關後開啟結算寶箱，單件掉落機率為簡單 **68%**／普通 **53%**／困難 **42%**。
+- **[賽季獎勵](/mechanics/rank-live/rank)**：換季結算達 **王者（3,000 點以上）** 牌位，系統透過信件發放 **隨機精煉板 × 1**。
+
+## 用途
+
+- 在[**附魔突破台**](/items/enchant-breakthrough-table)進行 **[突破](/mechanics/breakthrough)** 時放入精煉板槽位（須與目標裝備類型相符，並搭配 **[附魔石](/items/enchant-stones)**、鑽石與經驗等級）。
+- 僅於**突破成功時消耗 ×1**，突破失敗不會扣除。
+- **裝備對應與道具精煉板規則**：
+  - 鎬、斧、鏟、鋤、劍、矛、重錘、弓、弩、三叉戟、頭盔（含海龜殼）、胸甲、護腿、靴子、鞘翅、盾牌各使用對應的精煉板。
+  - **剪刀、釣竿（含胡蘿蔔釣竿、扭曲蕈菇釣竿）、打火石、刷子、網子與魔法武器**共用「**道具精煉板**」。
+  - 弓、弩、三叉戟、釣竿、打火石、刷子僅能突破 4 種通用 **[特殊附魔](/mechanics/special-enchants)**（自動修補、損毀救援、不滅、無限耐久）。
+  - 舊版剪刀、釣竿、打火石、刷子精煉板會自動轉換為「道具精煉板」。
+
+## 精煉板一覽
+
+<div class="mc-item-table">
+
+| 圖片 | 名稱 | 獲取方式 |
+| :---: | :---: | :---: |
+| <img :src="withBase('/textures/item/custom/enchant_breakthrough/plate/pickaxe.png')" alt="鎬精煉板" /> | **鎬精煉板** | [首領試煉](/mechanics/mode/boss-trial)、[賽季獎勵](/mechanics/rank-live/rank) |
+| <img :src="withBase('/textures/item/custom/enchant_breakthrough/plate/axe.png')" alt="斧精煉板" /> | **斧精煉板** | [首領試煉](/mechanics/mode/boss-trial)、[賽季獎勵](/mechanics/rank-live/rank) |
+| <img :src="withBase('/textures/item/custom/enchant_breakthrough/plate/shovel.png')" alt="鏟精煉板" /> | **鏟精煉板** | [首領試煉](/mechanics/mode/boss-trial)、[賽季獎勵](/mechanics/rank-live/rank) |
+| <img :src="withBase('/textures/item/custom/enchant_breakthrough/plate/hoe.png')" alt="鋤精煉板" /> | **鋤精煉板** | [首領試煉](/mechanics/mode/boss-trial)、[賽季獎勵](/mechanics/rank-live/rank) |
+| <img :src="withBase('/textures/item/custom/enchant_breakthrough/plate/tool.png')" alt="道具精煉板" /> | **道具精煉板** | [首領試煉](/mechanics/mode/boss-trial)、[賽季獎勵](/mechanics/rank-live/rank) |
+| <img :src="withBase('/textures/item/custom/enchant_breakthrough/plate/sword.png')" alt="劍精煉板" /> | **劍精煉板** | [首領試煉](/mechanics/mode/boss-trial)、[賽季獎勵](/mechanics/rank-live/rank) |
+| <img :src="withBase('/textures/item/custom/enchant_breakthrough/plate/spear.png')" alt="矛精煉板" /> | **矛精煉板** | [首領試煉](/mechanics/mode/boss-trial)、[賽季獎勵](/mechanics/rank-live/rank) |
+| <img :src="withBase('/textures/item/custom/enchant_breakthrough/plate/mace.png')" alt="重錘精煉板" /> | **重錘精煉板** | [首領試煉](/mechanics/mode/boss-trial)、[賽季獎勵](/mechanics/rank-live/rank) |
+| <img :src="withBase('/textures/item/custom/enchant_breakthrough/plate/bow.png')" alt="弓精煉板" /> | **弓精煉板** | [首領試煉](/mechanics/mode/boss-trial)、[賽季獎勵](/mechanics/rank-live/rank) |
+| <img :src="withBase('/textures/item/custom/enchant_breakthrough/plate/crossbow.png')" alt="弩精煉板" /> | **弩精煉板** | [首領試煉](/mechanics/mode/boss-trial)、[賽季獎勵](/mechanics/rank-live/rank) |
+| <img :src="withBase('/textures/item/custom/enchant_breakthrough/plate/trident.png')" alt="三叉戟精煉板" /> | **三叉戟精煉板** | [首領試煉](/mechanics/mode/boss-trial)、[賽季獎勵](/mechanics/rank-live/rank) |
+| <img :src="withBase('/textures/item/custom/enchant_breakthrough/plate/helmet.png')" alt="頭盔精煉板" /> | **頭盔精煉板** | [首領試煉](/mechanics/mode/boss-trial)、[賽季獎勵](/mechanics/rank-live/rank) |
+| <img :src="withBase('/textures/item/custom/enchant_breakthrough/plate/chestplate.png')" alt="胸甲精煉板" /> | **胸甲精煉板** | [首領試煉](/mechanics/mode/boss-trial)、[賽季獎勵](/mechanics/rank-live/rank) |
+| <img :src="withBase('/textures/item/custom/enchant_breakthrough/plate/leggings.png')" alt="護腿精煉板" /> | **護腿精煉板** | [首領試煉](/mechanics/mode/boss-trial)、[賽季獎勵](/mechanics/rank-live/rank) |
+| <img :src="withBase('/textures/item/custom/enchant_breakthrough/plate/boots.png')" alt="靴子精煉板" /> | **靴子精煉板** | [首領試煉](/mechanics/mode/boss-trial)、[賽季獎勵](/mechanics/rank-live/rank) |
+| <img :src="withBase('/textures/item/custom/enchant_breakthrough/plate/elytra.png')" alt="鞘翅精煉板" /> | **鞘翅精煉板** | [首領試煉](/mechanics/mode/boss-trial)、[賽季獎勵](/mechanics/rank-live/rank) |
+| <img :src="withBase('/textures/item/custom/enchant_breakthrough/plate/shield.png')" alt="盾牌精煉板" /> | **盾牌精煉板** | [首領試煉](/mechanics/mode/boss-trial)、[賽季獎勵](/mechanics/rank-live/rank) |
+
+</div>
+
+## 資料
+
+以下列出所有精煉板在遊戲內對應的 `UniqueKey`（物品 ID）：
+
+<div class="mc-data-table">
+
+| 物品 | 物品 ID |
+| :--- | :--- |
+| <img :src="withBase('/textures/item/custom/enchant_breakthrough/plate/pickaxe.png')" width="24" alt="鎬精煉板" /> **鎬精煉板** | `enchant_breakthrough.plate.pickaxe` |
+| <img :src="withBase('/textures/item/custom/enchant_breakthrough/plate/axe.png')" width="24" alt="斧精煉板" /> **斧精煉板** | `enchant_breakthrough.plate.axe` |
+| <img :src="withBase('/textures/item/custom/enchant_breakthrough/plate/shovel.png')" width="24" alt="鏟精煉板" /> **鏟精煉板** | `enchant_breakthrough.plate.shovel` |
+| <img :src="withBase('/textures/item/custom/enchant_breakthrough/plate/hoe.png')" width="24" alt="鋤精煉板" /> **鋤精煉板** | `enchant_breakthrough.plate.hoe` |
+| <img :src="withBase('/textures/item/custom/enchant_breakthrough/plate/tool.png')" width="24" alt="道具精煉板" /> **道具精煉板** | `enchant_breakthrough.plate.tool` |
+| <img :src="withBase('/textures/item/custom/enchant_breakthrough/plate/sword.png')" width="24" alt="劍精煉板" /> **劍精煉板** | `enchant_breakthrough.plate.sword` |
+| <img :src="withBase('/textures/item/custom/enchant_breakthrough/plate/spear.png')" width="24" alt="矛精煉板" /> **矛精煉板** | `enchant_breakthrough.plate.spear` |
+| <img :src="withBase('/textures/item/custom/enchant_breakthrough/plate/mace.png')" width="24" alt="重錘精煉板" /> **重錘精煉板** | `enchant_breakthrough.plate.mace` |
+| <img :src="withBase('/textures/item/custom/enchant_breakthrough/plate/bow.png')" width="24" alt="弓精煉板" /> **弓精煉板** | `enchant_breakthrough.plate.bow` |
+| <img :src="withBase('/textures/item/custom/enchant_breakthrough/plate/crossbow.png')" width="24" alt="弩精煉板" /> **弩精煉板** | `enchant_breakthrough.plate.crossbow` |
+| <img :src="withBase('/textures/item/custom/enchant_breakthrough/plate/trident.png')" width="24" alt="三叉戟精煉板" /> **三叉戟精煉板** | `enchant_breakthrough.plate.trident` |
+| <img :src="withBase('/textures/item/custom/enchant_breakthrough/plate/helmet.png')" width="24" alt="頭盔精煉板" /> **頭盔精煉板** | `enchant_breakthrough.plate.helmet` |
+| <img :src="withBase('/textures/item/custom/enchant_breakthrough/plate/chestplate.png')" width="24" alt="胸甲精煉板" /> **胸甲精煉板** | `enchant_breakthrough.plate.chestplate` |
+| <img :src="withBase('/textures/item/custom/enchant_breakthrough/plate/leggings.png')" width="24" alt="護腿精煉板" /> **護腿精煉板** | `enchant_breakthrough.plate.leggings` |
+| <img :src="withBase('/textures/item/custom/enchant_breakthrough/plate/boots.png')" width="24" alt="靴子精煉板" /> **靴子精煉板** | `enchant_breakthrough.plate.boots` |
+| <img :src="withBase('/textures/item/custom/enchant_breakthrough/plate/elytra.png')" width="24" alt="鞘翅精煉板" /> **鞘翅精煉板** | `enchant_breakthrough.plate.elytra` |
+| <img :src="withBase('/textures/item/custom/enchant_breakthrough/plate/shield.png')" width="24" alt="盾牌精煉板" /> **盾牌精煉板** | `enchant_breakthrough.plate.shield` |
+
+</div>
+
+<script setup>
+import { withBase } from 'vitepress'
+</script>

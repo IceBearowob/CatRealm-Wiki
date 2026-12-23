@@ -36,7 +36,7 @@
 | 類別 | 支援示範主題 |
 | :--- | :--- |
 | **空島與生存** | **[一格空島](/mechanics/land/one-block-island)**、空島的資源怎麼取得、**[綁定領地](/mechanics/land/bind)**、能力卡、**[隨機空島](/mechanics/land/odds)** |
-| **附魔** | **[附魔突破](/mechanics/breakthrough)**、礦石熔煉、吸血、冰凍、爆擊可能、損毀救援、巨大化、迷你化、自動修補、超頻、無限耐久 |
+| **[附魔](/mechanics/special-enchants)** | **[附魔突破](/mechanics/breakthrough)**、礦石熔煉、吸血、冰凍、爆擊可能、損毀救援、巨大化、迷你化、自動修補、超頻、無限耐久 |
 | **模式** | **[小遊戲場](/mechanics/mode/mini-games)**、鐵砧雨、TNT RUN、方塊遊戲、掘落雪地、跳火線、**[休閒跑酷](/mechanics/mode/leisure-parkour)**、**[首領試煉](/mechanics/mode/boss-trial)** |
 
 - **示範目錄與單段示範**：除了完整場景示範與選單課外，示範目錄另收錄 **17 段單段示範**（例如「示範怎麼做刷石機」、「示範一格空島的起始物品」、「示範怎麼取得吸血附魔」），只會播放該段內容；可直接在詢問卡的示範目錄點擊，或在聊天打出同一句觸發。

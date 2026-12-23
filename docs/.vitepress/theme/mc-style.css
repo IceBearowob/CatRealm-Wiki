@@ -351,3 +351,160 @@
   word-break: normal;
   overflow-wrap: break-word;
 }
+
+/* 寬版文件頁（配合 frontmatter `aside: false` 與 `pageClass: mc-wide-doc`） */
+.mc-wide-doc .VPDoc .content-container {
+  max-width: 1120px;
+}
+
+.vp-doc .mc-enchant-table {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.vp-doc .mc-enchant-table table {
+  display: table;
+  width: 100%;
+  overflow-x: visible;
+}
+
+/* 特殊附魔 6 欄總表（覆寫全站帶圖表格前 N-1 欄不換行與末欄寬度限制） */
+.vp-doc .mc-enchant-table td {
+  white-space: normal !important;
+  min-width: 0 !important;
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+
+.vp-doc .mc-enchant-table td:nth-child(1),
+.vp-doc .mc-enchant-table td:nth-child(2) {
+  white-space: nowrap !important;
+}
+
+.vp-doc .mc-enchant-table td:nth-child(1) {
+  min-width: 132px !important;
+}
+
+.vp-doc .mc-enchant-table td:nth-child(1) img {
+  max-width: none;
+  width: 20px;
+  height: 20px;
+  margin-right: 4px;
+}
+
+.vp-doc .mc-enchant-table td:nth-child(2) {
+  min-width: 78px !important;
+}
+
+.vp-doc .mc-enchant-table td:nth-child(3) {
+  min-width: 240px !important;
+}
+
+.vp-doc .mc-enchant-table td:nth-child(4) {
+  min-width: 115px !important;
+}
+
+.vp-doc .mc-enchant-table td:nth-child(5) {
+  min-width: 135px !important;
+}
+
+.vp-doc .mc-enchant-table td:nth-child(6) {
+  min-width: 120px !important;
+}
+
+/* 物品一覽表（大尺寸像素圖示＋置中排版） */
+.vp-doc .mc-item-table {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.vp-doc .mc-item-table table {
+  display: table;
+  width: auto;
+  overflow-x: visible;
+}
+
+.vp-doc .mc-item-table th,
+.vp-doc .mc-item-table td {
+  padding: 10px 22px;
+  text-align: center;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.vp-doc .mc-item-table td img {
+  max-width: none;
+  width: 44px;
+  height: 44px;
+  display: block;
+  margin: 2px auto;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* 方塊／單品展示框（整數倍像素銳利顯示） */
+.vp-doc .mc-block-showcase {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0 16px;
+  padding: 16px 24px;
+  border-radius: 8px;
+  border: 1px solid var(--vp-c-divider);
+  background: var(--vp-c-bg-soft);
+}
+
+.vp-doc .mc-block-showcase img {
+  max-width: none;
+  width: 96px;
+  height: 96px;
+  display: block;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.vp-doc .mc-block-showcase figcaption {
+  font-size: 0.85rem;
+  color: var(--vp-c-text-2);
+}
+
+/* 物品／方塊資料表（圖片+名稱 / 物品 ID） */
+.vp-doc .mc-data-table {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.vp-doc .mc-data-table table {
+  display: table;
+  width: auto;
+  overflow-x: visible;
+}
+
+.vp-doc .mc-data-table td {
+  white-space: nowrap !important;
+  min-width: 0 !important;
+}
+
+.vp-doc .mc-data-table td:first-child img {
+  max-width: none;
+  width: 24px;
+  height: 24px;
+  display: inline;
+  vertical-align: middle;
+  margin-right: 6px;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.vp-doc .mc-enchant-gold {
+  color: #b87300;
+}
+
+.dark .vp-doc .mc-enchant-gold {
+  color: #ffaa00;
+}
+
+.vp-doc .mc-enchant-anchor {
+  scroll-margin-top: calc(var(--vp-nav-height, 64px) + 16px);
+}

@@ -2,6 +2,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { createRequire } from 'node:module'
+import { createMarkdownRenderer } from 'vitepress'
 
 const require = createRequire(import.meta.url)
 const esbuild = require('esbuild')
@@ -163,6 +164,37 @@ for (const asset of missingAssets) {
 }
 for (const asset of unusedAssets) {
   errors.push(`[Assets] docs/public 存在未被任何程式碼或文件參照的孤立檔案: ${asset}`)
+}
+
+// 5. 驗證所有 Markdown 無未解析的 **／~~ 粗體與刪除線語法（避免 CommonMark flanking 規則導致星號外露）
+const mdRenderer = await createMarkdownRenderer(docsDir)
+for (const mdFile of mdFiles) {
+  const relPath = path.relative(rootDir, mdFile).replace(/\\/g, '/')
+  const content = fs.readFileSync(mdFile, 'utf8')
+  const body = content.replace(/^---\r?\n[\s\S]*?\r?\n---(?:\r?\n|$)/, (fm) =>
+    fm.replace(/[^\r\n]/g, '')
+  )
+  const tokens = mdRenderer.parse(body, {})
+  let currentLine = 1
+  const seenLineKeys = new Set()
+  for (const token of tokens) {
+    if (token.map && token.map.length > 0) {
+      currentLine = token.map[0] + 1
+    }
+    if (token.type !== 'inline' || !token.children) continue
+    for (const child of token.children) {
+      if (child.type !== 'text') continue
+      const match = child.content.match(/\*\*|~~/)
+      if (!match) continue
+      const lineKey = `${currentLine}:${match[0]}`
+      if (seenLineKeys.has(lineKey)) continue
+      seenLineKeys.add(lineKey)
+      const snippet = child.content.trim().slice(0, 60)
+      errors.push(
+        `[Markdown] ${relPath}:${currentLine}: 偵測到未被解析的「${match[0]}」語法（片段：「${snippet}」）；請改用 [**文字**](url) 或在 ** 外側補空白`
+      )
+    }
+  }
 }
 
 if (errors.length > 0) {

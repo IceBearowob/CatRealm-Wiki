@@ -7,4 +7,4 @@
 
 <CatRealmFieldGuide category="enchant" />
 
-想了解附魔突破台的操作介面、規則限制與各附魔的成功率與消耗倍率，請參閱 **[突破機制](/mechanics/breakthrough)**。
+想了解附魔突破台的操作介面、規則限制與各附魔的成功率與消耗倍率，請參閱 **[突破機制](/mechanics/breakthrough)**；想直接查閱全部 28 種特殊附魔的總表與細節，請前往 **[特殊附魔](/mechanics/special-enchants)**。

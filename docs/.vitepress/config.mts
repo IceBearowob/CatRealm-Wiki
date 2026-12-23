@@ -17,7 +17,23 @@ export default defineConfigWithTheme<CatRealmThemeConfig>({
   lang: "zh-TW",
   // 尚未完成的頁面暫時排除建置與搜尋（完成後移除此處並取消側邊欄註解）
   srcExclude: [
-    'items/**',
+    'items/boss-chests.md',
+    'items/capture-bottle.md',
+    'items/furniture.md',
+    'items/headgear.md',
+    'items/labyrinth-chests.md',
+    'items/labyrinth-keys.md',
+    'items/labyrinth-relics.md',
+    'items/lucky-clover.md',
+    'items/magic-weapons.md',
+    'items/mana-orb.md',
+    'items/mimicry-card.md',
+    'items/nekodragon-feed.md',
+    'items/nekodragon-incubator.md',
+    'items/nekodragon-whistle.md',
+    'items/plush.md',
+    'items/style-gear.md',
+    'items/systemcat-cannon.md',
     'creatures/**',
     'commands/**',
     'mechanics/magic.md',
@@ -25,7 +41,6 @@ export default defineConfigWithTheme<CatRealmThemeConfig>({
     'mechanics/player-status.md',
     'mechanics/binding.md',
     'mechanics/discord.md',
-    'mechanics/special-enchants.md',
     'mechanics/cat-coin.md',
     'tools/cumulative-furniture-history.md',
     'tools/monthly-furniture-history.md'
@@ -102,7 +117,7 @@ export default defineConfigWithTheme<CatRealmThemeConfig>({
               },
               // { text: '魔法', link: '/mechanics/magic' },
               { text: '突破', link: '/mechanics/breakthrough' },
-              // { text: '特殊附魔', link: '/mechanics/special-enchants' },
+              { text: '特殊附魔', link: '/mechanics/special-enchants' },
               { text: '進度', link: '/mechanics/advancements' }
             ]
           },
@@ -174,33 +189,35 @@ export default defineConfigWithTheme<CatRealmThemeConfig>({
           }
         ]
       },
+      {
+        text: '📦 物品與方塊',
+        link: '/items/',
+        collapsed: true,
+        items: [
+          // 尚未完成的頁面仍由 srcExclude 排除，完成後移除 srcExclude 對應項目並取消註解：
+          // { text: '龍蛋孵化機', link: '/items/nekodragon-incubator' },
+          // { text: '貓龍成長餐', link: '/items/nekodragon-feed' },
+          // { text: '龍哨子', link: '/items/nekodragon-whistle' },
+          // { text: '魔法武器', link: '/items/magic-weapons' },
+          // { text: '魔力水晶', link: '/items/mana-orb' },
+          // { text: '造型武器裝備', link: '/items/style-gear' },
+          // { text: '頭飾', link: '/items/headgear' },
+          // { text: '遺物', link: '/items/labyrinth-relics' },
+          // { text: '玩偶', link: '/items/plush' },
+          // { text: '捕捉瓶', link: '/items/capture-bottle' },
+          // { text: '能力卡', link: '/items/mimicry-card' },
+          // { text: '家具', link: '/items/furniture' },
+          // { text: '幸運草', link: '/items/lucky-clover' },
+          // { text: '系統貓炮', link: '/items/systemcat-cannon' },
+          { text: '附魔突破台', link: '/items/enchant-breakthrough-table' },
+          { text: '精煉板', link: '/items/refining-plates' },
+          { text: '附魔石', link: '/items/enchant-stones' },
+          // { text: '迷宮鑰匙', link: '/items/labyrinth-keys' },
+          // { text: '迷宮寶箱', link: '/items/labyrinth-chests' },
+          // { text: '首領寶箱', link: '/items/boss-chests' }
+        ]
+      },
       // 以下分類尚未完成，完成後移除 srcExclude 對應項目並取消註解：
-      // {
-      //   text: '📦 物品與方塊',
-      //   link: '/items/',
-      //   collapsed: true,
-      //   items: [
-      //     { text: '龍蛋孵化機', link: '/items/nekodragon-incubator' },
-      //     { text: '貓龍成長餐', link: '/items/nekodragon-feed' },
-      //     { text: '龍哨子', link: '/items/nekodragon-whistle' },
-      //     { text: '魔法武器', link: '/items/magic-weapons' },
-      //     { text: '魔力水晶', link: '/items/mana-orb' },
-      //     { text: '造型武器裝備', link: '/items/style-gear' },
-      //     { text: '頭飾', link: '/items/headgear' },
-      //     { text: '遺物', link: '/items/labyrinth-relics' },
-      //     { text: '玩偶', link: '/items/plush' },
-      //     { text: '捕捉瓶', link: '/items/capture-bottle' },
-      //     { text: '能力卡', link: '/items/mimicry-card' },
-      //     { text: '家具', link: '/items/furniture' },
-      //     { text: '幸運草', link: '/items/lucky-clover' },
-      //     { text: '系統貓炮', link: '/items/systemcat-cannon' },
-      //     { text: '精煉板', link: '/items/refining-plates' },
-      //     { text: '附魔石', link: '/items/enchant-stones' },
-      //     { text: '迷宮鑰匙', link: '/items/labyrinth-keys' },
-      //     { text: '迷宮寶箱', link: '/items/labyrinth-chests' },
-      //     { text: '首領寶箱', link: '/items/boss-chests' }
-      //   ]
-      // },
       // {
       //   text: '🐾 生物',
       //   link: '/creatures/',

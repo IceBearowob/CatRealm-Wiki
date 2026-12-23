@@ -1,26 +1,11 @@
 # 物品與方塊
 
-> [!NOTE]
-> 本分類尚未完成，目前不開放查看，待後續補充。
+本分類整理了貓域伺服器（CatRealm）中的自訂物品、裝備與道具說明，包括用途、堆疊上限與取得方式。
 
-## 頁面一覽
+## 附魔突破
 
-- 龍蛋孵化機（`nekodragon-incubator`）
-- 貓龍成長餐（`nekodragon-feed`）
-- 龍哨子（`nekodragon-whistle`）
-- 魔法武器（`magic-weapons`）
-- 魔力水晶（`mana-orb`）
-- 造型武器裝備（`style-gear`）
-- 頭飾（`headgear`）
-- 遺物（`labyrinth-relics`）
-- 玩偶（`plush`）
-- 捕捉瓶（`capture-bottle`）
-- 能力卡（`mimicry-card`）
-- 家具（`furniture`）
-- 幸運草（`lucky-clover`）
-- 系統貓炮（`systemcat-cannon`）
-- 精煉板（`refining-plates`）
-- 附魔石（`enchant-stones`）
-- 迷宮鑰匙（`labyrinth-keys`）
-- 迷宮寶箱（`labyrinth-chests`）
-- 首領寶箱（`boss-chests`）
+| 項目 | 說明 |
+| :--- | :--- |
+| **[附魔突破台](/items/enchant-breakthrough-table)** | 附魔突破用方塊的挖掘方式、操作規則、堆疊數量與物品 ID |
+| **[精煉板](/items/refining-plates)** | 17 種裝備對應精煉板的用途、堆疊數量、裝備範圍與取得方式 |
+| **[附魔石](/items/enchant-stones)** | 28 種特殊附魔石的稀有度分級、用途、堆疊數量與取得方式 |
