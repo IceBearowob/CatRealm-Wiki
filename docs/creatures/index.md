@@ -1,13 +1,9 @@
 # 生物
 
-> [!NOTE]
-> 本分類尚未完成，目前不開放查看，待後續補充。
+本分類整理了貓域伺服器（CatRealm）中各模式與系統的生物資料，包括外觀模型、血量倍率、招式機制與應對方式。
 
-## 頁面一覽
+## 首領試煉
 
-- 奇幻生物（`fantasy-creatures`）
-- 首領試煉 Boss（`boss-trial-bosses`）
-- 迷宮遠征怪物（`labyrinth-mobs`）
-- 迷宮遠征 Boss（`labyrinth-bosses`）
-- 貓龍（`nekodragon`）
-- 休閒釣魚生物（`leisure-fishing-creatures`）
+| 項目 | 說明 |
+| :--- | :--- |
+| **[首領試煉 Boss](/creatures/boss-trial-bosses/)** | 三相術士、戰旗統領、晶簇巨像三組首領的 3D 外觀、血量倍率、招式機制與階段轉折 |

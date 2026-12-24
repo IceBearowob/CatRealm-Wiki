@@ -34,7 +34,11 @@ export default defineConfigWithTheme<CatRealmThemeConfig>({
     'items/plush.md',
     'items/style-gear.md',
     'items/systemcat-cannon.md',
-    'creatures/**',
+    'creatures/fantasy-creatures.md',
+    'creatures/labyrinth-mobs.md',
+    'creatures/labyrinth-bosses.md',
+    'creatures/nekodragon.md',
+    'creatures/leisure-fishing-creatures.md',
     'commands/**',
     'mechanics/magic.md',
     'mechanics/rules.md',
@@ -217,20 +221,29 @@ export default defineConfigWithTheme<CatRealmThemeConfig>({
           // { text: '首領寶箱', link: '/items/boss-chests' }
         ]
       },
-      // 以下分類尚未完成，完成後移除 srcExclude 對應項目並取消註解：
-      // {
-      //   text: '🐾 生物',
-      //   link: '/creatures/',
-      //   collapsed: true,
-      //   items: [
-      //     { text: '奇幻生物', link: '/creatures/fantasy-creatures' },
-      //     { text: '首領試煉 Boss', link: '/creatures/boss-trial-bosses' },
-      //     { text: '迷宮遠征怪物', link: '/creatures/labyrinth-mobs' },
-      //     { text: '迷宮遠征 Boss', link: '/creatures/labyrinth-bosses' },
-      //     { text: '貓龍', link: '/creatures/nekodragon' },
-      //     { text: '休閒釣魚生物', link: '/creatures/leisure-fishing-creatures' }
-      //   ]
-      // },
+      {
+        text: '🐾 生物',
+        link: '/creatures/',
+        collapsed: true,
+        items: [
+          // 尚未完成的頁面仍由 srcExclude 排除，完成後移除 srcExclude 對應項目並取消註解：
+          // { text: '奇幻生物', link: '/creatures/fantasy-creatures' },
+          {
+            text: '首領試煉 Boss',
+            link: '/creatures/boss-trial-bosses/',
+            collapsed: true,
+            items: [
+              { text: '三相術士', link: '/creatures/boss-trial-bosses/tri-mage' },
+              { text: '戰旗統領', link: '/creatures/boss-trial-bosses/banner-warlord' },
+              { text: '晶簇巨像', link: '/creatures/boss-trial-bosses/crystal-colossus' }
+            ]
+          }
+          // { text: '迷宮遠征怪物', link: '/creatures/labyrinth-mobs' },
+          // { text: '迷宮遠征 Boss', link: '/creatures/labyrinth-bosses' },
+          // { text: '貓龍', link: '/creatures/nekodragon' },
+          // { text: '休閒釣魚生物', link: '/creatures/leisure-fishing-creatures' }
+        ]
+      },
       // {
       //   text: '⌨️ 指令',
       //   link: '/commands/',

@@ -755,6 +755,13 @@ function rasterizeEntity(quads, size, options = {}) {
 // ============================================================================
 
 const MAGE_BASE = 'minecraft:item/custom/entity_skeleton/boss_trial_mage'
+const WARLORD_BASE = 'minecraft:item/custom/entity_skeleton/boss_trial_warlord'
+const COLOSSUS_BASE = 'minecraft:item/custom/entity_skeleton/boss_trial_colossus'
+const ENVOY_FIRE_BASE = 'minecraft:item/custom/entity_skeleton/boss_trial_envoy_fire'
+const ENVOY_FROST_BASE = 'minecraft:item/custom/entity_skeleton/boss_trial_envoy_frost'
+const ENVOY_WIND_BASE = 'minecraft:item/custom/entity_skeleton/boss_trial_envoy_wind'
+const AXEMAN_BASE = 'minecraft:item/custom/entity_skeleton/boss_trial_axeman'
+const CROSSBOWMAN_BASE = 'minecraft:item/custom/entity_skeleton/boss_trial_crossbowman'
 
 const ENTITY_RIGS = [
   {
@@ -799,6 +806,185 @@ const ENTITY_RIGS = [
       { id: 'fam_fire_glow', model: `${MAGE_BASE}/fam_fire_glow`, parent: 'robe', offset: [-12.5, 23.5, -1.5], scale: 0.85, emissive: true },
       { id: 'fam_wind_glow', model: `${MAGE_BASE}/fam_wind_glow`, parent: 'robe', offset: [0.0, 34.0, -3.5], scale: 0.85, emissive: true },
       { id: 'fam_frost_glow', model: `${MAGE_BASE}/fam_frost_glow`, parent: 'robe', offset: [12.5, 23.5, -1.5], scale: 0.85, emissive: true }
+    ]
+  },
+  {
+    id: 'boss_trial_warlord',
+    out: 'images/creatures/boss_trial_warlord.png',
+    yaw: 20,
+    pitch: 8,
+    padding: 0.07,
+    bones: [
+      // Hips root
+      { id: 'hips', model: `${WARLORD_BASE}/hips`, offset: [0, 0, 0] },
+      { id: 'thigh_l', model: `${WARLORD_BASE}/thigh_l`, parent: 'hips', offset: [3.2, -2.0, 0], rotation: [-6, -6, 4] },
+      { id: 'shin_l', model: `${WARLORD_BASE}/shin_l`, parent: 'thigh_l', offset: [0, -7.2, 0], rotation: [6, 0, -2] },
+      { id: 'thigh_r', model: `${WARLORD_BASE}/thigh_r`, parent: 'hips', offset: [-3.2, -2.0, 0], rotation: [6, 6, -4] },
+      { id: 'shin_r', model: `${WARLORD_BASE}/shin_r`, parent: 'thigh_r', offset: [0, -7.2, 0], rotation: [4, 0, 2] },
+      { id: 'tabard_f', model: `${WARLORD_BASE}/tabard_f`, parent: 'hips', offset: [0, 1.8, 4.4], rotation: [-6, 0, 0] },
+      { id: 'tabard_b', model: `${WARLORD_BASE}/tabard_b`, parent: 'hips', offset: [0, 1.8, -4.4], rotation: [8, 0, 0] },
+
+      // Torso & head
+      { id: 'torso', model: `${WARLORD_BASE}/torso`, parent: 'hips', offset: [0, 2.5, 0] },
+      { id: 'head', model: `${WARLORD_BASE}/head`, parent: 'torso', offset: [0, 13.8, 0], rotation: [2, 6, 0] },
+      { id: 'eyes_glow', model: `${WARLORD_BASE}/eyes_glow`, parent: 'head', offset: [0, 5.7, 3.45], emissive: true },
+      { id: 'pauldron_l', model: `${WARLORD_BASE}/pauldron_l`, parent: 'torso', offset: [7.6, 11.4, 0], rotation: [0, 0, -8] },
+      { id: 'pauldron_r', model: `${WARLORD_BASE}/pauldron_r`, parent: 'torso', offset: [-7.6, 11.4, 0], rotation: [0, 0, 8] },
+
+      // Left arm & tower shield
+      { id: 'arm_l', model: `${WARLORD_BASE}/arm_l`, parent: 'torso', offset: [8.2, 10.2, 0], rotation: [-18, 0, 12] },
+      { id: 'forearm_l', model: `${WARLORD_BASE}/forearm_l`, parent: 'arm_l', offset: [0, -8.0, 0], rotation: [-28, 12, -8] },
+      { id: 'shield', model: `${WARLORD_BASE}/shield`, parent: 'forearm_l', offset: [0, -8.0, 0] },
+
+      // Right arm & battleaxe (blade angled outward/forward, clear of chest)
+      { id: 'arm_r', model: `${WARLORD_BASE}/arm_r`, parent: 'torso', offset: [-8.2, 10.2, 0], rotation: [-18, 0, -24] },
+      { id: 'forearm_r', model: `${WARLORD_BASE}/forearm_r`, parent: 'arm_r', offset: [0, -8.0, 0], rotation: [-36, 0, -8] },
+      { id: 'axe', model: `${WARLORD_BASE}/axe`, parent: 'forearm_r', offset: [-0.4, -9.0, 2.0], rotation: [62, -24, 10] },
+
+      // Back war banner (tall pole & waving flag rising clearly above horned helmet)
+      { id: 'banner', model: `${WARLORD_BASE}/banner`, parent: 'torso', offset: [0, 5.2, -5.8], rotation: [-4, 0, 0], scale: [1.0, 1.85, 1.0] },
+      { id: 'flag1', model: `${WARLORD_BASE}/flag1`, parent: 'banner', offset: [0, 15.0, 0.45], rotation: [8, 0, 0], scale: [0.64, 0.34, 1.0] },
+      { id: 'flag2', model: `${WARLORD_BASE}/flag2`, parent: 'flag1', offset: [0, -8.0, 0], rotation: [12, 0, 0] },
+      { id: 'flag3', model: `${WARLORD_BASE}/flag3`, parent: 'flag2', offset: [0, -8.0, 0], rotation: [-10, 0, 0] }
+    ]
+  },
+  {
+    id: 'boss_trial_colossus',
+    out: 'images/creatures/boss_trial_colossus.png',
+    yaw: 20,
+    pitch: 8,
+    padding: 0.07,
+    bones: [
+      // Core root & torso
+      { id: 'core_glow', model: `${COLOSSUS_BASE}/core_glow`, offset: [0, 0, 0], emissive: true },
+      { id: 'chest_l', model: `${COLOSSUS_BASE}/chest_l`, parent: 'core_glow', offset: [6.5, 0, 0] },
+      { id: 'vein_chest_l_glow', model: `${COLOSSUS_BASE}/vein_chest_l_glow`, parent: 'chest_l', offset: [0, 0, 8.05], emissive: true },
+      { id: 'chest_r', model: `${COLOSSUS_BASE}/chest_r`, parent: 'core_glow', offset: [-6.5, 0, 0] },
+      { id: 'vein_chest_r_glow', model: `${COLOSSUS_BASE}/vein_chest_r_glow`, parent: 'chest_r', offset: [0, 0, 8.05], emissive: true },
+      { id: 'back', model: `${COLOSSUS_BASE}/back`, parent: 'core_glow', offset: [0, 0, -5.5] },
+      { id: 'belly', model: `${COLOSSUS_BASE}/belly`, parent: 'core_glow', offset: [0, -9.5, 0] },
+
+      // Floating lower body & pebbles
+      { id: 'hips', model: `${COLOSSUS_BASE}/hips`, parent: 'core_glow', offset: [0, -14.5, 0] },
+      { id: 'shell3_skirt', model: `${COLOSSUS_BASE}/shell3_skirt`, parent: 'hips', offset: [0, -0.5, 5.5], rotation: [-8, 0, 0] },
+      { id: 'tail1', model: `${COLOSSUS_BASE}/tail1`, parent: 'core_glow', offset: [0, -19.5, -0.5] },
+      { id: 'tail2', model: `${COLOSSUS_BASE}/tail2`, parent: 'core_glow', offset: [0, -23.5, -1.0] },
+      { id: 'tip', model: `${COLOSSUS_BASE}/tip`, parent: 'core_glow', offset: [0, -26.5, -1.2] },
+      { id: 'pebble0', model: `${COLOSSUS_BASE}/pebble0`, parent: 'core_glow', offset: [-9.5, -18.5, 3.0], rotation: [18, 25, 12] },
+      { id: 'pebble1', model: `${COLOSSUS_BASE}/pebble1`, parent: 'core_glow', offset: [9.5, -21.0, 2.5], rotation: [-15, 40, -20] },
+      { id: 'pebble2', model: `${COLOSSUS_BASE}/pebble2`, parent: 'core_glow', offset: [-5.0, -24.5, -4.5], rotation: [22, -30, 15] },
+
+      // Yoke, crystal mane & head
+      { id: 'yoke', model: `${COLOSSUS_BASE}/yoke`, parent: 'core_glow', offset: [0, 11.0, 0] },
+      { id: 'vein_yoke_glow', model: `${COLOSSUS_BASE}/vein_yoke_glow`, parent: 'yoke', offset: [0, 0, 9.05], emissive: true },
+      { id: 'mane', model: `${COLOSSUS_BASE}/mane`, parent: 'yoke', offset: [0, 5.0, -5.0] },
+      { id: 'sparkle_glow', model: `${COLOSSUS_BASE}/sparkle_glow`, parent: 'yoke', offset: [0, 2.0, -3.5], emissive: true },
+      { id: 'head', model: `${COLOSSUS_BASE}/head`, parent: 'yoke', offset: [0, 6.0, 3.5], rotation: [4, 4, 0] },
+      { id: 'visor_glow', model: `${COLOSSUS_BASE}/visor_glow`, parent: 'head', offset: [0, 0, 0.05], emissive: true },
+      { id: 'shell1_helm', model: `${COLOSSUS_BASE}/shell1_helm`, parent: 'head', offset: [0, 6.0, 0] },
+
+      // Left arm & shell armor
+      { id: 'shoulder_l', model: `${COLOSSUS_BASE}/shoulder_l`, parent: 'yoke', offset: [17.5, -1.5, 0], rotation: [-8, 0, 8] },
+      { id: 'shell2_pauldron_l', model: `${COLOSSUS_BASE}/shell2_pauldron_l`, parent: 'shoulder_l', offset: [0, 6.0, 0] },
+      { id: 'forearm_l', model: `${COLOSSUS_BASE}/forearm_l`, parent: 'shoulder_l', offset: [0, -5.0, 0], rotation: [-18, 0, 8] },
+      { id: 'shell3_bracer_l', model: `${COLOSSUS_BASE}/shell3_bracer_l`, parent: 'forearm_l', offset: [0, -6.5, 0] },
+      { id: 'fist_l', model: `${COLOSSUS_BASE}/fist_l`, parent: 'forearm_l', offset: [0, -14.0, 0.5], rotation: [-10, 0, 0] },
+      { id: 'vein_fist_l_glow', model: `${COLOSSUS_BASE}/vein_fist_l_glow`, parent: 'fist_l', offset: [0, 0, 7.05], emissive: true },
+
+      // Right arm & shell armor
+      { id: 'shoulder_r', model: `${COLOSSUS_BASE}/shoulder_r`, parent: 'yoke', offset: [-17.5, -1.5, 0], rotation: [-14, 0, -8] },
+      { id: 'shell2_pauldron_r', model: `${COLOSSUS_BASE}/shell2_pauldron_r`, parent: 'shoulder_r', offset: [0, 6.0, 0] },
+      { id: 'forearm_r', model: `${COLOSSUS_BASE}/forearm_r`, parent: 'shoulder_r', offset: [0, -5.0, 0], rotation: [-22, 0, -8] },
+      { id: 'shell3_bracer_r', model: `${COLOSSUS_BASE}/shell3_bracer_r`, parent: 'forearm_r', offset: [0, -6.5, 0] },
+      { id: 'fist_r', model: `${COLOSSUS_BASE}/fist_r`, parent: 'forearm_r', offset: [0, -14.0, 0.5], rotation: [-10, 0, 0] },
+      { id: 'vein_fist_r_glow', model: `${COLOSSUS_BASE}/vein_fist_r_glow`, parent: 'fist_r', offset: [0, 0, 7.05], emissive: true }
+    ]
+  },
+  {
+    id: 'boss_trial_envoy_fire',
+    out: 'images/creatures/boss_trial_envoy_fire.png',
+    yaw: 20,
+    pitch: 10,
+    padding: 0.08,
+    bones: [
+      { id: 'brazier', model: `${ENVOY_FIRE_BASE}/brazier`, offset: [0, 0, 0] },
+      { id: 'brazier_jaw', model: `${ENVOY_FIRE_BASE}/brazier_jaw`, parent: 'brazier', offset: [0, 2.4, -0.5], rotation: [6, 0, 0] },
+      { id: 'brazier_fire_glow', model: `${ENVOY_FIRE_BASE}/brazier_fire_glow`, parent: 'brazier', offset: [0, 2.4, 0], scale: [0.92, 1.0, 0.92], emissive: true }
+    ]
+  },
+  {
+    id: 'boss_trial_envoy_frost',
+    out: 'images/creatures/boss_trial_envoy_frost.png',
+    yaw: 20,
+    pitch: 8,
+    padding: 0.08,
+    bones: [
+      { id: 'wraith', model: `${ENVOY_FROST_BASE}/wraith`, offset: [0, 0, 0] },
+      { id: 'wraith_jaw', model: `${ENVOY_FROST_BASE}/wraith_jaw`, parent: 'wraith', offset: [0, 6.6, -0.9], rotation: [6, 0, 0] },
+      { id: 'wraith_ice_glow', model: `${ENVOY_FROST_BASE}/wraith_ice_glow`, parent: 'wraith', offset: [0, 13.0, 0], emissive: true }
+    ]
+  },
+  {
+    id: 'boss_trial_envoy_wind',
+    out: 'images/creatures/boss_trial_envoy_wind.png',
+    yaw: 20,
+    pitch: 10,
+    padding: 0.08,
+    bones: [
+      { id: 'vane', model: `${ENVOY_WIND_BASE}/vane`, offset: [0, 0, 0] },
+      { id: 'vane_jaw', model: `${ENVOY_WIND_BASE}/vane_jaw`, parent: 'vane', offset: [0, -1.4, -0.9], rotation: [6, 0, 0] },
+      { id: 'vane_tw0_glow', model: `${ENVOY_WIND_BASE}/vane_tw0_glow`, parent: 'vane', offset: [0, -6.2, 0], rotation: [0, 0, 0], emissive: true },
+      { id: 'vane_tw1_glow', model: `${ENVOY_WIND_BASE}/vane_tw1_glow`, parent: 'vane', offset: [0, -8.8, 0], rotation: [0, 15, 0], emissive: true },
+      { id: 'vane_tw2_glow', model: `${ENVOY_WIND_BASE}/vane_tw2_glow`, parent: 'vane', offset: [0, -11.4, 0], rotation: [0, 30, 0], emissive: true },
+      { id: 'vane_tw3_glow', model: `${ENVOY_WIND_BASE}/vane_tw3_glow`, parent: 'vane', offset: [0, -13.4, 0], rotation: [0, 45, 0], emissive: true },
+      { id: 'vane_wind_glow', model: `${ENVOY_WIND_BASE}/vane_wind_glow`, parent: 'vane', offset: [0, -12.0, 0], emissive: true }
+    ]
+  },
+  {
+    id: 'boss_trial_axeman',
+    out: 'images/creatures/boss_trial_axeman.png',
+    yaw: 22,
+    pitch: 8,
+    padding: 0.08,
+    bones: [
+      { id: 'ax_body', model: `${AXEMAN_BASE}/ax_body`, offset: [0, 0, 0] },
+      { id: 'ax_tabard', model: `${AXEMAN_BASE}/ax_tabard`, parent: 'ax_body', offset: [0, 1.4, 2.8], rotation: [-5, 0, 0] },
+      { id: 'ax_head', model: `${AXEMAN_BASE}/ax_head`, parent: 'ax_body', offset: [0, 10.2, 0], rotation: [2, 6, 0] },
+      { id: 'axeman_eyes_glow', model: `${AXEMAN_BASE}/axeman_eyes_glow`, parent: 'ax_head', offset: [0, 2.5, 2.55], emissive: true },
+      { id: 'ax_leg_l', model: `${AXEMAN_BASE}/ax_leg_l`, parent: 'ax_body', offset: [2.0, 0.2, 0], rotation: [-6, -4, 3] },
+      { id: 'ax_shin_l', model: `${AXEMAN_BASE}/ax_shin_l`, parent: 'ax_leg_l', offset: [0, -5.6, 0] },
+      { id: 'ax_foot_l', model: `${AXEMAN_BASE}/ax_foot_l`, parent: 'ax_shin_l', offset: [0, -5.0, 0] },
+      { id: 'ax_leg_r', model: `${AXEMAN_BASE}/ax_leg_r`, parent: 'ax_body', offset: [-2.0, 0.2, 0], rotation: [6, 4, -3] },
+      { id: 'ax_shin_r', model: `${AXEMAN_BASE}/ax_shin_r`, parent: 'ax_leg_r', offset: [0, -5.6, 0] },
+      { id: 'ax_foot_r', model: `${AXEMAN_BASE}/ax_foot_r`, parent: 'ax_shin_r', offset: [0, -5.0, 0] },
+      { id: 'ax_arm_l', model: `${AXEMAN_BASE}/ax_arm_l`, parent: 'ax_body', offset: [5.2, 8.2, 0], rotation: [-14, 0, 12] },
+      { id: 'ax_fore_l', model: `${AXEMAN_BASE}/ax_fore_l`, parent: 'ax_arm_l', offset: [0, -4.8, 0], rotation: [-22, 0, -4] },
+      { id: 'ax_arm_r', model: `${AXEMAN_BASE}/ax_arm_r`, parent: 'ax_body', offset: [-5.2, 8.2, 0], rotation: [-18, 0, -26] },
+      { id: 'ax_fore_r', model: `${AXEMAN_BASE}/ax_fore_r`, parent: 'ax_arm_r', offset: [0, -4.8, 0], rotation: [-28, 0, -6] },
+      { id: 'ax_axe', model: `${AXEMAN_BASE}/ax_axe`, parent: 'ax_fore_r', offset: [-1.0, -5.0, 1.8], rotation: [66, -34, -24] }
+    ]
+  },
+  {
+    id: 'boss_trial_crossbowman',
+    out: 'images/creatures/boss_trial_crossbowman.png',
+    yaw: 24,
+    pitch: 8,
+    padding: 0.08,
+    bones: [
+      { id: 'cb_body', model: `${CROSSBOWMAN_BASE}/cb_body`, offset: [0, 0, 0] },
+      { id: 'cb_head', model: `${CROSSBOWMAN_BASE}/cb_head`, parent: 'cb_body', offset: [0, 9.6, 0], rotation: [2, 6, 0] },
+      { id: 'crossbow_eyes_glow', model: `${CROSSBOWMAN_BASE}/crossbow_eyes_glow`, parent: 'cb_head', offset: [0.15, 3.8, 1.55], emissive: true },
+      { id: 'cb_leg_l', model: `${CROSSBOWMAN_BASE}/cb_leg_l`, parent: 'cb_body', offset: [1.9, 0.2, 0], rotation: [-8, -6, 3] },
+      { id: 'cb_shin_l', model: `${CROSSBOWMAN_BASE}/cb_shin_l`, parent: 'cb_leg_l', offset: [0, -5.6, 0] },
+      { id: 'cb_foot_l', model: `${CROSSBOWMAN_BASE}/cb_foot_l`, parent: 'cb_shin_l', offset: [0, -5.0, 0] },
+      { id: 'cb_leg_r', model: `${CROSSBOWMAN_BASE}/cb_leg_r`, parent: 'cb_body', offset: [-1.9, 0.2, 0], rotation: [8, 6, -3] },
+      { id: 'cb_shin_r', model: `${CROSSBOWMAN_BASE}/cb_shin_r`, parent: 'cb_leg_r', offset: [0, -5.6, 0] },
+      { id: 'cb_foot_r', model: `${CROSSBOWMAN_BASE}/cb_foot_r`, parent: 'cb_shin_r', offset: [0, -5.0, 0] },
+      { id: 'cb_arm_l', model: `${CROSSBOWMAN_BASE}/cb_arm_l`, parent: 'cb_body', offset: [5.0, 8.2, 0], rotation: [-64, -18, 12] },
+      { id: 'cb_fore_l', model: `${CROSSBOWMAN_BASE}/cb_fore_l`, parent: 'cb_arm_l', offset: [0, -4.6, 0], rotation: [-30, -22, 0] },
+      { id: 'cb_arm_r', model: `${CROSSBOWMAN_BASE}/cb_arm_r`, parent: 'cb_body', offset: [-5.0, 8.2, 0], rotation: [-70, 14, -10] },
+      { id: 'cb_fore_r', model: `${CROSSBOWMAN_BASE}/cb_fore_r`, parent: 'cb_arm_r', offset: [0, -4.6, 0], rotation: [-22, 16, 0] },
+      { id: 'cb_bow', model: `${CROSSBOWMAN_BASE}/cb_bow`, parent: 'cb_body', offset: [-0.8, 7.2, 6.5], rotation: [0, -4, 0] }
     ]
   }
 ]
