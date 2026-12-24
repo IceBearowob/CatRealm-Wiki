@@ -37,7 +37,6 @@ export default defineConfigWithTheme<CatRealmThemeConfig>({
     'creatures/labyrinth-mobs.md',
     'creatures/labyrinth-bosses.md',
     'creatures/nekodragon.md',
-    'creatures/leisure-fishing-creatures.md',
     'commands/**',
     'mechanics/magic.md',
     'mechanics/rules.md',
@@ -236,11 +235,11 @@ export default defineConfigWithTheme<CatRealmThemeConfig>({
               { text: '戰旗統領', link: '/creatures/boss-trial-bosses/banner-warlord' },
               { text: '晶簇巨像', link: '/creatures/boss-trial-bosses/crystal-colossus' }
             ]
-          }
+          },
+          { text: '悠閒釣魚生物', link: '/creatures/leisure-fishing-creatures' }
           // { text: '迷宮遠征怪物', link: '/creatures/labyrinth-mobs' },
           // { text: '迷宮遠征 Boss', link: '/creatures/labyrinth-bosses' },
-          // { text: '貓龍', link: '/creatures/nekodragon' },
-          // { text: '休閒釣魚生物', link: '/creatures/leisure-fishing-creatures' }
+          // { text: '貓龍', link: '/creatures/nekodragon' }
         ]
       },
       // {

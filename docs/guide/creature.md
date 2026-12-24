@@ -7,4 +7,4 @@
 
 <CatRealmFieldGuide category="creature" />
 
-想了解 144 種海洋生物的捕獲方式與出現季節，請參閱 **[悠閒釣魚](/mechanics/mode/leisure-fishing)**；迷宮奇幻生物的捕捉瓶與出沒區域，請參閱 **[迷宮遠征](/mechanics/mode/infinite-labyrinth)**。
+想查詢 144 種海洋生物的 3D 外觀與特性請見 [**悠閒釣魚生物**](/creatures/leisure-fishing-creatures)，捕獲方式與模式規則請參閱 **[悠閒釣魚](/mechanics/mode/leisure-fishing)**；迷宮奇幻生物的捕捉瓶與出沒區域，請參閱 **[迷宮遠征](/mechanics/mode/infinite-labyrinth)**。

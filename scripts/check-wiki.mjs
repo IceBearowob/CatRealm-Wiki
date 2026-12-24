@@ -134,6 +134,44 @@ for (const guide of FIELD_GUIDE_LIST) {
   }
 }
 
+// 3b. 驗證悠閒釣魚生物資料與 creatureData.ts 完全一致，並註冊 3D 模型與 2D 生／熟圖示
+const { LEISURE_FISHING_CREATURES } = loadTsModule(
+  path.join(docsDir, '.vitepress/theme/data/leisureFishingData.ts')
+)
+const creatureGuideFishing = FIELD_GUIDE_LIST.find((g) => g.id === 'creature')
+  ?.pages.flat()
+  .filter((item) => item.category === 'fishing') ?? []
+
+if (LEISURE_FISHING_CREATURES.length !== 144) {
+  errors.push(`[LeisureFishing] 應有 144 種生物，目前為 ${LEISURE_FISHING_CREATURES.length} 種`)
+}
+const seenFishKeys = new Set()
+const guideFishMap = new Map(creatureGuideFishing.map((item) => [item.id, item]))
+for (const fish of LEISURE_FISHING_CREATURES) {
+  if (seenFishKeys.has(fish.key)) {
+    errors.push(`[LeisureFishing] 重複的生物 key: ${fish.key}`)
+  }
+  seenFishKeys.add(fish.key)
+  const guideItem = guideFishMap.get(`fishing_${fish.key}`)
+  if (!guideItem) {
+    errors.push(`[LeisureFishing] creatureData.ts 缺少對應條目: fishing_${fish.key}`)
+  } else {
+    if (guideItem.rawName !== fish.name) {
+      errors.push(`[LeisureFishing] 名稱不一致 (${fish.key}): data="${fish.name}" vs guide="${guideItem.rawName}"`)
+    }
+    const expectedSource = fish.season ? `悠閒釣魚・${fish.season}` : '悠閒釣魚'
+    if (guideItem.source !== expectedSource) {
+      errors.push(`[LeisureFishing] 季節來源不一致 (${fish.key}): data="${expectedSource}" vs guide="${guideItem.source}"`)
+    }
+  }
+  for (const asset of [fish.modelImage, fish.rawIcon, fish.cookedIcon]) {
+    if (!publicSet.has(asset)) {
+      errors.push(`[LeisureFishing] 缺少資源檔 (${fish.key}): ${asset}`)
+    }
+    referencedTextures.add(asset)
+  }
+}
+
 // 4. 掃描原始碼與 Markdown 的靜態 / 動態資源（貼圖／音效）引用，檢查缺漏與孤立資源
 const sourceFiles = walkFiles(docsDir, new Set(['public', 'dist', 'cache', 'node_modules'])).filter((file) =>
   /\.(ts|mts|vue|md|css)$/.test(file)
