@@ -1063,6 +1063,18 @@ const TARGETS = [
     out: 'textures/block/custom/enchant_breakthrough_table.png'
   },
   {
+    id: 'boss_trial_chest',
+    kind: 'block',
+    model: 'minecraft:block/custom/boss_trial_chest',
+    out: 'textures/block/custom/boss_trial_chest.png'
+  },
+  {
+    id: 'boss_trial_empty_chest',
+    kind: 'block',
+    model: 'minecraft:block/custom/boss_trial_empty_chest',
+    out: 'textures/block/custom/boss_trial_empty_chest.png'
+  },
+  {
     id: 'arrow_block__up__off',
     kind: 'block',
     model: 'minecraft:block/custom/arrow_block__up__off',

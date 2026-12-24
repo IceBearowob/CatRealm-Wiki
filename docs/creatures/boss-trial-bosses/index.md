@@ -1,6 +1,6 @@
 # 首領試煉 Boss
 
-**[首領試煉](/mechanics/mode/boss-trial)** 進場時會隨機抽選一組首領與對應場地，目前共有 **三相術士**、**戰旗統領**、**晶簇巨像** 三組首領。擊倒主首領後，場地中央會出現全隊共享的結算寶箱。
+**[首領試煉](/mechanics/mode/boss-trial)** 進場時會隨機抽選一組首領與對應場地，目前共有 **三相術士**、**戰旗統領**、**晶簇巨像** 三組首領。擊倒主首領後，場地中央會出現全隊共享的 [結算寶箱](/items/boss-trial-chest)。
 
 ## 共通規則與難度倍率
 
@@ -40,7 +40,7 @@
 
 ## 結算與相關連結
 
-通關後開啟場地中央的結算寶箱，有機會取得 **[附魔突破台](/items/enchant-breakthrough-table)**、**[精煉板](/items/refining-plates)** 與 **[附魔石](/items/enchant-stones)**。關於房間建立、難度解鎖與掉落率計算，請參閱 **[首領試煉](/mechanics/mode/boss-trial)**。
+通關後開啟場地中央的 [結算寶箱](/items/boss-trial-chest)，有機會取得 **[附魔突破台](/items/enchant-breakthrough-table)**、**[精煉板](/items/refining-plates)** 與 **[附魔石](/items/enchant-stones)**。關於房間建立、難度解鎖與掉落率計算，請參閱 **[首領試煉](/mechanics/mode/boss-trial)**。
 
 <script setup>
 import { withBase } from 'vitepress'

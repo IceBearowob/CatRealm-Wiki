@@ -17,7 +17,6 @@ export default defineConfigWithTheme<CatRealmThemeConfig>({
   lang: "zh-TW",
   // 尚未完成的頁面暫時排除建置與搜尋（完成後移除此處並取消側邊欄註解）
   srcExclude: [
-    'items/boss-chests.md',
     'items/capture-bottle.md',
     'items/furniture.md',
     'items/headgear.md',
@@ -216,9 +215,9 @@ export default defineConfigWithTheme<CatRealmThemeConfig>({
           { text: '附魔突破台', link: '/items/enchant-breakthrough-table' },
           { text: '精煉板', link: '/items/refining-plates' },
           { text: '附魔石', link: '/items/enchant-stones' },
+          { text: '首領試煉結算寶箱', link: '/items/boss-trial-chest' },
           // { text: '迷宮鑰匙', link: '/items/labyrinth-keys' },
           // { text: '迷宮寶箱', link: '/items/labyrinth-chests' },
-          // { text: '首領寶箱', link: '/items/boss-chests' }
         ]
       },
       {
