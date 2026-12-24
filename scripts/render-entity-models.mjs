@@ -990,6 +990,167 @@ const ENTITY_RIGS = [
 ]
 
 // ============================================================================
+// Captured ItemDisplay Rig Support (for --rigs-dir)
+// ============================================================================
+
+const CAPTURED_ANCHOR_PRIORITY = [
+  'robe', 'hips', 'torso', 'core_glow', 'ax_body', 'cb_body',
+  'brazier', 'wraith', 'vane',
+  'body', 'base', 'bell', 'shell', 'back', 'foot', 'head'
+]
+
+function sanitizeNonFiniteJson(raw) {
+  return raw.replace(/\b-?Infinity\b|\bNaN\b/g, 'null')
+}
+
+function loadCapturedRig(filePath) {
+  const raw = fs.readFileSync(filePath, 'utf8')
+  return JSON.parse(sanitizeNonFiniteJson(raw))
+}
+
+function isFiniteTuple(arr, expectedLen) {
+  if (!Array.isArray(arr) || arr.length < expectedLen) return false
+  for (let i = 0; i < expectedLen; i++) {
+    if (typeof arr[i] !== 'number' || !Number.isFinite(arr[i])) return false
+  }
+  return true
+}
+
+function rotateQuat(v, q) {
+  if (!q) return v
+  const len = Math.hypot(q[0], q[1], q[2], q[3]) || 1
+  const qx = q[0] / len
+  const qy = q[1] / len
+  const qz = q[2] / len
+  const qw = q[3] / len
+  const qxyz = [qx, qy, qz]
+  const t = cross(qxyz, v)
+  const u = cross(qxyz, [t[0] + qw * v[0], t[1] + qw * v[1], t[2] + qw * v[2]])
+  return [v[0] + 2 * u[0], v[1] + 2 * u[1], v[2] + 2 * u[2]]
+}
+
+function needsItemDisplayFlip(itemTransform) {
+  return !itemTransform || itemTransform === 'none' || itemTransform === 'fixed' || itemTransform === 'head'
+}
+
+function transformCapturedPoint(pt, elementRotation, part) {
+  const r = applyElementRotation(pt, elementRotation)
+  let v = [(r[0] - 8) / 16, (r[1] - 8) / 16, (r[2] - 8) / 16]
+
+  if (needsItemDisplayFlip(part.itemTransform)) {
+    v = [-v[0], v[1], -v[2]]
+  }
+
+  v = rotateQuat(v, part.rightRotation)
+  const s = part.scale
+  v = [v[0] * s[0], v[1] * s[1], v[2] * s[2]]
+  v = rotateQuat(v, part.leftRotation)
+  const t = part.translation
+  v = [v[0] + t[0], v[1] + t[1], v[2] + t[2]]
+
+  if (part.xRot) v = rotateX(v, part.xRot)
+  if (part.yRot) v = rotateY(v, -part.yRot)
+
+  const rp = part.relPos ?? [0, 0, 0]
+  v = [v[0] + rp[0], v[1] + rp[1], v[2] + rp[2]]
+
+  return [v[0] * 16, v[1] * 16, v[2] * 16]
+}
+
+function computePartHeadingDeg(part) {
+  let fwd = [0, 0, 1]
+  if (needsItemDisplayFlip(part.itemTransform)) {
+    fwd = [-fwd[0], fwd[1], -fwd[2]]
+  }
+  fwd = rotateQuat(fwd, part.rightRotation)
+  fwd = rotateQuat(fwd, part.leftRotation)
+  if (part.yRot) fwd = rotateY(fwd, -part.yRot)
+  return Math.atan2(fwd[0], fwd[2]) * 180 / Math.PI
+}
+
+function isValidCapturedPart(part) {
+  if (!part || !isFiniteTuple(part.translation, 3)) return false
+  if (!isFiniteTuple(part.leftRotation, 4)) return false
+  if (!isFiniteTuple(part.scale, 3)) return false
+  if (!isFiniteTuple(part.rightRotation, 4)) return false
+  const maxAbsScale = Math.max(
+    Math.abs(part.scale[0]),
+    Math.abs(part.scale[1]),
+    Math.abs(part.scale[2])
+  )
+  return maxAbsScale > 0.02
+}
+
+function buildCapturedRigQuads(rig) {
+  const validParts = (rig.parts ?? []).filter(isValidCapturedPart)
+  const skippedCount = (rig.parts?.length ?? 0) - validParts.length
+  if (validParts.length === 0) {
+    return { quads: [], headingDeg: 0, skippedCount }
+  }
+
+  let anchor = null
+  for (const name of CAPTURED_ANCHOR_PRIORITY) {
+    anchor = validParts.find((p) => p.bone === name)
+    if (anchor) break
+  }
+  if (!anchor) anchor = validParts[0]
+  const headingDeg = computePartHeadingDeg(anchor)
+
+  const quads = []
+  for (const part of validParts) {
+    const modelRef = `minecraft:item/custom/entity_skeleton/${rig.species}/${part.bone}`
+    const model = loadBlockModel(modelRef)
+    const isEmissive =
+      part.bone.endsWith('_glow') ||
+      Boolean(part.brightnessOverride && (part.brightnessOverride.block >= 15 || part.brightnessOverride.sky >= 15))
+
+    for (const element of model.elements) {
+      const [x0, y0, z0] = element.from
+      const [x1, y1, z1] = element.to
+
+      const faceCoords = {
+        up: [[x0, y1, z0], [x0, y1, z1], [x1, y1, z1], [x1, y1, z0]],
+        down: [[x0, y0, z1], [x0, y0, z0], [x1, y0, z0], [x1, y0, z1]],
+        north: [[x1, y1, z0], [x1, y0, z0], [x0, y0, z0], [x0, y1, z0]],
+        south: [[x0, y1, z1], [x0, y0, z1], [x1, y0, z1], [x1, y1, z1]],
+        east: [[x1, y1, z1], [x1, y0, z1], [x1, y0, z0], [x1, y1, z0]],
+        west: [[x0, y1, z0], [x0, y0, z0], [x0, y0, z1], [x0, y1, z1]]
+      }
+
+      for (const [faceName, face] of Object.entries(element.faces ?? {})) {
+        const coords = faceCoords[faceName]
+        if (!coords) continue
+
+        const texRef = resolveTextureRef(face.texture, model.textures)
+        if (!texRef) continue
+        const texture = loadTexture(texRef, 0)
+
+        const [u0, v0, u1, v1] = face.uv ?? defaultFaceUv(faceName, element.from, element.to)
+        const uvCorners = rotateUvCorners(
+          [[u0, v0], [u0, v1], [u1, v1], [u1, v0]],
+          face.rotation ?? 0
+        ).map(([u, v]) => [(u / 16) * texture.width, (v / 16) * texture.height])
+
+        const worldVerts = coords.map((pt) => {
+          const transformed = transformCapturedPoint(pt, element.rotation, part)
+          return rotateY(transformed, -headingDeg)
+        })
+
+        quads.push({
+          verts: worldVerts,
+          uvs: uvCorners,
+          texture,
+          emissive: isEmissive,
+          boneId: part.bone
+        })
+      }
+    }
+  }
+
+  return { quads, headingDeg, skippedCount }
+}
+
+// ============================================================================
 // CLI
 // ============================================================================
 
@@ -998,6 +1159,10 @@ function parseArgs(argv) {
   let yaw = null
   let pitch = null
   let outOverride = null
+  let rigsDir = null
+  let outDir = null
+  let prefix = null
+  let allRigs = false
   const selectedIds = []
 
   for (let i = 0; i < argv.length; i++) {
@@ -1010,6 +1175,13 @@ function parseArgs(argv) {
     else if (arg.startsWith('--pitch=')) pitch = Number(arg.slice('--pitch='.length))
     else if (arg === '--out') outOverride = argv[++i]
     else if (arg.startsWith('--out=')) outOverride = arg.slice('--out='.length)
+    else if (arg === '--rigs-dir') rigsDir = argv[++i]
+    else if (arg.startsWith('--rigs-dir=')) rigsDir = arg.slice('--rigs-dir='.length)
+    else if (arg === '--out-dir') outDir = argv[++i]
+    else if (arg.startsWith('--out-dir=')) outDir = arg.slice('--out-dir='.length)
+    else if (arg === '--prefix') prefix = argv[++i]
+    else if (arg.startsWith('--prefix=')) prefix = arg.slice('--prefix='.length)
+    else if (arg === '--all-rigs') allRigs = true
     else if (!arg.startsWith('-')) selectedIds.push(arg)
     else throw new Error(`Unknown option: ${arg}`)
   }
@@ -1017,7 +1189,7 @@ function parseArgs(argv) {
   if (!Number.isInteger(size) || size < 64 || size > 2048) {
     throw new Error(`Invalid --size value: ${size}`)
   }
-  return { size, yaw, pitch, outOverride, selectedIds }
+  return { size, yaw, pitch, outOverride, rigsDir, outDir, prefix, allRigs, selectedIds }
 }
 
 function main() {
@@ -1028,7 +1200,87 @@ function main() {
     process.exit(1)
   }
 
-  const { size, yaw, pitch, outOverride, selectedIds } = parseArgs(process.argv.slice(2))
+  const { size, yaw, pitch, outOverride, rigsDir, outDir, prefix, allRigs, selectedIds } =
+    parseArgs(process.argv.slice(2))
+
+  if (rigsDir) {
+    const resolvedRigsDir = path.resolve(ROOT_DIR, rigsDir)
+    if (!fs.existsSync(resolvedRigsDir)) {
+      throw new Error(`Captured rigs directory not found: ${resolvedRigsDir}`)
+    }
+
+    const legacyById = new Map(ENTITY_RIGS.map((r) => [r.id, r]))
+    let targetIds
+    if (selectedIds.length > 0) {
+      targetIds = selectedIds
+    } else if (allRigs || prefix) {
+      targetIds = fs
+        .readdirSync(resolvedRigsDir)
+        .filter((f) => f.endsWith('.json') && !f.startsWith('_'))
+        .map((f) => f.slice(0, -'.json'.length))
+        .filter((id) => !prefix || id.startsWith(prefix))
+        .sort()
+    } else {
+      targetIds = ENTITY_RIGS.map((r) => r.id)
+    }
+
+    if (outOverride && targetIds.length !== 1) {
+      throw new Error('--out can only be used when rendering a single entity target')
+    }
+
+    const resolvedOutDir = outDir ? path.resolve(ROOT_DIR, outDir) : null
+    const lowVis = []
+
+    for (const id of targetIds) {
+      const rigPath = path.join(resolvedRigsDir, `${id}.json`)
+      if (!fs.existsSync(rigPath)) {
+        throw new Error(`Captured rig file not found: ${rigPath}`)
+      }
+      const captured = loadCapturedRig(rigPath)
+      const legacy = legacyById.get(id)
+      const { quads, headingDeg, skippedCount } = buildCapturedRigQuads(captured)
+      if (quads.length === 0) {
+        throw new Error(`Captured rig "${id}" produced 0 quads`)
+      }
+
+      const renderYaw = yaw ?? legacy?.yaw ?? 45
+      const renderPitch = pitch ?? legacy?.pitch ?? 22
+      const renderPadding = legacy?.padding ?? 0.08
+      const rgba = rasterizeEntity(quads, size, {
+        yaw: renderYaw,
+        pitch: renderPitch,
+        padding: renderPadding
+      })
+
+      let visiblePx = 0
+      for (let i = 3; i < rgba.length; i += 4) {
+        if (rgba[i] > 0) visiblePx++
+      }
+      const visiblePct = (visiblePx / (size * size)) * 100
+      if (visiblePct < 3) {
+        lowVis.push(`${id} (${visiblePct.toFixed(2)}%)`)
+      }
+
+      const outPath = outOverride
+        ? path.resolve(ROOT_DIR, outOverride)
+        : resolvedOutDir
+          ? path.join(resolvedOutDir, `${id}.png`)
+          : path.join(PUBLIC_DIR, legacy ? legacy.out : `images/creatures/${id}.png`)
+
+      writePng(outPath, size, size, rgba)
+      const relOut = path.relative(ROOT_DIR, outPath).replace(/\\/g, '/')
+      const skipNote = skippedCount > 0 ? `, skipped=${skippedCount}` : ''
+      console.log(
+        `[render:rig] ${id} -> ${relOut} (${size}x${size}, ${quads.length} quads, h=${headingDeg.toFixed(1)}°, vis=${visiblePct.toFixed(1)}%${skipNote})`
+      )
+    }
+
+    if (lowVis.length > 0) {
+      console.log(`[render:rig] LOW_VIS (<3%): ${lowVis.join(', ')}`)
+    }
+    return
+  }
+
   const targets =
     selectedIds.length > 0
       ? selectedIds.map((id) => {
