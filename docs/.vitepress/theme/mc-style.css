@@ -480,6 +480,27 @@
   margin: 0;
 }
 
+.vp-doc .mc-block-showcase.is-glowing img {
+  filter: brightness(1.14) drop-shadow(0 0 8px rgba(125, 211, 252, 0.65)) drop-shadow(0 0 18px rgba(139, 92, 246, 0.55));
+  animation: mc-mana-glow 2.8s ease-in-out infinite;
+}
+
+@keyframes mc-mana-glow {
+  0%,
+  100% {
+    filter: brightness(1.12) drop-shadow(0 0 7px rgba(125, 211, 252, 0.55)) drop-shadow(0 0 16px rgba(139, 92, 246, 0.45));
+  }
+  50% {
+    filter: brightness(1.22) drop-shadow(0 0 12px rgba(125, 211, 252, 0.85)) drop-shadow(0 0 26px rgba(139, 92, 246, 0.72));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vp-doc .mc-block-showcase.is-glowing img {
+    animation: none;
+  }
+}
+
 /* 生物 3D 模型展示框 */
 .vp-doc .mc-creature-showcase {
   display: inline-flex;

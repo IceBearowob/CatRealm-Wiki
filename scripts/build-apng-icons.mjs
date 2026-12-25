@@ -13,7 +13,11 @@ const TARGETS = [
   { id: 'bottle_legendary', rel: 'item/custom/infinite_labyrinth/bottle_legendary.png' },
   { id: 'bottle_mythic', rel: 'item/custom/infinite_labyrinth/bottle_mythic.png' },
   { id: 'key_legendary', rel: 'item/custom/infinite_labyrinth/key_legendary.png' },
-  { id: 'key_mythic', rel: 'item/custom/infinite_labyrinth/key_mythic.png' }
+  { id: 'key_mythic', rel: 'item/custom/infinite_labyrinth/key_mythic.png' },
+  { id: 'mana_bottle', rel: 'item/custom/magic_system/mana_bottle.png' },
+  { id: 'mana_ball_s', rel: 'item/custom/magic_system/mana_ball/s.png' },
+  { id: 'mana_ball_m', rel: 'item/custom/magic_system/mana_ball/m.png' },
+  { id: 'mana_ball_l', rel: 'item/custom/magic_system/mana_ball/l.png' }
 ]
 
 const PNG_SIG = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10])

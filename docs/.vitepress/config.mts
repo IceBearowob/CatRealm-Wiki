@@ -24,8 +24,6 @@ export default defineConfigWithTheme<CatRealmThemeConfig>({
     'items/labyrinth-keys.md',
     'items/labyrinth-relics.md',
     'items/lucky-clover.md',
-    'items/magic-weapons.md',
-    'items/mana-orb.md',
     'items/mimicry-card.md',
     'items/nekodragon-feed.md',
     'items/nekodragon-incubator.md',
@@ -194,8 +192,10 @@ export default defineConfigWithTheme<CatRealmThemeConfig>({
           // { text: '龍蛋孵化機', link: '/items/nekodragon-incubator' },
           // { text: '貓龍成長餐', link: '/items/nekodragon-feed' },
           // { text: '龍哨子', link: '/items/nekodragon-whistle' },
-          // { text: '魔法武器', link: '/items/magic-weapons' },
-          // { text: '魔力水晶', link: '/items/mana-orb' },
+          { text: '魔法武器', link: '/items/magic-weapons' },
+          { text: '魔力水晶', link: '/items/mana-orb' },
+          { text: '魔力瓶', link: '/items/mana-bottle' },
+          { text: '魔力塊', link: '/items/mana-block' },
           // { text: '造型武器裝備', link: '/items/style-gear' },
           // { text: '頭飾', link: '/items/headgear' },
           // { text: '遺物', link: '/items/labyrinth-relics' },
@@ -214,7 +214,7 @@ export default defineConfigWithTheme<CatRealmThemeConfig>({
         ]
       },
       {
-        text: '🐾 生物',
+        text: '🐾 實體',
         link: '/creatures/',
         collapsed: true,
         items: [
@@ -229,7 +229,8 @@ export default defineConfigWithTheme<CatRealmThemeConfig>({
               { text: '晶簇巨像', link: '/creatures/boss-trial-bosses/crystal-colossus' }
             ]
           },
-          { text: '悠閒釣魚生物', link: '/creatures/leisure-fishing-creatures' }
+          { text: '悠閒釣魚生物', link: '/creatures/leisure-fishing-creatures' },
+          { text: '魔力球', link: '/creatures/mana-ball' }
           // {
           //   text: '迷宮遠征生物',
           //   link: '/creatures/labyrinth/',

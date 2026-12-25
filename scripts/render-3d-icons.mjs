@@ -1075,6 +1075,12 @@ const TARGETS = [
     out: 'textures/block/custom/boss_trial_empty_chest.png'
   },
   {
+    id: 'magic_system_mana_block',
+    kind: 'block',
+    model: 'minecraft:block/custom/magic_system_mana_block',
+    out: 'textures/block/custom/magic_system_mana_block.png'
+  },
+  {
     id: 'arrow_block__up__off',
     kind: 'block',
     model: 'minecraft:block/custom/arrow_block__up__off',
