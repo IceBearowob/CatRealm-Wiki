@@ -1,191 +1,79 @@
 <template>
   <McReelPreviewGui
     bg="/textures/gui/award.png"
-    label="積分賽季王者獎勵介面預覽"
+    :label="`第 ${CURRENT_SEASON_AWARD.season} 賽季王者獎勵介面預覽`"
     :width="176"
     :height="72"
     :slots="currentSlots"
-    :tabs="SEASON_TABS"
-    :active-tab="activeSeason"
-    tabs-label="賽季切換"
-    mobile-hint="點擊上方獎勵圖示查看說明，或切換不同賽季"
-    :reset-key="activeSeason"
-    @update:active-tab="activeSeason = $event as SeasonId"
+    mobile-hint="點擊上方獎勵圖示查看當季王者獎勵說明"
   />
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from 'vue'
-import { buildPageNavSlots, type McGuiPreviewSlot } from '../utils/mcReelGui'
+import { computed } from 'vue'
+import { CURRENT_SEASON_AWARD } from '../data/seasonAwardData'
+import { type McGuiPreviewSlot } from '../utils/mcReelGui'
 import McReelPreviewGui from './McReelPreviewGui.vue'
 
-type SeasonId = 's1' | 's2' | 's3' | 's4'
-
-const SEASON_ORDER: readonly SeasonId[] = ['s1', 's2', 's3', 's4']
-
-const SEASON_TABS: readonly { id: SeasonId; label: string }[] = [
-  { id: 's1', label: '第 1 賽季' },
-  { id: 's2', label: '第 2 賽季' },
-  { id: 's3', label: '第 3 賽季' },
-  { id: 's4', label: '第 4 賽季（未公布）' }
-]
-
-const SEASON_WEAPONS: Record<'s1' | 's2' | 's3', readonly McGuiPreviewSlot[]> = {
-  s1: [
-    {
-      key: 's1_axe',
-      x: 97,
-      y: 23,
-      icon: '/textures/item/season/1/axe.png',
-      alt: '無名的斧（賽季 1 限定）',
-      title: '&6無名的斧',
-      lore: '&7賽季 1 限定\n&7記有持有人名稱的賽季限定武器'
-    },
-    {
-      key: 's1_sword',
-      x: 115,
-      y: 23,
-      icon: '/textures/item/season/1/sword.png',
-      alt: '無名的劍（賽季 1 限定）',
-      title: '&6無名的劍',
-      lore: '&7賽季 1 限定\n&7記有持有人名稱的賽季限定武器'
-    }
-  ],
-  s2: [
-    {
-      key: 's2_pickaxe',
-      x: 97,
-      y: 23,
-      icon: '/textures/item/season/2/pickaxe.png',
-      alt: '無名的鎬（賽季 2 限定）',
-      title: '&6無名的鎬',
-      lore: '&7賽季 2 限定\n&7記有持有人名稱的賽季限定武器'
-    },
-    {
-      key: 's2_sword',
-      x: 115,
-      y: 23,
-      icon: '/textures/item/season/2/sword.png',
-      alt: '無名的劍（賽季 2 限定）',
-      title: '&6無名的劍',
-      lore: '&7賽季 2 限定\n&7記有持有人名稱的賽季限定武器'
-    }
-  ],
-  s3: [
-    {
-      key: 's3_spear',
-      x: 97,
-      y: 23,
-      icon: '/textures/item/season/3/spear.png',
-      alt: '無名的矛（賽季 3 限定）',
-      title: '&6無名的矛',
-      lore: '&7賽季 3 限定\n&7記有持有人名稱的賽季限定武器'
-    },
-    {
-      key: 's3_sword',
-      x: 115,
-      y: 23,
-      icon: '/textures/item/season/3/sword.png',
-      alt: '無名的劍（賽季 3 限定）',
-      title: '&6無名的劍',
-      lore: '&7賽季 3 限定\n&7記有持有人名稱的賽季限定武器'
-    }
-  ]
-}
-
-const activeSeason = ref<SeasonId>('s1')
-
-function stepSeason(delta: -1 | 1): void {
-  const idx = SEASON_ORDER.indexOf(activeSeason.value)
-  const next = SEASON_ORDER[idx + delta]
-  if (next) {
-    activeSeason.value = next
-  }
-}
-
 const currentSlots = computed<McGuiPreviewSlot[]>(() => {
-  const idx = SEASON_ORDER.indexOf(activeSeason.value)
-  const hasPrev = idx > 0
-  const hasNext = idx < SEASON_ORDER.length - 1
+  const season = CURRENT_SEASON_AWARD
+  const weaponSlots: McGuiPreviewSlot[] = season.weapons.map((weapon, idx) => ({
+    key: weapon.key,
+    x: 97 + idx * 18,
+    y: 23,
+    icon: weapon.icon,
+    alt: `${weapon.name}（賽季 ${season.season} 限定）`,
+    title: `&6${weapon.name}`,
+    lore: `&7賽季 ${season.season} 限定${weapon.note ? `・${weapon.note}` : ''}\n&7記有持有人名稱的賽季限定武器`
+  }))
 
-  const topSlots: McGuiPreviewSlot[] = [
+  return [
     {
       key: 'award_coins',
       x: 7,
       y: 23,
       icon: '/textures/item/menu/currency.png',
-      alt: '200 貓幣',
-      title: '&6200 貓幣',
+      alt: `${season.coins} 貓幣`,
+      title: `&6${season.coins} 貓幣`,
       lore: '&7積分賽季結算為王者時的基本獎勵\n&7將連同獎品一併寄送至信箱'
-    }
-  ]
-
-  if (activeSeason.value === 's4') {
-    topSlots.push({
-      key: 'award_secrecy',
+    },
+    {
+      key: 'award_card_pack',
       x: 25,
       y: 23,
-      icon: '/textures/item/menu/award/secrecy.png',
-      alt: '秘密（未設定賽季獎勵）',
-      title: '&7秘密',
-      lore: '&7此賽季尚未定義限定武器與額外獎勵\n&7若結算時仍未定義，僅發放 200 貓幣'
-    })
-  } else {
-    topSlots.push(
-      {
-        key: 'award_card_pack',
-        x: 25,
-        y: 23,
-        icon: '/textures/item/custom/mimicry_card_draw.png',
-        alt: '能力卡包 × 1',
-        title: '&e能力卡包 × 1',
-        lore: '&7綁定本人開啟的生物能力卡包'
-      },
-      {
-        key: 'award_random_plate',
-        x: 43,
-        y: 23,
-        icon: '/textures/item/menu/award/random_plate.png',
-        alt: '隨機精煉板 × 1',
-        title: '&f隨機精煉板 × 1',
-        lore: '&7可用於附魔突破的精煉板'
-      },
-      {
-        key: 'award_random_stone_1',
-        x: 61,
-        y: 23,
-        icon: '/textures/item/menu/award/random_stone.png',
-        alt: '隨機附魔石（1）',
-        title: '&f隨機附魔石 × 1',
-        lore: '&7隨機發放附魔石（不含無限耐久）'
-      },
-      {
-        key: 'award_random_stone_2',
-        x: 79,
-        y: 23,
-        icon: '/textures/item/menu/award/random_stone.png',
-        alt: '隨機附魔石（2）',
-        title: '&f隨機附魔石 × 1',
-        lore: '&7隨機發放附魔石（不含無限耐久）'
-      },
-      ...SEASON_WEAPONS[activeSeason.value]
-    )
-  }
-
-  const navSlots = buildPageNavSlots({
-    keyPrefix: 'award',
-    y: 41,
-    prevLabel: '上個賽季',
-    nextLabel: '下個賽季',
-    hasPrev,
-    hasNext,
-    disabledColor: '&7',
-    prevLore: hasPrev ? '&7點擊查看前一賽季的王者獎勵' : '&8已經是第 1 賽季',
-    nextLore: hasNext ? '&7點擊查看下一賽季的王者獎勵' : '&8沒有更多賽季預覽',
-    onPrev: () => stepSeason(-1),
-    onNext: () => stepSeason(1)
-  })
-
-  return [...topSlots, ...navSlots]
+      icon: '/textures/item/custom/mimicry_card_draw.png',
+      alt: '能力卡包 × 1',
+      title: '&e能力卡包 × 1',
+      lore: '&7綁定本人開啟的生物能力卡包'
+    },
+    {
+      key: 'award_random_plate',
+      x: 43,
+      y: 23,
+      icon: '/textures/item/menu/award/random_plate.png',
+      alt: '隨機精煉板 × 1',
+      title: '&f隨機精煉板 × 1',
+      lore: '&7可用於附魔突破的精煉板'
+    },
+    {
+      key: 'award_random_stone_1',
+      x: 61,
+      y: 23,
+      icon: '/textures/item/menu/award/random_stone.png',
+      alt: '隨機附魔石（1）',
+      title: '&f隨機附魔石 × 1',
+      lore: '&7隨機發放附魔石（不含無限耐久）'
+    },
+    {
+      key: 'award_random_stone_2',
+      x: 79,
+      y: 23,
+      icon: '/textures/item/menu/award/random_stone.png',
+      alt: '隨機附魔石（2）',
+      title: '&f隨機附魔石 × 1',
+      lore: '&7隨機發放附魔石（不含無限耐久）'
+    },
+    ...weaponSlots
+  ]
 })
 </script>

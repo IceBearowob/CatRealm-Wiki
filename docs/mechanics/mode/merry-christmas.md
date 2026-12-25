@@ -37,6 +37,8 @@
 
 雪球不管長得多大，都**只會吸收前方腳下的一格**，而且雪球之間可以**互相穿過**，不會撞開別人。三個分流會**各自計分**，並採個人單獨計分，組隊不會合併積分。
 
+場內附有專屬背景音樂，音量由遊戲設定的「**音樂**」滑桿控制。
+
 ## 獎勵
 
 分流內每多一個人得分，該分流的獎池就會增加 **100** <img :src="withBase('/textures/emoji/currency.png')" width="16" alt="貓幣" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> **貓幣**，最後按每個人的積分佔分流總分的比例分配。

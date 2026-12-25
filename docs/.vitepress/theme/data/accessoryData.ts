@@ -1,18 +1,13 @@
+import { MAGIC_RARITY_LABELS, MAGIC_WEAPONS } from './magicSystemData'
 import type { FieldGuideItem } from './types'
 
-type AccessoryCategory = 'vanilla' | 'mini_games' | 'raffle' | 'labyrinth_relic'
-type AccessorySeed = readonly [
-  category: AccessoryCategory,
-  path: string,
-  rawName: string,
-  zone?: string
-]
+type EquipmentCategory = 'vanilla' | 'raffle' | 'magic_weapon'
+type EquipmentSeed = readonly [category: EquipmentCategory, path: string, rawName: string]
 
-const MINI_GAMES_SOURCE = '小遊戲場'
 const RAFFLE_SOURCE = '貓幣抽獎'
-const RELIC_USAGE = '放進物品展示框當擺飾'
+const MAGIC_SOURCE = '迷宮遠征'
 
-function createAccessoryItem([category, path, rawName, zone]: AccessorySeed): FieldGuideItem {
+function createEquipmentItem([category, path, rawName]: EquipmentSeed): FieldGuideItem {
   if (category === 'vanilla') {
     return {
       id: path,
@@ -23,27 +18,14 @@ function createAccessoryItem([category, path, rawName, zone]: AccessorySeed): Fi
       category
     }
   }
-  if (category === 'labyrinth_relic') {
-    const source = `迷宮遠征的${zone ?? ''}`
-    return {
-      id: `relic_${path.replace(/\//g, '_')}`,
-      name: `&f${rawName}`,
-      rawName,
-      lore: `&f${RELIC_USAGE}\n&7取得：${source}，成功撤離才帶得走`,
-      icon: `/textures/item/custom/infinite_labyrinth/relic/${path}.png`,
-      category,
-      source
-    }
-  }
-  const source = category === 'mini_games' ? MINI_GAMES_SOURCE : RAFFLE_SOURCE
   return {
     id: `style_${path.replace(/\//g, '_')}`,
     name: `&f${rawName}`,
     rawName,
-    lore: `&7取得：${source}`,
+    lore: `&7取得：${RAFFLE_SOURCE}`,
     icon: `/textures/item/style/${path}.png`,
     category,
-    source
+    source: RAFFLE_SOURCE
   }
 }
 
@@ -55,7 +37,7 @@ function paginateItems<T>(items: T[], pageSize = 45): T[][] {
   return pages
 }
 
-const accessoryPage1Seeds: AccessorySeed[] = [
+const equipmentSeeds: EquipmentSeed[] = [
   ['vanilla', 'leather_helmet', '皮革帽子'],
   ['vanilla', 'leather_chestplate', '皮革上衣'],
   ['vanilla', 'leather_leggings', '皮革褲子'],
@@ -93,28 +75,6 @@ const accessoryPage1Seeds: AccessorySeed[] = [
   ['vanilla', 'piglin_head', '豬布林頭顱'],
   ['vanilla', 'dragon_head', '龍首'],
   ['vanilla', 'elytra', '鞘翅'],
-  ['mini_games', 'game_hats/tnt_cap', 'TNT 鴨舌帽'],
-  ['mini_games', 'game_hats/headphones', 'DJ 耳機'],
-  ['mini_games', 'game_hats/goggles', '跑者護目鏡'],
-  ['mini_games', 'game_hats/victory_flag', '勝利旗'],
-  ['mini_games', 'game_hats/propeller', '竹蜻蜓'],
-  ['mini_games', 'game_hats/anvil', '迷你鐵砧'],
-  ['mini_games', 'game_hats/alarm_clock', '倒數鬧鐘'],
-  ['mini_games', 'game_hats/party_cake', '慶功蛋糕']
-]
-
-const accessoryPage2Seeds: AccessorySeed[] = [
-  ['mini_games', 'game_hats/hourglass', '計時沙漏'],
-  ['mini_games', 'game_hats/balloon', '派對氣球'],
-  ['mini_games', 'game_hats/color_cube', '彩色方塊'],
-  ['mini_games', 'game_hats/mini_island', '迷你空島'],
-  ['mini_games', 'game_hats/fish_bone', '魚骨頭'],
-  ['mini_games', 'game_hats/bird_nest', '鳥巢'],
-  ['mini_games', 'game_hats/windup_key', '發條鑰匙'],
-  ['mini_games', 'game_hats/lantern_lure', '鮟鱇燈籠'],
-  ['mini_games', 'game_hats/apple_arrow', '射中的蘋果'],
-  ['mini_games', 'game_hats/open_book', '頭頂書本'],
-  ['mini_games', 'game_hats/firework', '煙火火箭'],
   ['raffle', 'meow_mallet', '喵槌'],
   ['raffle', 'cat_digging/cherry', '挖掘中的貓（櫻桃）'],
   ['raffle', 'cat_digging/firecracker', '挖掘中的貓（爆竹）'],
@@ -148,10 +108,7 @@ const accessoryPage2Seeds: AccessorySeed[] = [
   ['raffle', 'cat_costume/calico/chest', '貓咪身套（花貓）'],
   ['raffle', 'cat_costume/calico/leggings', '貓咪腿套（花貓）'],
   ['raffle', 'cat_costume/calico/boots', '貓咪腳套（花貓）'],
-  ['raffle', 'cat_costume/jellie/helmet', '貓咪頭套（Jellie）']
-]
-
-const accessoryPage3Seeds: AccessorySeed[] = [
+  ['raffle', 'cat_costume/jellie/helmet', '貓咪頭套（Jellie）'],
   ['raffle', 'cat_costume/jellie/chest', '貓咪身套（Jellie）'],
   ['raffle', 'cat_costume/jellie/leggings', '貓咪腿套（Jellie）'],
   ['raffle', 'cat_costume/jellie/boots', '貓咪腳套（Jellie）'],
@@ -196,10 +153,7 @@ const accessoryPage3Seeds: AccessorySeed[] = [
   ['raffle', 'litter_scoop/calico', '貓砂鏟（花貓）'],
   ['raffle', 'tinned_cat_food/white', '罐裝貓糧（白色）'],
   ['raffle', 'tinned_cat_food/black', '罐裝貓糧（黑色）'],
-  ['raffle', 'maid_outfit/cat_ears/helmet', '女僕頭套（貓耳）']
-]
-
-const accessoryPage4Seeds: AccessorySeed[] = [
+  ['raffle', 'maid_outfit/cat_ears/helmet', '女僕頭套（貓耳）'],
   ['raffle', 'maid_outfit/cat_ears/chest', '女僕身套（貓耳）'],
   ['raffle', 'maid_outfit/cat_ears/leggings', '女僕腿套（貓耳）'],
   ['raffle', 'maid_outfit/cat_ears/boots', '女僕腳套（貓耳）'],
@@ -218,51 +172,28 @@ const accessoryPage4Seeds: AccessorySeed[] = [
   ['raffle', 'cat_crossbow/ragdoll', '貓咪弩（布偶）'],
   ['raffle', 'cat_crossbow/red', '貓咪弩（紅虎斑）'],
   ['raffle', 'cat_crossbow/siamese', '貓咪弩（暹羅）'],
-  ['raffle', 'cat_crossbow/tabby', '貓咪弩（虎斑）'],
-  // 迷宮遠征遺物：藏書迷廊（15 件）
-  ['labyrinth_relic', 'library/inkwell', '鵝毛筆墨水瓶', '藏書迷廊'],
-  ['labyrinth_relic', 'library/wax_seal', '封蠟印章', '藏書迷廊'],
-  ['labyrinth_relic', 'library/hand_bell', '館員的搖鈴', '藏書迷廊'],
-  ['labyrinth_relic', 'library/thread_spool', '金線線軸', '藏書迷廊'],
-  ['labyrinth_relic', 'library/bitten_book', '蛀蝕的典籍', '藏書迷廊'],
-  ['labyrinth_relic', 'library/card_drawer', '索引卡抽屜', '藏書迷廊'],
-  ['labyrinth_relic', 'library/scroll_pile', '古卷堆', '藏書迷廊'],
-  ['labyrinth_relic', 'library/book_press', '裝訂壓書架', '藏書迷廊'],
-  ['labyrinth_relic', 'library/cat_bookends', '黑貓書擋', '藏書迷廊'],
-  ['labyrinth_relic', 'library/hollow_helm', '守書傀儡的空盔', '藏書迷廊'],
-  ['labyrinth_relic', 'library/candelabra', '四臂燭台', '藏書迷廊'],
-  ['labyrinth_relic', 'library/chained_grimoire', '鎖鏈禁書', '藏書迷廊'],
-  ['labyrinth_relic', 'library/curator_halo', '典藏書環', '藏書迷廊'],
-  ['labyrinth_relic', 'library/grand_tome', '館長的巨典', '藏書迷廊'],
-  ['labyrinth_relic', 'library/mini_library', '迷廊縮影', '藏書迷廊'],
-  // 迷宮遠征遺物：根脈洞窟（13 件）
-  ['labyrinth_relic', 'roots/sap_lantern', '樹液燈籠', '根脈洞窟'],
-  ['labyrinth_relic', 'roots/lichen_stone', '螢光地衣石', '根脈洞窟'],
-  ['labyrinth_relic', 'roots/spore_sac', '孢子囊', '根脈洞窟'],
-  ['labyrinth_relic', 'roots/mushroom_trio', '林間菇叢', '根脈洞窟'],
-  ['labyrinth_relic', 'roots/stalactite_horn', '鐘乳石尖角', '根脈洞窟'],
-  ['labyrinth_relic', 'roots/root_claw', '根鬚掘者的根爪', '根脈洞窟'],
-  ['labyrinth_relic', 'roots/beetle_specimen', '苔甲蟲標本', '根脈洞窟'],
-  ['labyrinth_relic', 'roots/rune_tablet', '古根符文石碑', '根脈洞窟'],
-  ['labyrinth_relic', 'roots/morel_lamp', '網紗菇燈', '根脈洞窟'],
-  ['labyrinth_relic', 'roots/guardian_mask', '古根守衛的石面具', '根脈洞窟'],
-  ['labyrinth_relic', 'roots/cave_diorama', '洞窟縮影', '根脈洞窟'],
-  ['labyrinth_relic', 'roots/sap_heart', '樹液之心', '根脈洞窟'],
-  ['labyrinth_relic', 'roots/root_sapling', '世界根苗', '根脈洞窟']
+  ['raffle', 'cat_crossbow/tabby', '貓咪弩（虎斑）']
 ]
 
+const magicWeaponItems: FieldGuideItem[] = MAGIC_WEAPONS.map((weapon) => ({
+  id: `magic_weapon_${weapon.key}`,
+  name: `&f${weapon.name}`,
+  rawName: weapon.name,
+  lore: `&f魔法武器（${MAGIC_RARITY_LABELS[weapon.rarity]}）\n&7取得：${MAGIC_SOURCE}，成功撤離才帶得走`,
+  icon: weapon.icon,
+  category: 'magic_weapon',
+  source: MAGIC_SOURCE
+}))
+
 const allAccessoryItems: FieldGuideItem[] = [
-  ...accessoryPage1Seeds,
-  ...accessoryPage2Seeds,
-  ...accessoryPage3Seeds,
-  ...accessoryPage4Seeds
-].map(createAccessoryItem)
+  ...equipmentSeeds.map(createEquipmentItem),
+  ...magicWeaponItems
+]
 
 export const accessoryPages = paginateItems(allAccessoryItems, 45)
 export const [
   accessoryPage1,
   accessoryPage2,
   accessoryPage3,
-  accessoryPage4,
-  accessoryPage5
+  accessoryPage4
 ] = accessoryPages

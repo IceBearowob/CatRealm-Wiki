@@ -88,10 +88,10 @@ pageClass: commands-page
 | 遊戲代碼 | 遊戲內顯示名稱 | 遊戲代碼 | 遊戲內顯示名稱 |
 | :--- | :--- | :--- | :--- |
 | `anvil_rain` | 鐵砧雨 | `hot_potato` | 燙手 TNT |
-| `block_party` | 方塊遊戲 | `red_light` | 紅綠燈（未公開／測試項目） |
+| `block_party` | 方塊遊戲 | `red_light` | 一二三木頭人 |
 | `chairs` | 搶椅子 | `spleef` | 掘落雪地 |
 | `dig_race` | 往下挖競速 | `tnt_run` | TNT RUN |
-| `dive` | 跳水挑戰 | `wall_rush` | 牆壁衝刺（未公開／測試項目） |
+| `dive` | 跳水挑戰 | `wall_rush` | 牆來了 |
 | `fire_line` | 跳火線 | | |
 
 ### 對戰訓練（`pvp_training`） {#pvp-training}

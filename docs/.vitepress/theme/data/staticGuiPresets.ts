@@ -967,7 +967,7 @@ export const STATIC_GUI_PRESETS = {
         icon: '/textures/item/menu/task/entry_on.png',
         alt: '在悠閒釣魚捕獲魚貨',
         title: '&f在悠閒釣魚捕獲魚貨',
-        lore: '&f徒手、網子與釣竿都算，放回去的再抓不算\n\n&f0 / 5 隻\n&f獎勵 &615 [currency]&f、&c60 [rank]'
+        lore: '&f徒手、網子與釣竿都算，放回去的再抓不算\n\n&f0 / 5 隻\n&f獎勵 &620 [currency]&f、&c80 [rank]'
       },
       {
         key: 'task_slot_1',

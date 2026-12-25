@@ -266,7 +266,7 @@
             {{ uniquePrizeCount }} / {{ totalPoolSize }} 種
           </div>
           <div class="mc-sim-stat-sub">
-            玩偶圖鑑 {{ uniquePlushCount }} / 90 種
+            裝飾圖鑑（玩偶） {{ uniquePlushCount }} / 90 種
           </div>
         </div>
       </template>
@@ -304,7 +304,7 @@
             {{ uniquePrizeCount }} / {{ totalPoolSize }} 種
           </div>
           <div class="mc-sim-stat-sub">
-            飾品圖鑑 {{ uniqueAccessoryCount }} / 98 種
+            裝備圖鑑（造型） {{ uniqueAccessoryCount }} / 98 種
           </div>
         </div>
       </template>

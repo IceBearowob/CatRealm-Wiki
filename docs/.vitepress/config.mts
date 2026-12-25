@@ -44,7 +44,7 @@ export default defineConfigWithTheme<CatRealmThemeConfig>({
   },
   themeConfig: {
     // 全站統一顯示的資料版本（由 CatRealmPageVersion.vue 顯示於各頁頂部）
-    dataVersion: '26.12.55',
+    dataVersion: '26.12.61',
 
     // 左側側邊欄
     sidebar: [
@@ -84,8 +84,8 @@ export default defineConfigWithTheme<CatRealmThemeConfig>({
                   { text: '素材圖鑑', link: '/guide/material' },
                   { text: '食譜圖鑑', link: '/guide/recipe' },
                   { text: '突破圖鑑', link: '/guide/enchant' },
-                  { text: '飾品圖鑑', link: '/guide/accessory' },
-                  { text: '玩偶圖鑑', link: '/guide/plush' },
+                  { text: '裝備圖鑑', link: '/guide/accessory' },
+                  { text: '裝飾圖鑑', link: '/guide/plush' },
                   { text: '空島圖鑑', link: '/guide/island' }
                 ]
               },
@@ -253,6 +253,7 @@ export default defineConfigWithTheme<CatRealmThemeConfig>({
           { text: '鑽石抽獎模擬器', link: '/tools/diamond-raffle-simulator' },
           { text: '貓幣抽獎模擬器', link: '/tools/coin-raffle-simulator' },
           { text: '歷史競標紀錄', link: '/tools/auction-history' },
+          { text: '歷史賽季結算獎勵', link: '/tools/season-award-history' },
           // 以下頁面尚未完成，完成後移除 srcExclude 對應項目並取消註解：
           // { text: '歷史累儲家具紀錄', link: '/tools/cumulative-furniture-history' },
           // { text: '歷史每月家具紀錄', link: '/tools/monthly-furniture-history' },

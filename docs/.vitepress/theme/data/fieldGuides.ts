@@ -65,8 +65,8 @@ export const FIELD_GUIDE_LIST: readonly FieldGuideDefinition[] = [
   },
   {
     id: 'accessory',
-    rawName: '飾品圖鑑',
-    name: '&f飾品圖鑑',
+    rawName: '裝備圖鑑',
+    name: '&f裝備圖鑑',
     menuIcon: '/textures/item/menu/field_guide/accessory.png',
     bg: '/textures/gui/field_guide/accessory.png',
     link: '/guide/accessory',
@@ -74,8 +74,8 @@ export const FIELD_GUIDE_LIST: readonly FieldGuideDefinition[] = [
   },
   {
     id: 'plush',
-    rawName: '玩偶圖鑑',
-    name: '&f玩偶圖鑑',
+    rawName: '裝飾圖鑑',
+    name: '&f裝飾圖鑑',
     menuIcon: '/textures/item/menu/field_guide/plush.png',
     bg: '/textures/gui/field_guide/plush.png',
     link: '/guide/plush',

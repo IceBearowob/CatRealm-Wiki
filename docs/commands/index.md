@@ -103,7 +103,7 @@ pageClass: commands-page
 | :--- | :--- | :--- | :--- |
 | [`/global`](/commands/global) | 一般玩家 | 開啟或關閉公共頻道。 | [頻道](/mechanics/channel) |
 | [`/go`](/commands/go) | 一般玩家 | 傳送至朋友所在位置。 | [朋友](/mechanics/friend) |
-| [`/guide`](/commands/guide) | 一般玩家 | 開啟圖鑑：查看生物、素材、食譜、突破、飾品、玩偶與空島的解鎖進度。 | [圖鑑](/guide/) |
+| [`/guide`](/commands/guide) | 一般玩家 | 開啟圖鑑：查看生物、素材、食譜、突破、裝備、裝飾與空島的解鎖進度。 | [圖鑑](/guide/) |
 
 ## H
 

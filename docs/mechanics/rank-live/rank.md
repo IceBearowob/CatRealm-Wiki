@@ -23,7 +23,7 @@
 | 途徑 | 獲得點數 | 說明 |
 | :--- | :--- | :--- |
 | **常態簽到** | **20** 點／次 | 見 **[簽到](/mechanics/sign)** |
-| **每日任務** | **20～80** 點／個 | 依任務項目而定，見 **[任務](/mechanics/task)** |
+| **每日任務** | **20～120** 點／個 | 依任務項目而定，見 **[任務](/mechanics/task)** |
 | **緊急任務** | **50** 點／場 | 參加 **[緊急任務](/mechanics/mode/emergency-task)** 獲得 |
 | **貓幣購買** | **1～10,000** 點／次 | 每點 **10** <img :src="withBase('/textures/emoji/currency.png')" width="16" alt="貓幣" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> 貓幣。透過 `/rank` 介面購買時付款前會再確認；直接輸入 `/rank buy <點數>` 則**不會再確認、立即扣款** |
 
@@ -73,13 +73,13 @@
 | <img :src="withBase('/textures/item/menu/award/random_stone.png')" width="22" alt="隨機附魔石" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> | **隨機附魔石 × 2** | 隨機發放（不包含「無限耐久」） |
 | <img :src="withBase('/textures/item/menu/award/secrecy.png')" width="22" alt="賽季限定武器" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> | **當季限定賽季武器** | 記有持有人名稱並註明「賽季 N 限定」；尚未定義武器的賽季獎勵僅發放 **200 貓幣**，預覽介面顯示「秘密」 |
 
-### 已知賽季限定武器
+### 當季賽季限定武器
 
-| 賽季 | 限定武器 |
-| :--- | :--- |
-| 第 1 賽季 | 無名的斧、無名的劍 |
-| 第 2 賽季 | 無名的鎬、無名的劍 |
-| 第 3 賽季 | 無名的矛、無名的劍 |
+| 賽季 | 期間 | 限定武器 |
+| :--- | :--- | :--- |
+| 第 3 賽季 | 2026 年 12 月 | 無名的矛、無名的劍 |
+
+歷季與已公布的後續賽季（第 4～7 賽季）限定武器，請參閱 **[歷史賽季結算獎勵](/tools/season-award-history)**；在遊戲內輸入 `/award` 切換賽季也能提前預覽武器外觀。
 
 <script setup>
 import { withBase } from 'vitepress'
