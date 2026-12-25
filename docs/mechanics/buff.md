@@ -6,7 +6,7 @@
 
 圖示帶有金色外框代表**開啟**、灰色代表**關閉**；下圖為預設狀態（共 18 項：預設開啟 9 項、預設關閉 9 項）：
 
-<CatRealmBuffGui />
+<CatRealmStaticGui preset="buff" />
 
 ## 輔助功能一覽（18 項）
 

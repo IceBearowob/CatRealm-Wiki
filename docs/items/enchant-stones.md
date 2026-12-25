@@ -16,89 +16,51 @@
 
 ## 獲取方式
 
-附魔石目前可透過 **[首領試煉](/mechanics/mode/boss-trial)** 與 **[賽季獎勵](/mechanics/rank-live/rank)** 取得，兩種來源皆不包含頂級稀有度的「無限耐久」附魔石（目前尚未開放取得，暫無來源）。
+除頂級「無限耐久」目前尚未開放取得外，其餘 **27 種**附魔石皆可透過以下管道取得：
 
-通關 **[首領試煉](/mechanics/mode/boss-trial)** 後開啟 [結算寶箱](/items/boss-trial-chest) 時，**一般附魔石**的單件掉落機率為簡單 **30%**／普通 **40%**／困難 **45%**（由 22 種均分，指定單種約 **1.36%**／**1.82%**／**2.05%**）；**稀有附魔石**則為簡單 **1%**／普通 **5%**／困難 **10%**（由 5 種均分，指定單種 **0.20%**／**1.00%**／**2.00%**）。
-
-在 **[賽季獎勵](/mechanics/rank-live/rank)** 方面，換季結算達 **王者（3,000 點以上）** 牌位時，系統會透過信件發放 **隨機附魔石 × 2**。
+- **[首領試煉](/mechanics/mode/boss-trial)**：通關後開啟 **[首領試煉結算寶箱](/items/boss-trial-chest)** 依難度機率掉落（各難度一般／稀有附魔石與指定單種機率詳見寶箱頁）。
+- **[賽季獎勵](/mechanics/rank-live/rank)**：換季結算達 **王者（3,000 點以上）** 牌位時，系統會透過信件發放 **隨機附魔石 × 2**。
 
 ## 用途
 
-在[**附魔突破台**](/items/enchant-breakthrough-table)進行 **[突破](/mechanics/breakthrough)** 時，將附魔石放入附魔石槽位即可決定本次突破要附加或升級的 **[特殊附魔](/mechanics/special-enchants)**（須搭配對應的 **[精煉板](/items/refining-plates)**、鑽石與經驗等級）。附魔石僅於**突破成功時消耗 ×1**，突破失敗不會扣除。
+在 [**附魔突破台**](/items/enchant-breakthrough-table) 進行 **[突破](/mechanics/breakthrough)** 時，將附魔石放入附魔石槽位即可決定本次突破的 **[特殊附魔](/mechanics/special-enchants)**（須搭配對應 [**精煉板**](/items/refining-plates)、鑽石與經驗等級）；僅於**突破成功時消耗 ×1**，失敗不扣除。
 
-## 附魔石一覽
+## 附魔石一覽與資料
 
-<div class="mc-item-table">
-
-| 圖片 | 名稱 | 獲取方式 |
-| :---: | :---: | :---: |
-| <img :src="withBase('/textures/item/custom/enchant_breakthrough/stone/overclocking.png')" alt="超頻附魔石" /> | [**超頻附魔石**](/mechanics/special-enchants#enchant-overclocking) | [首領試煉](/mechanics/mode/boss-trial)、[賽季獎勵](/mechanics/rank-live/rank) |
-| <img :src="withBase('/textures/item/custom/enchant_breakthrough/stone/ore_refining.png')" alt="礦石熔煉附魔石" /> | [**礦石熔煉附魔石**](/mechanics/special-enchants#enchant-ore_refining) | [首領試煉](/mechanics/mode/boss-trial)、[賽季獎勵](/mechanics/rank-live/rank) |
-| <img :src="withBase('/textures/item/custom/enchant_breakthrough/stone/critical_chance.png')" alt="爆擊可能附魔石" /> | [**爆擊可能附魔石**](/mechanics/special-enchants#enchant-critical_chance) | [首領試煉](/mechanics/mode/boss-trial)、[賽季獎勵](/mechanics/rank-live/rank) |
-| <img :src="withBase('/textures/item/custom/enchant_breakthrough/stone/bloodsucking.png')" alt="吸血附魔石" /> | [**吸血附魔石**](/mechanics/special-enchants#enchant-bloodsucking) | [首領試煉](/mechanics/mode/boss-trial)、[賽季獎勵](/mechanics/rank-live/rank) |
-| <img :src="withBase('/textures/item/custom/enchant_breakthrough/stone/wisdom.png')" alt="智慧附魔石" /> | [**智慧附魔石**](/mechanics/special-enchants#enchant-wisdom) | [首領試煉](/mechanics/mode/boss-trial)、[賽季獎勵](/mechanics/rank-live/rank) |
-| <img :src="withBase('/textures/item/custom/enchant_breakthrough/stone/frozen.png')" alt="冰凍附魔石" /> | [**冰凍附魔石**](/mechanics/special-enchants#enchant-frozen) | [首領試煉](/mechanics/mode/boss-trial)、[賽季獎勵](/mechanics/rank-live/rank) |
-| <img :src="withBase('/textures/item/custom/enchant_breakthrough/stone/miniaturize.png')" alt="迷你化附魔石" /> | [**迷你化附魔石**](/mechanics/special-enchants#enchant-miniaturize) | [首領試煉](/mechanics/mode/boss-trial)、[賽季獎勵](/mechanics/rank-live/rank) |
-| <img :src="withBase('/textures/item/custom/enchant_breakthrough/stone/giganticize.png')" alt="巨大化附魔石" /> | [**巨大化附魔石**](/mechanics/special-enchants#enchant-giganticize) | [首領試煉](/mechanics/mode/boss-trial)、[賽季獎勵](/mechanics/rank-live/rank) |
-| <img :src="withBase('/textures/item/custom/enchant_breakthrough/stone/sacrifice_experience.png')" alt="獻祭經驗附魔石" /> | [**獻祭經驗附魔石**](/mechanics/special-enchants#enchant-sacrifice_experience) | [首領試煉](/mechanics/mode/boss-trial)、[賽季獎勵](/mechanics/rank-live/rank) |
-| <img :src="withBase('/textures/item/custom/enchant_breakthrough/stone/knockback_resistance.png')" alt="擊退保護附魔石" /> | [**擊退保護附魔石**](/mechanics/special-enchants#enchant-knockback_resistance) | [首領試煉](/mechanics/mode/boss-trial)、[賽季獎勵](/mechanics/rank-live/rank) |
-| <img :src="withBase('/textures/item/custom/enchant_breakthrough/stone/delicacy.png')" alt="美食附魔石" /> | [**美食附魔石**](/mechanics/special-enchants#enchant-delicacy) | [首領試煉](/mechanics/mode/boss-trial)、[賽季獎勵](/mechanics/rank-live/rank) |
-| <img :src="withBase('/textures/item/custom/enchant_breakthrough/stone/action_sound_kizuna_akari.png')" alt="動作音效 紲星燈附魔石" /> | [**動作音效 紲星燈附魔石**](/mechanics/special-enchants#enchant-action_sound_kizuna_akari) | [首領試煉](/mechanics/mode/boss-trial)、[賽季獎勵](/mechanics/rank-live/rank) |
-| <img :src="withBase('/textures/item/custom/enchant_breakthrough/stone/action_sound_yuzuki_yukari.png')" alt="動作音效 結月緣附魔石" /> | [**動作音效 結月緣附魔石**](/mechanics/special-enchants#enchant-action_sound_yuzuki_yukari) | [首領試煉](/mechanics/mode/boss-trial)、[賽季獎勵](/mechanics/rank-live/rank) |
-| <img :src="withBase('/textures/item/custom/enchant_breakthrough/stone/action_sound_kotonoha_akane.png')" alt="動作音效 琴葉茜附魔石" /> | [**動作音效 琴葉茜附魔石**](/mechanics/special-enchants#enchant-action_sound_kotonoha_akane) | [首領試煉](/mechanics/mode/boss-trial)、[賽季獎勵](/mechanics/rank-live/rank) |
-| <img :src="withBase('/textures/item/custom/enchant_breakthrough/stone/action_sound_kotonoha_aoi.png')" alt="動作音效 琴葉葵附魔石" /> | [**動作音效 琴葉葵附魔石**](/mechanics/special-enchants#enchant-action_sound_kotonoha_aoi) | [首領試煉](/mechanics/mode/boss-trial)、[賽季獎勵](/mechanics/rank-live/rank) |
-| <img :src="withBase('/textures/item/custom/enchant_breakthrough/stone/healthy.png')" alt="健康附魔石" /> | [**健康附魔石**](/mechanics/special-enchants#enchant-healthy) | [首領試煉](/mechanics/mode/boss-trial)、[賽季獎勵](/mechanics/rank-live/rank) |
-| <img :src="withBase('/textures/item/custom/enchant_breakthrough/stone/stubborn.png')" alt="倔強附魔石" /> | [**倔強附魔石**](/mechanics/special-enchants#enchant-stubborn) | [首領試煉](/mechanics/mode/boss-trial)、[賽季獎勵](/mechanics/rank-live/rank) |
-| <img :src="withBase('/textures/item/custom/enchant_breakthrough/stone/fragile.png')" alt="脆弱附魔石" /> | [**脆弱附魔石**](/mechanics/special-enchants#enchant-fragile) | [首領試煉](/mechanics/mode/boss-trial)、[賽季獎勵](/mechanics/rank-live/rank) |
-| <img :src="withBase('/textures/item/custom/enchant_breakthrough/stone/steady_sneak.png')" alt="穩重潛行附魔石" /> | [**穩重潛行附魔石**](/mechanics/special-enchants#enchant-steady_sneak) | [首領試煉](/mechanics/mode/boss-trial)、[賽季獎勵](/mechanics/rank-live/rank) |
-| <img :src="withBase('/textures/item/custom/enchant_breakthrough/stone/light_speed.png')" alt="逐光疾走附魔石" /> | [**逐光疾走附魔石**](/mechanics/special-enchants#enchant-light_speed) | [首領試煉](/mechanics/mode/boss-trial)、[賽季獎勵](/mechanics/rank-live/rank) |
-| <img :src="withBase('/textures/item/custom/enchant_breakthrough/stone/multi_jump.png')" alt="連跳附魔石" /> | [**連跳附魔石**](/mechanics/special-enchants#enchant-multi_jump) | [首領試煉](/mechanics/mode/boss-trial)、[賽季獎勵](/mechanics/rank-live/rank) |
-| <img :src="withBase('/textures/item/custom/enchant_breakthrough/stone/nimble.png')" alt="靈巧附魔石" /> | [**靈巧附魔石**](/mechanics/special-enchants#enchant-nimble) | [首領試煉](/mechanics/mode/boss-trial)、[賽季獎勵](/mechanics/rank-live/rank) |
-| <img :src="withBase('/textures/item/custom/enchant_breakthrough/stone/gale.png')" alt="疾風附魔石" /> | [**疾風附魔石**](/mechanics/special-enchants#enchant-gale) | [首領試煉](/mechanics/mode/boss-trial)、[賽季獎勵](/mechanics/rank-live/rank) |
-| <img :src="withBase('/textures/item/custom/enchant_breakthrough/stone/wind_blast.png')" alt="風擊附魔石" /> | [**風擊附魔石**](/mechanics/special-enchants#enchant-wind_blast) | [首領試煉](/mechanics/mode/boss-trial)、[賽季獎勵](/mechanics/rank-live/rank) |
-| <img :src="withBase('/textures/item/custom/enchant_breakthrough/stone/auto_repair.png')" alt="自動修補附魔石" /> | [**自動修補附魔石**](/mechanics/special-enchants#enchant-auto_repair) | [首領試煉](/mechanics/mode/boss-trial)、[賽季獎勵](/mechanics/rank-live/rank) |
-| <img :src="withBase('/textures/item/custom/enchant_breakthrough/stone/break_recovery.png')" alt="損毀救援附魔石" /> | [**損毀救援附魔石**](/mechanics/special-enchants#enchant-break_recovery) | [首領試煉](/mechanics/mode/boss-trial)、[賽季獎勵](/mechanics/rank-live/rank) |
-| <img :src="withBase('/textures/item/custom/enchant_breakthrough/stone/eternal.png')" alt="不滅附魔石" /> | [**不滅附魔石**](/mechanics/special-enchants#enchant-eternal) | [首領試煉](/mechanics/mode/boss-trial)、[賽季獎勵](/mechanics/rank-live/rank) |
-| <img :src="withBase('/textures/item/custom/enchant_breakthrough/stone/infinite_durability.png')" alt="無限耐久附魔石" /> | [**無限耐久附魔石**](/mechanics/special-enchants#enchant-infinite_durability) | 暫無 |
-
-</div>
-
-## 資料
-
-以下列出所有附魔石在遊戲內對應的 `UniqueKey`（物品 ID）：
+以下列出全部 28 種附魔石（點擊名稱可查看對應 **[特殊附魔](/mechanics/special-enchants)** 機制）與遊戲內 `UniqueKey`（物品 ID）：
 
 <div class="mc-data-table">
 
-| 物品 | 物品 ID |
-| :--- | :--- |
-| <img :src="withBase('/textures/item/custom/enchant_breakthrough/stone/overclocking.png')" width="24" alt="超頻附魔石" /> **超頻附魔石** | `enchant_breakthrough.stone.overclocking` |
-| <img :src="withBase('/textures/item/custom/enchant_breakthrough/stone/ore_refining.png')" width="24" alt="礦石熔煉附魔石" /> **礦石熔煉附魔石** | `enchant_breakthrough.stone.ore_refining` |
-| <img :src="withBase('/textures/item/custom/enchant_breakthrough/stone/critical_chance.png')" width="24" alt="爆擊可能附魔石" /> **爆擊可能附魔石** | `enchant_breakthrough.stone.critical_chance` |
-| <img :src="withBase('/textures/item/custom/enchant_breakthrough/stone/bloodsucking.png')" width="24" alt="吸血附魔石" /> **吸血附魔石** | `enchant_breakthrough.stone.bloodsucking` |
-| <img :src="withBase('/textures/item/custom/enchant_breakthrough/stone/wisdom.png')" width="24" alt="智慧附魔石" /> **智慧附魔石** | `enchant_breakthrough.stone.wisdom` |
-| <img :src="withBase('/textures/item/custom/enchant_breakthrough/stone/frozen.png')" width="24" alt="冰凍附魔石" /> **冰凍附魔石** | `enchant_breakthrough.stone.frozen` |
-| <img :src="withBase('/textures/item/custom/enchant_breakthrough/stone/miniaturize.png')" width="24" alt="迷你化附魔石" /> **迷你化附魔石** | `enchant_breakthrough.stone.miniaturize` |
-| <img :src="withBase('/textures/item/custom/enchant_breakthrough/stone/giganticize.png')" width="24" alt="巨大化附魔石" /> **巨大化附魔石** | `enchant_breakthrough.stone.giganticize` |
-| <img :src="withBase('/textures/item/custom/enchant_breakthrough/stone/sacrifice_experience.png')" width="24" alt="獻祭經驗附魔石" /> **獻祭經驗附魔石** | `enchant_breakthrough.stone.sacrifice_experience` |
-| <img :src="withBase('/textures/item/custom/enchant_breakthrough/stone/knockback_resistance.png')" width="24" alt="擊退保護附魔石" /> **擊退保護附魔石** | `enchant_breakthrough.stone.knockback_resistance` |
-| <img :src="withBase('/textures/item/custom/enchant_breakthrough/stone/delicacy.png')" width="24" alt="美食附魔石" /> **美食附魔石** | `enchant_breakthrough.stone.delicacy` |
-| <img :src="withBase('/textures/item/custom/enchant_breakthrough/stone/action_sound_kizuna_akari.png')" width="24" alt="動作音效 紲星燈附魔石" /> **動作音效 紲星燈附魔石** | `enchant_breakthrough.stone.action_sound_kizuna_akari` |
-| <img :src="withBase('/textures/item/custom/enchant_breakthrough/stone/action_sound_yuzuki_yukari.png')" width="24" alt="動作音效 結月緣附魔石" /> **動作音效 結月緣附魔石** | `enchant_breakthrough.stone.action_sound_yuzuki_yukari` |
-| <img :src="withBase('/textures/item/custom/enchant_breakthrough/stone/action_sound_kotonoha_akane.png')" width="24" alt="動作音效 琴葉茜附魔石" /> **動作音效 琴葉茜附魔石** | `enchant_breakthrough.stone.action_sound_kotonoha_akane` |
-| <img :src="withBase('/textures/item/custom/enchant_breakthrough/stone/action_sound_kotonoha_aoi.png')" width="24" alt="動作音效 琴葉葵附魔石" /> **動作音效 琴葉葵附魔石** | `enchant_breakthrough.stone.action_sound_kotonoha_aoi` |
-| <img :src="withBase('/textures/item/custom/enchant_breakthrough/stone/healthy.png')" width="24" alt="健康附魔石" /> **健康附魔石** | `enchant_breakthrough.stone.healthy` |
-| <img :src="withBase('/textures/item/custom/enchant_breakthrough/stone/stubborn.png')" width="24" alt="倔強附魔石" /> **倔強附魔石** | `enchant_breakthrough.stone.stubborn` |
-| <img :src="withBase('/textures/item/custom/enchant_breakthrough/stone/fragile.png')" width="24" alt="脆弱附魔石" /> **脆弱附魔石** | `enchant_breakthrough.stone.fragile` |
-| <img :src="withBase('/textures/item/custom/enchant_breakthrough/stone/steady_sneak.png')" width="24" alt="穩重潛行附魔石" /> **穩重潛行附魔石** | `enchant_breakthrough.stone.steady_sneak` |
-| <img :src="withBase('/textures/item/custom/enchant_breakthrough/stone/light_speed.png')" width="24" alt="逐光疾走附魔石" /> **逐光疾走附魔石** | `enchant_breakthrough.stone.light_speed` |
-| <img :src="withBase('/textures/item/custom/enchant_breakthrough/stone/multi_jump.png')" width="24" alt="連跳附魔石" /> **連跳附魔石** | `enchant_breakthrough.stone.multi_jump` |
-| <img :src="withBase('/textures/item/custom/enchant_breakthrough/stone/nimble.png')" width="24" alt="靈巧附魔石" /> **靈巧附魔石** | `enchant_breakthrough.stone.nimble` |
-| <img :src="withBase('/textures/item/custom/enchant_breakthrough/stone/gale.png')" width="24" alt="疾風附魔石" /> **疾風附魔石** | `enchant_breakthrough.stone.gale` |
-| <img :src="withBase('/textures/item/custom/enchant_breakthrough/stone/wind_blast.png')" width="24" alt="風擊附魔石" /> **風擊附魔石** | `enchant_breakthrough.stone.wind_blast` |
-| <img :src="withBase('/textures/item/custom/enchant_breakthrough/stone/auto_repair.png')" width="24" alt="自動修補附魔石" /> **自動修補附魔石** | `enchant_breakthrough.stone.auto_repair` |
-| <img :src="withBase('/textures/item/custom/enchant_breakthrough/stone/break_recovery.png')" width="24" alt="損毀救援附魔石" /> **損毀救援附魔石** | `enchant_breakthrough.stone.break_recovery` |
-| <img :src="withBase('/textures/item/custom/enchant_breakthrough/stone/eternal.png')" width="24" alt="不滅附魔石" /> **不滅附魔石** | `enchant_breakthrough.stone.eternal` |
-| <img :src="withBase('/textures/item/custom/enchant_breakthrough/stone/infinite_durability.png')" width="24" alt="無限耐久附魔石" /> **無限耐久附魔石** | `enchant_breakthrough.stone.infinite_durability` |
+| 物品 | 稀有度 | 物品 ID |
+| :--- | :---: | :--- |
+| <img :src="withBase('/textures/item/custom/enchant_breakthrough/stone/overclocking.png')" width="24" alt="超頻附魔石" /> [**超頻附魔石**](/mechanics/special-enchants#enchant-overclocking) | 稀有 | `enchant_breakthrough.stone.overclocking` |
+| <img :src="withBase('/textures/item/custom/enchant_breakthrough/stone/ore_refining.png')" width="24" alt="礦石熔煉附魔石" /> [**礦石熔煉附魔石**](/mechanics/special-enchants#enchant-ore_refining) | 一般 | `enchant_breakthrough.stone.ore_refining` |
+| <img :src="withBase('/textures/item/custom/enchant_breakthrough/stone/critical_chance.png')" width="24" alt="爆擊可能附魔石" /> [**爆擊可能附魔石**](/mechanics/special-enchants#enchant-critical_chance) | 一般 | `enchant_breakthrough.stone.critical_chance` |
+| <img :src="withBase('/textures/item/custom/enchant_breakthrough/stone/bloodsucking.png')" width="24" alt="吸血附魔石" /> [**吸血附魔石**](/mechanics/special-enchants#enchant-bloodsucking) | 一般 | `enchant_breakthrough.stone.bloodsucking` |
+| <img :src="withBase('/textures/item/custom/enchant_breakthrough/stone/wisdom.png')" width="24" alt="智慧附魔石" /> [**智慧附魔石**](/mechanics/special-enchants#enchant-wisdom) | 一般 | `enchant_breakthrough.stone.wisdom` |
+| <img :src="withBase('/textures/item/custom/enchant_breakthrough/stone/frozen.png')" width="24" alt="冰凍附魔石" /> [**冰凍附魔石**](/mechanics/special-enchants#enchant-frozen) | 一般 | `enchant_breakthrough.stone.frozen` |
+| <img :src="withBase('/textures/item/custom/enchant_breakthrough/stone/miniaturize.png')" width="24" alt="迷你化附魔石" /> [**迷你化附魔石**](/mechanics/special-enchants#enchant-miniaturize) | 稀有 | `enchant_breakthrough.stone.miniaturize` |
+| <img :src="withBase('/textures/item/custom/enchant_breakthrough/stone/giganticize.png')" width="24" alt="巨大化附魔石" /> [**巨大化附魔石**](/mechanics/special-enchants#enchant-giganticize) | 稀有 | `enchant_breakthrough.stone.giganticize` |
+| <img :src="withBase('/textures/item/custom/enchant_breakthrough/stone/sacrifice_experience.png')" width="24" alt="獻祭經驗附魔石" /> [**獻祭經驗附魔石**](/mechanics/special-enchants#enchant-sacrifice_experience) | 一般 | `enchant_breakthrough.stone.sacrifice_experience` |
+| <img :src="withBase('/textures/item/custom/enchant_breakthrough/stone/knockback_resistance.png')" width="24" alt="擊退保護附魔石" /> [**擊退保護附魔石**](/mechanics/special-enchants#enchant-knockback_resistance) | 一般 | `enchant_breakthrough.stone.knockback_resistance` |
+| <img :src="withBase('/textures/item/custom/enchant_breakthrough/stone/delicacy.png')" width="24" alt="美食附魔石" /> [**美食附魔石**](/mechanics/special-enchants#enchant-delicacy) | 一般 | `enchant_breakthrough.stone.delicacy` |
+| <img :src="withBase('/textures/item/custom/enchant_breakthrough/stone/action_sound_kizuna_akari.png')" width="24" alt="動作音效 紲星燈附魔石" /> [**動作音效 紲星燈附魔石**](/mechanics/special-enchants#enchant-action_sound_kizuna_akari) | 一般 | `enchant_breakthrough.stone.action_sound_kizuna_akari` |
+| <img :src="withBase('/textures/item/custom/enchant_breakthrough/stone/action_sound_yuzuki_yukari.png')" width="24" alt="動作音效 結月緣附魔石" /> [**動作音效 結月緣附魔石**](/mechanics/special-enchants#enchant-action_sound_yuzuki_yukari) | 一般 | `enchant_breakthrough.stone.action_sound_yuzuki_yukari` |
+| <img :src="withBase('/textures/item/custom/enchant_breakthrough/stone/action_sound_kotonoha_akane.png')" width="24" alt="動作音效 琴葉茜附魔石" /> [**動作音效 琴葉茜附魔石**](/mechanics/special-enchants#enchant-action_sound_kotonoha_akane) | 一般 | `enchant_breakthrough.stone.action_sound_kotonoha_akane` |
+| <img :src="withBase('/textures/item/custom/enchant_breakthrough/stone/action_sound_kotonoha_aoi.png')" width="24" alt="動作音效 琴葉葵附魔石" /> [**動作音效 琴葉葵附魔石**](/mechanics/special-enchants#enchant-action_sound_kotonoha_aoi) | 一般 | `enchant_breakthrough.stone.action_sound_kotonoha_aoi` |
+| <img :src="withBase('/textures/item/custom/enchant_breakthrough/stone/healthy.png')" width="24" alt="健康附魔石" /> [**健康附魔石**](/mechanics/special-enchants#enchant-healthy) | 一般 | `enchant_breakthrough.stone.healthy` |
+| <img :src="withBase('/textures/item/custom/enchant_breakthrough/stone/stubborn.png')" width="24" alt="倔強附魔石" /> [**倔強附魔石**](/mechanics/special-enchants#enchant-stubborn) | 一般 | `enchant_breakthrough.stone.stubborn` |
+| <img :src="withBase('/textures/item/custom/enchant_breakthrough/stone/fragile.png')" width="24" alt="脆弱附魔石" /> [**脆弱附魔石**](/mechanics/special-enchants#enchant-fragile) | 一般 | `enchant_breakthrough.stone.fragile` |
+| <img :src="withBase('/textures/item/custom/enchant_breakthrough/stone/steady_sneak.png')" width="24" alt="穩重潛行附魔石" /> [**穩重潛行附魔石**](/mechanics/special-enchants#enchant-steady_sneak) | 一般 | `enchant_breakthrough.stone.steady_sneak` |
+| <img :src="withBase('/textures/item/custom/enchant_breakthrough/stone/light_speed.png')" width="24" alt="逐光疾走附魔石" /> [**逐光疾走附魔石**](/mechanics/special-enchants#enchant-light_speed) | 一般 | `enchant_breakthrough.stone.light_speed` |
+| <img :src="withBase('/textures/item/custom/enchant_breakthrough/stone/multi_jump.png')" width="24" alt="連跳附魔石" /> [**連跳附魔石**](/mechanics/special-enchants#enchant-multi_jump) | 稀有 | `enchant_breakthrough.stone.multi_jump` |
+| <img :src="withBase('/textures/item/custom/enchant_breakthrough/stone/nimble.png')" width="24" alt="靈巧附魔石" /> [**靈巧附魔石**](/mechanics/special-enchants#enchant-nimble) | 一般 | `enchant_breakthrough.stone.nimble` |
+| <img :src="withBase('/textures/item/custom/enchant_breakthrough/stone/gale.png')" width="24" alt="疾風附魔石" /> [**疾風附魔石**](/mechanics/special-enchants#enchant-gale) | 一般 | `enchant_breakthrough.stone.gale` |
+| <img :src="withBase('/textures/item/custom/enchant_breakthrough/stone/wind_blast.png')" width="24" alt="風擊附魔石" /> [**風擊附魔石**](/mechanics/special-enchants#enchant-wind_blast) | 一般 | `enchant_breakthrough.stone.wind_blast` |
+| <img :src="withBase('/textures/item/custom/enchant_breakthrough/stone/auto_repair.png')" width="24" alt="自動修補附魔石" /> [**自動修補附魔石**](/mechanics/special-enchants#enchant-auto_repair) | 稀有 | `enchant_breakthrough.stone.auto_repair` |
+| <img :src="withBase('/textures/item/custom/enchant_breakthrough/stone/break_recovery.png')" width="24" alt="損毀救援附魔石" /> [**損毀救援附魔石**](/mechanics/special-enchants#enchant-break_recovery) | 一般 | `enchant_breakthrough.stone.break_recovery` |
+| <img :src="withBase('/textures/item/custom/enchant_breakthrough/stone/eternal.png')" width="24" alt="不滅附魔石" /> [**不滅附魔石**](/mechanics/special-enchants#enchant-eternal) | 一般 | `enchant_breakthrough.stone.eternal` |
+| <img :src="withBase('/textures/item/custom/enchant_breakthrough/stone/infinite_durability.png')" width="24" alt="無限耐久附魔石" /> [**無限耐久附魔石**](/mechanics/special-enchants#enchant-infinite_durability) | 頂級（暫無來源） | `enchant_breakthrough.stone.infinite_durability` |
 
 </div>
 

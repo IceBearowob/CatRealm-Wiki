@@ -430,8 +430,7 @@ export default defineConfigWithTheme<CatRealmThemeConfig>({
 
     // 頁尾設定
     footer: {
-      message: '這是貓域非官方Wiki',
-      copyright: 'Copyright © 2026 CatRealm Wiki'
+      message: '這是貓域非官方Wiki'
     },
 
     // 繁體中文本地化介面文字

@@ -2,7 +2,7 @@
 
 輸入 `/log` 或點擊主選單「更多」的 <img :src="withBase('/textures/item/menu/root/log.png')" width="18" alt="紀錄" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> **紀錄**，可查詢伺服器記錄的方塊、容器與實體變動，確認誰拿取過箱子物品或破壞過建築。
 
-<CatRealmLogGui />
+<CatRealmStaticGui preset="log" />
 
 ## 紀錄介面操作
 

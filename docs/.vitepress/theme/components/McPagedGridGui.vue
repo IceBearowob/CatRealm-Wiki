@@ -159,19 +159,16 @@
       </div>
 
       <!-- 手機版點擊詳情卡 / 操作提示 -->
-      <div v-if="isMobileView && selectedDetail" class="mc-mobile-detail-card">
-        <div class="mc-detail-header">
-          <img :src="withBase(selectedDetail.icon)" :alt="selectedDetail.rawName" class="mc-detail-icon" />
-          <div class="mc-detail-title" v-html="formatGridText(selectedDetail.title)"></div>
-          <button
-            type="button"
-            class="mc-detail-close"
-            aria-label="關閉詳情"
-            @click="selectedDetail = null"
-          >✕</button>
-        </div>
-        <div v-if="selectedDetail.lore" class="mc-detail-lore" v-html="formatGridText(selectedDetail.lore)"></div>
-        <div v-if="selectedDetail.link || hasAnchorTarget(selectedDetail.anchor)" class="mc-detail-actions">
+      <McMobileDetailCard
+        v-if="isMobileView && selectedDetail"
+        :icon="selectedDetail.icon"
+        :icon-alt="selectedDetail.rawName"
+        :title="selectedDetail.title"
+        :lore="selectedDetail.lore"
+        :format="formatGridText"
+        @close="selectedDetail = null"
+      >
+        <template v-if="selectedDetail.link || hasAnchorTarget(selectedDetail.anchor)" #actions>
           <a v-if="selectedDetail.link" :href="withBase(selectedDetail.link)" class="mc-detail-action">
             前往頁面 →
           </a>
@@ -183,8 +180,8 @@
           >
             跳至詳細說明 ↓
           </button>
-        </div>
-      </div>
+        </template>
+      </McMobileDetailCard>
       <div v-else-if="isMobileView" class="mc-mobile-hint">
         {{ mobileHint }}
       </div>
@@ -197,19 +194,12 @@
     </div>
 
     <!-- Minecraft 經典黑紫 Tooltip 懸浮窗 -->
-    <div
+    <McFloatingTooltip
       ref="tooltipRef"
-      class="mc-floating-tooltip"
-      :class="{
-        visible: tooltip.visible,
-        'placement-bottom': tooltip.placement === 'bottom',
-        'is-relaxed-lore': tooltipLoreGap === 'relaxed'
-      }"
-      :style="{ left: tooltip.x + 'px', top: tooltip.y + 'px' }"
-    >
-      <div class="tooltip-title" v-html="formatGridText(tooltip.title)"></div>
-      <div v-if="tooltip.lore" class="tooltip-lore" v-html="formatGridText(tooltip.lore)"></div>
-    </div>
+      :tooltip="tooltip"
+      :format="formatGridText"
+      :extra-class="{ 'is-relaxed-lore': tooltipLoreGap === 'relaxed' }"
+    />
   </div>
 </template>
 
@@ -220,6 +210,8 @@ import { formatMinecraftText } from '../utils/minecraftText'
 import { pickMcEmojis } from '../utils/mcEmoji'
 import { hasAnchorTarget, scrollToAnchor } from '../utils/mcReelGui'
 import { useMcTooltip } from '../utils/useMcTooltip'
+import McFloatingTooltip from './McFloatingTooltip.vue'
+import McMobileDetailCard from './McMobileDetailCard.vue'
 
 export interface McPagedGridItem {
   id: string
@@ -524,10 +516,6 @@ function onExtraClick(extra: McPagedGridExtraSlot): void {
   .mc-paged-grid-slot.hasItem {
     cursor: pointer;
   }
-}
-
-.mc-floating-tooltip.is-relaxed-lore .tooltip-lore {
-  margin-top: 10px;
 }
 
 .mc-page-indicator {

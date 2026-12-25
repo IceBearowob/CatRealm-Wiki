@@ -6,7 +6,7 @@
 
 清單第 1 列為目前開放中的該輪競標品（若尚未開新輪則顯示上一輪的得標結果），下方 4 列依序為之後四輪的預告；**錯過的品項原則上不會再出現**：
 
-<CatRealmAuctionGui />
+<CatRealmStaticGui preset="auction" />
 
 ## 競標規則
 

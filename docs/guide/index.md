@@ -4,7 +4,7 @@
 
 將滑鼠懸浮在選單上的各個圖鑑圖示上方可查看名稱，**點擊項目可進入對應的子圖鑑頁面**：
 
-<CatRealmFieldGuideMenu />
+<CatRealmStaticGui preset="field-guide-menu" />
 
 ---
 

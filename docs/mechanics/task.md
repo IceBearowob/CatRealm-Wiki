@@ -2,7 +2,7 @@
 
 輸入 `/task` 或點擊主選單最底排資訊列或「更多」第一排中的 <img :src="withBase('/textures/item/menu/root/task.png')" width="18" alt="任務" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> **任務**，即可查看今天的每日任務內容、目前進度與刷新倒數。
 
-<CatRealmTaskGui />
+<CatRealmStaticGui preset="task" />
 
 ## 每日任務規則
 

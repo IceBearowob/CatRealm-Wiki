@@ -4,7 +4,7 @@
 
 ## 鑽泉介面
 
-<CatRealmDiamondPoolGui />
+<CatRealmStaticGui preset="diamond-pool" />
 
 ## 交易規則與定價機制
 

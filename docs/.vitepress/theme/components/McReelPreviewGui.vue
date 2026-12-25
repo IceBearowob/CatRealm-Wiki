@@ -111,34 +111,16 @@
       </div>
 
       <!-- 手機版點擊詳情卡 / 操作提示 -->
-      <div v-if="interactive && isMobileView && selectedSlot" class="mc-mobile-detail-card">
-        <div class="mc-detail-header">
-          <img
-            v-if="selectedDetailIcon"
-            :src="withBase(selectedDetailIcon)"
-            :alt="selectedSlot.alt"
-            class="mc-detail-icon"
-          />
-          <div
-            class="mc-detail-title"
-            v-html="formatText(selectedSlot.title ?? selectedSlot.alt)"
-          ></div>
-          <button
-            type="button"
-            class="mc-detail-close"
-            aria-label="關閉詳情"
-            @click="selectedIdx = null"
-          >✕</button>
-        </div>
-        <div
-          v-if="selectedSlot.lore"
-          class="mc-detail-lore"
-          v-html="formatText(selectedSlot.lore)"
-        ></div>
-        <div
-          v-if="selectedSlot.link || hasAnchorTarget(selectedSlot.anchor)"
-          class="mc-detail-actions"
-        >
+      <McMobileDetailCard
+        v-if="interactive && isMobileView && selectedSlot"
+        :icon="selectedDetailIcon"
+        :icon-alt="selectedSlot.alt"
+        :title="selectedSlot.title ?? selectedSlot.alt"
+        :lore="selectedSlot.lore"
+        :format="formatText"
+        @close="selectedIdx = null"
+      >
+        <template v-if="selectedSlot.link || hasAnchorTarget(selectedSlot.anchor)" #actions>
           <a
             v-if="selectedSlot.link"
             :href="withBase(selectedSlot.link)"
@@ -154,24 +136,21 @@
           >
             {{ selectedSlot.actionLabel ?? defaultAnchorLabel }}
           </button>
-        </div>
-      </div>
+        </template>
+      </McMobileDetailCard>
       <div v-else-if="interactive && isMobileView && mobileHint" class="mc-mobile-hint">
         {{ mobileHint }}
       </div>
     </div>
 
     <!-- Minecraft 經典黑紫 Tooltip 懸浮窗 -->
-    <div
+    <McFloatingTooltip
       v-if="interactive"
       ref="tooltipRef"
-      class="mc-floating-tooltip mc-preview-tooltip"
-      :class="{ visible: tooltip.visible, 'placement-bottom': tooltip.placement === 'bottom' }"
-      :style="{ left: tooltip.x + 'px', top: tooltip.y + 'px' }"
-    >
-      <div class="tooltip-title" v-html="formatText(tooltip.title)"></div>
-      <div v-if="tooltip.lore" class="tooltip-lore" v-html="formatText(tooltip.lore)"></div>
-    </div>
+      :tooltip="tooltip"
+      :format="formatText"
+      extra-class="mc-preview-tooltip"
+    />
   </div>
 </template>
 
@@ -181,6 +160,8 @@ import { useRouter, withBase } from 'vitepress'
 import { formatMinecraftText, type InlineEmojiEntry } from '../utils/minecraftText'
 import { hasAnchorTarget, scrollToAnchor, type McGuiPreviewSlot } from '../utils/mcReelGui'
 import { useMcTooltip } from '../utils/useMcTooltip'
+import McFloatingTooltip from './McFloatingTooltip.vue'
+import McMobileDetailCard from './McMobileDetailCard.vue'
 
 const props = withDefaults(
   defineProps<{
@@ -420,7 +401,4 @@ function onDetailAnchorClick(slot: McGuiPreviewSlot): void {
   }
 }
 
-.mc-preview-tooltip .tooltip-lore {
-  margin-top: 10px;
-}
 </style>

@@ -59,8 +59,14 @@
       </div>
 
       <!-- 手機版詳情卡 / 提示 -->
-      <div v-if="isMobileView && selectedSheet" class="mc-mobile-detail-card">
-        <div class="mc-detail-header">
+      <McMobileDetailCard
+        v-if="isMobileView && selectedSheet"
+        :title="selectedSheet.selectTitle"
+        :lore="selectedSheet.selectLore"
+        :format="formatText"
+        @close="selectedSheetId = null"
+      >
+        <template #icon>
           <div class="mc-sign-detail-banner">
             <img
               :src="withBase(selectedSheet.tiles[0])"
@@ -80,16 +86,8 @@
               class="mc-sign-tile mc-sign-tile-2"
             />
           </div>
-          <div class="mc-detail-title" v-html="formatText(selectedSheet.selectTitle)"></div>
-          <button
-            type="button"
-            class="mc-detail-close"
-            aria-label="關閉詳情"
-            @click="selectedSheetId = null"
-          >✕</button>
-        </div>
-        <div class="mc-detail-lore" v-html="formatText(selectedSheet.selectLore)"></div>
-        <div class="mc-detail-actions">
+        </template>
+        <template #actions>
           <button
             type="button"
             class="mc-detail-action"
@@ -97,23 +95,20 @@
           >
             切換並查看「{{ selectedSheet.label }}」簽到簿 ↓
           </button>
-        </div>
-      </div>
+        </template>
+      </McMobileDetailCard>
       <div v-else-if="isMobileView" class="mc-mobile-hint">
         點擊上方簽到簿橫幅切換並查看對應簽到簿
       </div>
     </div>
 
     <!-- Minecraft 經典黑紫 Tooltip -->
-    <div
+    <McFloatingTooltip
       ref="tooltipRef"
-      class="mc-floating-tooltip mc-preview-tooltip"
-      :class="{ visible: tooltip.visible, 'placement-bottom': tooltip.placement === 'bottom' }"
-      :style="{ left: tooltip.x + 'px', top: tooltip.y + 'px' }"
-    >
-      <div class="tooltip-title" v-html="formatText(tooltip.title)"></div>
-      <div v-if="tooltip.lore" class="tooltip-lore" v-html="formatText(tooltip.lore)"></div>
-    </div>
+      :tooltip="tooltip"
+      :format="formatText"
+      extra-class="mc-preview-tooltip"
+    />
   </div>
 
   <McReelPreviewGui
@@ -140,6 +135,8 @@ import { formatMinecraftText } from '../utils/minecraftText'
 import { pickMcEmojis } from '../utils/mcEmoji'
 import { scrollToAnchor } from '../utils/mcReelGui'
 import { useMcTooltip } from '../utils/useMcTooltip'
+import McFloatingTooltip from './McFloatingTooltip.vue'
+import McMobileDetailCard from './McMobileDetailCard.vue'
 import {
   SIGN_SHEETS,
   SIGN_SHEET_MAP,
@@ -278,7 +275,4 @@ function onTabChange(id: string): void {
   border: 1px solid rgba(255, 255, 255, 0.2);
 }
 
-.mc-preview-tooltip .tooltip-lore {
-  margin-top: 10px;
-}
 </style>

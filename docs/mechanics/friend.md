@@ -2,7 +2,7 @@
 
 輸入 `/friend` 或點擊主選單第三排的 <img :src="withBase('/textures/item/menu/root/friend.png')" width="18" alt="朋友" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> **朋友**，可開啟朋友清單管理好友、傳送至朋友身邊、追蹤位置或調整通知與勿打擾設定。
 
-<CatRealmFriendGui />
+<CatRealmStaticGui preset="friend" />
 
 ## 朋友介面操作
 

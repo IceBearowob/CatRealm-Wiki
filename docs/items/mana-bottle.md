@@ -14,26 +14,7 @@
 
 ## 用途與魔力球機制
 
-使用魔力瓶丟出後，瓶身碎開會在落點掉出 [**魔力球**](/creatures/mana-ball)，並遵循全服統一的魔力球規則：
-
-<div class="mc-block-showcase-group">
-  <figure class="mc-block-showcase">
-    <img :src="withBase('/textures/item/custom/magic_system/mana_ball/s.png')" width="48" height="48" alt="魔力球（小）" style="width:48px;height:48px" />
-    <figcaption>魔力球（小）</figcaption>
-  </figure>
-  <figure class="mc-block-showcase">
-    <img :src="withBase('/textures/item/custom/magic_system/mana_ball/m.png')" width="48" height="48" alt="魔力球（中）" style="width:48px;height:48px" />
-    <figcaption>魔力球（中）</figcaption>
-  </figure>
-  <figure class="mc-block-showcase">
-    <img :src="withBase('/textures/item/custom/magic_system/mana_ball/l.png')" width="48" height="48" alt="魔力球（大）" style="width:48px;height:48px" />
-    <figcaption>魔力球（大）</figcaption>
-  </figure>
-</div>
-
-- **吸附與補給**：**主手或副手**拿著 [**魔力水晶**](/items/mana-orb) 靠近魔力球即會吸附，且**只補充缺少的魔力**，剩餘的部分會留在地上（施放 [**魔法武器**](/items/magic-weapons) 時，魔力水晶仍須放在**副手**）。
-- **合併與移動**：魔力球靠近時會**自動合併**，也會被**水流推動**。
-- **存活時間**：掉落後超過 **5 分鐘**即會消失。
+丟出魔力瓶碎開後會在落點掉出 [**魔力球**](/creatures/mana-ball)，主手或副手持有 [**魔力水晶**](/items/mana-orb) 靠近即可吸附補魔；完整的吸附、合併、水流推動與消失規則請參閱 **[魔力球](/creatures/mana-ball)**。
 
 > [!TIP] 小提醒
 > 魔力瓶非常適合搭配 **[魔力空島](/mechanics/land/special-islands#魔力空島)** 的魔力塊批次準備，攜帶進入迷宮遠征或高難度戰鬥前可先備足補給。

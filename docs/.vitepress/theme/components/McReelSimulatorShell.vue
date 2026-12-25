@@ -136,27 +136,16 @@
       </div>
 
       <!-- 手機版點擊詳情卡 / 操作提示 -->
-      <div v-if="!isDrawing && isMobileView && selectedDetail" class="mc-mobile-detail-card">
-        <div class="mc-detail-header">
-          <img
-            :src="withBase(selectedDetail.icon)"
-            :alt="selectedDetail.rawName"
-            class="mc-detail-icon"
-          />
-          <div class="mc-detail-title" v-html="formatText(selectedDetail.title)"></div>
-          <button
-            type="button"
-            class="mc-detail-close"
-            aria-label="關閉詳情"
-            @click="emit('update:selectedSlotKey', null)"
-          >✕</button>
-        </div>
-        <div
-          v-if="selectedDetail.lore"
-          class="mc-detail-lore"
-          v-html="formatText(selectedDetail.lore)"
-        ></div>
-        <div v-if="selectedDetail.actionLabel" class="mc-detail-actions">
+      <McMobileDetailCard
+        v-if="!isDrawing && isMobileView && selectedDetail"
+        :icon="selectedDetail.icon"
+        :icon-alt="selectedDetail.rawName"
+        :title="selectedDetail.title"
+        :lore="selectedDetail.lore"
+        :format="formatText"
+        @close="emit('update:selectedSlotKey', null)"
+      >
+        <template v-if="selectedDetail.actionLabel" #actions>
           <button
             type="button"
             class="mc-detail-action"
@@ -164,8 +153,8 @@
           >
             {{ selectedDetail.actionLabel }}
           </button>
-        </div>
-      </div>
+        </template>
+      </McMobileDetailCard>
       <div v-else-if="isMobileView" class="mc-mobile-hint">
         {{ mobileHint }}
       </div>
@@ -231,15 +220,12 @@
     </div>
 
     <!-- Minecraft 經典黑紫 Tooltip 懸浮窗 -->
-    <div
+    <McFloatingTooltip
       ref="tooltipRef"
-      class="mc-floating-tooltip mc-draw-tooltip"
-      :class="{ visible: tooltip.visible, 'placement-bottom': tooltip.placement === 'bottom' }"
-      :style="{ left: tooltip.x + 'px', top: tooltip.y + 'px' }"
-    >
-      <div class="tooltip-title" v-html="formatText(tooltip.title)"></div>
-      <div v-if="tooltip.lore" class="tooltip-lore" v-html="formatText(tooltip.lore)"></div>
-    </div>
+      :tooltip="tooltip"
+      :format="formatText"
+      extra-class="mc-draw-tooltip"
+    />
   </div>
 </template>
 
@@ -250,6 +236,8 @@ import { formatMinecraftText, type InlineEmojiEntry } from '../utils/minecraftTe
 import { REEL_GUI_HEIGHT, REEL_GUI_WIDTH } from '../utils/mcReelGui'
 import { useMcTooltip } from '../utils/useMcTooltip'
 import McAudioControl from './McAudioControl.vue'
+import McFloatingTooltip from './McFloatingTooltip.vue'
+import McMobileDetailCard from './McMobileDetailCard.vue'
 
 export interface ReelDisplaySlot {
   col: number
@@ -497,7 +485,4 @@ async function onBottomBtnClick(
   }
 }
 
-.mc-draw-tooltip .tooltip-lore {
-  margin-top: 8px;
-}
 </style>

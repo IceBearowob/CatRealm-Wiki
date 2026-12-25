@@ -26,40 +26,27 @@
       />
 
       <!-- 手機版點擊詳情卡 / 操作提示 -->
-      <div v-if="isMobileView && selectedSlot" class="mc-mobile-detail-card">
-        <div class="mc-detail-header">
-          <img
-            v-if="selectedSlot.icon"
-            :src="withBase(selectedSlot.icon)"
-            :alt="selectedSlot.rawName"
-            class="mc-detail-icon"
-            :class="{ 'is-enchanted': selectedSlot.enchanted }"
-          />
-          <div class="mc-detail-title" v-html="formatTableText(selectedSlot.title)"></div>
-          <button
-            type="button"
-            class="mc-detail-close"
-            aria-label="關閉詳情"
-            @click="selectedSlotKey = null"
-          >✕</button>
-        </div>
-        <div v-if="selectedSlot.lore" class="mc-detail-lore" v-html="formatTableText(selectedSlot.lore)"></div>
-      </div>
+      <McMobileDetailCard
+        v-if="isMobileView && selectedSlot"
+        :icon="selectedSlot.icon"
+        :icon-alt="selectedSlot.rawName"
+        :enchanted="selectedSlot.enchanted"
+        :title="selectedSlot.title"
+        :lore="selectedSlot.lore"
+        :format="formatTableText"
+        @close="selectedSlotKey = null"
+      />
       <div v-else-if="isMobileView" class="mc-mobile-hint">
         點擊突破台槽位或圖示查看說明
       </div>
     </div>
 
     <!-- Minecraft 經典黑紫 Tooltip 懸浮窗 -->
-    <div
+    <McFloatingTooltip
       ref="tooltipRef"
-      class="mc-floating-tooltip"
-      :class="{ visible: tooltip.visible, 'placement-bottom': tooltip.placement === 'bottom' }"
-      :style="{ left: tooltip.x + 'px', top: tooltip.y + 'px' }"
-    >
-      <div class="tooltip-title" v-html="formatTableText(tooltip.title)"></div>
-      <div v-if="tooltip.lore" class="tooltip-lore" v-html="formatTableText(tooltip.lore)"></div>
-    </div>
+      :tooltip="tooltip"
+      :format="formatTableText"
+    />
   </div>
 </template>
 
@@ -69,6 +56,8 @@ import { withBase } from 'vitepress'
 import { formatMinecraftText } from '../utils/minecraftText'
 import { pickMcEmojis } from '../utils/mcEmoji'
 import { useMcTooltip } from '../utils/useMcTooltip'
+import McFloatingTooltip from './McFloatingTooltip.vue'
+import McMobileDetailCard from './McMobileDetailCard.vue'
 import McBreakthroughCanvas, { type McBreakthroughSlot } from './McBreakthroughCanvas.vue'
 
 type TableMode = 'empty' | 'ready' | 'shortage'

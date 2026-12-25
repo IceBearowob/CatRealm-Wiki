@@ -7,7 +7,7 @@
 
 ## 信標介面
 
-<CatRealmBeaconGui />
+<CatRealmStaticGui preset="beacon" />
 
 ## 新增與管理信標
 

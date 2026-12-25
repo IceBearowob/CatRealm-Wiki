@@ -178,38 +178,27 @@
       </div>
 
       <!-- 手機版詳情卡 / 提示 -->
-      <div v-if="isMobileView && selectedNode" class="mc-mobile-detail-card">
-        <div class="mc-detail-header">
-          <img
-            :src="withBase(selectedNode.icon)"
-            :alt="selectedNode.alt"
-            class="mc-detail-icon"
-          />
-          <div class="mc-detail-title" v-html="formatText(selectedNode.title)"></div>
-          <button
-            type="button"
-            class="mc-detail-close"
-            aria-label="關閉詳情"
-            @click="selectedKey = null"
-          >✕</button>
-        </div>
-        <div class="mc-detail-lore" v-html="formatText(buildNodeLore(selectedNode))"></div>
-      </div>
+      <McMobileDetailCard
+        v-if="isMobileView && selectedNode"
+        :icon="selectedNode.icon"
+        :icon-alt="selectedNode.alt"
+        :title="selectedNode.title"
+        :lore="buildNodeLore(selectedNode)"
+        :format="formatText"
+        @close="selectedKey = null"
+      />
       <div v-else class="mc-adv-hint">
         {{ hintText }}
       </div>
     </div>
 
     <!-- Minecraft 經典黑紫 Tooltip -->
-    <div
+    <McFloatingTooltip
       ref="tooltipRef"
-      class="mc-floating-tooltip mc-preview-tooltip"
-      :class="{ visible: tooltip.visible, 'placement-bottom': tooltip.placement === 'bottom' }"
-      :style="{ left: tooltip.x + 'px', top: tooltip.y + 'px' }"
-    >
-      <div class="tooltip-title" v-html="formatText(tooltip.title)"></div>
-      <div v-if="tooltip.lore" class="tooltip-lore" v-html="formatText(tooltip.lore)"></div>
-    </div>
+      :tooltip="tooltip"
+      :format="formatText"
+      extra-class="mc-preview-tooltip"
+    />
   </div>
 </template>
 
@@ -220,6 +209,8 @@ import { formatMinecraftText } from '../utils/minecraftText'
 import { pickMcEmojis } from '../utils/mcEmoji'
 import type { McGuiPreviewSlot } from '../utils/mcReelGui'
 import { useMcTooltip } from '../utils/useMcTooltip'
+import McFloatingTooltip from './McFloatingTooltip.vue'
+import McMobileDetailCard from './McMobileDetailCard.vue'
 import {
   ADVANCEMENT_TABS,
   ADVANCEMENT_TREES,
@@ -670,7 +661,4 @@ function onTouchEnd(): void {
   box-sizing: border-box;
 }
 
-.mc-preview-tooltip .tooltip-lore {
-  margin-top: 10px;
-}
 </style>

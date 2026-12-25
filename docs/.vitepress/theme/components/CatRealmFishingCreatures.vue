@@ -1,20 +1,20 @@
 <template>
-  <div class="cr-fish-wrap">
+  <div class="cr-cat-wrap">
     <!-- 搜尋與篩選工具列 -->
-    <div class="cr-fish-toolbar">
-      <div class="cr-fish-top-row">
-        <div class="cr-fish-search-box">
+    <div class="cr-cat-toolbar">
+      <div class="cr-cat-top-row">
+        <div class="cr-cat-search-box">
           <input
             v-model="searchQuery"
             type="text"
-            class="cr-fish-search-input"
+            class="cr-cat-search-input"
             placeholder="搜尋名稱、烤熟名稱或英文 ID…"
             aria-label="搜尋悠閒釣魚生物"
           />
           <button
             v-if="searchQuery"
             type="button"
-            class="cr-fish-clear-btn"
+            class="cr-cat-clear-btn"
             aria-label="清除搜尋"
             @click="searchQuery = ''"
           >
@@ -22,14 +22,14 @@
           </button>
         </div>
 
-        <div class="cr-fish-status">
-          <span class="cr-fish-count">
+        <div class="cr-cat-status">
+          <span class="cr-cat-count">
             顯示 <strong>{{ filteredCreatures.length }}</strong> / {{ LEISURE_FISHING_CREATURES.length }} 種
           </span>
           <button
             v-if="hasActiveFilter"
             type="button"
-            class="cr-fish-reset-btn"
+            class="cr-cat-reset-btn"
             @click="resetFilters"
           >
             清除篩選
@@ -37,14 +37,14 @@
         </div>
       </div>
 
-      <div class="cr-fish-filter-rows">
-        <div class="cr-fish-filter-row" role="group" aria-label="海域篩選">
-          <span class="cr-fish-filter-label">海域</span>
+      <div class="cr-cat-filter-rows">
+        <div class="cr-cat-filter-row" role="group" aria-label="海域篩選">
+          <span class="cr-cat-filter-label">海域</span>
           <button
             v-for="opt in ZONE_OPTIONS"
             :key="opt.value"
             type="button"
-            class="cr-fish-pill"
+            class="cr-cat-pill"
             :class="{ 'is-active': activeZone === opt.value }"
             @click="activeZone = opt.value"
           >
@@ -52,13 +52,13 @@
           </button>
         </div>
 
-        <div class="cr-fish-filter-row" role="group" aria-label="捕獲方式篩選">
-          <span class="cr-fish-filter-label">捕獲</span>
+        <div class="cr-cat-filter-row" role="group" aria-label="捕獲方式篩選">
+          <span class="cr-cat-filter-label">捕獲</span>
           <button
             v-for="opt in METHOD_OPTIONS"
             :key="opt.value"
             type="button"
-            class="cr-fish-pill"
+            class="cr-cat-pill"
             :class="{ 'is-active': activeMethod === opt.value }"
             @click="activeMethod = opt.value"
           >
@@ -66,13 +66,13 @@
           </button>
         </div>
 
-        <div class="cr-fish-filter-row" role="group" aria-label="季節篩選">
-          <span class="cr-fish-filter-label">季節</span>
+        <div class="cr-cat-filter-row" role="group" aria-label="季節篩選">
+          <span class="cr-cat-filter-label">季節</span>
           <button
             v-for="opt in SEASON_OPTIONS"
             :key="opt.value"
             type="button"
-            class="cr-fish-pill"
+            class="cr-cat-pill"
             :class="{ 'is-active': activeSeason === opt.value }"
             @click="activeSeason = opt.value"
           >
@@ -80,13 +80,13 @@
           </button>
         </div>
 
-        <div class="cr-fish-filter-row" role="group" aria-label="特性篩選">
-          <span class="cr-fish-filter-label">特性</span>
+        <div class="cr-cat-filter-row" role="group" aria-label="特性篩選">
+          <span class="cr-cat-filter-label">特性</span>
           <button
             v-for="opt in TRAIT_OPTIONS"
             :key="opt.value"
             type="button"
-            class="cr-fish-pill"
+            class="cr-cat-pill"
             :class="{ 'is-active': activeTrait === opt.value }"
             @click="activeTrait = opt.value"
           >
@@ -97,10 +97,10 @@
     </div>
 
     <!-- 空結果 -->
-    <div v-if="filteredCreatures.length === 0" class="cr-fish-empty">
-      <div class="cr-fish-empty-title">找不到符合條件的海洋生物</div>
-      <div class="cr-fish-empty-desc">請試著放寬篩選條件或變更關鍵字。</div>
-      <button type="button" class="cr-fish-reset-btn" @click="resetFilters">清除篩選</button>
+    <div v-if="filteredCreatures.length === 0" class="cr-cat-empty">
+      <div class="cr-cat-empty-title">找不到符合條件的海洋生物</div>
+      <div class="cr-cat-empty-desc">請試著放寬篩選條件或變更關鍵字。</div>
+      <button type="button" class="cr-cat-reset-btn" @click="resetFilters">清除篩選</button>
     </div>
 
     <!-- 3D 卡片網格 -->
@@ -109,22 +109,22 @@
         v-for="fish in filteredCreatures"
         :key="fish.key"
         type="button"
-        class="cr-fish-card"
+        class="cr-cat-card"
         @click="openModal(fish)"
       >
-        <div class="cr-fish-card-badges">
-          <span v-if="fish.season" class="cr-fish-badge" :class="`is-season-${seasonSlug(fish.season)}`">
+        <div class="cr-cat-card-badges">
+          <span v-if="fish.season" class="cr-cat-badge cr-fish-badge" :class="`is-season-${seasonSlug(fish.season)}`">
             {{ fish.season }}
           </span>
-          <span v-if="fish.rarity !== 'common'" class="cr-fish-badge" :class="`is-rarity-${fish.rarity}`">
+          <span v-if="fish.rarity !== 'common'" class="cr-cat-badge cr-fish-badge" :class="`is-rarity-${fish.rarity}`">
             {{ RARITY_LABELS[fish.rarity] }}
           </span>
-          <span v-if="fish.bite" class="cr-fish-badge is-danger">追咬</span>
-          <span v-else-if="fish.touchPoison" class="cr-fish-badge is-poison">中毒</span>
-          <span v-else-if="fish.electric" class="cr-fish-badge is-electric">觸電</span>
+          <span v-if="fish.bite" class="cr-cat-badge cr-fish-badge is-danger">追咬</span>
+          <span v-else-if="fish.touchPoison" class="cr-cat-badge cr-fish-badge is-poison">中毒</span>
+          <span v-else-if="fish.electric" class="cr-cat-badge cr-fish-badge is-electric">觸電</span>
         </div>
 
-        <div class="cr-fish-card-img-wrap">
+        <div class="cr-cat-card-img-wrap">
           <img
             :src="withBase(fish.modelImage)"
             :alt="fish.name"
@@ -133,152 +133,115 @@
           />
         </div>
 
-        <div class="cr-fish-card-name">{{ fish.name }}</div>
-        <div class="cr-fish-card-meta">{{ fish.zone }}・{{ METHOD_LABELS[fish.method] }}</div>
+        <div class="cr-cat-card-name">{{ fish.name }}</div>
+        <div class="cr-cat-card-meta">{{ fish.zone }}・{{ METHOD_LABELS[fish.method] }}</div>
       </button>
     </div>
 
-    <!-- 詳情彈窗（僅於點擊後開啟，避免 SSR Teleport mismatch） -->
-    <Teleport v-if="selectedFish" to="body">
-      <div
-        class="cr-fish-modal-backdrop"
-        role="dialog"
-        aria-modal="true"
-        :aria-label="selectedFish.name"
-        @click.self="closeModal"
-      >
-        <div class="cr-fish-modal">
-          <div class="cr-fish-modal-header">
-            <div class="cr-fish-modal-header-text">
-              <div class="cr-fish-modal-title">{{ selectedFish.name }}</div>
-              <code class="cr-fish-modal-id">leisure_fishing.{{ selectedFish.key }}</code>
-            </div>
-            <button
-              type="button"
-              class="cr-fish-modal-close"
-              aria-label="關閉視窗"
-              @click="closeModal"
-            >
-              ✕
-            </button>
+    <!-- 詳情彈窗 -->
+    <McCatalogModal
+      :open="Boolean(selectedFish)"
+      :title="selectedFish?.name ?? ''"
+      :id-text="selectedFish ? `leisure_fishing.${selectedFish.key}` : ''"
+      :current-index="selectedIndex"
+      :total="filteredCreatures.length"
+      :reset-scroll-key="selectedKey"
+      @close="closeModal"
+      @step="stepModal"
+    >
+      <template v-if="selectedFish">
+        <div class="cr-cat-modal-head">
+          <div class="cr-cat-modal-showcase">
+            <img :src="withBase(selectedFish.modelImage)" :alt="selectedFish.name" />
           </div>
 
-          <div ref="modalBodyRef" class="cr-fish-modal-body">
-            <div class="cr-fish-modal-head">
-              <div class="cr-fish-modal-showcase">
-                <img :src="withBase(selectedFish.modelImage)" :alt="selectedFish.name" />
-              </div>
+          <div class="cr-cat-modal-title-group">
+            <div class="cr-cat-modal-badges">
+              <span v-if="selectedFish.season" class="cr-cat-badge cr-fish-badge" :class="`is-season-${seasonSlug(selectedFish.season)}`">
+                {{ selectedFish.season }}季限定
+              </span>
+              <span v-else class="cr-cat-badge is-neutral">全季出現</span>
 
-              <div class="cr-fish-modal-title-group">
-                <div class="cr-fish-modal-badges">
-                  <span v-if="selectedFish.season" class="cr-fish-badge" :class="`is-season-${seasonSlug(selectedFish.season)}`">
-                    {{ selectedFish.season }}季限定
-                  </span>
-                  <span v-else class="cr-fish-badge is-neutral">全季出現</span>
+              <span v-if="selectedFish.rarity !== 'common'" class="cr-cat-badge cr-fish-badge" :class="`is-rarity-${selectedFish.rarity}`">
+                {{ RARITY_LABELS[selectedFish.rarity] }}
+              </span>
 
-                  <span v-if="selectedFish.rarity !== 'common'" class="cr-fish-badge" :class="`is-rarity-${selectedFish.rarity}`">
-                    {{ RARITY_LABELS[selectedFish.rarity] }}
-                  </span>
-
-                  <span v-if="selectedFish.bite" class="cr-fish-badge is-danger">主動追咬</span>
-                  <span v-if="selectedFish.touchPoison" class="cr-fish-badge is-poison">觸碰中毒</span>
-                  <span v-if="selectedFish.electric" class="cr-fish-badge is-electric">觸碰觸電</span>
-                  <span v-if="selectedFish.stationary" class="cr-fish-badge is-neutral">不會移動</span>
-                </div>
-
-                <dl class="cr-fish-dl">
-                  <div>
-                    <dt>棲息分區</dt>
-                    <dd>{{ selectedFish.zone }}</dd>
-                  </div>
-                  <div>
-                    <dt>捕獲方式</dt>
-                    <dd>{{ METHOD_LABELS[selectedFish.method] }}</dd>
-                  </div>
-                  <div>
-                    <dt>出現季節</dt>
-                    <dd>{{ selectedFish.season ? `${selectedFish.season}（限定）` : '全季' }}</dd>
-                  </div>
-                  <div>
-                    <dt>稀有度</dt>
-                    <dd>{{ RARITY_LABELS[selectedFish.rarity] }}</dd>
-                  </div>
-                  <div>
-                    <dt>離水存活</dt>
-                    <dd>{{ selectedFish.dryOut }}</dd>
-                  </div>
-                  <div class="cr-fish-dl-full">
-                    <dt>行為與危險</dt>
-                    <dd>{{ describeBehavior(selectedFish) }}</dd>
-                  </div>
-                </dl>
-              </div>
+              <span v-if="selectedFish.bite" class="cr-cat-badge cr-fish-badge is-danger">主動追咬</span>
+              <span v-if="selectedFish.touchPoison" class="cr-cat-badge cr-fish-badge is-poison">觸碰中毒</span>
+              <span v-if="selectedFish.electric" class="cr-cat-badge cr-fish-badge is-electric">觸碰觸電</span>
+              <span v-if="selectedFish.stationary" class="cr-cat-badge is-neutral">不會移動</span>
             </div>
 
-            <div class="cr-fish-drops-section">
-              <div class="cr-fish-drops-title">捕獲與烹飪物品</div>
-              <div class="cr-fish-drops-grid">
-                <div class="cr-fish-drop-card">
-                  <img
-                    :src="withBase(selectedFish.rawIcon)"
-                    :alt="selectedFish.name"
-                    class="cr-fish-pixel-icon"
-                  />
-                  <div class="cr-fish-drop-info">
-                    <div class="cr-fish-drop-name">{{ selectedFish.name }}</div>
-                    <div class="cr-fish-drop-desc">
-                      小／中／大體型・堆疊上限 16・可放回領地飼養或烹飪（生食不可吃）
-                    </div>
-                  </div>
-                </div>
-
-                <div class="cr-fish-drop-card">
-                  <img
-                    :src="withBase(selectedFish.cookedIcon)"
-                    :alt="selectedFish.cookedName"
-                    class="cr-fish-pixel-icon"
-                  />
-                  <div class="cr-fish-drop-info">
-                    <div class="cr-fish-drop-name">{{ selectedFish.cookedName }}</div>
-                    <div class="cr-fish-drop-desc">
-                      熔爐 10 秒／煙燻爐 5 秒／營火 30 秒・0.35 經驗・堆疊上限 64
-                    </div>
-                  </div>
-                </div>
+            <dl class="cr-cat-dl">
+              <div>
+                <dt>棲息分區</dt>
+                <dd>{{ selectedFish.zone }}</dd>
               </div>
-            </div>
-          </div>
-
-          <div class="cr-fish-modal-nav">
-            <button
-              type="button"
-              class="cr-fish-nav-btn"
-              :disabled="filteredCreatures.length <= 1"
-              @click="stepModal(-1)"
-            >
-              ← 上一隻
-            </button>
-            <span class="cr-fish-nav-index">
-              {{ selectedIndex + 1 }} / {{ filteredCreatures.length }}
-            </span>
-            <button
-              type="button"
-              class="cr-fish-nav-btn"
-              :disabled="filteredCreatures.length <= 1"
-              @click="stepModal(1)"
-            >
-              下一隻 →
-            </button>
+              <div>
+                <dt>捕獲方式</dt>
+                <dd>{{ METHOD_LABELS[selectedFish.method] }}</dd>
+              </div>
+              <div>
+                <dt>出現季節</dt>
+                <dd>{{ selectedFish.season ? `${selectedFish.season}（限定）` : '全季' }}</dd>
+              </div>
+              <div>
+                <dt>稀有度</dt>
+                <dd>{{ RARITY_LABELS[selectedFish.rarity] }}</dd>
+              </div>
+              <div>
+                <dt>離水存活</dt>
+                <dd>{{ selectedFish.dryOut }}</dd>
+              </div>
+              <div class="cr-cat-dl-full">
+                <dt>行為與危險</dt>
+                <dd>{{ describeBehavior(selectedFish) }}</dd>
+              </div>
+            </dl>
           </div>
         </div>
-      </div>
-    </Teleport>
+
+        <div class="cr-cat-drops-section">
+          <div class="cr-cat-drops-title">捕獲與烹飪物品</div>
+          <div class="cr-fish-drops-grid">
+            <div class="cr-cat-drop-card">
+              <img
+                :src="withBase(selectedFish.rawIcon)"
+                :alt="selectedFish.name"
+                class="cr-cat-pixel-icon"
+              />
+              <div class="cr-cat-drop-info">
+                <div class="cr-cat-drop-name">{{ selectedFish.name }}</div>
+                <div class="cr-cat-drop-desc">
+                  小／中／大體型・堆疊上限 16・可放回領地飼養或烹飪（生食不可吃）
+                </div>
+              </div>
+            </div>
+
+            <div class="cr-cat-drop-card">
+              <img
+                :src="withBase(selectedFish.cookedIcon)"
+                :alt="selectedFish.cookedName"
+                class="cr-cat-pixel-icon"
+              />
+              <div class="cr-cat-drop-info">
+                <div class="cr-cat-drop-name">{{ selectedFish.cookedName }}</div>
+                <div class="cr-cat-drop-desc">
+                  熔爐 10 秒／煙燻爐 5 秒／營火 30 秒・0.35 經驗・堆疊上限 64
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </template>
+    </McCatalogModal>
   </div>
 </template>
 
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { computed, ref } from 'vue'
 import { withBase } from 'vitepress'
+import McCatalogModal from './McCatalogModal.vue'
 import {
   LEISURE_FISHING_CREATURES,
   type FishingCreature,
@@ -403,38 +366,6 @@ const selectedFish = computed<FishingCreature | null>(() => {
   return filteredCreatures.value[selectedIndex.value] ?? null
 })
 
-const modalBodyRef = ref<HTMLElement | null>(null)
-const isModalOpen = computed(() => Boolean(selectedFish.value))
-
-let previousBodyOverflow: string | null = null
-
-function lockBodyScroll() {
-  if (typeof document === 'undefined') return
-  if (previousBodyOverflow === null) {
-    previousBodyOverflow = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
-  }
-}
-
-function unlockBodyScroll() {
-  if (typeof document === 'undefined') return
-  if (previousBodyOverflow !== null) {
-    document.body.style.overflow = previousBodyOverflow
-    previousBodyOverflow = null
-  }
-}
-
-watch(isModalOpen, (open) => {
-  if (open) lockBodyScroll()
-  else unlockBodyScroll()
-})
-
-watch(selectedKey, () => {
-  if (modalBodyRef.value) {
-    modalBodyRef.value.scrollTop = 0
-  }
-})
-
 function seasonSlug(season: FishingSeason): string {
   if (season === '春') return 'spring'
   if (season === '夏') return 'summer'
@@ -484,234 +415,19 @@ function stepModal(delta: number) {
   const nextIdx = (selectedIndex.value + delta + list.length) % list.length
   selectedKey.value = list[nextIdx].key
 }
-
-function handleKeydown(e: KeyboardEvent) {
-  if (!selectedFish.value) return
-  if (e.key === 'Escape') closeModal()
-  else if (e.key === 'ArrowLeft') stepModal(-1)
-  else if (e.key === 'ArrowRight') stepModal(1)
-}
-
-onMounted(() => {
-  window.addEventListener('keydown', handleKeydown)
-})
-
-onBeforeUnmount(() => {
-  window.removeEventListener('keydown', handleKeydown)
-  unlockBodyScroll()
-})
 </script>
 
 <style scoped>
-.cr-fish-wrap {
-  margin: 16px 0 24px;
-}
-
-.cr-fish-toolbar {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  padding: 14px 16px;
-  border-radius: 10px;
-  border: 1px solid var(--vp-c-divider);
-  background: var(--vp-c-bg-soft);
-  margin-bottom: 16px;
-}
-
-.cr-fish-top-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-}
-
-.cr-fish-search-box {
-  position: relative;
-  flex: 1 1 240px;
-  max-width: 380px;
-}
-
-.cr-fish-search-input {
-  width: 100%;
-  padding: 7px 30px 7px 12px;
-  border-radius: 8px;
-  border: 1px solid var(--vp-c-divider);
-  background: var(--vp-c-bg);
-  color: var(--vp-c-text-1);
-  font-size: 0.9rem;
-  outline: none;
-  transition: border-color 0.15s;
-}
-
-.cr-fish-search-input:focus {
-  border-color: var(--vp-c-brand-1);
-}
-
-.cr-fish-clear-btn {
-  position: absolute;
-  right: 8px;
-  top: 50%;
-  transform: translateY(-50%);
-  border: none;
-  background: transparent;
-  color: var(--vp-c-text-2);
-  cursor: pointer;
-  font-size: 0.85rem;
-  line-height: 1;
-  padding: 2px 4px;
-}
-
-.cr-fish-status {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 0.88rem;
-  color: var(--vp-c-text-2);
-}
-
-.cr-fish-count strong {
-  color: var(--vp-c-text-1);
-}
-
-.cr-fish-reset-btn {
-  padding: 4px 10px;
-  border-radius: 6px;
-  border: 1px solid var(--vp-c-divider);
-  background: var(--vp-c-bg);
-  color: var(--vp-c-text-1);
-  font-size: 0.82rem;
-  cursor: pointer;
-  transition: border-color 0.15s, color 0.15s;
-}
-
-.cr-fish-reset-btn:hover {
-  border-color: var(--vp-c-brand-1);
-  color: var(--vp-c-brand-1);
-}
-
-.cr-fish-filter-rows {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.cr-fish-filter-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px;
-}
-
-.cr-fish-filter-label {
-  width: 34px;
-  flex-shrink: 0;
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: var(--vp-c-text-2);
-}
-
-.cr-fish-pill {
-  padding: 3px 10px;
-  border-radius: 999px;
-  border: 1px solid var(--vp-c-divider);
-  background: var(--vp-c-bg);
-  color: var(--vp-c-text-2);
-  font-size: 0.8rem;
-  line-height: 1.5;
-  cursor: pointer;
-  transition: all 0.15s;
-}
-
-.cr-fish-pill:hover {
-  border-color: var(--vp-c-brand-1);
-  color: var(--vp-c-text-1);
-}
-
-.cr-fish-pill.is-active {
-  border-color: var(--vp-c-brand-1);
-  background: var(--vp-c-brand-soft);
-  color: var(--vp-c-brand-1);
-  font-weight: 600;
-}
-
-.cr-fish-empty {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  padding: 40px 20px;
-  border-radius: 10px;
-  border: 1px dashed var(--vp-c-divider);
-  background: var(--vp-c-bg-soft);
-  text-align: center;
-}
-
-.cr-fish-empty-title {
-  font-size: 1rem;
-  font-weight: 600;
-  color: var(--vp-c-text-1);
-}
-
-.cr-fish-empty-desc {
-  font-size: 0.88rem;
-  color: var(--vp-c-text-2);
-}
-
 .cr-fish-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(146px, 1fr));
   gap: 10px;
 }
 
-.cr-fish-card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 26px 10px 10px;
-  border-radius: 8px;
-  border: 1px solid var(--vp-c-divider);
-  background: var(--vp-c-bg-soft);
-  color: inherit;
-  text-align: center;
-  cursor: pointer;
-  transition: border-color 0.18s, transform 0.18s, box-shadow 0.18s;
-}
-
-.cr-fish-card:hover {
-  border-color: var(--vp-c-brand-1);
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-}
-
-.cr-fish-card-badges {
-  position: absolute;
-  top: 6px;
-  left: 6px;
-  right: 6px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
-  justify-content: flex-start;
-  pointer-events: none;
-}
-
-.cr-fish-badge {
-  display: inline-flex;
-  align-items: center;
-  padding: 1px 6px;
-  border-radius: 4px;
-  font-size: 0.7rem;
-  font-weight: 600;
-  line-height: 1.4;
-  border: 1px solid transparent;
-}
-
-.cr-fish-badge.is-neutral {
-  background: var(--vp-c-bg-elv);
-  border-color: var(--vp-c-divider);
-  color: var(--vp-c-text-2);
+.cr-fish-drops-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
 }
 
 .cr-fish-badge.is-season-spring {
@@ -770,330 +486,9 @@ onBeforeUnmount(() => {
 .dark .cr-fish-badge.is-poison { color: #bef264; }
 .dark .cr-fish-badge.is-electric { color: #fde047; }
 
-.cr-fish-card-img-wrap {
-  width: 100%;
-  height: 108px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 6px;
-}
-
-.cr-fish-card-img-wrap img {
-  max-width: 100%;
-  max-height: 100%;
-  width: auto;
-  height: auto;
-  object-fit: contain;
-  display: block;
-}
-
-.cr-fish-card-name {
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: var(--vp-c-text-1);
-  line-height: 1.3;
-}
-
-.cr-fish-card-meta {
-  font-size: 0.74rem;
-  color: var(--vp-c-text-2);
-  margin-top: 2px;
-}
-
-/* 詳情彈窗 */
-.cr-fish-modal-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 200;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-sizing: border-box;
-  padding:
-    max(16px, env(safe-area-inset-top))
-    max(16px, env(safe-area-inset-right))
-    max(16px, env(safe-area-inset-bottom))
-    max(16px, env(safe-area-inset-left));
-  background: rgba(0, 0, 0, 0.62);
-  backdrop-filter: blur(2px);
-  overscroll-behavior: contain;
-}
-
-.cr-fish-modal {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  width: min(680px, 100%);
-  max-height: calc(100vh - 32px);
-  max-height: min(100%, calc(100dvh - 32px));
-  overflow: hidden;
-  border-radius: 12px;
-  border: 1px solid var(--vp-c-divider);
-  background: var(--vp-c-bg);
-  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.35);
-}
-
-.cr-fish-modal-header {
-  flex-shrink: 0;
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 14px 16px 12px 20px;
-  border-bottom: 1px solid var(--vp-c-divider);
-  background: var(--vp-c-bg);
-}
-
-.cr-fish-modal-header-text {
-  min-width: 0;
-  flex: 1 1 auto;
-}
-
-.cr-fish-modal-close {
-  flex-shrink: 0;
-  width: 36px;
-  height: 36px;
-  border-radius: 8px;
-  border: 1px solid var(--vp-c-divider);
-  background: var(--vp-c-bg-soft);
-  color: var(--vp-c-text-2);
-  font-size: 1rem;
-  line-height: 1;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  touch-action: manipulation;
-}
-
-.cr-fish-modal-close:hover {
-  color: var(--vp-c-text-1);
-  border-color: var(--vp-c-brand-1);
-}
-
-.cr-fish-modal-body {
-  flex: 1 1 auto;
-  min-height: 0;
-  overflow-y: auto;
-  -webkit-overflow-scrolling: touch;
-  overscroll-behavior: contain;
-  padding: 16px 20px;
-}
-
-.cr-fish-modal-head {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 18px;
-  align-items: flex-start;
-}
-
-.cr-fish-modal-showcase {
-  width: 220px;
-  height: 220px;
-  flex-shrink: 0;
-  margin: 0 auto;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 12px;
-  border-radius: 10px;
-  border: 1px solid var(--vp-c-divider);
-  background: var(--vp-c-bg-soft);
-}
-
-.cr-fish-modal-showcase img {
-  max-width: 100%;
-  max-height: 100%;
-  object-fit: contain;
-}
-
-.cr-fish-modal-title-group {
-  flex: 1 1 260px;
-  min-width: 0;
-}
-
-.cr-fish-modal-title {
-  font-size: 1.3rem;
-  font-weight: 700;
-  line-height: 1.3;
-  color: var(--vp-c-text-1);
-  word-break: break-word;
-}
-
-.cr-fish-modal-id {
-  display: inline-block;
-  max-width: 100%;
-  margin-top: 4px;
-  padding: 2px 6px;
-  border-radius: 4px;
-  font-size: 0.78rem;
-  color: var(--vp-c-text-2);
-  background: var(--vp-c-bg-soft);
-  word-break: break-all;
-}
-
-.cr-fish-modal-badges {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.cr-fish-dl {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px 14px;
-  margin: 14px 0 0;
-  padding: 0;
-}
-
-.cr-fish-dl > div {
-  margin: 0;
-}
-
-.cr-fish-dl-full {
-  grid-column: 1 / -1;
-}
-
-.cr-fish-dl dt {
-  font-size: 0.74rem;
-  color: var(--vp-c-text-2);
-  margin: 0;
-}
-
-.cr-fish-dl dd {
-  font-size: 0.88rem;
-  font-weight: 500;
-  color: var(--vp-c-text-1);
-  margin: 2px 0 0;
-}
-
-.cr-fish-drops-section {
-  margin-top: 18px;
-  padding-top: 14px;
-  border-top: 1px solid var(--vp-c-divider);
-}
-
-.cr-fish-drops-title {
-  font-size: 0.88rem;
-  font-weight: 700;
-  color: var(--vp-c-text-1);
-  margin-bottom: 10px;
-}
-
-.cr-fish-drops-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 10px;
-}
-
-.cr-fish-drop-card {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 10px 12px;
-  border-radius: 8px;
-  border: 1px solid var(--vp-c-divider);
-  background: var(--vp-c-bg-soft);
-}
-
-.cr-fish-pixel-icon {
-  width: 40px;
-  height: 40px;
-  flex-shrink: 0;
-  image-rendering: pixelated;
-  object-fit: contain;
-}
-
-.cr-fish-drop-info {
-  min-width: 0;
-}
-
-.cr-fish-drop-name {
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: var(--vp-c-text-1);
-}
-
-.cr-fish-drop-desc {
-  font-size: 0.75rem;
-  line-height: 1.4;
-  color: var(--vp-c-text-2);
-  margin-top: 2px;
-}
-
-.cr-fish-modal-nav {
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 12px 20px;
-  border-top: 1px solid var(--vp-c-divider);
-  background: var(--vp-c-bg);
-}
-
-.cr-fish-nav-btn {
-  min-height: 36px;
-  padding: 6px 14px;
-  border-radius: 8px;
-  border: 1px solid var(--vp-c-divider);
-  background: var(--vp-c-bg-soft);
-  color: var(--vp-c-text-1);
-  font-size: 0.84rem;
-  font-weight: 500;
-  cursor: pointer;
-  touch-action: manipulation;
-}
-
-.cr-fish-nav-btn:hover:not(:disabled) {
-  border-color: var(--vp-c-brand-1);
-  color: var(--vp-c-brand-1);
-}
-
-.cr-fish-nav-btn:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
-}
-
-.cr-fish-nav-index {
-  font-size: 0.82rem;
-  color: var(--vp-c-text-2);
-}
-
 @media (max-width: 560px) {
   .cr-fish-grid {
     grid-template-columns: repeat(auto-fill, minmax(126px, 1fr));
-  }
-  .cr-fish-modal-backdrop {
-    padding:
-      max(10px, env(safe-area-inset-top))
-      max(10px, env(safe-area-inset-right))
-      max(10px, env(safe-area-inset-bottom))
-      max(10px, env(safe-area-inset-left));
-  }
-  .cr-fish-modal {
-    max-height: calc(100vh - 20px);
-    max-height: min(100%, calc(100dvh - 20px));
-  }
-  .cr-fish-modal-header {
-    padding: 12px 12px 10px 14px;
-  }
-  .cr-fish-modal-title {
-    font-size: 1.15rem;
-  }
-  .cr-fish-modal-body {
-    padding: 14px;
-  }
-  .cr-fish-modal-head {
-    gap: 12px;
-  }
-  .cr-fish-modal-showcase {
-    width: 160px;
-    height: 160px;
-  }
-  .cr-fish-modal-nav {
-    padding: 10px 14px;
   }
 }
 </style>

@@ -83,8 +83,14 @@
       </div>
 
       <!-- 手機版點擊詳情卡 / 操作提示 -->
-      <div v-if="isMobileView && mobileSelection" class="mc-mobile-detail-card">
-        <div class="mc-detail-header">
+      <McMobileDetailCard
+        v-if="isMobileView && mobileSelection"
+        :title="mobileSelection.kind === 'category' ? mobileSelection.category.title : mobileSelection.mode.title"
+        :lore="mobileSelection.kind === 'category' ? mobileSelection.category.lore : undefined"
+        :format="formatMinecraftText"
+        @close="mobileSelection = null"
+      >
+        <template #icon>
           <img
             v-if="mobileSelection.kind === 'category'"
             :src="withBase(mobileSelection.category.icon)"
@@ -95,43 +101,25 @@
             <img :src="withBase(mobileSelection.mode.tile0)" :alt="mobileSelection.mode.rawName" class="mc-mode-tile-left" />
             <img :src="withBase(mobileSelection.mode.tile1)" alt="" aria-hidden="true" class="mc-mode-tile-right" />
           </div>
-          <div
-            class="mc-detail-title"
-            v-html="formatMinecraftText(mobileSelection.kind === 'category' ? mobileSelection.category.title : mobileSelection.mode.title)"
-          ></div>
-          <button
-            type="button"
-            class="mc-detail-close"
-            aria-label="關閉詳情"
-            @click="mobileSelection = null"
-          >✕</button>
-        </div>
-        <div
-          v-if="mobileSelection.kind === 'category' && mobileSelection.category.lore"
-          class="mc-detail-lore"
-          v-html="formatMinecraftText(mobileSelection.category.lore)"
-        ></div>
-        <div v-if="mobileSelection.kind === 'mode' && mobileSelection.mode.link && mobileSelection.mode.ready" class="mc-detail-actions">
+        </template>
+        <template v-if="mobileSelection.kind === 'mode' && mobileSelection.mode.link && mobileSelection.mode.ready" #actions>
           <a :href="withBase(mobileSelection.mode.link)" class="mc-detail-action">
             前往 {{ mobileSelection.mode.rawName }} →
           </a>
-        </div>
-      </div>
+        </template>
+      </McMobileDetailCard>
       <div v-else-if="isMobileView" class="mc-mobile-hint">
         點擊左側分類切換模式，點擊右側橫幅查看或前往模式頁面
       </div>
     </div>
 
     <!-- Minecraft 經典黑紫 Tooltip 懸浮窗 -->
-    <div
+    <McFloatingTooltip
       ref="tooltipRef"
-      class="mc-floating-tooltip mc-mode-tooltip"
-      :class="{ visible: tooltip.visible, 'placement-bottom': tooltip.placement === 'bottom' }"
-      :style="{ left: tooltip.x + 'px', top: tooltip.y + 'px' }"
-    >
-      <div class="tooltip-title" v-html="formatMinecraftText(tooltip.title)"></div>
-      <div v-if="tooltip.lore" class="tooltip-lore" v-html="formatMinecraftText(tooltip.lore)"></div>
-    </div>
+      :tooltip="tooltip"
+      :format="formatMinecraftText"
+      extra-class="mc-mode-tooltip"
+    />
   </div>
 </template>
 
@@ -146,6 +134,8 @@ import {
 } from '../data/modeData'
 import { formatMinecraftText } from '../utils/minecraftText'
 import { useMcTooltip } from '../utils/useMcTooltip'
+import McFloatingTooltip from './McFloatingTooltip.vue'
+import McMobileDetailCard from './McMobileDetailCard.vue'
 
 interface ModeSlotCoord {
   x: number
@@ -360,7 +350,4 @@ function onModeClick(mode: ModeItemDefinition) {
   }
 }
 
-.mc-mode-tooltip .tooltip-lore {
-  margin-top: 10px;
-}
 </style>

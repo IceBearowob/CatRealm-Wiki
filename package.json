@@ -19,7 +19,7 @@
     "vitepress"
   ],
   "author": "",
-  "license": "MIT",
+  "license": "UNLICENSED",
   "devDependencies": {
     "@types/node": "^26.6.5",
     "esbuild": "^0.21.5",

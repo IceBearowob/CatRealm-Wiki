@@ -4,7 +4,7 @@
 
 ## 月卡介面
 
-<CatRealmPassGui />
+<CatRealmStaticGui preset="pass" />
 
 ## 取得方式與規格
 

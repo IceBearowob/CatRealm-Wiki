@@ -8,11 +8,14 @@
 
 ## 獲取方式
 
-精煉板可從 **[首領試煉](/mechanics/mode/boss-trial)** 通關後的 [結算寶箱](/items/boss-trial-chest) 掉落，單件掉落機率為簡單 **68%**／普通 **53%**／困難 **42%**。此外，在 **[賽季獎勵](/mechanics/rank-live/rank)** 中，換季結算達 **王者（3,000 點以上）** 牌位時，系統也會透過信件發放 **隨機精煉板 × 1**。
+全部 **17 種**精煉板皆可透過以下管道取得：
+
+- **[首領試煉](/mechanics/mode/boss-trial)**：通關後開啟 **[首領試煉結算寶箱](/items/boss-trial-chest)** 依難度機率掉落（各難度與道具精煉板權重機率詳見寶箱頁）。
+- **[賽季獎勵](/mechanics/rank-live/rank)**：換季結算達 **王者（3,000 點以上）** 牌位時，系統會透過信件發放 **隨機精煉板 × 1**。
 
 ## 用途
 
-在[**附魔突破台**](/items/enchant-breakthrough-table)進行 **[突破](/mechanics/breakthrough)** 時，將與目標裝備類型相符的精煉板放入精煉板槽位（並搭配 **[附魔石](/items/enchant-stones)**、鑽石與經驗等級）。精煉板僅於**突破成功時消耗 ×1**，突破失敗不會扣除。
+在 [**附魔突破台**](/items/enchant-breakthrough-table) 進行 **[突破](/mechanics/breakthrough)** 時，放入與目標裝備類型相符的精煉板（並搭配 **[附魔石](/items/enchant-stones)**、鑽石與經驗等級）；僅於**突破成功時消耗 ×1**，失敗不扣除。
 
 ### 裝備對應與道具精煉板規則
 
@@ -20,35 +23,9 @@
 
 其中，弓、弩、三叉戟、釣竿、打火石與刷子僅能突破 4 種通用 **[特殊附魔](/mechanics/special-enchants)**（自動修補、損毀救援、不滅、無限耐久）。另外，舊版的剪刀、釣竿、打火石、刷子精煉板會自動轉換為「道具精煉板」。
 
-## 精煉板一覽
+## 精煉板一覽與資料
 
-<div class="mc-item-table">
-
-| 圖片 | 名稱 | 獲取方式 |
-| :---: | :---: | :---: |
-| <img :src="withBase('/textures/item/custom/enchant_breakthrough/plate/pickaxe.png')" alt="鎬精煉板" /> | **鎬精煉板** | [首領試煉](/mechanics/mode/boss-trial)、[賽季獎勵](/mechanics/rank-live/rank) |
-| <img :src="withBase('/textures/item/custom/enchant_breakthrough/plate/axe.png')" alt="斧精煉板" /> | **斧精煉板** | [首領試煉](/mechanics/mode/boss-trial)、[賽季獎勵](/mechanics/rank-live/rank) |
-| <img :src="withBase('/textures/item/custom/enchant_breakthrough/plate/shovel.png')" alt="鏟精煉板" /> | **鏟精煉板** | [首領試煉](/mechanics/mode/boss-trial)、[賽季獎勵](/mechanics/rank-live/rank) |
-| <img :src="withBase('/textures/item/custom/enchant_breakthrough/plate/hoe.png')" alt="鋤精煉板" /> | **鋤精煉板** | [首領試煉](/mechanics/mode/boss-trial)、[賽季獎勵](/mechanics/rank-live/rank) |
-| <img :src="withBase('/textures/item/custom/enchant_breakthrough/plate/tool.png')" alt="道具精煉板" /> | **道具精煉板** | [首領試煉](/mechanics/mode/boss-trial)、[賽季獎勵](/mechanics/rank-live/rank) |
-| <img :src="withBase('/textures/item/custom/enchant_breakthrough/plate/sword.png')" alt="劍精煉板" /> | **劍精煉板** | [首領試煉](/mechanics/mode/boss-trial)、[賽季獎勵](/mechanics/rank-live/rank) |
-| <img :src="withBase('/textures/item/custom/enchant_breakthrough/plate/spear.png')" alt="矛精煉板" /> | **矛精煉板** | [首領試煉](/mechanics/mode/boss-trial)、[賽季獎勵](/mechanics/rank-live/rank) |
-| <img :src="withBase('/textures/item/custom/enchant_breakthrough/plate/mace.png')" alt="重錘精煉板" /> | **重錘精煉板** | [首領試煉](/mechanics/mode/boss-trial)、[賽季獎勵](/mechanics/rank-live/rank) |
-| <img :src="withBase('/textures/item/custom/enchant_breakthrough/plate/bow.png')" alt="弓精煉板" /> | **弓精煉板** | [首領試煉](/mechanics/mode/boss-trial)、[賽季獎勵](/mechanics/rank-live/rank) |
-| <img :src="withBase('/textures/item/custom/enchant_breakthrough/plate/crossbow.png')" alt="弩精煉板" /> | **弩精煉板** | [首領試煉](/mechanics/mode/boss-trial)、[賽季獎勵](/mechanics/rank-live/rank) |
-| <img :src="withBase('/textures/item/custom/enchant_breakthrough/plate/trident.png')" alt="三叉戟精煉板" /> | **三叉戟精煉板** | [首領試煉](/mechanics/mode/boss-trial)、[賽季獎勵](/mechanics/rank-live/rank) |
-| <img :src="withBase('/textures/item/custom/enchant_breakthrough/plate/helmet.png')" alt="頭盔精煉板" /> | **頭盔精煉板** | [首領試煉](/mechanics/mode/boss-trial)、[賽季獎勵](/mechanics/rank-live/rank) |
-| <img :src="withBase('/textures/item/custom/enchant_breakthrough/plate/chestplate.png')" alt="胸甲精煉板" /> | **胸甲精煉板** | [首領試煉](/mechanics/mode/boss-trial)、[賽季獎勵](/mechanics/rank-live/rank) |
-| <img :src="withBase('/textures/item/custom/enchant_breakthrough/plate/leggings.png')" alt="護腿精煉板" /> | **護腿精煉板** | [首領試煉](/mechanics/mode/boss-trial)、[賽季獎勵](/mechanics/rank-live/rank) |
-| <img :src="withBase('/textures/item/custom/enchant_breakthrough/plate/boots.png')" alt="靴子精煉板" /> | **靴子精煉板** | [首領試煉](/mechanics/mode/boss-trial)、[賽季獎勵](/mechanics/rank-live/rank) |
-| <img :src="withBase('/textures/item/custom/enchant_breakthrough/plate/elytra.png')" alt="鞘翅精煉板" /> | **鞘翅精煉板** | [首領試煉](/mechanics/mode/boss-trial)、[賽季獎勵](/mechanics/rank-live/rank) |
-| <img :src="withBase('/textures/item/custom/enchant_breakthrough/plate/shield.png')" alt="盾牌精煉板" /> | **盾牌精煉板** | [首領試煉](/mechanics/mode/boss-trial)、[賽季獎勵](/mechanics/rank-live/rank) |
-
-</div>
-
-## 資料
-
-以下列出所有精煉板在遊戲內對應的 `UniqueKey`（物品 ID）：
+以下列出全部 17 種精煉板與遊戲內 `UniqueKey`（物品 ID）：
 
 <div class="mc-data-table">
 

@@ -127,6 +127,16 @@
   text-shadow: 2px 2px 0 #3f3f3f;
 }
 
+.mc-floating-tooltip.mc-preview-tooltip .tooltip-lore,
+.mc-floating-tooltip.mc-mode-tooltip .tooltip-lore,
+.mc-floating-tooltip.is-relaxed-lore .tooltip-lore {
+  margin-top: 10px;
+}
+
+.mc-floating-tooltip.mc-draw-tooltip .tooltip-lore {
+  margin-top: 8px;
+}
+
 .mc-inline-emoji {
   display: inline-block;
   width: auto;

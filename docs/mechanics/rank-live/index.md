@@ -6,7 +6,7 @@
 
 上方七枚徽章代表七階牌位，中間的星空橫幅為「**允許上鏡**」（預設關閉），下方按鈕為「**快看我！**」搖鈴。點擊牌位圖示或直播區域可前往對應子頁面：
 
-<CatRealmRankLiveGui />
+<CatRealmStaticGui preset="rank-live" />
 
 ## 子頁面導覽
 

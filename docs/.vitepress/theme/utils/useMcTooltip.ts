@@ -2,16 +2,29 @@ import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref, watch } 
 
 export const MOBILE_MEDIA_QUERY = '(max-width: 768px), (hover: none), (pointer: coarse)'
 
+export interface McTooltipState {
+  visible: boolean
+  x: number
+  y: number
+  placement: 'top' | 'bottom'
+  title: string
+  lore: string
+}
+
+export interface McTooltipElTarget {
+  el: HTMLElement | null
+}
+
 export function useMcTooltip() {
-  const tooltipRef = ref<HTMLElement | null>(null)
+  const tooltipRef = ref<HTMLElement | McTooltipElTarget | null>(null)
   const isCompactViewport = ref(false)
   const isTouchInteraction = ref(false)
   const isMobileView = computed(() => isCompactViewport.value || isTouchInteraction.value)
-  const tooltip = reactive({
+  const tooltip = reactive<McTooltipState>({
     visible: false,
     x: 0,
     y: 0,
-    placement: 'top' as 'top' | 'bottom',
+    placement: 'top',
     title: '',
     lore: ''
   })
@@ -80,7 +93,8 @@ export function useMcTooltip() {
     await nextTick()
 
     if (callId !== activeCallId || typeof window === 'undefined') return
-    const tipEl = tooltipRef.value
+    const rawTip = tooltipRef.value
+    const tipEl = rawTip instanceof HTMLElement ? rawTip : rawTip?.el ?? null
     if (!tipEl) return
 
     const tipRect = tipEl.getBoundingClientRect()

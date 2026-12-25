@@ -2,7 +2,7 @@
 
 輸入 `/shield` 或點擊主選單「更多」第一排的 <img :src="withBase('/textures/item/menu/root/shield.png')" width="18" alt="屏蔽" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> **屏蔽**，可以開啟屏蔽介面
 
-<CatRealmShieldGui />
+<CatRealmStaticGui preset="shield" />
 
 ## 屏蔽介面操作
 

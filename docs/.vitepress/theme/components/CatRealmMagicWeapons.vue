@@ -1,20 +1,20 @@
 <template>
-  <div class="cr-mw-wrap">
+  <div class="cr-cat-wrap">
     <!-- 搜尋與篩選工具列 -->
-    <div class="cr-mw-toolbar">
-      <div class="cr-mw-top-row">
-        <div class="cr-mw-search-box">
+    <div class="cr-cat-toolbar">
+      <div class="cr-cat-top-row">
+        <div class="cr-cat-search-box cr-mw-search-box">
           <input
             v-model="searchQuery"
             type="text"
-            class="cr-mw-search-input"
+            class="cr-cat-search-input"
             placeholder="搜尋武器名稱、招式名稱、效果或英文 ID…"
             aria-label="搜尋魔法武器"
           />
           <button
             v-if="searchQuery"
             type="button"
-            class="cr-mw-clear-btn"
+            class="cr-cat-clear-btn"
             aria-label="清除搜尋"
             @click="searchQuery = ''"
           >
@@ -22,14 +22,14 @@
           </button>
         </div>
 
-        <div class="cr-mw-status">
-          <span class="cr-mw-count">
+        <div class="cr-cat-status">
+          <span class="cr-cat-count">
             顯示 <strong>{{ filteredWeapons.length }}</strong> / {{ MAGIC_WEAPONS.length }} 把（<strong>{{ filteredSkillCount }}</strong> 招）
           </span>
           <button
             v-if="hasActiveFilter"
             type="button"
-            class="cr-mw-reset-btn"
+            class="cr-cat-reset-btn"
             @click="resetFilters"
           >
             清除篩選
@@ -37,12 +37,12 @@
         </div>
       </div>
 
-      <div class="cr-mw-filter-rows">
-        <div class="cr-mw-filter-row" role="group" aria-label="屬性篩選">
-          <span class="cr-mw-filter-label">屬性</span>
+      <div class="cr-cat-filter-rows">
+        <div class="cr-cat-filter-row" role="group" aria-label="屬性篩選">
+          <span class="cr-cat-filter-label">屬性</span>
           <button
             type="button"
-            class="cr-mw-pill"
+            class="cr-cat-pill"
             :class="{ 'is-active': activeGroup === 'all' }"
             @click="activeGroup = 'all'"
           >
@@ -52,16 +52,16 @@
             v-for="el in MAGIC_ELEMENTS"
             :key="el.key"
             type="button"
-            class="cr-mw-pill"
+            class="cr-cat-pill"
             :class="{ 'is-active': activeGroup === el.key }"
             @click="activeGroup = el.key"
           >
-            <img :src="withBase(el.icon)" :alt="el.name" class="cr-mw-pill-icon" />
+            <img :src="withBase(el.icon)" :alt="el.name" class="cr-cat-pill-icon" />
             <span>{{ el.name }}</span>
           </button>
           <button
             type="button"
-            class="cr-mw-pill"
+            class="cr-cat-pill"
             :class="{ 'is-active': activeGroup === 'cross' }"
             @click="activeGroup = 'cross'"
           >
@@ -69,13 +69,13 @@
           </button>
         </div>
 
-        <div class="cr-mw-filter-row" role="group" aria-label="品階篩選">
-          <span class="cr-mw-filter-label">品階</span>
+        <div class="cr-cat-filter-row" role="group" aria-label="品階篩選">
+          <span class="cr-cat-filter-label">品階</span>
           <button
             v-for="opt in RARITY_OPTIONS"
             :key="opt.value"
             type="button"
-            class="cr-mw-pill"
+            class="cr-cat-pill"
             :class="{ 'is-active': activeRarity === opt.value }"
             @click="activeRarity = opt.value"
           >
@@ -86,10 +86,10 @@
     </div>
 
     <!-- 空結果 -->
-    <div v-if="filteredWeapons.length === 0" class="cr-mw-empty">
-      <div class="cr-mw-empty-title">找不到符合條件的魔法武器</div>
-      <div class="cr-mw-empty-desc">請試著放寬篩選條件或變更關鍵字。</div>
-      <button type="button" class="cr-mw-reset-btn" @click="resetFilters">清除篩選</button>
+    <div v-if="filteredWeapons.length === 0" class="cr-cat-empty">
+      <div class="cr-cat-empty-title">找不到符合條件的魔法武器</div>
+      <div class="cr-cat-empty-desc">請試著放寬篩選條件或變更關鍵字。</div>
+      <button type="button" class="cr-cat-reset-btn" @click="resetFilters">清除篩選</button>
     </div>
 
     <!-- 武器卡片清單 -->
@@ -232,165 +232,9 @@ function resetFilters() {
 </script>
 
 <style scoped>
-.cr-mw-wrap {
-  margin: 16px 0 24px;
-}
-
-.cr-mw-toolbar {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  padding: 14px 16px;
-  border-radius: 10px;
-  border: 1px solid var(--vp-c-divider);
-  background: var(--vp-c-bg-soft);
-  margin-bottom: 16px;
-}
-
-.cr-mw-top-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-}
-
 .cr-mw-search-box {
-  position: relative;
   flex: 1 1 260px;
   max-width: 420px;
-}
-
-.cr-mw-search-input {
-  width: 100%;
-  padding: 7px 30px 7px 12px;
-  border-radius: 8px;
-  border: 1px solid var(--vp-c-divider);
-  background: var(--vp-c-bg);
-  color: var(--vp-c-text-1);
-  font-size: 0.9rem;
-  outline: none;
-  transition: border-color 0.15s;
-}
-
-.cr-mw-search-input:focus {
-  border-color: var(--vp-c-brand-1);
-}
-
-.cr-mw-clear-btn {
-  position: absolute;
-  right: 8px;
-  top: 50%;
-  transform: translateY(-50%);
-  border: none;
-  background: transparent;
-  color: var(--vp-c-text-2);
-  cursor: pointer;
-  font-size: 0.85rem;
-  line-height: 1;
-  padding: 2px 4px;
-}
-
-.cr-mw-status {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 0.88rem;
-  color: var(--vp-c-text-2);
-}
-
-.cr-mw-count strong {
-  color: var(--vp-c-text-1);
-}
-
-.cr-mw-reset-btn {
-  padding: 4px 10px;
-  border-radius: 6px;
-  border: 1px solid var(--vp-c-divider);
-  background: var(--vp-c-bg);
-  color: var(--vp-c-text-1);
-  font-size: 0.82rem;
-  cursor: pointer;
-  transition: border-color 0.15s, color 0.15s;
-}
-
-.cr-mw-reset-btn:hover {
-  border-color: var(--vp-c-brand-1);
-  color: var(--vp-c-brand-1);
-}
-
-.cr-mw-filter-rows {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.cr-mw-filter-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px;
-}
-
-.cr-mw-filter-label {
-  width: 34px;
-  flex-shrink: 0;
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: var(--vp-c-text-2);
-}
-
-.cr-mw-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 3px 10px;
-  border-radius: 999px;
-  border: 1px solid var(--vp-c-divider);
-  background: var(--vp-c-bg);
-  color: var(--vp-c-text-2);
-  font-size: 0.8rem;
-  cursor: pointer;
-  transition: border-color 0.15s, color 0.15s, background 0.15s;
-}
-
-.cr-mw-pill:hover {
-  border-color: var(--vp-c-brand-1);
-  color: var(--vp-c-text-1);
-}
-
-.cr-mw-pill.is-active {
-  border-color: var(--vp-c-brand-1);
-  background: var(--vp-c-brand-soft);
-  color: var(--vp-c-brand-1);
-  font-weight: 600;
-}
-
-.cr-mw-pill-icon {
-  width: 14px;
-  height: 14px;
-  image-rendering: pixelated;
-  image-rendering: crisp-edges;
-}
-
-.cr-mw-empty {
-  padding: 32px 16px;
-  text-align: center;
-  border-radius: 10px;
-  border: 1px dashed var(--vp-c-divider);
-  background: var(--vp-c-bg-soft);
-}
-
-.cr-mw-empty-title {
-  font-weight: 600;
-  color: var(--vp-c-text-1);
-  margin-bottom: 4px;
-}
-
-.cr-mw-empty-desc {
-  font-size: 0.86rem;
-  color: var(--vp-c-text-2);
-  margin-bottom: 12px;
 }
 
 .cr-mw-grid {

@@ -4,7 +4,7 @@
 
 ## 玩家狀態介面
 
-<CatRealmPlayerStatusGui />
+<CatRealmStaticGui preset="player-status" />
 
 ## 查詢指令與快捷操作
 
