@@ -1,11 +1,94 @@
 <template>
   <div class="auction-history">
+    <section class="auction-current-block" aria-label="當前競標">
+      <div class="auction-section-head">
+        <h2 class="auction-section-title">當前競標</h2>
+        <span class="auction-section-note">每週日 20:30（UTC+8）截標並開啟下一輪</span>
+      </div>
+
+      <article v-if="currentRound" class="auction-round-card is-current">
+        <header class="auction-round-header">
+          <div class="auction-round-title-group">
+            <span class="auction-round-date">{{ currentRound.dateRange }}</span>
+            <span class="auction-round-theme">{{ currentRound.theme }}</span>
+          </div>
+          <div class="auction-round-meta">
+            <span v-if="currentCountdown" class="auction-countdown">{{ currentCountdown }}</span>
+            <span class="auction-status-badge is-active">{{ STATUS_LABEL.active }}</span>
+          </div>
+        </header>
+
+        <div class="auction-table-wrap">
+          <table class="auction-table">
+            <thead>
+              <tr>
+                <th class="col-icon">圖示</th>
+                <th>品項</th>
+                <th class="col-currency">貨幣</th>
+                <th class="col-slots">名額</th>
+                <th class="col-floor">底價</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr v-for="lot in currentRound.lots" :key="`current_${currentRound.roundId}_${lot.id}`">
+                <td class="col-icon">
+                  <img
+                    :src="withBase(lot.icon)"
+                    :alt="lot.rawName"
+                    width="28"
+                    height="28"
+                    class="auction-lot-icon"
+                  />
+                </td>
+                <td class="col-name">
+                  <span class="auction-lot-name">{{ lot.rawName }}</span>
+                </td>
+                <td class="col-currency">
+                  <span class="auction-inline-currency">
+                    <img
+                      :src="withBase(lot.currency === 'diamond' ? '/textures/emoji/diamond.png' : '/textures/emoji/currency.png')"
+                      :alt="lot.currency === 'diamond' ? '鑽石' : '貓幣'"
+                      width="16"
+                      height="16"
+                      class="auction-emoji-icon"
+                    />
+                    {{ lot.currency === 'diamond' ? '鑽石' : '貓幣' }}
+                  </span>
+                </td>
+                <td class="col-slots">{{ lot.slots }} 名額</td>
+                <td class="col-floor">
+                  <span class="auction-inline-currency">
+                    {{ lot.floorPrice !== undefined ? lot.floorPrice.toLocaleString() : (lot.currency === 'diamond' ? '64／格' : '100／格') }}
+                    <img
+                      :src="withBase(lot.currency === 'diamond' ? '/textures/emoji/diamond.png' : '/textures/emoji/currency.png')"
+                      :alt="lot.currency === 'diamond' ? '鑽石' : '貓幣'"
+                      width="14"
+                      height="14"
+                      class="auction-emoji-icon"
+                    />
+                  </span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <div v-else class="auction-history-empty">
+        目前沒有開放中的競標輪次。
+      </div>
+    </section>
+
+    <div class="auction-section-head">
+      <h2 class="auction-section-title">所有競標輪次</h2>
+    </div>
+
     <div class="auction-history-controls">
       <input
         v-model.trim="searchQuery"
         type="search"
         class="auction-history-search"
-        placeholder="搜尋家具名稱、主題或截標日期…"
+        placeholder="搜尋家具名稱、主題或日期…"
         aria-label="搜尋歷史競標紀錄"
       />
       <div class="auction-history-filters" role="group" aria-label="貨幣篩選">
@@ -35,10 +118,15 @@
     </div>
 
     <div v-else class="auction-rounds-list">
-      <section v-for="round in filteredRounds" :key="round.roundId" class="auction-round-card">
+      <section
+        v-for="round in filteredRounds"
+        :key="round.roundId"
+        class="auction-round-card"
+        :class="{ 'is-current': round.status === 'active' }"
+      >
         <header class="auction-round-header">
           <div class="auction-round-title-group">
-            <span class="auction-round-date">{{ round.endDate }} 20:30</span>
+            <span class="auction-round-date">{{ round.dateRange }}</span>
             <span class="auction-round-theme">{{ round.theme }}</span>
           </div>
           <span class="auction-status-badge" :class="`is-${round.status}`">
@@ -106,9 +194,16 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { withBase } from 'vitepress'
-import { AUCTION_ROUNDS, type AuctionCurrency, type AuctionRoundStatus } from '../data/auctionData'
+import {
+  AUCTION_ROUNDS,
+  formatAuctionDateRange,
+  getAuctionRoundStatus,
+  getAuctionRoundTimestamps,
+  type AuctionCurrency,
+  type AuctionRoundStatus
+} from '../data/auctionData'
 
 type CurrencyFilter = 'all' | AuctionCurrency
 
@@ -127,29 +222,74 @@ const STATUS_LABEL: Record<AuctionRoundStatus, string> = {
 const searchQuery = ref('')
 const currencyFilter = ref<CurrencyFilter>('all')
 const sortDesc = ref(true)
+const nowMs = ref<number | null>(null)
+
+let timerId: number | undefined
+
+onMounted(() => {
+  nowMs.value = Date.now()
+  timerId = window.setInterval(() => {
+    nowMs.value = Date.now()
+  }, 30_000)
+})
+
+onUnmounted(() => {
+  if (timerId !== undefined) {
+    window.clearInterval(timerId)
+  }
+})
+
+const resolvedRounds = computed(() =>
+  AUCTION_ROUNDS.map((round) => ({
+    ...round,
+    status: nowMs.value === null ? round.status : getAuctionRoundStatus(round, nowMs.value),
+    dateRange: formatAuctionDateRange(round)
+  }))
+)
+
+const currentRound = computed(
+  () => resolvedRounds.value.find((round) => round.status === 'active') ?? null
+)
+
+const currentCountdown = computed(() => {
+  if (nowMs.value === null || !currentRound.value) return ''
+  const { endMs } = getAuctionRoundTimestamps(currentRound.value)
+  const diffMs = Math.max(0, endMs - nowMs.value)
+  const totalMinutes = Math.floor(diffMs / 60_000)
+  const days = Math.floor(totalMinutes / (60 * 24))
+  const hours = Math.floor((totalMinutes % (60 * 24)) / 60)
+  const minutes = totalMinutes % 60
+  if (days > 0) return `距截標剩餘 ${days} 天 ${hours} 小時`
+  if (hours > 0) return `距截標剩餘 ${hours} 小時 ${minutes} 分`
+  return `距截標剩餘 ${minutes} 分`
+})
 
 const filteredRounds = computed(() => {
   const q = searchQuery.value.toLowerCase()
 
-  const mapped = AUCTION_ROUNDS.map((round) => {
-    const roundMatch =
-      !q ||
-      round.endDate.toLowerCase().includes(q) ||
-      round.theme.toLowerCase().includes(q)
+  const mapped = resolvedRounds.value
+    .map((round) => {
+      const roundMatch =
+        !q ||
+        round.dateRange.toLowerCase().includes(q) ||
+        round.startDate.toLowerCase().includes(q) ||
+        round.endDate.toLowerCase().includes(q) ||
+        round.theme.toLowerCase().includes(q)
 
-    const lots = round.lots.filter((lot) => {
-      if (currencyFilter.value !== 'all' && lot.currency !== currencyFilter.value) {
-        return false
+      const lots = round.lots.filter((lot) => {
+        if (currencyFilter.value !== 'all' && lot.currency !== currencyFilter.value) {
+          return false
+        }
+        if (!q || roundMatch) return true
+        return lot.rawName.toLowerCase().includes(q)
+      })
+
+      return {
+        ...round,
+        lots
       }
-      if (!q || roundMatch) return true
-      return lot.rawName.toLowerCase().includes(q)
     })
-
-    return {
-      ...round,
-      lots
-    }
-  }).filter((round) => round.lots.length > 0)
+    .filter((round) => round.lots.length > 0)
 
   return sortDesc.value
     ? [...mapped].sort((a, b) => b.endDate.localeCompare(a.endDate))
@@ -160,6 +300,34 @@ const filteredRounds = computed(() => {
 <style scoped>
 .auction-history {
   margin: 16px 0 24px;
+}
+
+.auction-current-block {
+  margin-bottom: 24px;
+}
+
+.auction-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.auction-section-title {
+  margin: 0;
+  padding: 0;
+  border: none;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--vp-c-text-1);
+}
+
+.auction-section-note {
+  font-size: 13px;
+  color: var(--vp-c-text-2);
 }
 
 .auction-history-controls {
@@ -238,6 +406,10 @@ const filteredRounds = computed(() => {
   overflow: hidden;
 }
 
+.auction-round-card.is-current {
+  border-color: var(--vp-c-green-2, #299764);
+}
+
 .auction-round-header {
   display: flex;
   flex-wrap: wrap;
@@ -255,6 +427,13 @@ const filteredRounds = computed(() => {
   gap: 10px;
 }
 
+.auction-round-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
 .auction-round-date {
   font-weight: 700;
   color: var(--vp-c-text-1);
@@ -264,6 +443,12 @@ const filteredRounds = computed(() => {
 .auction-round-theme {
   font-size: 14px;
   color: var(--vp-c-text-2);
+}
+
+.auction-countdown {
+  font-size: 12px;
+  color: var(--vp-c-green-1, #18794e);
+  font-variant-numeric: tabular-nums;
 }
 
 .auction-status-badge {

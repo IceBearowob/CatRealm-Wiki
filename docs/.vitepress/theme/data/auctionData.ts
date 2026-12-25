@@ -23,12 +23,47 @@ export interface AuctionLot {
 
 export interface AuctionRound {
   roundId: string
+  /** 開標日期（上一輪週日 20:30 開啟本輪） */
+  startDate: string
   /** 截標日期（每週日 20:30 截標並開標） */
   endDate: string
   /** 本輪主題名稱 */
   theme: string
+  /** 靜態預設狀態（SSR／靜態預覽用；前端元件會依目前時間動態判定） */
   status: AuctionRoundStatus
   lots: readonly AuctionLot[]
+}
+
+export const AUCTION_CUTOFF_TIME = '20:30'
+export const AUCTION_UTC_OFFSET = '+08:00'
+
+export function formatAuctionDate(isoDate: string): string {
+  return isoDate.replace(/-/g, '/')
+}
+
+export function formatAuctionDateRange(
+  round: Pick<AuctionRound, 'startDate' | 'endDate'>
+): string {
+  return `${formatAuctionDate(round.startDate)} ~ ${formatAuctionDate(round.endDate)}`
+}
+
+export function getAuctionRoundTimestamps(
+  round: Pick<AuctionRound, 'startDate' | 'endDate'>
+): { startMs: number; endMs: number } {
+  return {
+    startMs: Date.parse(`${round.startDate}T${AUCTION_CUTOFF_TIME}:00${AUCTION_UTC_OFFSET}`),
+    endMs: Date.parse(`${round.endDate}T${AUCTION_CUTOFF_TIME}:00${AUCTION_UTC_OFFSET}`)
+  }
+}
+
+export function getAuctionRoundStatus(
+  round: Pick<AuctionRound, 'startDate' | 'endDate'>,
+  nowMs: number
+): AuctionRoundStatus {
+  const { startMs, endMs } = getAuctionRoundTimestamps(round)
+  if (nowMs >= endMs) return 'ended'
+  if (nowMs >= startMs) return 'active'
+  return 'upcoming'
 }
 
 /**
@@ -38,6 +73,7 @@ export interface AuctionRound {
 export const AUCTION_ROUNDS: readonly AuctionRound[] = [
   {
     roundId: '2026-12-06',
+    startDate: '2026-11-29',
     endDate: '2026-12-06',
     theme: '海邊與霜誓・天穹',
     status: 'ended',
@@ -95,6 +131,7 @@ export const AUCTION_ROUNDS: readonly AuctionRound[] = [
   },
   {
     roundId: '2026-12-13',
+    startDate: '2026-12-06',
     endDate: '2026-12-13',
     theme: '貓咪家居與焚天・獄心',
     status: 'ended',
@@ -152,9 +189,10 @@ export const AUCTION_ROUNDS: readonly AuctionRound[] = [
   },
   {
     roundId: '2026-12-20',
+    startDate: '2026-12-13',
     endDate: '2026-12-20',
     theme: '冬日聖誕與噬淵・魂顎',
-    status: 'active',
+    status: 'ended',
     lots: [
       {
         id: 'christmas_tree',
@@ -205,9 +243,10 @@ export const AUCTION_ROUNDS: readonly AuctionRound[] = [
   },
   {
     roundId: '2026-12-27',
+    startDate: '2026-12-20',
     endDate: '2026-12-27',
     theme: '海邊',
-    status: 'upcoming',
+    status: 'active',
     lots: [
       {
         id: 'beach_lounger',
@@ -258,6 +297,7 @@ export const AUCTION_ROUNDS: readonly AuctionRound[] = [
   },
   {
     roundId: '2027-01-03',
+    startDate: '2026-12-27',
     endDate: '2027-01-03',
     theme: '模式紀念品',
     status: 'upcoming',
@@ -311,6 +351,7 @@ export const AUCTION_ROUNDS: readonly AuctionRound[] = [
   },
   {
     roundId: '2027-01-10',
+    startDate: '2027-01-03',
     endDate: '2027-01-10',
     theme: '模式紀念品',
     status: 'upcoming',

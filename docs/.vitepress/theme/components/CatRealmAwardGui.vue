@@ -1,12 +1,14 @@
 <template>
-  <McReelPreviewGui
-    bg="/textures/gui/award.png"
-    :label="`第 ${CURRENT_SEASON_AWARD.season} 賽季王者獎勵介面預覽`"
-    :width="176"
-    :height="72"
-    :slots="currentSlots"
-    mobile-hint="點擊上方獎勵圖示查看當季王者獎勵說明"
-  />
+  <div class="mc-award-gui">
+    <McReelPreviewGui
+      bg="/textures/gui/award.png"
+      :label="`第 ${CURRENT_SEASON_AWARD.season} 賽季王者獎勵介面預覽`"
+      :width="176"
+      :height="72"
+      :slots="currentSlots"
+      mobile-hint="點擊上方獎勵圖示查看當季王者獎勵說明"
+    />
+  </div>
 </template>
 
 <script setup lang="ts">
@@ -22,6 +24,7 @@ const currentSlots = computed<McGuiPreviewSlot[]>(() => {
     x: 97 + idx * 18,
     y: 23,
     icon: weapon.icon,
+    iconScale: 3.5,
     alt: `${weapon.name}（賽季 ${season.season} 限定）`,
     title: `&6${weapon.name}`,
     lore: `&7賽季 ${season.season} 限定${weapon.note ? `・${weapon.note}` : ''}\n&7記有持有人名稱的賽季限定武器`
@@ -77,3 +80,10 @@ const currentSlots = computed<McGuiPreviewSlot[]>(() => {
   ]
 })
 </script>
+
+<style scoped>
+/* 預留賽季武器放大後向上溢出畫布的空間 */
+.mc-award-gui :deep(.mc-gui-wrapper) {
+  padding-top: 48px;
+}
+</style>

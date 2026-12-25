@@ -1,12 +1,67 @@
 <template>
   <div class="season-award-history">
+    <section class="season-current-block" aria-label="當前賽季">
+      <div class="season-section-head">
+        <h2 class="season-section-title">當前賽季</h2>
+        <span class="season-section-note">每月 1 日（UTC+8）結算並開啟下一賽季</span>
+      </div>
+
+      <article v-if="currentSeason" class="season-card is-current">
+        <header class="season-card-header">
+          <div class="season-title-group">
+            <span class="season-title">{{ currentSeason.label }}</span>
+            <span class="season-period">{{ currentSeason.period }}</span>
+          </div>
+          <div class="season-card-meta">
+            <span v-if="currentCountdown" class="season-countdown">{{ currentCountdown }}</span>
+            <span class="season-status-badge is-current">{{ STATUS_LABEL.current }}</span>
+          </div>
+        </header>
+
+        <div class="season-table-wrap">
+          <table class="season-table">
+            <thead>
+              <tr>
+                <th class="col-icon">圖示</th>
+                <th>賽季武器</th>
+                <th>備註</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr v-for="weapon in currentSeason.weapons" :key="`current_${weapon.key}`">
+                <td class="col-icon">
+                  <img
+                    :src="withBase(weapon.icon)"
+                    :alt="`${weapon.name}（賽季 ${currentSeason.season} 限定）`"
+                    width="48"
+                    height="48"
+                    class="season-item-icon"
+                  />
+                </td>
+                <td><span class="season-item-name">{{ weapon.name }}</span></td>
+                <td>賽季 {{ currentSeason.season }} 限定{{ weapon.note ? `・${weapon.note}` : '' }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <div v-else class="season-award-empty">
+        目前沒有進行中的賽季。
+      </div>
+    </section>
+
+    <div class="season-section-head">
+      <h2 class="season-section-title">所有賽季</h2>
+    </div>
+
     <div class="season-award-controls">
       <input
         v-model.trim="searchQuery"
         type="search"
         class="season-award-search"
         placeholder="搜尋賽季、月份或武器名稱…"
-        aria-label="搜尋歷史賽季結算獎勵"
+        aria-label="搜尋歷史賽季武器"
       />
       <div class="season-award-filters" role="group" aria-label="狀態篩選">
         <button
@@ -31,11 +86,16 @@
     </div>
 
     <div v-if="filteredSeasons.length === 0" class="season-award-empty">
-      找不到符合條件的賽季獎勵紀錄。
+      找不到符合條件的賽季武器紀錄。
     </div>
 
     <div v-else class="season-list">
-      <section v-for="entry in filteredSeasons" :key="entry.season" class="season-card">
+      <section
+        v-for="entry in filteredSeasons"
+        :key="entry.season"
+        class="season-card"
+        :class="{ 'is-current': entry.status === 'current' }"
+      >
         <header class="season-card-header">
           <div class="season-title-group">
             <span class="season-title">{{ entry.label }}</span>
@@ -51,70 +111,18 @@
             <thead>
               <tr>
                 <th class="col-icon">圖示</th>
-                <th>獎勵項目</th>
+                <th>賽季武器</th>
                 <th>備註</th>
               </tr>
             </thead>
             <tbody>
-              <tr>
-                <td class="col-icon">
-                  <img
-                    :src="withBase('/textures/item/menu/currency.png')"
-                    alt="貓幣"
-                    width="24"
-                    height="24"
-                    class="season-item-icon"
-                  />
-                </td>
-                <td><span class="season-item-name">{{ entry.coins }} 貓幣</span></td>
-                <td>積分賽季結算為王者時的基本獎勵</td>
-              </tr>
-              <tr>
-                <td class="col-icon">
-                  <img
-                    :src="withBase('/textures/item/custom/mimicry_card_draw.png')"
-                    alt="能力卡包"
-                    width="24"
-                    height="24"
-                    class="season-item-icon"
-                  />
-                </td>
-                <td><span class="season-item-name">能力卡包 × 1</span></td>
-                <td>綁定本人開啟的生物能力卡包</td>
-              </tr>
-              <tr>
-                <td class="col-icon">
-                  <img
-                    :src="withBase('/textures/item/menu/award/random_plate.png')"
-                    alt="隨機精煉板"
-                    width="24"
-                    height="24"
-                    class="season-item-icon"
-                  />
-                </td>
-                <td><span class="season-item-name">隨機精煉板 × 1</span></td>
-                <td>可用於附魔突破的精煉板</td>
-              </tr>
-              <tr>
-                <td class="col-icon">
-                  <img
-                    :src="withBase('/textures/item/menu/award/random_stone.png')"
-                    alt="隨機附魔石"
-                    width="24"
-                    height="24"
-                    class="season-item-icon"
-                  />
-                </td>
-                <td><span class="season-item-name">隨機附魔石 × 2</span></td>
-                <td>隨機發放（不包含「無限耐久」）</td>
-              </tr>
               <tr v-for="weapon in entry.weapons" :key="weapon.key">
                 <td class="col-icon">
                   <img
                     :src="withBase(weapon.icon)"
                     :alt="`${weapon.name}（賽季 ${entry.season} 限定）`"
-                    width="28"
-                    height="28"
+                    width="48"
+                    height="48"
                     class="season-item-icon"
                   />
                 </td>
@@ -130,17 +138,18 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { withBase } from 'vitepress'
 import { SEASON_AWARDS, type SeasonAwardStatus } from '../data/seasonAwardData'
 
-type StatusFilter = 'all' | SeasonAwardStatus
+type StatusFilter = 'all' | Exclude<SeasonAwardStatus, 'upcoming'>
+
+const TAIPEI_OFFSET_MS = 8 * 60 * 60 * 1000
 
 const STATUS_OPTIONS: readonly { id: StatusFilter; label: string }[] = [
   { id: 'all', label: '全部賽季' },
   { id: 'ended', label: '已結束' },
-  { id: 'current', label: '目前賽季' },
-  { id: 'upcoming', label: '預告' }
+  { id: 'current', label: '目前賽季' }
 ]
 
 const STATUS_LABEL: Record<SeasonAwardStatus, string> = {
@@ -152,6 +161,42 @@ const STATUS_LABEL: Record<SeasonAwardStatus, string> = {
 const searchQuery = ref('')
 const statusFilter = ref<StatusFilter>('all')
 const sortDesc = ref(true)
+const nowMs = ref<number | null>(null)
+
+let timerId: number | undefined
+
+onMounted(() => {
+  nowMs.value = Date.now()
+  timerId = window.setInterval(() => {
+    nowMs.value = Date.now()
+  }, 30_000)
+})
+
+onUnmounted(() => {
+  if (timerId !== undefined) {
+    window.clearInterval(timerId)
+  }
+})
+
+const currentSeason = computed(
+  () => SEASON_AWARDS.find((entry) => entry.status === 'current') ?? null
+)
+
+const currentCountdown = computed(() => {
+  if (nowMs.value === null || !currentSeason.value) return ''
+  const match = currentSeason.value.period.match(/(\d+)\s*年\s*(\d+)\s*月/)
+  if (!match) return ''
+  const endMs = Date.UTC(Number(match[1]), Number(match[2]), 1) - TAIPEI_OFFSET_MS
+  const diffMs = endMs - nowMs.value
+  if (diffMs <= 0) return ''
+  const totalMinutes = Math.floor(diffMs / 60_000)
+  const days = Math.floor(totalMinutes / (60 * 24))
+  const hours = Math.floor((totalMinutes % (60 * 24)) / 60)
+  const minutes = totalMinutes % 60
+  if (days > 0) return `距結算剩餘 ${days} 天 ${hours} 小時`
+  if (hours > 0) return `距結算剩餘 ${hours} 小時 ${minutes} 分`
+  return `距結算剩餘 ${minutes} 分`
+})
 
 const filteredSeasons = computed(() => {
   const q = searchQuery.value.toLowerCase()
@@ -181,6 +226,34 @@ const filteredSeasons = computed(() => {
 <style scoped>
 .season-award-history {
   margin: 16px 0 24px;
+}
+
+.season-current-block {
+  margin-bottom: 24px;
+}
+
+.season-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.season-section-title {
+  margin: 0;
+  padding: 0;
+  border: none;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--vp-c-text-1);
+}
+
+.season-section-note {
+  font-size: 13px;
+  color: var(--vp-c-text-2);
 }
 
 .season-award-controls {
@@ -259,6 +332,10 @@ const filteredSeasons = computed(() => {
   overflow: hidden;
 }
 
+.season-card.is-current {
+  border-color: var(--vp-c-green-2, #299764);
+}
+
 .season-card-header {
   display: flex;
   flex-wrap: wrap;
@@ -274,6 +351,19 @@ const filteredSeasons = computed(() => {
   flex-wrap: wrap;
   align-items: baseline;
   gap: 10px;
+}
+
+.season-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.season-countdown {
+  font-size: 12px;
+  color: var(--vp-c-green-1, #18794e);
+  font-variant-numeric: tabular-nums;
 }
 
 .season-title {
@@ -346,7 +436,7 @@ const filteredSeasons = computed(() => {
 }
 
 .season-table .col-icon {
-  width: 52px;
+  width: 68px;
   text-align: center;
 }
 

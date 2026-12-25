@@ -44,7 +44,7 @@
 
 ---
 
-相關頁面：[**迷宮遠征**](/mechanics/mode/infinite-labyrinth)｜[**生物圖鑑**](/guide/creature)｜[**生物總覽**](/creatures/)
+相關頁面：[**迷宮遠征**](/mechanics/mode/infinite-labyrinth)｜[**生物圖鑑**](/guide/creature)
 
 <script setup>
 import { withBase } from 'vitepress'

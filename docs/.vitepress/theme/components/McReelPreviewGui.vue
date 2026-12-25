@@ -75,6 +75,7 @@
             'is-disabled': !!slot.disabled,
             'is-non-interactive': !interactive,
             'is-full-bleed': !!slot.fullBleed,
+            'has-overflow-icon': !!slot.iconScale && slot.iconScale > 1,
             selected: interactive && isMobileView && selectedIdx === idx
           }"
           :style="{
@@ -106,6 +107,8 @@
             :src="withBase(slot.icon)"
             :alt="slot.alt"
             class="mc-pixel-icon"
+            :class="{ 'is-overflow-icon': !!slot.iconScale && slot.iconScale > 1 }"
+            :style="slot.iconScale && slot.iconScale > 1 ? { transform: `scale(${slot.iconScale})` } : undefined"
           />
         </div>
       </div>
@@ -340,6 +343,15 @@ function onDetailAnchorClick(slot: McGuiPreviewSlot): void {
 
 .mc-preview-slot {
   z-index: 1;
+}
+
+.mc-preview-slot.has-overflow-icon {
+  z-index: 2;
+}
+
+.mc-pixel-icon.is-overflow-icon {
+  transform-origin: left bottom;
+  pointer-events: none;
 }
 
 .mc-preview-slot-bg {

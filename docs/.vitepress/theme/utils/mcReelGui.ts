@@ -20,6 +20,8 @@ export interface McGuiPreviewSlot {
   fullBleed?: boolean
   bgIcon?: string
   icon?: string
+  /** 選填：放大並從左下角溢出顯示圖示（例如賽季限定武器）；不影響原本的格子點擊／懸停範圍 */
+  iconScale?: number
   detailIcon?: string
   alt: string
   title?: string

@@ -1030,6 +1030,11 @@ const AUCTION_FURNITURE_IDS = [
   'labyrinth_chest', 'one_block_island', 'boss_trophy', 'mahjong_table', 'mana_crystal_stand'
 ]
 
+const MONTHLY_FURNITURE_IDS = [
+  'snowy_cocoa', 'snowy_yarn', 'snowy_stove', 'snowy_kotatsu',
+  'snowy_rocker', 'snowy_window'
+]
+
 const LABYRINTH_RELIC_LIBRARY_IDS = [
   'inkwell', 'wax_seal', 'hand_bell', 'thread_spool', 'bitten_book',
   'card_drawer', 'scroll_pile', 'book_press', 'cat_bookends', 'hollow_helm',
@@ -1362,6 +1367,12 @@ const TARGETS = [
     }))
   ),
   ...AUCTION_FURNITURE_IDS.map((id) => ({
+    id: `furniture_${id}`,
+    kind: 'block',
+    model: `minecraft:item/custom/furniture/${id}`,
+    out: `textures/item/custom/furniture/${id}.png`
+  })),
+  ...MONTHLY_FURNITURE_IDS.map((id) => ({
     id: `furniture_${id}`,
     kind: 'block',
     model: `minecraft:item/custom/furniture/${id}`,

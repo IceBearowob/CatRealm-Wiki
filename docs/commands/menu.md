@@ -23,7 +23,6 @@ pageClass: commands-page
 | **權限** | 一般玩家 |
 | **所屬插件** | `primarymenu` |
 | **完整／別名指令** | `/primarymenu:menu` |
-| **相關頁面** | [**機制與系統**](/mechanics/) |
 
 ## 指令用法 {#sec-2}
 

@@ -142,7 +142,7 @@ pageClass: commands-page
 | [`/magic`](/commands/magic) | 管理員（OP 測試） | 魔法系統的測試指令（OP 測試用）。 | [魔法武器](/items/magic-weapons) |
 | [`/mahjong`](/commands/mahjong) | 一般玩家 | 日本麻將的操作：開啟知識庫、對局紀錄與重播、快速列隊，或中途離開牌桌。 | [日本麻將](/mechanics/mode/japanese-mahjong) |
 | [`/mail`](/commands/mail) | 一般玩家 | 檢視、寄送與管理郵件。 | [信件](/mechanics/mail) |
-| [`/menu`](/commands/menu) | 一般玩家 | 開啟主選單：組隊房間、信標、領地、朋友、信箱與更多功能。 | [機制與系統](/mechanics/) |
+| [`/menu`](/commands/menu) | 一般玩家 | 開啟主選單：組隊房間、信標、領地、朋友、信箱與更多功能。 | — |
 | [`/mini`](/commands/mini) | 一般玩家 | 小遊戲的操作：出局後提前離開。 | [小遊戲場](/mechanics/mode/mini-games) |
 | [`/mode`](/commands/mode) | 測試服 | 在測試服切換創造模式與生存模式。 | — |
 | [`/msg`](/commands/msg) | 一般玩家 | 傳送私人訊息給線上玩家。 | [頻道](/mechanics/channel) |

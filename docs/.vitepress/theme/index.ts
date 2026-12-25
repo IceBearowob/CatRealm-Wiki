@@ -20,6 +20,7 @@ import CatRealmRaffleSimulator from './components/CatRealmRaffleSimulator.vue'
 import CatRealmAdvancementsGui from './components/CatRealmAdvancementsGui.vue'
 import CatRealmAwardGui from './components/CatRealmAwardGui.vue'
 import CatRealmSeasonAwardHistory from './components/CatRealmSeasonAwardHistory.vue'
+import CatRealmMonthlyFurnitureHistory from './components/CatRealmMonthlyFurnitureHistory.vue'
 import CatRealmShopGui from './components/CatRealmShopGui.vue'
 import CatRealmAuctionHistory from './components/CatRealmAuctionHistory.vue'
 import CatRealmWalletGui from './components/CatRealmWalletGui.vue'
@@ -56,6 +57,7 @@ export default {
     app.component('CatRealmAdvancementsGui', CatRealmAdvancementsGui)
     app.component('CatRealmAwardGui', CatRealmAwardGui)
     app.component('CatRealmSeasonAwardHistory', CatRealmSeasonAwardHistory)
+    app.component('CatRealmMonthlyFurnitureHistory', CatRealmMonthlyFurnitureHistory)
     app.component('CatRealmShopGui', CatRealmShopGui)
     app.component('CatRealmAuctionHistory', CatRealmAuctionHistory)
     app.component('CatRealmWalletGui', CatRealmWalletGui)

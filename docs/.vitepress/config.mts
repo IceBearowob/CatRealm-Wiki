@@ -34,8 +34,7 @@ export default defineConfigWithTheme<CatRealmThemeConfig>({
     'creatures/labyrinth/**',
     'creatures/nekodragon.md',
     'mechanics/magic.md',
-    'tools/cumulative-furniture-history.md',
-    'tools/monthly-furniture-history.md'
+    'tools/cumulative-furniture-history.md'
   ],
   markdown: {
     languageAlias: {
@@ -50,7 +49,6 @@ export default defineConfigWithTheme<CatRealmThemeConfig>({
     sidebar: [
       {
         text: '⚙️ 機制與系統',
-        link: '/mechanics/',
         collapsed: true,
         items: [
           // 尚未完成的頁面仍由 srcExclude 排除，完成後移除 srcExclude 對應項目並取消註解：
@@ -184,9 +182,9 @@ export default defineConfigWithTheme<CatRealmThemeConfig>({
       },
       {
         text: '📦 物品與方塊',
-        link: '/items/',
         collapsed: true,
         items: [
+          { text: '物品總覽', link: '/items/' },
           // 尚未完成的頁面仍由 srcExclude 排除，完成後移除 srcExclude 對應項目並取消註解：
           // { text: '龍蛋孵化機', link: '/items/nekodragon-incubator' },
           // { text: '貓龍成長餐', link: '/items/nekodragon-feed' },
@@ -214,7 +212,6 @@ export default defineConfigWithTheme<CatRealmThemeConfig>({
       },
       {
         text: '🐾 實體',
-        link: '/creatures/',
         collapsed: true,
         items: [
           // 尚未完成的頁面仍由 srcExclude 排除，完成後移除 srcExclude 對應項目並取消註解：
@@ -245,7 +242,6 @@ export default defineConfigWithTheme<CatRealmThemeConfig>({
       },
       {
         text: '🛠️ 小工具',
-        link: '/tools/',
         collapsed: true,
         items: [
           { text: '突破模擬器', link: '/tools/breakthrough-simulator' },
@@ -253,10 +249,17 @@ export default defineConfigWithTheme<CatRealmThemeConfig>({
           { text: '鑽石抽獎模擬器', link: '/tools/diamond-raffle-simulator' },
           { text: '貓幣抽獎模擬器', link: '/tools/coin-raffle-simulator' },
           { text: '歷史競標紀錄', link: '/tools/auction-history' },
-          { text: '歷史賽季結算獎勵', link: '/tools/season-award-history' },
+          { text: '歷史賽季武器', link: '/tools/season-award-history' },
+          {
+            text: '歷史每月家具',
+            collapsed: true,
+            items: [
+              { text: '累儲家具', link: '/tools/monthly-recharge-furniture' },
+              { text: '簽到家具', link: '/tools/monthly-sign-furniture' }
+            ]
+          },
           // 以下頁面尚未完成，完成後移除 srcExclude 對應項目並取消註解：
           // { text: '歷史累儲家具紀錄', link: '/tools/cumulative-furniture-history' },
-          // { text: '歷史每月家具紀錄', link: '/tools/monthly-furniture-history' },
           { text: '公傳點列表', link: '/tools/public-warps' }
         ]
       },
@@ -274,9 +277,9 @@ export default defineConfigWithTheme<CatRealmThemeConfig>({
       },
       {
         text: '⌨️ 指令',
-        link: '/commands/',
         collapsed: true,
         items: [
+          { text: '指令總覽', link: '/commands/' },
           { text: '/adless', link: '/commands/adless' },
           { text: '/advancements', link: '/commands/advancements' },
           { text: '/armageddon', link: '/commands/armageddon' },
@@ -381,9 +384,9 @@ export default defineConfigWithTheme<CatRealmThemeConfig>({
       },
       {
         text: '🔌 API 文件',
-        link: '/api/',
         collapsed: true,
         items: [
+          { text: 'API 總覽', link: '/api/' },
           { text: '網頁 API', link: '/api/public-http' },
           {
             text: '模組 API（草案）',

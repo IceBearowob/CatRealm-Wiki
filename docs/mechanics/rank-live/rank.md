@@ -79,7 +79,7 @@
 | :--- | :--- | :--- |
 | 第 3 賽季 | 2026 年 12 月 | 無名的矛、無名的劍 |
 
-歷季與已公布的後續賽季（第 4～7 賽季）限定武器，請參閱 **[歷史賽季結算獎勵](/tools/season-award-history)**；在遊戲內輸入 `/award` 切換賽季也能提前預覽武器外觀。
+歷季與當季限定武器，請參閱 **[歷史賽季武器](/tools/season-award-history)**；在遊戲內輸入 `/award` 切換賽季也能預覽武器外觀。
 
 <script setup>
 import { withBase } from 'vitepress'
