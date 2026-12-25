@@ -33,7 +33,7 @@ title: CatRealm Wiki
 
 ## 新手起步
 
-首次進入伺服器會收到「歡迎來到貓域！」信件（附件為綁定本人的**能力卡包**）。閱讀並同意規則後，會先進入 **[知識指導](/mechanics/knowledge)** 房間，可直接在聊天欄向 `system_cat` 提問；準備就緒後走到後方離開標示或輸入 `/knowledge` 離開，並回答是否有邀請人（規則、知識指導與邀請人階段皆為冒險模式與暫時背包，完成前不累積每日任務、不自動彈出簽到簿也不廣播進出，中途離線會從中斷步驟接續）。完成後便會傳送至個人的 **[一格空島](/mechanics/land/one-block-island)**，取得**選單書**（左右鍵皆可開啟主選單，也可用書＋金粒合成）並彈出簽到簿，關閉後會詢問一次是否找老玩家 **[陪玩](/mechanics/companion)**。剛加入時也可搭配閱讀 **[貓域新手手冊](https://drive.google.com/file/d/1Eh_P6hJIwS0n8759GS3Q-n7Hd2ERRSDs/view?usp=sharing)** 快速上手。
+首次進入伺服器會收到「歡迎來到貓域！」信件（附件為綁定本人的**能力卡包**），並依序完成 **[新手初始化](/mechanics/newbie-starter)**（同意規則、**[知識指導](/mechanics/knowledge)** 與填寫邀請人）後，傳送至個人的 **[一格空島](/mechanics/land/one-block-island)** 開始遊玩。剛加入時也可搭配閱讀 **[貓域新手手冊](https://drive.google.com/file/d/1Eh_P6hJIwS0n8759GS3Q-n7Hd2ERRSDs/view?usp=sharing)** 快速上手。
 
 ## 站內導覽
 

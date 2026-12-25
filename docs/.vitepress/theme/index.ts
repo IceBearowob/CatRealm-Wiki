@@ -34,6 +34,7 @@ import CatRealmSignGui from './components/CatRealmSignGui.vue'
 import CatRealmLogGui from './components/CatRealmLogGui.vue'
 import CatRealmTaskGui from './components/CatRealmTaskGui.vue'
 import CatRealmMailGui from './components/CatRealmMailGui.vue'
+import CatRealmPlayerStatusGui from './components/CatRealmPlayerStatusGui.vue'
 import CatRealmFishingCreatures from './components/CatRealmFishingCreatures.vue'
 import { inBrowser, type Theme } from 'vitepress'
 
@@ -77,6 +78,7 @@ export default {
     app.component('CatRealmLogGui', CatRealmLogGui)
     app.component('CatRealmTaskGui', CatRealmTaskGui)
     app.component('CatRealmMailGui', CatRealmMailGui)
+    app.component('CatRealmPlayerStatusGui', CatRealmPlayerStatusGui)
     app.component('CatRealmFishingCreatures', CatRealmFishingCreatures)
 
     if (inBrowser) {

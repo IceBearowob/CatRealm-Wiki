@@ -39,11 +39,6 @@ export default defineConfigWithTheme<CatRealmThemeConfig>({
     'creatures/nekodragon.md',
     'commands/**',
     'mechanics/magic.md',
-    'mechanics/rules.md',
-    'mechanics/player-status.md',
-    'mechanics/binding.md',
-    'mechanics/discord.md',
-    'mechanics/cat-coin.md',
     'tools/cumulative-furniture-history.md',
     'tools/monthly-furniture-history.md'
   ],
@@ -68,7 +63,8 @@ export default defineConfigWithTheme<CatRealmThemeConfig>({
             text: '玩家與社交',
             collapsed: true,
             items: [
-              // { text: '玩家狀態', link: '/mechanics/player-status' },
+              { text: '玩家狀態', link: '/mechanics/player-status' },
+              { text: '新手初始化', link: '/mechanics/newbie-starter' },
               { text: '朋友', link: '/mechanics/friend' },
               { text: '屏蔽', link: '/mechanics/shield' },
               { text: '信件', link: '/mechanics/mail' },
@@ -186,7 +182,7 @@ export default defineConfigWithTheme<CatRealmThemeConfig>({
                 ]
               },
               { text: '月卡', link: '/mechanics/pass/' },
-              // { text: '貓幣', link: '/mechanics/cat-coin' }
+              { text: '貓幣', link: '/mechanics/cat-coin' }
             ]
           }
         ]

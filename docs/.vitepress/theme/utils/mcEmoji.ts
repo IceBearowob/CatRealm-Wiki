@@ -18,6 +18,7 @@ export const MC_EMOJI_DEFS = {
   close: { src: '/textures/emoji/close.png', alt: '停用' },
   command: { src: '/textures/emoji/command.png', alt: '指令' },
   online: { src: '/textures/emoji/online.png', alt: '在線上', className: 'mc-inline-emoji-coin' },
+  offline: { src: '/textures/emoji/offline.png', alt: '離線', className: 'mc-inline-emoji-coin' },
   clock: { src: '/textures/emoji/clock.png', alt: '時間' },
   paperclip: { src: '/textures/emoji/paperclip.png', alt: '附件' },
   rank: { src: '/textures/emoji/rank.png', alt: '牌位點數', className: 'mc-inline-emoji-coin' },

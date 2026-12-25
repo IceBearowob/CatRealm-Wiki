@@ -6,12 +6,17 @@
 
 | 項目 | 說明 |
 | :--- | :--- |
+| **[玩家狀態](/mechanics/player-status)** | 玩家狀態介面、查詢指令、互動操作與名稱顏色身分組 |
+| **[新手初始化](/mechanics/newbie-starter)** | 首次進服流程、迎新能力卡包、規則同意、知識指導與邀請人設定 |
 | **[朋友](/mechanics/friend)** | 好友申請與容量、傳送至朋友身邊、位置追蹤與勿打擾設定 |
 | **[屏蔽](/mechanics/shield)** | 單方面屏蔽聊天、信件與陪玩配對，以及容量擴充說明 |
 | **[信件](/mechanics/mail)** | 收發文字、貓幣與多達 9 樣物品附件，以及批次管理與翻譯功能 |
 | **[公共傳點](/mechanics/public-warp)** | 設定個人公共傳送點、`/to by` 指令與使用限制 |
 | **[陪玩](/mechanics/companion)** | 老玩家帶新人制度、守則、貓幣獎勵與引路人獎盃 |
 | **[頻道](/mechanics/channel)** | 區域、房間、公共、Discord 語音文字、廣告與私人頻道前綴與密語說明 |
+| **[規則](/mechanics/rules)** | 危害服務／危害社群兩大違規分類、M～UR 懲處等級與各系統規範 |
+| **[綁定](/mechanics/binding)** | Discord 帳號綁定步驟、邀請人綁定獎勵與系統連動 |
+| **[Discord 社群功能](/mechanics/discord)** | 身分組同步、頻道雙向同步與月卡 `/sale` 快速販售 |
 
 ## 玩法與收集
 
@@ -46,3 +51,4 @@
 | **[錢包](/mechanics/wallet)** | 貓幣餘額、超商與 Tebex 儲值、滿額好禮及玩家交易注意事項 |
 | **[抽獎](/mechanics/raffle/)** | **[鑽石抽獎](/mechanics/raffle/diamond)**（玩偶／貓龍成長餐／迷宮鑰匙）與 **[貓幣抽獎](/mechanics/raffle/coin)**（造型與 400 抽保底） |
 | **[月卡](/mechanics/pass/)** | 月卡取得方式、天數疊加與 8 項會員福利 |
+| **[貓幣](/mechanics/cat-coin)** | 扣款規則、免費取得途徑、主要消耗價格與交易注意事項 |
