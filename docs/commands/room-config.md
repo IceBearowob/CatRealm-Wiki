@@ -83,7 +83,7 @@ pageClass: commands-page
 | `/room config mini_games game <遊戲代碼>` | 管理員（OP） | 指定遊戲類型立刻開一輪（全部 11 種代碼見下表） |
 | `/room config mini_games test <BOT 數量>` | 管理員（OP） | 測試用，帶指定數量的模擬玩家（`1～9`）立刻開場 |
 
-#### 小遊戲代碼（`game`，共 11 種）
+#### 小遊戲代碼（`game`）
 
 | 遊戲代碼 | 遊戲內顯示名稱 | 遊戲代碼 | 遊戲內顯示名稱 |
 | :--- | :--- | :--- | :--- |

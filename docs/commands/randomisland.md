@@ -15,8 +15,8 @@ pageClass: commands-page
   <div class="cmd-top-toc-links">
     <a href="#info">基本資訊</a>
     <a href="#usage">指令用法</a>
-    <a href="#biomes">生態域代碼（43 種）</a>
-    <a href="#structures">結構代碼（14 種）</a>
+    <a href="#biomes">生態域代碼</a>
+    <a href="#structures">結構代碼</a>
     <a href="#mana">魔力空島</a>
   </div>
 </div>
@@ -38,7 +38,7 @@ pageClass: commands-page
 | `/randomisland structure <structure> [medium\|large] [<player>]` | 生成帶有指定結構的隨機空島（可指定尺寸與目標玩家） |
 | `/randomisland mana [medium\|large] [<player>]` | 生成魔力空島（可指定尺寸與目標玩家） |
 
-## 生態域代碼（`/randomisland biome`，共 43 種） {#biomes}
+## 生態域代碼（`/randomisland biome`） {#biomes}
 
 | 生態域代碼 | 遊戲內顯示名稱 | 生態域代碼 | 遊戲內顯示名稱 |
 | :--- | :--- | :--- | :--- |
@@ -65,7 +65,7 @@ pageClass: commands-page
 | `windswept_hills` | 風蝕丘陵 | `windswept_savanna` | 風蝕莽原 |
 | `wooded_badlands` | 疏林惡地 |  |  |
 
-## 結構代碼（`/randomisland structure`，共 14 種） {#structures}
+## 結構代碼（`/randomisland structure`） {#structures}
 
 | 結構代碼 | 遊戲內顯示名稱 | 結構代碼 | 遊戲內顯示名稱 |
 | :--- | :--- | :--- | :--- |

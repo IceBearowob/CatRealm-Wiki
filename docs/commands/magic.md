@@ -49,7 +49,7 @@ pageClass: commands-page
 - **魔法武器（`/magic weapon <weapon> [<1～5>]`）**：支援全部 45 把魔法武器代碼（詳見 [參數代碼一覽](/commands/magic-keys#weapons)）。
 - **技能施放（`/magic cast <skill> [<1～5>]`）**：支援全部 100 招技能代碼（詳見 [參數代碼一覽](/commands/magic-keys#skills)）。
 
-### 天上對轟外觀（`/magic sky <look>`，共 8 種）
+### 天上對轟外觀（`/magic sky <look>`）
 
 | 外觀代碼 | 外觀代碼 | 外觀代碼 | 外觀代碼 |
 | :--- | :--- | :--- | :--- |

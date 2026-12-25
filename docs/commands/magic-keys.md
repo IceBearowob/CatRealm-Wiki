@@ -13,9 +13,9 @@ pageClass: commands-page
 <div class="cmd-top-toc">
   <div class="cmd-top-toc-title">本頁目錄</div>
   <div class="cmd-top-toc-links">
-    <a href="#weapons">魔法武器（45 把）</a>
-    <a href="#skills">技能代碼（100 招）</a>
-    <a href="#orbs">魔力水晶組合（63 種）</a>
+    <a href="#weapons">魔法武器</a>
+    <a href="#skills">技能代碼</a>
+    <a href="#orbs">魔力水晶組合</a>
   </div>
 </div>
 

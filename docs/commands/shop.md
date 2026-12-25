@@ -12,7 +12,7 @@ pageClass: commands-page
   <div class="cmd-top-toc-links">
     <a href="#sec-1">基本資訊</a>
     <a href="#sec-2">指令用法</a>
-    <a href="#sec-3">可購買商品一覽（23 項）</a>
+    <a href="#sec-3">可購買商品一覽</a>
   </div>
 </div>
 
@@ -34,7 +34,7 @@ pageClass: commands-page
 | `/shop <商品代碼> price` | 查看指定商品價格 |
 | `/shop <商品代碼> total` | 查看指定商品總數 |
 
-## 可購買商品一覽（共 23 項） {#sec-3}
+## 可購買商品一覽 {#sec-3}
 
 所有商品代碼後方皆支援 `buy [<商品數量>]`、`price` 與 `total` 三個子指令（依字母 A–Z 排序）：
 

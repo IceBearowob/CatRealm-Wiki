@@ -13,22 +13,22 @@ pageClass: commands-page
 <div class="cmd-top-toc">
   <div class="cmd-top-toc-title">分類目錄</div>
   <div class="cmd-top-toc-links">
-    <a href="#general">通用／無前綴（52）</a>
-    <a href="#boss-trial">首領試煉（2）</a>
-    <a href="#enchant-breakthrough">附魔突破（46）</a>
-    <a href="#furniture">家具（79）</a>
-    <a href="#infinite-labyrinth">迷宮遠征（32）</a>
-    <a href="#leisure-fishing">悠閒釣魚（289）</a>
-    <a href="#magic-system">魔法系統（110）</a>
-    <a href="#mimicry-card">能力卡（18）</a>
-    <a href="#plush">玩偶（90）</a>
-    <a href="#primary-menu">主選單（1）</a>
-    <a href="#season">賽季武器（14）</a>
-    <a href="#style">造型裝備與頭飾（197）</a>
+    <a href="#general">通用／無前綴</a>
+    <a href="#boss-trial">首領試煉</a>
+    <a href="#enchant-breakthrough">附魔突破</a>
+    <a href="#furniture">家具</a>
+    <a href="#infinite-labyrinth">迷宮遠征</a>
+    <a href="#leisure-fishing">悠閒釣魚</a>
+    <a href="#magic-system">魔法系統</a>
+    <a href="#mimicry-card">能力卡</a>
+    <a href="#plush">玩偶</a>
+    <a href="#primary-menu">主選單</a>
+    <a href="#season">賽季武器</a>
+    <a href="#style">造型裝備與頭飾</a>
   </div>
 </div>
 
-## 通用／無前綴（52） {#general}
+## 通用／無前綴 {#general}
 
 | 代碼 | 遊戲內顯示名稱 | 代碼 | 遊戲內顯示名稱 |
 | :--- | :--- | :--- | :--- |
@@ -59,13 +59,13 @@ pageClass: commands-page
 | `power_enable_alarm` | 電源恢復警報器 | `red_mushroom_block` | 紅色蘑菇方塊 |
 | `silent_mob_needle` | 生物靜音針 | `surprise_box` | 驚喜盒 |
 
-## 首領試煉（boss_trial）（2） {#boss-trial}
+## 首領試煉（boss_trial） {#boss-trial}
 
 | 代碼 | 遊戲內顯示名稱 | 代碼 | 遊戲內顯示名稱 |
 | :--- | :--- | :--- | :--- |
 | `boss_trial.chest` | 結算寶箱 | `boss_trial.empty_chest` | 空的結算寶箱 |
 
-## 附魔突破（enchant_breakthrough）（46） {#enchant-breakthrough}
+## 附魔突破（enchant_breakthrough） {#enchant-breakthrough}
 
 | 代碼 | 遊戲內顯示名稱 | 代碼 | 遊戲內顯示名稱 |
 | :--- | :--- | :--- | :--- |
@@ -93,7 +93,7 @@ pageClass: commands-page
 | `enchant_breakthrough.stone.stubborn` | 倔強附魔石 | `enchant_breakthrough.stone.wind_blast` | 風擊附魔石 |
 | `enchant_breakthrough.stone.wisdom` | 智慧附魔石 | `enchant_breakthrough.table` | 附魔突破台 |
 
-## 家具（furniture）（79） {#furniture}
+## 家具（furniture） {#furniture}
 
 | 代碼 | 遊戲內顯示名稱 | 代碼 | 遊戲內顯示名稱 |
 | :--- | :--- | :--- | :--- |
@@ -138,7 +138,7 @@ pageClass: commands-page
 | `furniture.witch_lectern` | 魔法書台 | `furniture.witch_mirror` | 落地魔鏡 |
 | `furniture.witch_potions` | 魔藥架 |  |  |
 
-## 迷宮遠征（infinite_labyrinth）（32） {#infinite-labyrinth}
+## 迷宮遠征（infinite_labyrinth） {#infinite-labyrinth}
 
 | 代碼 | 遊戲內顯示名稱 | 代碼 | 遊戲內顯示名稱 |
 | :--- | :--- | :--- | :--- |
@@ -159,7 +159,7 @@ pageClass: commands-page
 | `infinite_labyrinth.relic.roots.sap_heart` | 樹液之心 | `infinite_labyrinth.relic.roots.sap_lantern` | 樹液燈籠 |
 | `infinite_labyrinth.relic.roots.spore_sac` | 孢子囊 | `infinite_labyrinth.relic.roots.stalactite_horn` | 鐘乳石尖角 |
 
-## 悠閒釣魚（leisure_fishing）（289） {#leisure-fishing}
+## 悠閒釣魚（leisure_fishing） {#leisure-fishing}
 
 | 代碼 | 遊戲內顯示名稱 | 代碼 | 遊戲內顯示名稱 |
 | :--- | :--- | :--- | :--- |
@@ -309,7 +309,7 @@ pageClass: commands-page
 | `leisure_fishing.creature_wobbegong` | 鬚鯊 | `leisure_fishing.creature_yeti_crab` | 雪人蟹 |
 | `leisure_fishing.net` | 網子 |  |  |
 
-## 魔法系統（magic_system）（110） {#magic-system}
+## 魔法系統（magic_system） {#magic-system}
 
 | 代碼 | 遊戲內顯示名稱 | 代碼 | 遊戲內顯示名稱 |
 | :--- | :--- | :--- | :--- |
@@ -369,7 +369,7 @@ pageClass: commands-page
 | `magic_system.weapon.thunderflash_blade` | 霆光魔刃 | `magic_system.weapon.thundergale_codex` | 雷嵐法典 |
 | `magic_system.weapon.thunderstring_bow` | 雷弦魔弓 | `magic_system.weapon.volcano_scepter` | 火山權杖 |
 
-## 能力卡（mimicry_card）（18） {#mimicry-card}
+## 能力卡（mimicry_card） {#mimicry-card}
 
 | 代碼 | 遊戲內顯示名稱 | 代碼 | 遊戲內顯示名稱 |
 | :--- | :--- | :--- | :--- |
@@ -383,7 +383,7 @@ pageClass: commands-page
 | `mimicry_card.spider` | 蜘蛛能力卡 | `mimicry_card.warden` | 伏守者能力卡 |
 | `mimicry_card.wither` | 凋零怪能力卡 | `mimicry_card.wither_skeleton` | 凋零骷髏能力卡 |
 
-## 玩偶（plush）（90） {#plush}
+## 玩偶（plush） {#plush}
 
 | 代碼 | 遊戲內顯示名稱 | 代碼 | 遊戲內顯示名稱 |
 | :--- | :--- | :--- | :--- |
@@ -433,13 +433,13 @@ pageClass: commands-page
 | `plush.zombie_horse` | 殭屍馬玩偶 | `plush.zombie_nautilus` | 殭屍鸚鵡螺玩偶 |
 | `plush.zombie_villager` | 殭屍村民玩偶 | `plush.zombified_piglin` | 殭屍化豬布林玩偶 |
 
-## 主選單（primary_menu）（1） {#primary-menu}
+## 主選單（primary_menu） {#primary-menu}
 
 | 代碼 | 遊戲內顯示名稱 | 代碼 | 遊戲內顯示名稱 |
 | :--- | :--- | :--- | :--- |
 | `primary_menu.menu_book` | 選單 |  |  |
 
-## 賽季武器（season）（14） {#season}
+## 賽季武器（season） {#season}
 
 | 代碼 | 遊戲內顯示名稱 | 代碼 | 遊戲內顯示名稱 |
 | :--- | :--- | :--- | :--- |
@@ -451,7 +451,7 @@ pageClass: commands-page
 | `season.6.pickaxe` | 無名的鎬（賽季 6 限定） | `season.6.sword` | 無名的劍（賽季 6 限定） |
 | `season.7.spear` | 無名的矛（賽季 7 限定） | `season.7.sword` | 無名的劍（賽季 7 限定） |
 
-## 造型裝備與頭飾（style）（197） {#style}
+## 造型裝備與頭飾（style） {#style}
 
 | 代碼 | 遊戲內顯示名稱 | 代碼 | 遊戲內顯示名稱 |
 | :--- | :--- | :--- | :--- |

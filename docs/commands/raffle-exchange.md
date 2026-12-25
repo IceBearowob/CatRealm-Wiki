@@ -10,28 +10,28 @@ pageClass: commands-page
 <div class="cmd-top-toc">
   <div class="cmd-top-toc-title">系列目錄</div>
   <div class="cmd-top-toc-links">
-    <a href="#style-angel_circle">仿天使環（16）</a>
-    <a href="#style-angel_wings">天使翅膀（1）</a>
-    <a href="#style-bamboo_broom">竹掃帚（1）</a>
-    <a href="#style-cat_costume">貓咪套裝（48）</a>
-    <a href="#style-cat_crossbow">貓咪弩（11）</a>
-    <a href="#style-cat_digging">貓爪挖掘工具（4）</a>
-    <a href="#style-cat_ear">仿貓耳（16）</a>
-    <a href="#style-cat_palm_glove">貓掌手套（5）</a>
-    <a href="#style-cat_palm_stick">貓掌棒（5）</a>
-    <a href="#style-deer_horn">仿鹿角（16）</a>
-    <a href="#style-demon_corner">仿惡魔角（16）</a>
-    <a href="#style-demon_wings">惡魔翅膀（1）</a>
-    <a href="#style-litter_scoop">貓砂鏟（5）</a>
-    <a href="#style-maid_outfit">女僕裝（8）</a>
-    <a href="#style-meow_mallet">喵喵木槌（1）</a>
-    <a href="#style-rabbit_ear">仿兔耳（16）</a>
-    <a href="#style-shields">造型盾牌（6）</a>
-    <a href="#style-tinned_cat_food">貓罐頭（2）</a>
+    <a href="#style-angel_circle">仿天使環</a>
+    <a href="#style-angel_wings">天使翅膀</a>
+    <a href="#style-bamboo_broom">竹掃帚</a>
+    <a href="#style-cat_costume">貓咪套裝</a>
+    <a href="#style-cat_crossbow">貓咪弩</a>
+    <a href="#style-cat_digging">貓爪挖掘工具</a>
+    <a href="#style-cat_ear">仿貓耳</a>
+    <a href="#style-cat_palm_glove">貓掌手套</a>
+    <a href="#style-cat_palm_stick">貓掌棒</a>
+    <a href="#style-deer_horn">仿鹿角</a>
+    <a href="#style-demon_corner">仿惡魔角</a>
+    <a href="#style-demon_wings">惡魔翅膀</a>
+    <a href="#style-litter_scoop">貓砂鏟</a>
+    <a href="#style-maid_outfit">女僕裝</a>
+    <a href="#style-meow_mallet">喵喵木槌</a>
+    <a href="#style-rabbit_ear">仿兔耳</a>
+    <a href="#style-shields">造型盾牌</a>
+    <a href="#style-tinned_cat_food">貓罐頭</a>
   </div>
 </div>
 
-## 仿天使環（`style.angel_circle`，16 項） {#style-angel_circle}
+## 仿天使環（`style.angel_circle`） {#style-angel_circle}
 
 | 代碼 | 遊戲內顯示名稱 | 代碼 | 遊戲內顯示名稱 |
 | :--- | :--- | :--- | :--- |
@@ -44,19 +44,19 @@ pageClass: commands-page
 | `style.angel_circle.purple` | 仿天使環（紫色） | `style.angel_circle.red` | 仿天使環（紅色） |
 | `style.angel_circle.white` | 仿天使環（白色） | `style.angel_circle.yellow` | 仿天使環（黃色） |
 
-## 天使翅膀（`style.angel_wings`，1 項） {#style-angel_wings}
+## 天使翅膀（`style.angel_wings`） {#style-angel_wings}
 
 | 代碼 | 遊戲內顯示名稱 | 代碼 | 遊戲內顯示名稱 |
 | :--- | :--- | :--- | :--- |
 | `style.angel_wings` | 天使翅膀 |  |  |
 
-## 竹掃帚（`style.bamboo_broom`，1 項） {#style-bamboo_broom}
+## 竹掃帚（`style.bamboo_broom`） {#style-bamboo_broom}
 
 | 代碼 | 遊戲內顯示名稱 | 代碼 | 遊戲內顯示名稱 |
 | :--- | :--- | :--- | :--- |
 | `style.bamboo_broom` | 竹掃把 |  |  |
 
-## 貓咪套裝（`style.cat_costume`，48 項） {#style-cat_costume}
+## 貓咪套裝（`style.cat_costume`） {#style-cat_costume}
 
 | 代碼 | 遊戲內顯示名稱 | 代碼 | 遊戲內顯示名稱 |
 | :--- | :--- | :--- | :--- |
@@ -85,7 +85,7 @@ pageClass: commands-page
 | `style.cat_costume.white.boots` | 貓咪腳套（白貓） | `style.cat_costume.white.chest` | 貓咪身套（白貓） |
 | `style.cat_costume.white.helmet` | 貓咪頭套（白貓） | `style.cat_costume.white.leggings` | 貓咪腿套（白貓） |
 
-## 貓咪弩（`style.cat_crossbow`，11 項） {#style-cat_crossbow}
+## 貓咪弩（`style.cat_crossbow`） {#style-cat_crossbow}
 
 | 代碼 | 遊戲內顯示名稱 | 代碼 | 遊戲內顯示名稱 |
 | :--- | :--- | :--- | :--- |
@@ -96,14 +96,14 @@ pageClass: commands-page
 | `style.cat_crossbow.siamese` | 貓咪弩（暹羅） | `style.cat_crossbow.tabby` | 貓咪弩（虎斑） |
 | `style.cat_crossbow.white` | 貓咪弩（白貓） |  |  |
 
-## 貓爪挖掘工具（`style.cat_digging`，4 項） {#style-cat_digging}
+## 貓爪挖掘工具（`style.cat_digging`） {#style-cat_digging}
 
 | 代碼 | 遊戲內顯示名稱 | 代碼 | 遊戲內顯示名稱 |
 | :--- | :--- | :--- | :--- |
 | `style.cat_digging.cherry` | 挖掘中的貓（櫻桃） | `style.cat_digging.firecracker` | 挖掘中的貓（爆竹） |
 | `style.cat_digging.pudding` | 挖掘中的貓（布丁） | `style.cat_digging.strawberry` | 挖掘中的貓（草莓） |
 
-## 仿貓耳（`style.cat_ear`，16 項） {#style-cat_ear}
+## 仿貓耳（`style.cat_ear`） {#style-cat_ear}
 
 | 代碼 | 遊戲內顯示名稱 | 代碼 | 遊戲內顯示名稱 |
 | :--- | :--- | :--- | :--- |
@@ -116,7 +116,7 @@ pageClass: commands-page
 | `style.cat_ear.purple` | 仿貓耳（紫色） | `style.cat_ear.red` | 仿貓耳（紅色） |
 | `style.cat_ear.white` | 仿貓耳（白色） | `style.cat_ear.yellow` | 仿貓耳（黃色） |
 
-## 貓掌手套（`style.cat_palm_glove`，5 項） {#style-cat_palm_glove}
+## 貓掌手套（`style.cat_palm_glove`） {#style-cat_palm_glove}
 
 | 代碼 | 遊戲內顯示名稱 | 代碼 | 遊戲內顯示名稱 |
 | :--- | :--- | :--- | :--- |
@@ -124,7 +124,7 @@ pageClass: commands-page
 | `style.cat_palm_glove.gray` | 貓掌套（灰色） | `style.cat_palm_glove.light_gray` | 貓掌套（淺灰色） |
 | `style.cat_palm_glove.white` | 貓掌套（白色） |  |  |
 
-## 貓掌棒（`style.cat_palm_stick`，5 項） {#style-cat_palm_stick}
+## 貓掌棒（`style.cat_palm_stick`） {#style-cat_palm_stick}
 
 | 代碼 | 遊戲內顯示名稱 | 代碼 | 遊戲內顯示名稱 |
 | :--- | :--- | :--- | :--- |
@@ -132,7 +132,7 @@ pageClass: commands-page
 | `style.cat_palm_stick.gray` | 貓掌棒（灰色） | `style.cat_palm_stick.light_gray` | 貓掌棒（淺灰色） |
 | `style.cat_palm_stick.white` | 貓掌棒（白色） |  |  |
 
-## 仿鹿角（`style.deer_horn`，16 項） {#style-deer_horn}
+## 仿鹿角（`style.deer_horn`） {#style-deer_horn}
 
 | 代碼 | 遊戲內顯示名稱 | 代碼 | 遊戲內顯示名稱 |
 | :--- | :--- | :--- | :--- |
@@ -145,7 +145,7 @@ pageClass: commands-page
 | `style.deer_horn.purple` | 仿鹿角（紫色） | `style.deer_horn.red` | 仿鹿角（紅色） |
 | `style.deer_horn.white` | 仿鹿角（白色） | `style.deer_horn.yellow` | 仿鹿角（黃色） |
 
-## 仿惡魔角（`style.demon_corner`，16 項） {#style-demon_corner}
+## 仿惡魔角（`style.demon_corner`） {#style-demon_corner}
 
 | 代碼 | 遊戲內顯示名稱 | 代碼 | 遊戲內顯示名稱 |
 | :--- | :--- | :--- | :--- |
@@ -158,13 +158,13 @@ pageClass: commands-page
 | `style.demon_corner.purple` | 仿惡魔角（紫色） | `style.demon_corner.red` | 仿惡魔角（紅色） |
 | `style.demon_corner.white` | 仿惡魔角（白色） | `style.demon_corner.yellow` | 仿惡魔角（黃色） |
 
-## 惡魔翅膀（`style.demon_wings`，1 項） {#style-demon_wings}
+## 惡魔翅膀（`style.demon_wings`） {#style-demon_wings}
 
 | 代碼 | 遊戲內顯示名稱 | 代碼 | 遊戲內顯示名稱 |
 | :--- | :--- | :--- | :--- |
 | `style.demon_wings` | 惡魔翅膀 |  |  |
 
-## 貓砂鏟（`style.litter_scoop`，5 項） {#style-litter_scoop}
+## 貓砂鏟（`style.litter_scoop`） {#style-litter_scoop}
 
 | 代碼 | 遊戲內顯示名稱 | 代碼 | 遊戲內顯示名稱 |
 | :--- | :--- | :--- | :--- |
@@ -172,7 +172,7 @@ pageClass: commands-page
 | `style.litter_scoop.gray` | 貓砂鏟（灰色） | `style.litter_scoop.light_gray` | 貓砂鏟（淺灰色） |
 | `style.litter_scoop.white` | 貓砂鏟（白色） |  |  |
 
-## 女僕裝（`style.maid_outfit`，8 項） {#style-maid_outfit}
+## 女僕裝（`style.maid_outfit`） {#style-maid_outfit}
 
 | 代碼 | 遊戲內顯示名稱 | 代碼 | 遊戲內顯示名稱 |
 | :--- | :--- | :--- | :--- |
@@ -181,13 +181,13 @@ pageClass: commands-page
 | `style.maid_outfit.red_knot.boots` | 女僕腳套（緞帶） | `style.maid_outfit.red_knot.chest` | 女僕身套（緞帶） |
 | `style.maid_outfit.red_knot.helmet` | 女僕頭套（緞帶） | `style.maid_outfit.red_knot.leggings` | 女僕腿套（緞帶） |
 
-## 喵喵木槌（`style.meow_mallet`，1 項） {#style-meow_mallet}
+## 喵喵木槌（`style.meow_mallet`） {#style-meow_mallet}
 
 | 代碼 | 遊戲內顯示名稱 | 代碼 | 遊戲內顯示名稱 |
 | :--- | :--- | :--- | :--- |
 | `style.meow_mallet` | 喵槌 |  |  |
 
-## 仿兔耳（`style.rabbit_ear`，16 項） {#style-rabbit_ear}
+## 仿兔耳（`style.rabbit_ear`） {#style-rabbit_ear}
 
 | 代碼 | 遊戲內顯示名稱 | 代碼 | 遊戲內顯示名稱 |
 | :--- | :--- | :--- | :--- |
@@ -200,7 +200,7 @@ pageClass: commands-page
 | `style.rabbit_ear.purple` | 仿兔耳（紫色） | `style.rabbit_ear.red` | 仿兔耳（紅色） |
 | `style.rabbit_ear.white` | 仿兔耳（白色） | `style.rabbit_ear.yellow` | 仿兔耳（黃色） |
 
-## 造型盾牌（`style.shields`，6 項） {#style-shields}
+## 造型盾牌（`style.shields`） {#style-shields}
 
 | 代碼 | 遊戲內顯示名稱 | 代碼 | 遊戲內顯示名稱 |
 | :--- | :--- | :--- | :--- |
@@ -208,7 +208,7 @@ pageClass: commands-page
 | `style.shields.large_flower` | 大花朵 | `style.shields.narutomaki` | 鳴門卷 |
 | `style.shields.no_entry` | 禁止通行 | `style.shields.strawberry` | 草莓盾 |
 
-## 貓罐頭（`style.tinned_cat_food`，2 項） {#style-tinned_cat_food}
+## 貓罐頭（`style.tinned_cat_food`） {#style-tinned_cat_food}
 
 | 代碼 | 遊戲內顯示名稱 | 代碼 | 遊戲內顯示名稱 |
 | :--- | :--- | :--- | :--- |
