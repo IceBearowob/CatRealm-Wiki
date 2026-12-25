@@ -148,96 +148,101 @@
         @click.self="closeModal"
       >
         <div class="cr-fish-modal">
-          <button
-            type="button"
-            class="cr-fish-modal-close"
-            aria-label="關閉視窗"
-            @click="closeModal"
-          >
-            ✕
-          </button>
-
-          <div class="cr-fish-modal-head">
-            <div class="cr-fish-modal-showcase">
-              <img :src="withBase(selectedFish.modelImage)" :alt="selectedFish.name" />
-            </div>
-
-            <div class="cr-fish-modal-title-group">
+          <div class="cr-fish-modal-header">
+            <div class="cr-fish-modal-header-text">
               <div class="cr-fish-modal-title">{{ selectedFish.name }}</div>
               <code class="cr-fish-modal-id">leisure_fishing.{{ selectedFish.key }}</code>
-
-              <div class="cr-fish-modal-badges">
-                <span v-if="selectedFish.season" class="cr-fish-badge" :class="`is-season-${seasonSlug(selectedFish.season)}`">
-                  {{ selectedFish.season }}季限定
-                </span>
-                <span v-else class="cr-fish-badge is-neutral">全季出現</span>
-
-                <span v-if="selectedFish.rarity !== 'common'" class="cr-fish-badge" :class="`is-rarity-${selectedFish.rarity}`">
-                  {{ RARITY_LABELS[selectedFish.rarity] }}
-                </span>
-
-                <span v-if="selectedFish.bite" class="cr-fish-badge is-danger">主動追咬</span>
-                <span v-if="selectedFish.touchPoison" class="cr-fish-badge is-poison">觸碰中毒</span>
-                <span v-if="selectedFish.electric" class="cr-fish-badge is-electric">觸碰觸電</span>
-                <span v-if="selectedFish.stationary" class="cr-fish-badge is-neutral">不會移動</span>
-              </div>
-
-              <dl class="cr-fish-dl">
-                <div>
-                  <dt>棲息分區</dt>
-                  <dd>{{ selectedFish.zone }}</dd>
-                </div>
-                <div>
-                  <dt>捕獲方式</dt>
-                  <dd>{{ METHOD_LABELS[selectedFish.method] }}</dd>
-                </div>
-                <div>
-                  <dt>出現季節</dt>
-                  <dd>{{ selectedFish.season ? `${selectedFish.season}（限定）` : '全季' }}</dd>
-                </div>
-                <div>
-                  <dt>稀有度</dt>
-                  <dd>{{ RARITY_LABELS[selectedFish.rarity] }}</dd>
-                </div>
-                <div>
-                  <dt>離水存活</dt>
-                  <dd>{{ selectedFish.dryOut }}</dd>
-                </div>
-                <div class="cr-fish-dl-full">
-                  <dt>行為與危險</dt>
-                  <dd>{{ describeBehavior(selectedFish) }}</dd>
-                </div>
-              </dl>
             </div>
+            <button
+              type="button"
+              class="cr-fish-modal-close"
+              aria-label="關閉視窗"
+              @click="closeModal"
+            >
+              ✕
+            </button>
           </div>
 
-          <div class="cr-fish-drops-section">
-            <div class="cr-fish-drops-title">捕獲與烹飪物品</div>
-            <div class="cr-fish-drops-grid">
-              <div class="cr-fish-drop-card">
-                <img
-                  :src="withBase(selectedFish.rawIcon)"
-                  :alt="selectedFish.name"
-                  class="cr-fish-pixel-icon"
-                />
-                <div class="cr-fish-drop-info">
-                  <div class="cr-fish-drop-name">{{ selectedFish.name }}</div>
-                  <div class="cr-fish-drop-desc">
-                    小／中／大體型・堆疊上限 16・可放回領地飼養或烹飪（生食不可吃）
-                  </div>
-                </div>
+          <div ref="modalBodyRef" class="cr-fish-modal-body">
+            <div class="cr-fish-modal-head">
+              <div class="cr-fish-modal-showcase">
+                <img :src="withBase(selectedFish.modelImage)" :alt="selectedFish.name" />
               </div>
 
-              <div class="cr-fish-drop-card">
-                <img
-                  :src="withBase(selectedFish.cookedIcon)"
-                  :alt="selectedFish.cookedName"
-                  class="cr-fish-pixel-icon"
-                />
-                <div class="cr-fish-drop-info">
-                  <div class="cr-fish-drop-name">{{ selectedFish.cookedName }}</div>
-                  <div class="cr-fish-drop-desc">
-                    熔爐 10 秒／煙燻爐 5 秒／營火 30 秒・0.35 經驗・堆疊上限 64
+              <div class="cr-fish-modal-title-group">
+                <div class="cr-fish-modal-badges">
+                  <span v-if="selectedFish.season" class="cr-fish-badge" :class="`is-season-${seasonSlug(selectedFish.season)}`">
+                    {{ selectedFish.season }}季限定
+                  </span>
+                  <span v-else class="cr-fish-badge is-neutral">全季出現</span>
+
+                  <span v-if="selectedFish.rarity !== 'common'" class="cr-fish-badge" :class="`is-rarity-${selectedFish.rarity}`">
+                    {{ RARITY_LABELS[selectedFish.rarity] }}
+                  </span>
+
+                  <span v-if="selectedFish.bite" class="cr-fish-badge is-danger">主動追咬</span>
+                  <span v-if="selectedFish.touchPoison" class="cr-fish-badge is-poison">觸碰中毒</span>
+                  <span v-if="selectedFish.electric" class="cr-fish-badge is-electric">觸碰觸電</span>
+                  <span v-if="selectedFish.stationary" class="cr-fish-badge is-neutral">不會移動</span>
+                </div>
+
+                <dl class="cr-fish-dl">
+                  <div>
+                    <dt>棲息分區</dt>
+                    <dd>{{ selectedFish.zone }}</dd>
+                  </div>
+                  <div>
+                    <dt>捕獲方式</dt>
+                    <dd>{{ METHOD_LABELS[selectedFish.method] }}</dd>
+                  </div>
+                  <div>
+                    <dt>出現季節</dt>
+                    <dd>{{ selectedFish.season ? `${selectedFish.season}（限定）` : '全季' }}</dd>
+                  </div>
+                  <div>
+                    <dt>稀有度</dt>
+                    <dd>{{ RARITY_LABELS[selectedFish.rarity] }}</dd>
+                  </div>
+                  <div>
+                    <dt>離水存活</dt>
+                    <dd>{{ selectedFish.dryOut }}</dd>
+                  </div>
+                  <div class="cr-fish-dl-full">
+                    <dt>行為與危險</dt>
+                    <dd>{{ describeBehavior(selectedFish) }}</dd>
+                  </div>
+                </dl>
+              </div>
+            </div>
+
+            <div class="cr-fish-drops-section">
+              <div class="cr-fish-drops-title">捕獲與烹飪物品</div>
+              <div class="cr-fish-drops-grid">
+                <div class="cr-fish-drop-card">
+                  <img
+                    :src="withBase(selectedFish.rawIcon)"
+                    :alt="selectedFish.name"
+                    class="cr-fish-pixel-icon"
+                  />
+                  <div class="cr-fish-drop-info">
+                    <div class="cr-fish-drop-name">{{ selectedFish.name }}</div>
+                    <div class="cr-fish-drop-desc">
+                      小／中／大體型・堆疊上限 16・可放回領地飼養或烹飪（生食不可吃）
+                    </div>
+                  </div>
+                </div>
+
+                <div class="cr-fish-drop-card">
+                  <img
+                    :src="withBase(selectedFish.cookedIcon)"
+                    :alt="selectedFish.cookedName"
+                    class="cr-fish-pixel-icon"
+                  />
+                  <div class="cr-fish-drop-info">
+                    <div class="cr-fish-drop-name">{{ selectedFish.cookedName }}</div>
+                    <div class="cr-fish-drop-desc">
+                      熔爐 10 秒／煙燻爐 5 秒／營火 30 秒・0.35 經驗・堆疊上限 64
+                    </div>
                   </div>
                 </div>
               </div>
@@ -272,7 +277,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { withBase } from 'vitepress'
 import {
   LEISURE_FISHING_CREATURES,
@@ -398,6 +403,38 @@ const selectedFish = computed<FishingCreature | null>(() => {
   return filteredCreatures.value[selectedIndex.value] ?? null
 })
 
+const modalBodyRef = ref<HTMLElement | null>(null)
+const isModalOpen = computed(() => Boolean(selectedFish.value))
+
+let previousBodyOverflow: string | null = null
+
+function lockBodyScroll() {
+  if (typeof document === 'undefined') return
+  if (previousBodyOverflow === null) {
+    previousBodyOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+  }
+}
+
+function unlockBodyScroll() {
+  if (typeof document === 'undefined') return
+  if (previousBodyOverflow !== null) {
+    document.body.style.overflow = previousBodyOverflow
+    previousBodyOverflow = null
+  }
+}
+
+watch(isModalOpen, (open) => {
+  if (open) lockBodyScroll()
+  else unlockBodyScroll()
+})
+
+watch(selectedKey, () => {
+  if (modalBodyRef.value) {
+    modalBodyRef.value.scrollTop = 0
+  }
+})
+
 function seasonSlug(season: FishingSeason): string {
   if (season === '春') return 'spring'
   if (season === '夏') return 'summer'
@@ -461,6 +498,7 @@ onMounted(() => {
 
 onBeforeUnmount(() => {
   window.removeEventListener('keydown', handleKeydown)
+  unlockBodyScroll()
 })
 </script>
 
@@ -771,43 +809,76 @@ onBeforeUnmount(() => {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 16px;
+  box-sizing: border-box;
+  padding:
+    max(16px, env(safe-area-inset-top))
+    max(16px, env(safe-area-inset-right))
+    max(16px, env(safe-area-inset-bottom))
+    max(16px, env(safe-area-inset-left));
   background: rgba(0, 0, 0, 0.62);
   backdrop-filter: blur(2px);
+  overscroll-behavior: contain;
 }
 
 .cr-fish-modal {
   position: relative;
+  display: flex;
+  flex-direction: column;
   width: min(680px, 100%);
   max-height: calc(100vh - 32px);
-  overflow-y: auto;
-  padding: 20px;
+  max-height: min(100%, calc(100dvh - 32px));
+  overflow: hidden;
   border-radius: 12px;
   border: 1px solid var(--vp-c-divider);
   background: var(--vp-c-bg);
   box-shadow: 0 20px 48px rgba(0, 0, 0, 0.35);
 }
 
+.cr-fish-modal-header {
+  flex-shrink: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px 12px 20px;
+  border-bottom: 1px solid var(--vp-c-divider);
+  background: var(--vp-c-bg);
+}
+
+.cr-fish-modal-header-text {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
 .cr-fish-modal-close {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  width: 32px;
-  height: 32px;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
   border-radius: 8px;
   border: 1px solid var(--vp-c-divider);
   background: var(--vp-c-bg-soft);
   color: var(--vp-c-text-2);
   font-size: 1rem;
+  line-height: 1;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
+  touch-action: manipulation;
 }
 
 .cr-fish-modal-close:hover {
   color: var(--vp-c-text-1);
   border-color: var(--vp-c-brand-1);
+}
+
+.cr-fish-modal-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  padding: 16px 20px;
 }
 
 .cr-fish-modal-head {
@@ -843,27 +914,29 @@ onBeforeUnmount(() => {
 }
 
 .cr-fish-modal-title {
-  font-size: 1.35rem;
+  font-size: 1.3rem;
   font-weight: 700;
+  line-height: 1.3;
   color: var(--vp-c-text-1);
-  padding-right: 36px;
+  word-break: break-word;
 }
 
 .cr-fish-modal-id {
   display: inline-block;
+  max-width: 100%;
   margin-top: 4px;
   padding: 2px 6px;
   border-radius: 4px;
   font-size: 0.78rem;
   color: var(--vp-c-text-2);
   background: var(--vp-c-bg-soft);
+  word-break: break-all;
 }
 
 .cr-fish-modal-badges {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  margin-top: 10px;
 }
 
 .cr-fish-dl {
@@ -950,23 +1023,27 @@ onBeforeUnmount(() => {
 }
 
 .cr-fish-modal-nav {
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  margin-top: 16px;
-  padding-top: 12px;
+  padding: 12px 20px;
   border-top: 1px solid var(--vp-c-divider);
+  background: var(--vp-c-bg);
 }
 
 .cr-fish-nav-btn {
-  padding: 6px 12px;
+  min-height: 36px;
+  padding: 6px 14px;
   border-radius: 8px;
   border: 1px solid var(--vp-c-divider);
   background: var(--vp-c-bg-soft);
   color: var(--vp-c-text-1);
   font-size: 0.84rem;
+  font-weight: 500;
   cursor: pointer;
+  touch-action: manipulation;
 }
 
 .cr-fish-nav-btn:hover:not(:disabled) {
@@ -988,9 +1065,35 @@ onBeforeUnmount(() => {
   .cr-fish-grid {
     grid-template-columns: repeat(auto-fill, minmax(126px, 1fr));
   }
+  .cr-fish-modal-backdrop {
+    padding:
+      max(10px, env(safe-area-inset-top))
+      max(10px, env(safe-area-inset-right))
+      max(10px, env(safe-area-inset-bottom))
+      max(10px, env(safe-area-inset-left));
+  }
+  .cr-fish-modal {
+    max-height: calc(100vh - 20px);
+    max-height: min(100%, calc(100dvh - 20px));
+  }
+  .cr-fish-modal-header {
+    padding: 12px 12px 10px 14px;
+  }
+  .cr-fish-modal-title {
+    font-size: 1.15rem;
+  }
+  .cr-fish-modal-body {
+    padding: 14px;
+  }
+  .cr-fish-modal-head {
+    gap: 12px;
+  }
   .cr-fish-modal-showcase {
-    width: 180px;
-    height: 180px;
+    width: 160px;
+    height: 160px;
+  }
+  .cr-fish-modal-nav {
+    padding: 10px 14px;
   }
 }
 </style>

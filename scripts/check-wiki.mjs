@@ -172,6 +172,77 @@ for (const fish of LEISURE_FISHING_CREATURES) {
   }
 }
 
+// 3c. 驗證迷宮遠征生物資料（24 奇幻 × 一般/異色、36 敵對、7 Boss）與 creatureData.ts 一致並註冊 3D 模型資源
+const {
+  LABYRINTH_FRIENDLY_CREATURES,
+  LABYRINTH_HOSTILE_MOBS,
+  LABYRINTH_BOSS_CREATURES
+} = loadTsModule(path.join(docsDir, '.vitepress/theme/data/labyrinthCreatureData.ts'))
+const creatureGuideLabyrinth = FIELD_GUIDE_LIST.find((g) => g.id === 'creature')
+  ?.pages.flat()
+  .filter((item) => item.category === 'labyrinth') ?? []
+const guideLabyrinthMap = new Map(creatureGuideLabyrinth.map((item) => [item.id, item]))
+
+if (LABYRINTH_FRIENDLY_CREATURES.length !== 24) {
+  errors.push(`[Labyrinth] 奇幻生物應有 24 種，目前為 ${LABYRINTH_FRIENDLY_CREATURES.length} 種`)
+}
+const seenLabyrinthFriendly = new Set()
+for (const item of LABYRINTH_FRIENDLY_CREATURES) {
+  if (seenLabyrinthFriendly.has(item.key)) {
+    errors.push(`[Labyrinth] 重複的奇幻生物 key: ${item.key}`)
+  }
+  seenLabyrinthFriendly.add(item.key)
+  const normalGuide = guideLabyrinthMap.get(`labyrinth_${item.key}`)
+  const shinyGuide = guideLabyrinthMap.get(`labyrinth_${item.key}_shiny`)
+  if (!normalGuide || !shinyGuide) {
+    errors.push(`[Labyrinth] creatureData.ts 缺少奇幻生物圖鑑條目: ${item.key}`)
+  } else {
+    if (normalGuide.rawName !== item.name || shinyGuide.rawName !== item.shinyName) {
+      errors.push(`[Labyrinth] 奇幻生物名稱不一致 (${item.key})`)
+    }
+    const expectedSource = `迷宮遠征的${item.zone}`
+    if (normalGuide.source !== expectedSource || shinyGuide.source !== expectedSource) {
+      errors.push(`[Labyrinth] 奇幻生物區域不一致 (${item.key})`)
+    }
+  }
+  for (const asset of [item.modelImage, item.shinyModelImage, item.bottleIcon]) {
+    if (!publicSet.has(asset)) {
+      errors.push(`[Labyrinth] 缺少奇幻生物資源檔 (${item.key}): ${asset}`)
+    }
+    referencedTextures.add(asset)
+  }
+}
+
+if (LABYRINTH_HOSTILE_MOBS.length !== 36) {
+  errors.push(`[Labyrinth] 敵對生物應有 36 種（35 一般＋寶箱怪），目前為 ${LABYRINTH_HOSTILE_MOBS.length} 種`)
+}
+const seenLabyrinthHostile = new Set()
+for (const mob of LABYRINTH_HOSTILE_MOBS) {
+  if (seenLabyrinthHostile.has(mob.key)) {
+    errors.push(`[Labyrinth] 重複的敵對生物 key: ${mob.key}`)
+  }
+  seenLabyrinthHostile.add(mob.key)
+  if (!publicSet.has(mob.modelImage)) {
+    errors.push(`[Labyrinth] 缺少敵對生物資源檔 (${mob.key}): ${mob.modelImage}`)
+  }
+  referencedTextures.add(mob.modelImage)
+}
+
+if (LABYRINTH_BOSS_CREATURES.length !== 7) {
+  errors.push(`[Labyrinth] Boss 生物應有 7 位區域精英，目前為 ${LABYRINTH_BOSS_CREATURES.length} 位`)
+}
+const seenLabyrinthBoss = new Set()
+for (const boss of LABYRINTH_BOSS_CREATURES) {
+  if (seenLabyrinthBoss.has(boss.key)) {
+    errors.push(`[Labyrinth] 重複的 Boss 生物 key: ${boss.key}`)
+  }
+  seenLabyrinthBoss.add(boss.key)
+  if (!publicSet.has(boss.modelImage)) {
+    errors.push(`[Labyrinth] 缺少 Boss 生物資源檔 (${boss.key}): ${boss.modelImage}`)
+  }
+  referencedTextures.add(boss.modelImage)
+}
+
 // 4. 掃描原始碼與 Markdown 的靜態 / 動態資源（貼圖／音效）引用，檢查缺漏與孤立資源
 const sourceFiles = walkFiles(docsDir, new Set(['public', 'dist', 'cache', 'node_modules'])).filter((file) =>
   /\.(ts|mts|vue|md|css)$/.test(file)

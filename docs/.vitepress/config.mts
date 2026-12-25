@@ -33,9 +33,7 @@ export default defineConfigWithTheme<CatRealmThemeConfig>({
     'items/plush.md',
     'items/style-gear.md',
     'items/systemcat-cannon.md',
-    'creatures/fantasy-creatures.md',
-    'creatures/labyrinth-mobs.md',
-    'creatures/labyrinth-bosses.md',
+    'creatures/labyrinth/**',
     'creatures/nekodragon.md',
     'commands/**',
     'mechanics/magic.md',
@@ -71,9 +69,9 @@ export default defineConfigWithTheme<CatRealmThemeConfig>({
               { text: '公共傳點', link: '/mechanics/public-warp' },
               { text: '陪玩', link: '/mechanics/companion' },
               { text: '頻道', link: '/mechanics/channel' },
-              // { text: '規則', link: '/mechanics/rules' },
-              // { text: '綁定', link: '/mechanics/binding' },
-              // { text: 'Discord 社群功能', link: '/mechanics/discord' }
+              { text: '規則', link: '/mechanics/rules' },
+              { text: '綁定', link: '/mechanics/binding' },
+              { text: 'Discord 社群功能', link: '/mechanics/discord' }
             ]
           },
           {
@@ -221,7 +219,6 @@ export default defineConfigWithTheme<CatRealmThemeConfig>({
         collapsed: true,
         items: [
           // 尚未完成的頁面仍由 srcExclude 排除，完成後移除 srcExclude 對應項目並取消註解：
-          // { text: '奇幻生物', link: '/creatures/fantasy-creatures' },
           {
             text: '首領試煉 Boss',
             link: '/creatures/boss-trial-bosses/',
@@ -233,8 +230,16 @@ export default defineConfigWithTheme<CatRealmThemeConfig>({
             ]
           },
           { text: '悠閒釣魚生物', link: '/creatures/leisure-fishing-creatures' }
-          // { text: '迷宮遠征怪物', link: '/creatures/labyrinth-mobs' },
-          // { text: '迷宮遠征 Boss', link: '/creatures/labyrinth-bosses' },
+          // {
+          //   text: '迷宮遠征生物',
+          //   link: '/creatures/labyrinth/',
+          //   collapsed: true,
+          //   items: [
+          //     { text: '奇幻生物', link: '/creatures/labyrinth/fantasy' },
+          //     { text: '敵對生物', link: '/creatures/labyrinth/hostile' },
+          //     { text: 'Boss 生物', link: '/creatures/labyrinth/bosses' }
+          //   ]
+          // },
           // { text: '貓龍', link: '/creatures/nekodragon' }
         ]
       },

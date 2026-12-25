@@ -1081,7 +1081,7 @@ function isValidCapturedPart(part) {
   return maxAbsScale > 0.02
 }
 
-function buildCapturedRigQuads(rig) {
+function buildCapturedRigQuads(rig, variant = null) {
   const validParts = (rig.parts ?? []).filter(isValidCapturedPart)
   const skippedCount = (rig.parts?.length ?? 0) - validParts.length
   if (validParts.length === 0) {
@@ -1098,7 +1098,17 @@ function buildCapturedRigQuads(rig) {
 
   const quads = []
   for (const part of validParts) {
-    const modelRef = `minecraft:item/custom/entity_skeleton/${rig.species}/${part.bone}`
+    const baseRef = `minecraft:item/custom/entity_skeleton/${rig.species}/${part.bone}`
+    let modelRef = baseRef
+    if (variant) {
+      const variantRef = `minecraft:item/custom/entity_skeleton/${rig.species}/${variant}/${part.bone}`
+      try {
+        resolveAsset('models', variantRef, '.json')
+        modelRef = variantRef
+      } catch {
+        modelRef = baseRef
+      }
+    }
     const model = loadBlockModel(modelRef)
     const isEmissive =
       part.bone.endsWith('_glow') ||
@@ -1162,6 +1172,7 @@ function parseArgs(argv) {
   let rigsDir = null
   let outDir = null
   let prefix = null
+  let variant = null
   let allRigs = false
   const selectedIds = []
 
@@ -1181,6 +1192,8 @@ function parseArgs(argv) {
     else if (arg.startsWith('--out-dir=')) outDir = arg.slice('--out-dir='.length)
     else if (arg === '--prefix') prefix = argv[++i]
     else if (arg.startsWith('--prefix=')) prefix = arg.slice('--prefix='.length)
+    else if (arg === '--variant') variant = argv[++i]
+    else if (arg.startsWith('--variant=')) variant = arg.slice('--variant='.length)
     else if (arg === '--all-rigs') allRigs = true
     else if (!arg.startsWith('-')) selectedIds.push(arg)
     else throw new Error(`Unknown option: ${arg}`)
@@ -1189,7 +1202,7 @@ function parseArgs(argv) {
   if (!Number.isInteger(size) || size < 64 || size > 2048) {
     throw new Error(`Invalid --size value: ${size}`)
   }
-  return { size, yaw, pitch, outOverride, rigsDir, outDir, prefix, allRigs, selectedIds }
+  return { size, yaw, pitch, outOverride, rigsDir, outDir, prefix, variant, allRigs, selectedIds }
 }
 
 function main() {
@@ -1200,7 +1213,7 @@ function main() {
     process.exit(1)
   }
 
-  const { size, yaw, pitch, outOverride, rigsDir, outDir, prefix, allRigs, selectedIds } =
+  const { size, yaw, pitch, outOverride, rigsDir, outDir, prefix, variant, allRigs, selectedIds } =
     parseArgs(process.argv.slice(2))
 
   if (rigsDir) {
@@ -1238,7 +1251,7 @@ function main() {
       }
       const captured = loadCapturedRig(rigPath)
       const legacy = legacyById.get(id)
-      const { quads, headingDeg, skippedCount } = buildCapturedRigQuads(captured)
+      const { quads, headingDeg, skippedCount } = buildCapturedRigQuads(captured, variant)
       if (quads.length === 0) {
         throw new Error(`Captured rig "${id}" produced 0 quads`)
       }
@@ -1261,11 +1274,12 @@ function main() {
         lowVis.push(`${id} (${visiblePct.toFixed(2)}%)`)
       }
 
+      const suffix = variant ? `_${variant}` : ''
       const outPath = outOverride
         ? path.resolve(ROOT_DIR, outOverride)
         : resolvedOutDir
-          ? path.join(resolvedOutDir, `${id}.png`)
-          : path.join(PUBLIC_DIR, legacy ? legacy.out : `images/creatures/${id}.png`)
+          ? path.join(resolvedOutDir, `${id}${suffix}.png`)
+          : path.join(PUBLIC_DIR, legacy && !variant ? legacy.out : `images/creatures/${id}${suffix}.png`)
 
       writePng(outPath, size, size, rgba)
       const relOut = path.relative(ROOT_DIR, outPath).replace(/\\/g, '/')
