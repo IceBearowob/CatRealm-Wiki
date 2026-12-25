@@ -207,7 +207,7 @@ export default defineConfigWithTheme<CatRealmThemeConfig>({
           { text: '附魔突破台', link: '/items/enchant-breakthrough-table' },
           { text: '精煉板', link: '/items/refining-plates' },
           { text: '附魔石', link: '/items/enchant-stones' },
-          { text: '首領試煉結算寶箱', link: '/items/boss-trial-chest' },
+          { text: '結算寶箱', link: '/items/boss-trial-chest' },
           // { text: '迷宮鑰匙', link: '/items/labyrinth-keys' },
           // { text: '迷宮寶箱', link: '/items/labyrinth-chests' },
         ]
@@ -267,7 +267,8 @@ export default defineConfigWithTheme<CatRealmThemeConfig>({
           { text: '貓域官網', link: 'https://catrealm.net/' },
           { text: '貓草啟動器', link: 'https://catnip.live/' },
           { text: '公傳點網站', link: 'https://airdev.freedev.app/index.php' },
-          { text: '貓域新手手冊', link: 'https://drive.google.com/file/d/1Eh_P6hJIwS0n8759GS3Q-n7Hd2ERRSDs/view?usp=sharing' }
+          { text: '貓域新手手冊', link: 'https://drive.google.com/file/d/1Eh_P6hJIwS0n8759GS3Q-n7Hd2ERRSDs/view?usp=sharing' },
+          { text: 'MyCompass小工具 (by 星光)', link: 'https://discord.com/channels/1546426739369058354/1583146633623904346' }
         ]
       },
       {

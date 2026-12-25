@@ -43,9 +43,9 @@
 
 ## 結算寶箱與掉落
 
-打倒主首領後，場地中間會出現全隊共享的 **[首領試煉結算寶箱](/items/boss-trial-chest)**，隊伍中任一人右鍵開啟即會於動畫後噴出掉落物（通關後限時 **2 分鐘**開箱與撿取，散場即消失）。每場判定 **3～4 次**，初始掉落率為簡單 **40%**／普通 **70%**／困難 **100%**，全隊每死一次按難度扣減，獎勵涵蓋 **[突破](/mechanics/breakthrough)** 用的 **[精煉板](/items/refining-plates)**、**[附魔石](/items/enchant-stones)** 與 **[附魔突破台](/items/enchant-breakthrough-table)**。
+打倒主首領後，場地中間會出現全隊共享的 **[結算寶箱](/items/boss-trial-chest)**，隊伍中任一人右鍵開啟即會於動畫後噴出掉落物（通關後限時 **2 分鐘**開箱與撿取，散場即消失）。每場判定 **3～4 次**，初始掉落率為簡單 **40%**／普通 **70%**／困難 **100%**，全隊每死一次按難度扣減，獎勵涵蓋 **[突破](/mechanics/breakthrough)** 用的 **[精煉板](/items/refining-plates)**、**[附魔石](/items/enchant-stones)** 與 **[附魔突破台](/items/enchant-breakthrough-table)**。
 
-完整的死亡扣減表、各難度單件與特定物品掉落機率，請參閱 **[首領試煉結算寶箱](/items/boss-trial-chest)**。
+完整的死亡扣減表、各難度單件與特定物品掉落機率，請參閱 **[結算寶箱](/items/boss-trial-chest)**。
 
 ## 各組首領機制
 
