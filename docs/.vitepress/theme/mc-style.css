@@ -616,3 +616,77 @@
 .vp-doc .mc-enchant-anchor {
   scroll-margin-top: calc(var(--vp-nav-height, 64px) + 16px);
 }
+
+/* 指令分類寬版頁面：目錄置於頂部、放寬內容與表格寬度 */
+.commands-page .VPDoc .container,
+.commands-page .VPDoc .content,
+.commands-page .VPDoc .content-container {
+  max-width: 1120px !important;
+  width: 100%;
+}
+
+.commands-page .vp-doc table {
+  display: table;
+  width: 100%;
+  table-layout: auto;
+}
+
+.commands-page .vp-doc th,
+.commands-page .vp-doc td {
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+.commands-page .vp-doc td code,
+.commands-page .vp-doc th code {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+/* 指令頁頂部目錄卡片 */
+.vp-doc .cmd-top-toc {
+  margin: 14px 0 22px;
+  padding: 12px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--vp-c-divider);
+  background: var(--vp-c-bg-soft);
+}
+
+.vp-doc .cmd-top-toc-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--vp-c-text-2);
+  margin-bottom: 8px;
+  letter-spacing: 0.02em;
+}
+
+.vp-doc .cmd-top-toc-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
+.vp-doc .cmd-top-toc-links a {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 5px;
+  background: var(--vp-c-bg);
+  border: 1px solid var(--vp-c-divider);
+  text-decoration: none;
+  color: var(--vp-c-text-1);
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.vp-doc .cmd-top-toc-links a:hover {
+  border-color: var(--vp-c-brand-1);
+  color: var(--vp-c-brand-1);
+}
+
+@media (max-width: 768px) {
+  .commands-page .vp-doc table {
+    display: block;
+    overflow-x: auto;
+  }
+}

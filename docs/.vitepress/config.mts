@@ -33,7 +33,6 @@ export default defineConfigWithTheme<CatRealmThemeConfig>({
     'items/systemcat-cannon.md',
     'creatures/labyrinth/**',
     'creatures/nekodragon.md',
-    'commands/**',
     'mechanics/magic.md',
     'tools/cumulative-furniture-history.md',
     'tools/monthly-furniture-history.md'
@@ -244,12 +243,6 @@ export default defineConfigWithTheme<CatRealmThemeConfig>({
           // { text: '貓龍', link: '/creatures/nekodragon' }
         ]
       },
-      // {
-      //   text: '⌨️ 指令',
-      //   link: '/commands/',
-      //   collapsed: true,
-      //   items: []
-      // },
       {
         text: '🛠️ 小工具',
         link: '/tools/',
@@ -264,6 +257,124 @@ export default defineConfigWithTheme<CatRealmThemeConfig>({
           // { text: '歷史累儲家具紀錄', link: '/tools/cumulative-furniture-history' },
           // { text: '歷史每月家具紀錄', link: '/tools/monthly-furniture-history' },
           { text: '公傳點列表', link: '/tools/public-warps' }
+        ]
+      },
+      {
+        text: '🔗 外部連結',
+        collapsed: true,
+        items: [
+          { text: '官方 Discord 群組', link: 'https://discord.gg/XdGzTBvED7' },
+          { text: '貓域官網', link: 'https://catrealm.net/' },
+          { text: '貓草啟動器', link: 'https://catnip.live/' },
+          { text: '公傳點網站', link: 'https://airdev.freedev.app/index.php' },
+          { text: '貓域新手手冊', link: 'https://drive.google.com/file/d/1Eh_P6hJIwS0n8759GS3Q-n7Hd2ERRSDs/view?usp=sharing' }
+        ]
+      },
+      {
+        text: '⌨️ 指令',
+        link: '/commands/',
+        collapsed: true,
+        items: [
+          { text: '/adless', link: '/commands/adless' },
+          { text: '/advancements', link: '/commands/advancements' },
+          { text: '/armageddon', link: '/commands/armageddon' },
+          { text: '/auction', link: '/commands/auction' },
+          { text: '/award', link: '/commands/award' },
+          { text: '/ban-day（管理員）', link: '/commands/ban-day' },
+          { text: '/beacon', link: '/commands/beacon' },
+          { text: '/broadcast（管理員）', link: '/commands/broadcast' },
+          { text: '/buff', link: '/commands/buff' },
+          { text: '/code', link: '/commands/code' },
+          { text: '/coin', link: '/commands/coin' },
+          { text: '/companion', link: '/commands/companion' },
+          { text: '/config', link: '/commands/config' },
+          { text: '/detached', link: '/commands/detached' },
+          { text: '/erase（管理員）', link: '/commands/erase' },
+          { text: '/event', link: '/commands/event' },
+          { text: '/fishing', link: '/commands/fishing' },
+          { text: '/friend', link: '/commands/friend' },
+          { text: '/global', link: '/commands/global' },
+          { text: '/go', link: '/commands/go' },
+          { text: '/guide', link: '/commands/guide' },
+          { text: '/help', link: '/commands/help' },
+          { text: '/hide（管理員）', link: '/commands/hide' },
+          { text: '/img', link: '/commands/img' },
+          { text: '/inspect（管理員）', link: '/commands/inspect' },
+          { text: '/knowledge', link: '/commands/knowledge' },
+          { text: '/land', link: '/commands/land' },
+          { text: '/linkdiscord', link: '/commands/linkdiscord' },
+          { text: '/live', link: '/commands/live' },
+          { text: '/log', link: '/commands/log' },
+          { text: '/lucky（管理員）', link: '/commands/lucky' },
+          {
+            text: '/magic（管理員）',
+            link: '/commands/magic',
+            collapsed: true,
+            items: [
+              { text: '參數代碼一覽', link: '/commands/magic-keys' }
+            ]
+          },
+          { text: '/mahjong', link: '/commands/mahjong' },
+          { text: '/mail', link: '/commands/mail' },
+          { text: '/menu', link: '/commands/menu' },
+          { text: '/mini', link: '/commands/mini' },
+          { text: '/mode（測試服）', link: '/commands/mode' },
+          { text: '/msg', link: '/commands/msg' },
+          { text: '/parkour', link: '/commands/parkour' },
+          { text: '/pass', link: '/commands/pass' },
+          { text: '/player', link: '/commands/player' },
+          { text: '/pool', link: '/commands/pool' },
+          { text: '/provide（管理員）', link: '/commands/provide' },
+          { text: '/pvp', link: '/commands/pvp' },
+          {
+            text: '/raffle',
+            link: '/commands/raffle',
+            collapsed: true,
+            items: [
+              { text: '保底兌換代碼一覽', link: '/commands/raffle-exchange' }
+            ]
+          },
+          { text: '/randomisland（管理員）', link: '/commands/randomisland' },
+          { text: '/rank', link: '/commands/rank' },
+          { text: '/reboot（管理員）', link: '/commands/reboot' },
+          { text: '/recycle（管理員）', link: '/commands/recycle' },
+          { text: '/region（管理員）', link: '/commands/region' },
+          { text: '/renewbie（管理員）', link: '/commands/renewbie' },
+          { text: '/resave（管理員）', link: '/commands/resave' },
+          { text: '/resn（管理員）', link: '/commands/resn' },
+          {
+            text: '/room',
+            link: '/commands/room',
+            collapsed: true,
+            items: [
+              { text: 'room config 詳解', link: '/commands/room-config' },
+              { text: '迷宮遠征 config', link: '/commands/room-config-labyrinth' }
+            ]
+          },
+          { text: '/rule', link: '/commands/rule' },
+          { text: '/shield', link: '/commands/shield' },
+          { text: '/shop', link: '/commands/shop' },
+          { text: '/sign', link: '/commands/sign' },
+          { text: '/sn（管理員）', link: '/commands/sn' },
+          { text: '/sort', link: '/commands/sort' },
+          { text: '/soul', link: '/commands/soul' },
+          { text: '/space（管理員）', link: '/commands/space' },
+          {
+            text: '/special（測試服）',
+            link: '/commands/special',
+            collapsed: true,
+            items: [
+              { text: '物品代碼一覽', link: '/commands/special-items' }
+            ]
+          },
+          { text: '/syscat（管理員）', link: '/commands/syscat' },
+          { text: '/task', link: '/commands/task' },
+          { text: '/testland（管理員）', link: '/commands/testland' },
+          { text: '/to', link: '/commands/to' },
+          { text: '/trail', link: '/commands/trail' },
+          { text: '/transferland（管理員）', link: '/commands/transferland' },
+          { text: '/unmap（管理員）', link: '/commands/unmap' },
+          { text: '/vitality（管理員）', link: '/commands/vitality' }
         ]
       },
       {
@@ -282,17 +393,6 @@ export default defineConfigWithTheme<CatRealmThemeConfig>({
               { text: '底層通訊協定', link: '/api/gateway/protocol' }
             ]
           }
-        ]
-      },
-      {
-        text: '🔗 外部連結',
-        collapsed: true,
-        items: [
-          { text: '官方 Discord 群組', link: 'https://discord.gg/XdGzTBvED7' },
-          { text: '貓域官網', link: 'https://catrealm.net/' },
-          { text: '貓草啟動器', link: 'https://catnip.live/' },
-          { text: '公傳點網站', link: 'https://airdev.freedev.app/index.php' },
-          { text: '貓域新手手冊', link: 'https://drive.google.com/file/d/1Eh_P6hJIwS0n8759GS3Q-n7Hd2ERRSDs/view?usp=sharing' }
         ]
       }
     ],
