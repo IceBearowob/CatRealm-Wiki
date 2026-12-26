@@ -22,45 +22,17 @@ pageClass: mc-wide-doc
 
 ## 頭飾一覽（99 種）
 
-可使用系列篩選或關鍵字瀏覽全部 **19 種小遊戲限定頭飾** 與 **80 種仿系列頭飾**，每張卡片皆標示對應的 `UniqueKey`（物品 ID）：
+可使用系列篩選或關鍵字瀏覽全部 **19 種小遊戲限定頭飾** 與 **80 種仿系列頭飾**（支援搜尋名稱、顏色與物品 ID，完整物品 ID 請見頁底）：
 
 <CatRealmItemCatalog kind="headgear" />
 
-## 小遊戲限定頭飾物品 ID 對照表（19 種）
-
-<div class="mc-data-table">
-
-| 頭飾 | 物品 ID |
-| :--- | :--- |
-| <img :src="withBase('/textures/item/style/game_hats/tnt_cap.png')" width="24" alt="TNT 鴨舌帽" /> **TNT 鴨舌帽** | `style.game_hats.tnt_cap` |
-| <img :src="withBase('/textures/item/style/game_hats/headphones.png')" width="24" alt="DJ 耳機" /> **DJ 耳機** | `style.game_hats.headphones` |
-| <img :src="withBase('/textures/item/style/game_hats/goggles.png')" width="24" alt="跑者護目鏡" /> **跑者護目鏡** | `style.game_hats.goggles` |
-| <img :src="withBase('/textures/item/style/game_hats/victory_flag.png')" width="24" alt="勝利旗" /> **勝利旗** | `style.game_hats.victory_flag` |
-| <img :src="withBase('/textures/item/style/game_hats/propeller.png')" width="24" alt="竹蜻蜓" /> **竹蜻蜓** | `style.game_hats.propeller` |
-| <img :src="withBase('/textures/item/style/game_hats/anvil.png')" width="24" alt="迷你鐵砧" /> **迷你鐵砧** | `style.game_hats.anvil` |
-| <img :src="withBase('/textures/item/style/game_hats/alarm_clock.png')" width="24" alt="倒數鬧鐘" /> **倒數鬧鐘** | `style.game_hats.alarm_clock` |
-| <img :src="withBase('/textures/item/style/game_hats/party_cake.png')" width="24" alt="慶功蛋糕" /> **慶功蛋糕** | `style.game_hats.party_cake` |
-| <img :src="withBase('/textures/item/style/game_hats/hourglass.png')" width="24" alt="計時沙漏" /> **計時沙漏** | `style.game_hats.hourglass` |
-| <img :src="withBase('/textures/item/style/game_hats/balloon.png')" width="24" alt="派對氣球" /> **派對氣球** | `style.game_hats.balloon` |
-| <img :src="withBase('/textures/item/style/game_hats/color_cube.png')" width="24" alt="彩色方塊" /> **彩色方塊** | `style.game_hats.color_cube` |
-| <img :src="withBase('/textures/item/style/game_hats/mini_island.png')" width="24" alt="迷你空島" /> **迷你空島** | `style.game_hats.mini_island` |
-| <img :src="withBase('/textures/item/style/game_hats/fish_bone.png')" width="24" alt="魚骨頭" /> **魚骨頭** | `style.game_hats.fish_bone` |
-| <img :src="withBase('/textures/item/style/game_hats/bird_nest.png')" width="24" alt="鳥巢" /> **鳥巢** | `style.game_hats.bird_nest` |
-| <img :src="withBase('/textures/item/style/game_hats/windup_key.png')" width="24" alt="發條鑰匙" /> **發條鑰匙** | `style.game_hats.windup_key` |
-| <img :src="withBase('/textures/item/style/game_hats/lantern_lure.png')" width="24" alt="鮟鱇燈籠" /> **鮟鱇燈籠** | `style.game_hats.lantern_lure` |
-| <img :src="withBase('/textures/item/style/game_hats/apple_arrow.png')" width="24" alt="射中的蘋果" /> **射中的蘋果** | `style.game_hats.apple_arrow` |
-| <img :src="withBase('/textures/item/style/game_hats/open_book.png')" width="24" alt="頭頂書本" /> **頭頂書本** | `style.game_hats.open_book` |
-| <img :src="withBase('/textures/item/style/game_hats/firework.png')" width="24" alt="煙火火箭" /> **煙火火箭** | `style.game_hats.firework` |
-
-</div>
-
 > [!TIP]
-> 仿系列 80 種頭飾的完整保底兌換代碼與 `UniqueKey` 清單，亦可於 [**保底兌換代碼一覽**](/commands/raffle-exchange) 與 [**`/special item`**](/commands/special-items#style) 查詢。
+> 仿系列 80 種頭飾的完整保底兌換代碼與清單，亦可於 [**保底兌換代碼一覽**](/commands/raffle-exchange) 與 [**`/special item`**](/commands/special-items#style) 查詢。
+
+## 物品 ID
+
+<CatRealmItemIds kind="headgear" summary="展開查看 99 種頭飾物品 ID" />
 
 ---
 
 相關頁面：[**小遊戲場**](/mechanics/mode/mini-games)｜[**貓幣抽獎**](/mechanics/raffle/coin)｜[**裝飾圖鑑**](/guide/plush)｜[**輔助**](/mechanics/buff)｜[**造型武器裝備**](/items/style-gear)
-
-<script setup>
-import { withBase } from 'vitepress'
-</script>

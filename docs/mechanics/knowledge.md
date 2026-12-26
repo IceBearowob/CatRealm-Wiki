@@ -31,7 +31,7 @@
 
 | 類別 | 支援示範主題 |
 | :--- | :--- |
-| **空島與生存** | **[一格空島](/mechanics/land/one-block-island)**、空島的資源怎麼取得、**[綁定領地](/mechanics/land/bind)**、能力卡、**[隨機空島](/mechanics/land/odds)** |
+| **空島與生存** | **[一格空島](/mechanics/land/one-block-island)**、空島的資源怎麼取得、**[綁定領地](/mechanics/land/bind)**、**[能力卡](/items/mimicry-card)**、**[隨機空島](/mechanics/land/odds)** |
 | **[附魔](/mechanics/special-enchants)** | **[附魔突破](/mechanics/breakthrough)**、礦石熔煉、吸血、冰凍、爆擊可能、損毀救援、巨大化、迷你化、自動修補、超頻、無限耐久 |
 | **模式** | **[小遊戲場](/mechanics/mode/mini-games)**、鐵砧雨、TNT RUN、方塊遊戲、掘落雪地、跳火線、**[休閒跑酷](/mechanics/mode/leisure-parkour)**、**[首領試煉](/mechanics/mode/boss-trial)** |
 

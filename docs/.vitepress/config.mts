@@ -56,7 +56,6 @@ export default defineConfigWithTheme<CatRealmThemeConfig>({
   // 尚未完成的頁面暫時排除建置與搜尋（完成後移除此處並取消側邊欄註解）
   srcExclude: [
     'items/lucky-clover.md',
-    'items/mimicry-card.md',
     'items/nekodragon-feed.md',
     'items/nekodragon-incubator.md',
     'items/nekodragon-whistle.md',
@@ -251,7 +250,7 @@ export default defineConfigWithTheme<CatRealmThemeConfig>({
           { text: '造型武器裝備', link: '/items/style-gear' },
           { text: '頭飾', link: '/items/headgear' },
           { text: '玩偶', link: '/items/plush' },
-          // { text: '能力卡', link: '/items/mimicry-card' },
+          { text: '能力卡', link: '/items/mimicry-card' },
           { text: '家具', link: '/items/furniture' },
           // { text: '幸運草', link: '/items/lucky-clover' },
           // { text: '系統貓炮', link: '/items/systemcat-cannon' },

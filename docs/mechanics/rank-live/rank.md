@@ -68,7 +68,7 @@
 | 圖示 | 獎勵項目 | 說明 |
 | :---: | :--- | :--- |
 | <img :src="withBase('/textures/emoji/currency.png')" width="20" alt="貓幣" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> | **200 貓幣** | 所有賽季皆會發放的基本獎勵 |
-| <img :src="withBase('/textures/item/custom/mimicry_card_draw.png')" width="22" alt="能力卡包" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> | **能力卡包 × 1** | 綁定本人開啟的生物能力卡包 |
+| <img :src="withBase('/textures/item/custom/mimicry_card_draw.png')" width="22" alt="能力卡包" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> | **能力卡包 × 1** | 綁定本人開啟的 [**能力卡**](/items/mimicry-card) 卡包 |
 | <img :src="withBase('/textures/item/menu/award/random_plate.png')" width="22" alt="隨機精煉板" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> | **隨機精煉板 × 1** | 可用於 **[突破](/mechanics/breakthrough)** 的精煉板 |
 | <img :src="withBase('/textures/item/menu/award/random_stone.png')" width="22" alt="隨機附魔石" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> | **隨機附魔石 × 2** | 隨機發放（不包含「無限耐久」） |
 | <img :src="withBase('/textures/item/menu/award/secrecy.png')" width="22" alt="賽季限定武器" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> | **當季限定賽季武器** | 記有持有人名稱並註明「賽季 N 限定」；尚未定義武器的賽季獎勵僅發放 **200 貓幣**，預覽介面顯示「秘密」 |

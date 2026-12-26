@@ -28,9 +28,13 @@ pageClass: mc-wide-doc
 
 ## 玩偶一覽（90 款）
 
-可使用稀有度分級或搜尋關鍵字瀏覽全部 **90 款** 玩偶，每張卡片皆標示出現機率與對應的 `UniqueKey`（物品 ID）：
+可使用稀有度分級或搜尋關鍵字瀏覽全部 **90 款** 玩偶（支援搜尋名稱與物品 ID，完整物品 ID 請見頁底）：
 
 <CatRealmItemCatalog kind="plush" />
+
+## 物品 ID
+
+<CatRealmItemIds kind="plush" summary="展開查看 90 款玩偶物品 ID" />
 
 ---
 

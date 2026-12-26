@@ -4,7 +4,13 @@ import { MONTHLY_FURNITURE_RECORDS } from './monthlyFurnitureData'
 import { plushPage1, plushPage2, plushPages } from './plushData'
 import { COIN_RAFFLE_ITEMS, DIAMOND_RAFFLE_ITEMS } from './raffleData'
 
-export type ItemCatalogKind = 'furniture' | 'relics' | 'headgear' | 'plush' | 'style-gear'
+export type ItemCatalogKind =
+  | 'furniture'
+  | 'relics'
+  | 'headgear'
+  | 'plush'
+  | 'style-gear'
+  | 'mimicry-card'
 export type ItemCatalogTone = 'neutral' | 'common' | 'rare' | 'legendary' | 'mythic'
 
 export interface ItemCatalogFilterOption {
@@ -348,6 +354,196 @@ const STYLE_GEAR_ITEMS: ItemCatalogEntry[] = accessoryPages
   })
 
 // ============================================================================
+// 能力卡（18 種：黃色 9 + 水藍色 6 + 紫色 3）
+// ============================================================================
+
+const MIMICRY_CARD_ITEMS: ItemCatalogEntry[] = [
+  // 少見（黃色，95%，每張約 10.6%）
+  {
+    id: 'mimicry_card.blaze',
+    name: '烈焰使者能力卡',
+    icon: '/textures/item/custom/mimicry_card/blaze.png',
+    group: 'yellow',
+    groupLabel: '少見',
+    tone: 'legendary',
+    meta: '右鍵連射 3 顆小火球（間隔 0.3 秒） · 冷卻 1 秒 · 耗耐久 20（約 50 次）',
+    note: '需生成實體權限；主手免疫火焰／岩漿／岩漿塊並冒黑煙，遇水／雨持續受傷、雪球 3 傷、飛濺水瓶 1 傷、粉雪凍傷 5'
+  },
+  {
+    id: 'mimicry_card.cave_spider',
+    name: '洞穴蜘蛛能力卡',
+    icon: '/textures/item/custom/mimicry_card/cave_spider.png',
+    group: 'yellow',
+    groupLabel: '少見',
+    tone: 'legendary',
+    meta: '近戰命中附劇毒 I（15 秒） · 冷卻 0.5 秒 · 耗耐久 4（約 250 次）',
+    note: '無右鍵技能；橫掃攻擊不觸發'
+  },
+  {
+    id: 'mimicry_card.creeper',
+    name: '苦力怕能力卡',
+    icon: '/textures/item/custom/mimicry_card/creeper.png',
+    group: 'yellow',
+    groupLabel: '少見',
+    tone: 'legendary',
+    meta: '按住右鍵 1.5 秒引爆威力 3（自傷 100） · 冷卻 5 秒 · 耗耐久 100（約 10 次）',
+    note: '生存／創造模式炸毀方塊，冒險模式不會；中途放開引信會緩慢退回'
+  },
+  {
+    id: 'mimicry_card.elder_guardian',
+    name: '遠古深海守衛能力卡',
+    icon: '/textures/item/custom/mimicry_card/elder_guardian.png',
+    group: 'yellow',
+    groupLabel: '少見',
+    tone: 'legendary',
+    meta: '注視 14 格內生物蓄力 4 秒射雷射（3 傷／困難 5 傷＋挖掘疲勞 III 5 分鐘） · 冷卻 0.5 秒 · 耗耐久 12（約 83 次）',
+    note: '蓄力期間須保持視線；主手水中不耗氧'
+  },
+  {
+    id: 'mimicry_card.guardian',
+    name: '深海守衛能力卡',
+    icon: '/textures/item/custom/mimicry_card/guardian.png',
+    group: 'yellow',
+    groupLabel: '少見',
+    tone: 'legendary',
+    meta: '注視 15 格內生物蓄力 4 秒射雷射（1 傷／困難 3 傷） · 冷卻 0.5 秒 · 耗耐久 10（約 100 次）',
+    note: '蓄力期間須保持視線；主手水中不耗氧'
+  },
+  {
+    id: 'mimicry_card.magma_cube',
+    name: '岩漿立方怪能力卡',
+    icon: '/textures/item/custom/mimicry_card/magma_cube.png',
+    group: 'yellow',
+    groupLabel: '少見',
+    tone: 'legendary',
+    meta: '近戰命中附滲漿 I（15 秒） · 冷卻 0.5 秒 · 耗耐久 4（約 250 次）',
+    note: '無右鍵技能；橫掃攻擊不觸發；主手免疫火焰／岩漿／岩漿塊，粉雪凍傷 5'
+  },
+  {
+    id: 'mimicry_card.silverfish',
+    name: '蠹魚能力卡',
+    icon: '/textures/item/custom/mimicry_card/silverfish.png',
+    group: 'yellow',
+    groupLabel: '少見',
+    tone: 'legendary',
+    meta: '近戰命中附蛀蝕 I（45 秒） · 冷卻 0.5 秒 · 耗耐久 4（約 250 次）',
+    note: '無右鍵技能；橫掃攻擊不觸發'
+  },
+  {
+    id: 'mimicry_card.slime',
+    name: '史萊姆能力卡',
+    icon: '/textures/item/custom/mimicry_card/slime.png',
+    group: 'yellow',
+    groupLabel: '少見',
+    tone: 'legendary',
+    meta: '近戰命中附滲漿 I（45 秒） · 冷卻 0.5 秒 · 耗耐久 4（約 250 次）',
+    note: '無右鍵技能；橫掃攻擊不觸發'
+  },
+  {
+    id: 'mimicry_card.spider',
+    name: '蜘蛛能力卡',
+    icon: '/textures/item/custom/mimicry_card/spider.png',
+    group: 'yellow',
+    groupLabel: '少見',
+    tone: 'legendary',
+    meta: '近戰命中附結網 I（45 秒） · 冷卻 0.5 秒 · 耗耐久 4（約 250 次）',
+    note: '無右鍵技能；橫掃攻擊不觸發'
+  },
+  // 稀有（水藍色，4%，每張約 0.67%）
+  {
+    id: 'mimicry_card.breeze',
+    name: '旋風使者能力卡',
+    icon: '/textures/item/custom/mimicry_card/breeze.png',
+    group: 'aqua',
+    groupLabel: '稀有',
+    tone: 'rare',
+    meta: '右鍵射出風彈 · 冷卻 1 秒 · 耗耐久 20（約 50 次）',
+    note: '需生成實體權限；主手免疫摔落與風彈外之投射物（箭、三叉戟等）'
+  },
+  {
+    id: 'mimicry_card.enderman',
+    name: '終界使者能力卡',
+    icon: '/textures/item/custom/mimicry_card/enderman.png',
+    group: 'aqua',
+    groupLabel: '稀有',
+    tone: 'rare',
+    meta: '右鍵隨機傳送至 32 格內 · 冷卻 3 秒 · 耗耐久 50（約 20 次）',
+    note: '無效落點仍扣耐久；主手免疫投射物並自動瞬移閃躲（進冷卻扣耐久），遇水／雨持續受傷'
+  },
+  {
+    id: 'mimicry_card.evoker',
+    name: '喚魔者能力卡',
+    icon: '/textures/item/custom/mimicry_card/evoker.png',
+    group: 'aqua',
+    groupLabel: '稀有',
+    tone: 'rare',
+    meta: '對 12 格內生物右鍵召喚尖牙（3 格外一排 16 根／3 格內兩圈） · 冷卻 1 秒 · 耗耐久 20（約 50 次）',
+    note: '需生成實體權限；未對到目標不發動不扣耐久；半磚、樓梯、地毯、玻璃上也可出現'
+  },
+  {
+    id: 'mimicry_card.ghast',
+    name: '地獄幽靈能力卡',
+    icon: '/textures/item/custom/mimicry_card/ghast.png',
+    group: 'aqua',
+    groupLabel: '稀有',
+    tone: 'rare',
+    meta: '右鍵射出威力 1 火球 · 冷卻 1 秒 · 耗耐久 20（約 50 次）',
+    note: '需生成實體權限；撞擊後產生爆炸'
+  },
+  {
+    id: 'mimicry_card.shulker',
+    name: '界伏蚌能力卡',
+    icon: '/textures/item/custom/mimicry_card/shulker.png',
+    group: 'aqua',
+    groupLabel: '稀有',
+    tone: 'rare',
+    meta: '對 16 格內生物右鍵射追蹤界伏彈 · 冷卻 1 秒 · 耗耐久 20（約 50 次）',
+    note: '需生成實體權限；未對到目標不發動不扣耐久；主手免疫摔落傷害'
+  },
+  {
+    id: 'mimicry_card.wither_skeleton',
+    name: '凋零骷髏能力卡',
+    icon: '/textures/item/custom/mimicry_card/wither_skeleton.png',
+    group: 'aqua',
+    groupLabel: '稀有',
+    tone: 'rare',
+    meta: '近戰命中附凋零 I（10 秒） · 冷卻 0.5 秒 · 耗耐久 4（約 250 次）',
+    note: '無右鍵技能；橫掃攻擊不觸發'
+  },
+  // 史詩（紫色，1%，每張約 0.33%）
+  {
+    id: 'mimicry_card.ender_dragon',
+    name: '終界龍能力卡',
+    icon: '/textures/item/custom/mimicry_card/ender_dragon.png',
+    group: 'purple',
+    groupLabel: '史詩',
+    tone: 'mythic',
+    meta: '右鍵射出龍炎彈 · 冷卻 3 秒 · 耗耐久 100（約 10 次）',
+    note: '需生成實體權限'
+  },
+  {
+    id: 'mimicry_card.warden',
+    name: '伏守者能力卡',
+    icon: '/textures/item/custom/mimicry_card/warden.png',
+    group: 'purple',
+    groupLabel: '史詩',
+    tone: 'mythic',
+    meta: '右鍵對 20 格內視線上第一隻生物施放穿牆音爆（10 傷＋擊退） · 冷卻 1 秒 · 耗耐久 20（約 50 次）',
+    note: '未對到目標不發動不扣耐久'
+  },
+  {
+    id: 'mimicry_card.wither',
+    name: '凋零怪能力卡',
+    icon: '/textures/item/custom/mimicry_card/wither.png',
+    group: 'purple',
+    groupLabel: '史詩',
+    tone: 'mythic',
+    meta: '右鍵射出凋零頭顱 · 冷卻 1 秒 · 耗耐久 50（約 20 次）',
+    note: '需生成實體權限；主手生命一半以下時免疫箭（含追跡之箭）與三叉戟'
+  }
+]
+
+// ============================================================================
 // 匯出設定表
 // ============================================================================
 
@@ -419,5 +615,17 @@ export const ITEM_CATALOG_CONFIGS: Record<ItemCatalogKind, ItemCatalogConfig> = 
       { value: 'other', label: '罐裝貓糧（2）' }
     ],
     items: STYLE_GEAR_ITEMS
+  },
+  'mimicry-card': {
+    searchPlaceholder: '搜尋能力卡名稱、技能效果、被動或物品 ID…',
+    unitLabel: '種',
+    primaryFilterLabel: '稀有度',
+    primaryFilters: [
+      { value: 'all', label: `全部（${MIMICRY_CARD_ITEMS.length}）` },
+      { value: 'yellow', label: '少見（9）' },
+      { value: 'aqua', label: '稀有（6）' },
+      { value: 'purple', label: '史詩（3）' }
+    ],
+    items: MIMICRY_CARD_ITEMS
   }
 }

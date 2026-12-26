@@ -32,9 +32,7 @@
 > [!NOTE] 圖鑑解鎖
 > 第一次踏上任何一座魔力空島時，即可解鎖 **[空島圖鑑](/guide/island)** 中的「魔力空島」。
 
-## 資料
-
-以下列出魔力塊在遊戲內對應的 `UniqueKey`（物品 ID）：
+## 物品 ID
 
 <div class="mc-data-table">
 

@@ -512,7 +512,7 @@ const activeModal = computed(() => {
   if (props.kind === 'friendly' && selectedFriendly.value) {
     return {
       title: modalShowShiny.value ? selectedFriendly.value.shinyName : selectedFriendly.value.name,
-      idText: `creatures.infinite_labyrinth.${selectedFriendly.value.key}`,
+      idText: selectedFriendly.value.key,
       total: filteredFriendly.value.length,
       prevLabel: '← 上一隻',
       nextLabel: '下一隻 →'
@@ -521,7 +521,7 @@ const activeModal = computed(() => {
   if (props.kind === 'hostile' && selectedHostile.value) {
     return {
       title: selectedHostile.value.name,
-      idText: `entities.infinite_labyrinth.${selectedHostile.value.key}`,
+      idText: selectedHostile.value.key,
       total: filteredHostile.value.length,
       prevLabel: '← 上一隻',
       nextLabel: '下一隻 →'
@@ -530,7 +530,7 @@ const activeModal = computed(() => {
   if (props.kind === 'boss' && selectedBoss.value) {
     return {
       title: selectedBoss.value.name,
-      idText: `entities.infinite_labyrinth.${selectedBoss.value.key}`,
+      idText: selectedBoss.value.key,
       total: filteredBosses.value.length,
       prevLabel: '← 上一位',
       nextLabel: '下一位 →'

@@ -22,9 +22,7 @@
 > [!TIP] 小提醒
 > 魔力瓶非常適合搭配 **[魔力空島](/mechanics/land/special-islands#魔力空島)** 的魔力塊批次準備，攜帶進入迷宮遠征或高難度戰鬥前可先備足補給。
 
-## 資料
-
-以下列出魔力瓶在遊戲內對應的 `UniqueKey`（物品 ID）：
+## 物品 ID
 
 <div class="mc-data-table">
 

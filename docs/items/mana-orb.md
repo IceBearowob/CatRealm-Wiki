@@ -62,12 +62,10 @@ pageClass: mc-wide-doc
 
 <CatRealmManaOrbs />
 
-## 資料
-
-以下列出全部 63 種魔力水晶在遊戲內對應的 `UniqueKey`（物品 ID）：
+## 物品 ID
 
 <details>
-<summary>展開查看 63 種魔力水晶物品 ID 對照表</summary>
+<summary>展開查看 63 種魔力水晶物品 ID</summary>
 
 <div class="mc-data-table">
 

@@ -64,9 +64,7 @@
 > [!NOTE]
 > 以上獎勵皆對應 **[突破](/mechanics/breakthrough)** 系統，各精煉板與附魔石的詳細效果請參閱 **[突破圖鑑](/guide/enchant)**。
 
-## 資料
-
-以下列出結算寶箱在遊戲內對應的 `UniqueKey`（物品 ID）：
+## 物品 ID
 
 <div class="mc-data-table">
 

@@ -17,7 +17,7 @@
 | 圖示 | 商品名稱 | 單價（貓幣） | 用途與說明 |
 | :---: | :--- | :---: | :--- |
 | <img :src="withBase('/textures/item/custom/catnip.png')" width="22" alt="貓薄荷" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> | **貓薄荷** | **1** <img :src="withBase('/textures/emoji/currency.png')" width="16" alt="貓幣" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> | 可食用（不餓時亦可，回 1 點飢餓值、噁心 5 秒、幸運約 39 秒；站在地上吃才會原地坐下，受傷或蹲下站起）；對野生或自己養的貓右鍵（別人養的不行）使牠趴下 **40～60 秒**；對擬人化盔甲座右鍵第一次蹲下、第二次躺平（有靈魂的 **20 秒**後起來繼續活動；須有「使用實體」權限）；持有龍哨子時也可讓對應貓龍玩耍 |
-| <img :src="withBase('/textures/item/custom/mimicry_card_draw.png')" width="22" alt="能力卡包" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> | **能力卡包** | **1,000** <img :src="withBase('/textures/emoji/currency.png')" width="16" alt="貓幣" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> | 抽出 **18 種**生物能力卡之一（詳見下方[**能力卡系統**](#能力卡系統)） |
+| <img :src="withBase('/textures/item/custom/mimicry_card_draw.png')" width="22" alt="能力卡包" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> | **能力卡包** | **1,000** <img :src="withBase('/textures/emoji/currency.png')" width="16" alt="貓幣" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> | 未綁定，抽出 **18 種**生物能力卡之一（詳見 [**能力卡**](/items/mimicry-card)） |
 | <img :src="withBase('/textures/block/custom/command_proxy__off.png')" width="24" alt="指令代理器" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> | **指令代理器** | **100** <img :src="withBase('/textures/emoji/currency.png')" width="16" alt="貓幣" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> | 放置前須先於鐵砧改名為欲執行的指令（開頭斜線可有可無；上方懸浮文字顯示「執行指令」與指令內容，未改名顯示「需要重新命名成指令內容才能執行」）；不蹲下右鍵時會跳出確認視窗，確認後以點擊者自身身分執行（離開方塊 **16 格**以上取消），執行成功會亮一下；挖起保留名稱 |
 | <img :src="withBase('/textures/block/custom/enderman_exile_core__off.png')" width="24" alt="終界使者放逐核心" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> | **終界使者放逐核心** | **500** <img :src="withBase('/textures/emoji/currency.png')" width="16" alt="貓幣" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> | 放置後約每 **5 秒**亮起一次，移除 **64 格**內最近一隻**未命名**的終界使者（無掉落物與經驗，拉出靈魂火焰粒子線）；**終界內不會作用** |
 | <img :src="withBase('/textures/block/custom/bat_exile_core__off.png')" width="24" alt="蝙蝠放逐核心" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> | **蝙蝠放逐核心** | **300** <img :src="withBase('/textures/emoji/currency.png')" width="16" alt="貓幣" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> | 放置後暗約 4 秒、亮約 1 秒輪流循環；亮起時移除 **64 格**內最近一隻**未命名**的蝙蝠（無掉落物與經驗，並拉出粒子線），全維度有效 |
@@ -50,37 +50,7 @@
 
 ## 能力卡系統
 
-主手拿著**能力卡包**按右鍵即可直接變身成卡片，但**背包被隔離的場地不可開包**。稀有度與單張機率依序為：**黃色 95%**（9 種，每張約 `10.6%`）、**水藍色 4%**（6 種，每張約 `0.67%`）、**紫色 1%**（3 種，每張約 `0.33%`）。
-
-抽出的卡會**綁定開啟者**且**無使用期限**，他人持有無效，綁定他人的卡包也僅本人可開。卡片僅**主手持有**才有效，發動時進冷卻並扣除耐久（上限 **1,001**，不足提示「耐久度不足」，創造模式不扣）。
-
-> [!WARNING] 修復與鐵砧風險
-> 能力卡底材為**獄髓劍**，在鐵砧上可用**獄髓錠修復**（每個 **+250**）或靠修補附魔。**兩張能力卡不可在鐵砧／砂輪合併**；**切勿將獄髓劍放鐵砧左格、能力卡放右格，否則能力卡會被當成材料吃掉**。
-
-::: details 18 種生物能力卡效果一覽
-
-| 稀有度 | 能力卡 | 效果／冷卻／耐久消耗 |
-| :---: | :--- | :--- |
-| 黃色 | **烈焰使者** | 右鍵連射 3 顆小火球（冷卻 1 秒、耗 20，需生成實體權限）；免疫火／熔岩／岩漿塊，但遇水／淋雨受傷、雪球 +3 傷、飛濺水瓶 +1 傷、粉雪凍傷 5 |
-| 黃色 | **洞穴蜘蛛** | 主手近戰命中附劇毒 I（15 秒；冷卻 0.5 秒、耗 4，橫掃不算） |
-| 黃色 | **苦力怕** | 按住右鍵 1.5 秒引爆威力 3（對自身造成 100 爆炸傷害；冷卻 5 秒、耗 100） |
-| 黃色 | **遠古深海守衛** | 注視 14 格內生物蓄力 4 秒射雷射（3 傷／困難 5 傷＋挖掘疲勞 III 5 分鐘；冷卻 0.5 秒、耗 12）；水中不耗氧 |
-| 黃色 | **深海守衛** | 注視 15 格內生物蓄力 4 秒射雷射（1 傷／困難 3 傷；冷卻 0.5 秒、耗 10）；水中不耗氧 |
-| 黃色 | **岩漿立方怪** | 主手近戰命中附滲漿 I（15 秒；冷卻 0.5 秒、耗 4，橫掃不算）；免疫火／熔岩／岩漿塊，粉雪凍傷 5 |
-| 黃色 | **蠹魚** | 主手近戰命中附蛀蝕 I（45 秒；冷卻 0.5 秒、耗 4，橫掃不算） |
-| 黃色 | **史萊姆** | 主手近戰命中附滲漿 I（45 秒；冷卻 0.5 秒、耗 4，橫掃不算） |
-| 黃色 | **蜘蛛** | 主手近戰命中附結網 I（45 秒；冷卻 0.5 秒、耗 4，橫掃不算） |
-| 水藍 | **旋風使者** | 右鍵射出風彈（冷卻 1 秒、耗 20，需生成實體權限）；免疫摔落與風彈外之投射物 |
-| 水藍 | **終界使者** | 右鍵 32 格內隨機傳送（冷卻 3 秒、耗 50）；免疫投射物並自動閃躲（仍扣耐久進冷卻），遇水／淋雨受傷 |
-| 水藍 | **喚魔者** | 對 12 格內生物右鍵召喚尖牙（3 格外一排 16 根／3 格內兩圈；冷卻 1 秒、耗 20，需生成實體權限） |
-| 水藍 | **地獄幽靈** | 右鍵射出威力 1 火球（冷卻 1 秒、耗 20，需生成實體權限） |
-| 水藍 | **界伏蚌** | 對 16 格內生物右鍵射追蹤界伏彈（冷卻 1 秒、耗 20，需生成實體權限）；免疫摔落傷害 |
-| 水藍 | **凋零骷髏** | 主手近戰命中附凋零 I（10 秒；冷卻 0.5 秒、耗 4，橫掃不算） |
-| 紫色 | **終界龍** | 右鍵射出龍炎彈（冷卻 3 秒、耗 100，需生成實體權限） |
-| 紫色 | **伏守者** | 右鍵對 20 格內視線上第一隻生物施放穿牆音爆（10 傷＋擊退；冷卻 1 秒、耗 20） |
-| 紫色 | **凋零怪** | 右鍵射出凋零頭顱（冷卻 1 秒、耗 50，需生成實體權限）；生命一半以下時免疫箭與三叉戟 |
-
-:::
+商店售出的**能力卡包**（**未綁定**、可轉贈他人）主手右鍵即可抽出 **18 種**生物能力卡之一；完整的開包規則、稀有度機率、綁定與耐久限制、鐵砧修復風險及全部卡片效果一覽，請參閱 [**能力卡**](/items/mimicry-card)。
 
 <script setup>
 import { withBase } from 'vitepress'

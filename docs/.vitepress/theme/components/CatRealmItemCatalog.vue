@@ -76,7 +76,6 @@
           </div>
           <div v-if="item.meta" class="cr-ic-meta">{{ item.meta }}</div>
           <div v-if="item.note" class="cr-ic-note">{{ item.note }}</div>
-          <code class="cr-ic-key">{{ item.id }}</code>
         </div>
       </article>
     </div>
@@ -270,16 +269,5 @@ function resetFilters() {
   font-size: 0.73rem;
   line-height: 1.35;
   color: var(--vp-c-brand-1);
-}
-
-.cr-ic-key {
-  align-self: flex-start;
-  margin-top: 2px;
-  font-size: 0.7rem;
-  padding: 1px 5px;
-  border-radius: 4px;
-  background: var(--vp-c-bg);
-  color: var(--vp-c-text-2);
-  word-break: break-all;
 }
 </style>

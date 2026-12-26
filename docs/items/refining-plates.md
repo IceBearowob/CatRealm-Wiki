@@ -23,9 +23,34 @@
 
 其中，弓、弩、三叉戟、釣竿、打火石與刷子僅能突破 4 種通用 **[特殊附魔](/mechanics/special-enchants)**（自動修補、損毀救援、不滅、無限耐久）。另外，舊版的剪刀、釣竿、打火石、刷子精煉板會自動轉換為「道具精煉板」。
 
-## 精煉板一覽與資料
+## 精煉板一覽
 
-以下列出全部 17 種精煉板與遊戲內 `UniqueKey`（物品 ID）：
+以下列出全部 17 種精煉板（物品 ID 見頁底）：
+
+| 物品 |
+| :--- |
+| <img :src="withBase('/textures/item/custom/enchant_breakthrough/plate/pickaxe.png')" width="24" alt="鎬精煉板" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> **鎬精煉板** |
+| <img :src="withBase('/textures/item/custom/enchant_breakthrough/plate/axe.png')" width="24" alt="斧精煉板" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> **斧精煉板** |
+| <img :src="withBase('/textures/item/custom/enchant_breakthrough/plate/shovel.png')" width="24" alt="鏟精煉板" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> **鏟精煉板** |
+| <img :src="withBase('/textures/item/custom/enchant_breakthrough/plate/hoe.png')" width="24" alt="鋤精煉板" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> **鋤精煉板** |
+| <img :src="withBase('/textures/item/custom/enchant_breakthrough/plate/tool.png')" width="24" alt="道具精煉板" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> **道具精煉板** |
+| <img :src="withBase('/textures/item/custom/enchant_breakthrough/plate/sword.png')" width="24" alt="劍精煉板" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> **劍精煉板** |
+| <img :src="withBase('/textures/item/custom/enchant_breakthrough/plate/spear.png')" width="24" alt="矛精煉板" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> **矛精煉板** |
+| <img :src="withBase('/textures/item/custom/enchant_breakthrough/plate/mace.png')" width="24" alt="重錘精煉板" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> **重錘精煉板** |
+| <img :src="withBase('/textures/item/custom/enchant_breakthrough/plate/bow.png')" width="24" alt="弓精煉板" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> **弓精煉板** |
+| <img :src="withBase('/textures/item/custom/enchant_breakthrough/plate/crossbow.png')" width="24" alt="弩精煉板" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> **弩精煉板** |
+| <img :src="withBase('/textures/item/custom/enchant_breakthrough/plate/trident.png')" width="24" alt="三叉戟精煉板" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> **三叉戟精煉板** |
+| <img :src="withBase('/textures/item/custom/enchant_breakthrough/plate/helmet.png')" width="24" alt="頭盔精煉板" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> **頭盔精煉板** |
+| <img :src="withBase('/textures/item/custom/enchant_breakthrough/plate/chestplate.png')" width="24" alt="胸甲精煉板" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> **胸甲精煉板** |
+| <img :src="withBase('/textures/item/custom/enchant_breakthrough/plate/leggings.png')" width="24" alt="護腿精煉板" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> **護腿精煉板** |
+| <img :src="withBase('/textures/item/custom/enchant_breakthrough/plate/boots.png')" width="24" alt="靴子精煉板" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> **靴子精煉板** |
+| <img :src="withBase('/textures/item/custom/enchant_breakthrough/plate/elytra.png')" width="24" alt="鞘翅精煉板" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> **鞘翅精煉板** |
+| <img :src="withBase('/textures/item/custom/enchant_breakthrough/plate/shield.png')" width="24" alt="盾牌精煉板" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> **盾牌精煉板** |
+
+## 物品 ID
+
+<details>
+<summary>展開查看 17 種精煉板物品 ID</summary>
 
 <div class="mc-data-table">
 
@@ -50,6 +75,8 @@
 | <img :src="withBase('/textures/item/custom/enchant_breakthrough/plate/shield.png')" width="24" alt="盾牌精煉板" /> **盾牌精煉板** | `enchant_breakthrough.plate.shield` |
 
 </div>
+
+</details>
 
 <script setup>
 import { withBase } from 'vitepress'

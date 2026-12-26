@@ -34,9 +34,13 @@ pageClass: mc-wide-doc
 
 ## 造型武器裝備一覽（98 件）
 
-可使用分類篩選或關鍵字搜尋名稱、原版底材與 `UniqueKey`（物品 ID）：
+可使用分類篩選或關鍵字搜尋名稱、原版底材與物品 ID（完整物品 ID 請見頁底）：
 
 <CatRealmItemCatalog kind="style-gear" />
+
+## 物品 ID
+
+<CatRealmItemIds kind="style-gear" summary="展開查看 98 件造型武器裝備物品 ID" />
 
 ---
 

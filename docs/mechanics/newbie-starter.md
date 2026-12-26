@@ -21,7 +21,7 @@
 
 ## 新手起步獎勵與推薦去向
 
-- **迎新能力卡包**：隨「歡迎來到貓域！」信件附贈，僅本人可開啟（詳見 **[商店・零售](/mechanics/shop/retail#能力卡系統)**）。
+- **迎新能力卡包**：隨「歡迎來到貓域！」信件附贈，僅本人可開啟（詳見 **[能力卡](/items/mimicry-card)**）。
 - **邀請人綁定獎勵**：若有綁定邀請人，新玩家可立即獲得 **7 天** **[月卡](/mechanics/pass/)**；受邀者日後首次升上各 **[牌位](/mechanics/rank-live/rank)** 時，邀請人也會獲得貓幣獎勵（合計最多 **1,000** <img :src="withBase('/textures/emoji/currency.png')" width="16" alt="貓幣" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> **貓幣**）。
 - **[新手衝刺簽到](/mechanics/sign)**：共 18 格不重置，合計可領取 **370** <img :src="withBase('/textures/emoji/currency.png')" width="16" alt="貓幣" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> **貓幣**、**[朋友](/mechanics/friend)** 容量 **+9** 與 **[信標](/mechanics/beacon)** 容量 **+3**。
 - **[陪玩](/mechanics/companion)**：總遊玩時數未滿 **10 小時**者發起「找人陪我」會被認定為新人，可由老玩家陪同熟悉伺服器操作。

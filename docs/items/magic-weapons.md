@@ -51,12 +51,10 @@ pageClass: mc-wide-doc
 
 <CatRealmMagicWeapons />
 
-## 資料
-
-以下列出全部 45 把魔法武器在遊戲內對應的 `UniqueKey`（物品 ID）：
+## 物品 ID
 
 <details>
-<summary>展開查看 45 把魔法武器物品 ID 對照表</summary>
+<summary>展開查看 45 把魔法武器物品 ID</summary>
 
 <div class="mc-data-table">
 

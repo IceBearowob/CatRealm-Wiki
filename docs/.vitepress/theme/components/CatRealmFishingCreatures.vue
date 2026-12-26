@@ -142,7 +142,7 @@
     <McCatalogModal
       :open="Boolean(selectedFish)"
       :title="selectedFish?.name ?? ''"
-      :id-text="selectedFish ? `leisure_fishing.${selectedFish.key}` : ''"
+      :id-text="selectedFish ? selectedFish.key : ''"
       :current-index="selectedIndex"
       :total="filteredCreatures.length"
       :reset-scroll-key="selectedKey"

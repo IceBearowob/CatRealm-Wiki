@@ -43,7 +43,7 @@ title: CatRealm Wiki
 
 ## 新手起步
 
-首次進入伺服器會收到「歡迎來到貓域！」信件（附件為綁定本人的**能力卡包**），並依序完成 **[新手初始化](/mechanics/newbie-starter)**（同意規則、**[知識指導](/mechanics/knowledge)** 與填寫邀請人）後，傳送至個人的 **[一格空島](/mechanics/land/one-block-island)** 開始遊玩。剛加入時也可搭配閱讀 **[貓域新手手冊](https://drive.google.com/file/d/1Eh_P6hJIwS0n8759GS3Q-n7Hd2ERRSDs/view?usp=sharing)** 快速上手。
+首次進入伺服器會收到「歡迎來到貓域！」信件（附件為綁定本人的 **[能力卡包](/items/mimicry-card)**），並依序完成 **[新手初始化](/mechanics/newbie-starter)**（同意規則、**[知識指導](/mechanics/knowledge)** 與填寫邀請人）後，傳送至個人的 **[一格空島](/mechanics/land/one-block-island)** 開始遊玩。剛加入時也可搭配閱讀 **[貓域新手手冊](https://drive.google.com/file/d/1Eh_P6hJIwS0n8759GS3Q-n7Hd2ERRSDs/view?usp=sharing)** 快速上手。
 
 ## 站內導覽
 
