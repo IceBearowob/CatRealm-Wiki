@@ -5,15 +5,53 @@ interface CatRealmThemeConfig extends DefaultTheme.Config {
 }
 
 const base = process.env.BASE_PATH || '/CatRealm-Wiki/'
+const normalizedBase = (base.startsWith('/') ? base : `/${base}`).replace(/\/?$/, '/')
+const SITE_URL = (process.env.SITE_URL || 'https://icebearowob.github.io').replace(/\/$/, '')
+const siteBaseUrl = `${SITE_URL}${normalizedBase}`
 const FAVICON_PATH = '/images/favicon.png'
-const faviconHref = (base.endsWith('/') ? base : `${base}/`) + FAVICON_PATH.slice(1)
+const OG_IMAGE_PATH = '/images/og-image.png'
+const faviconHref = normalizedBase + FAVICON_PATH.slice(1)
+const ogImageUrl = siteBaseUrl + OG_IMAGE_PATH.slice(1)
+const SITE_TITLE = '貓域 Wiki'
+const SITE_NAME = 'CatRealm Wiki'
+const SITE_DESCRIPTION = '貓域伺服器 (CatRealm) 非官方百科'
 
 // https://vitepress.dev/reference/site-config
 export default defineConfigWithTheme<CatRealmThemeConfig>({
   base,
-  head: [['link', { rel: 'icon', type: 'image/png', href: faviconHref }]],
-  title: "貓域 Wiki",
-  description: "貓域伺服器 (CatRealm) 非官方百科",
+  head: [
+    ['link', { rel: 'icon', type: 'image/png', href: faviconHref }],
+    ['meta', { name: 'theme-color', content: '#10A876' }],
+    ['meta', { property: 'og:type', content: 'website' }],
+    ['meta', { property: 'og:site_name', content: SITE_NAME }],
+    ['meta', { property: 'og:image', content: ogImageUrl }],
+    ['meta', { property: 'og:image:type', content: 'image/png' }],
+    ['meta', { property: 'og:image:width', content: '1200' }],
+    ['meta', { property: 'og:image:height', content: '630' }],
+    ['meta', { property: 'og:image:alt', content: `${SITE_NAME} | ${SITE_TITLE}` }],
+    ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
+    ['meta', { name: 'twitter:image', content: ogImageUrl }],
+    ['meta', { name: 'twitter:image:alt', content: `${SITE_NAME} | ${SITE_TITLE}` }]
+  ],
+  transformHead({ pageData }) {
+    const pageTitle = pageData.title
+      ? `${pageData.title} | ${SITE_TITLE}`
+      : `${SITE_NAME} | ${SITE_TITLE}`
+    const pageDescription = pageData.description || SITE_DESCRIPTION
+    const routePath = pageData.relativePath
+      .replace(/(^|\/)index\.md$/, '$1')
+      .replace(/\.md$/, '.html')
+    const pageUrl = `${siteBaseUrl}${routePath}`
+    return [
+      ['meta', { property: 'og:title', content: pageTitle }],
+      ['meta', { property: 'og:description', content: pageDescription }],
+      ['meta', { property: 'og:url', content: pageUrl }],
+      ['meta', { name: 'twitter:title', content: pageTitle }],
+      ['meta', { name: 'twitter:description', content: pageDescription }]
+    ]
+  },
+  title: SITE_TITLE,
+  description: SITE_DESCRIPTION,
   lang: "zh-TW",
   // 尚未完成的頁面暫時排除建置與搜尋（完成後移除此處並取消側邊欄註解）
   srcExclude: [
