@@ -1047,6 +1047,8 @@ const LABYRINTH_RELIC_ROOTS_IDS = [
   'cave_diorama', 'sap_heart', 'root_sapling'
 ]
 
+const LABYRINTH_PROP_IDS = ['fountain', 'fountain_dry', 'pot', 'remains']
+
 const TARGETS = [
   {
     id: 'grass_block',
@@ -1419,6 +1421,13 @@ const TARGETS = [
     kind: 'block',
     model: `minecraft:item/custom/infinite_labyrinth/relic/roots/${id}`,
     out: `textures/item/custom/infinite_labyrinth/relic/roots/${id}.png`
+  })),
+  ...LABYRINTH_PROP_IDS.map((id) => ({
+    id: `labyrinth_prop_${id}`,
+    kind: 'block',
+    model: `minecraft:item/custom/infinite_labyrinth/prop/${id}`,
+    out: `textures/item/custom/infinite_labyrinth/prop/${id}.png`,
+    size: 96
   }))
 ]
 

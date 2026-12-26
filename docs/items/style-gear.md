@@ -3,9 +3,9 @@ aside: false
 pageClass: mc-wide-doc
 ---
 
-# 造型武器裝備
+# 造型物品
 
-造型武器裝備（物品特殊材質）是貓域伺服器中透過 [**貓幣抽獎**](/mechanics/raffle/coin) 取得的獨立外觀裝備，共 **98 件**。取得後即可解鎖 [**裝備圖鑑**](/guide/accessory) 對應條目。
+造型物品（物品特殊材質）是貓域伺服器中透過 [**貓幣抽獎**](/mechanics/raffle/coin) 取得的獨立外觀裝備，共 **98 件**。取得後即可解鎖 [**裝備圖鑑**](/guide/accessory) 對應條目。
 
 ## 共通規則
 
@@ -32,7 +32,7 @@ pageClass: mc-wide-doc
 | **罐裝貓糧**（2 色） | 2 件 | 打火石 | `0.09%` | – |
 | **盾牌造型**（草莓盾、地球等 6 款） | 6 件 | 盾牌 | `0.02%` | – |
 
-## 造型武器裝備一覽（98 件）
+## 造型物品一覽（98 件）
 
 可使用分類篩選或關鍵字搜尋名稱、原版底材與物品 ID（完整物品 ID 請見頁底）：
 
@@ -40,7 +40,7 @@ pageClass: mc-wide-doc
 
 ## 物品 ID
 
-<CatRealmItemIds kind="style-gear" summary="展開查看 98 件造型武器裝備物品 ID" />
+<CatRealmItemIds kind="style-gear" summary="展開查看 98 件造型物品 ID" />
 
 ---
 

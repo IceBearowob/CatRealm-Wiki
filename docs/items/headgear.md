@@ -35,4 +35,4 @@ pageClass: mc-wide-doc
 
 ---
 
-相關頁面：[**小遊戲場**](/mechanics/mode/mini-games)｜[**貓幣抽獎**](/mechanics/raffle/coin)｜[**裝飾圖鑑**](/guide/plush)｜[**輔助**](/mechanics/buff)｜[**造型武器裝備**](/items/style-gear)
+相關頁面：[**小遊戲場**](/mechanics/mode/mini-games)｜[**貓幣抽獎**](/mechanics/raffle/coin)｜[**裝飾圖鑑**](/guide/plush)｜[**輔助**](/mechanics/buff)｜[**造型物品**](/items/style-gear)
