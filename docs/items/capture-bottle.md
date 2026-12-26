@@ -7,20 +7,24 @@
 
 <div class="mc-block-showcase-group">
   <figure class="mc-block-showcase">
-    <img :src="withBase('/textures/item/custom/infinite_labyrinth/bottle_common.png')" width="64" height="64" alt="捕捉瓶（外觀 1）" style="width:64px;height:64px" />
-    <figcaption>捕捉瓶外觀 1</figcaption>
+    <img :src="withBase('/textures/item/custom/infinite_labyrinth/bottle.png')" width="64" height="64" alt="捕捉瓶（空）" style="width:64px;height:64px" />
+    <figcaption>捕捉瓶（空）</figcaption>
   </figure>
   <figure class="mc-block-showcase">
-    <img :src="withBase('/textures/item/custom/infinite_labyrinth/bottle_rare.png')" width="64" height="64" alt="捕捉瓶（外觀 2）" style="width:64px;height:64px" />
-    <figcaption>捕捉瓶外觀 2</figcaption>
+    <img :src="withBase('/textures/item/custom/infinite_labyrinth/bottle_common.png')" width="64" height="64" alt="捕捉瓶（一般奇幻生物）" style="width:64px;height:64px" />
+    <figcaption>捕捉瓶（一般奇幻生物）</figcaption>
   </figure>
   <figure class="mc-block-showcase">
-    <img :src="withBase('/textures/item/custom/infinite_labyrinth/bottle_legendary.png')" width="64" height="64" alt="捕捉瓶（外觀 3）" style="width:64px;height:64px" />
-    <figcaption>捕捉瓶外觀 3</figcaption>
+    <img :src="withBase('/textures/item/custom/infinite_labyrinth/bottle_rare.png')" width="64" height="64" alt="捕捉瓶（稀有奇幻生物）" style="width:64px;height:64px" />
+    <figcaption>捕捉瓶（稀有奇幻生物）</figcaption>
   </figure>
   <figure class="mc-block-showcase">
-    <img :src="withBase('/textures/item/custom/infinite_labyrinth/bottle_mythic.png')" width="64" height="64" alt="捕捉瓶（外觀 4）" style="width:64px;height:64px" />
-    <figcaption>捕捉瓶外觀 4</figcaption>
+    <img :src="withBase('/textures/item/custom/infinite_labyrinth/bottle_legendary.png')" width="64" height="64" alt="捕捉瓶（傳說奇幻生物）" style="width:64px;height:64px" />
+    <figcaption>捕捉瓶（傳說奇幻生物）</figcaption>
+  </figure>
+  <figure class="mc-block-showcase">
+    <img :src="withBase('/textures/item/custom/infinite_labyrinth/bottle_mythic.png')" width="64" height="64" alt="捕捉瓶（神話奇幻生物）" style="width:64px;height:64px" />
+    <figcaption>捕捉瓶（神話奇幻生物）</figcaption>
   </figure>
 </div>
 
@@ -46,7 +50,7 @@
 
 | 物品 | 物品 ID |
 | :--- | :--- |
-| <img :src="withBase('/textures/item/custom/infinite_labyrinth/bottle_common.png')" width="24" alt="捕捉瓶" /> **捕捉瓶** | `infinite_labyrinth.bottle` |
+| <img :src="withBase('/textures/item/custom/infinite_labyrinth/bottle.png')" width="24" alt="捕捉瓶" /> **捕捉瓶** | `infinite_labyrinth.bottle` |
 
 </div>
 

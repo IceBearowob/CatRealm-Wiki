@@ -12,6 +12,7 @@ const TARGETS = [
   { id: 'bottle_rare', rel: 'item/custom/infinite_labyrinth/bottle_rare.png' },
   { id: 'bottle_legendary', rel: 'item/custom/infinite_labyrinth/bottle_legendary.png' },
   { id: 'bottle_mythic', rel: 'item/custom/infinite_labyrinth/bottle_mythic.png' },
+  { id: 'key_rare', rel: 'item/custom/infinite_labyrinth/key_rare.png' },
   { id: 'key_legendary', rel: 'item/custom/infinite_labyrinth/key_legendary.png' },
   { id: 'key_mythic', rel: 'item/custom/infinite_labyrinth/key_mythic.png' },
   { id: 'mana_bottle', rel: 'item/custom/magic_system/mana_bottle.png' },

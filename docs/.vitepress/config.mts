@@ -17,7 +17,6 @@ export default defineConfigWithTheme<CatRealmThemeConfig>({
   lang: "zh-TW",
   // 尚未完成的頁面暫時排除建置與搜尋（完成後移除此處並取消側邊欄註解）
   srcExclude: [
-    'items/labyrinth-keys.md',
     'items/lucky-clover.md',
     'items/mimicry-card.md',
     'items/nekodragon-feed.md',
@@ -198,22 +197,28 @@ export default defineConfigWithTheme<CatRealmThemeConfig>({
               { text: '附魔石', link: '/items/enchant-stones' }
             ]
           },
+          {
+            text: '迷宮物品',
+            collapsed: true,
+            items: [
+              { text: '迷宮遺物', link: '/items/labyrinth-relics' },
+              { text: '迷宮鑰匙', link: '/items/labyrinth-keys' },
+              { text: '捕捉瓶', link: '/items/capture-bottle' }
+            ]
+          },
           // 尚未完成的頁面仍由 srcExclude 排除，完成後移除 srcExclude 對應項目並取消註解：
           // { text: '龍蛋孵化機', link: '/items/nekodragon-incubator' },
           // { text: '貓龍成長餐', link: '/items/nekodragon-feed' },
           // { text: '龍哨子', link: '/items/nekodragon-whistle' },
           { text: '造型武器裝備', link: '/items/style-gear' },
           { text: '頭飾', link: '/items/headgear' },
-          { text: '迷宮遺物', link: '/items/labyrinth-relics' },
           { text: '玩偶', link: '/items/plush' },
           // { text: '能力卡', link: '/items/mimicry-card' },
           { text: '家具', link: '/items/furniture' },
           // { text: '幸運草', link: '/items/lucky-clover' },
           // { text: '系統貓炮', link: '/items/systemcat-cannon' },
           { text: '結算寶箱', link: '/items/boss-trial-chest' },
-          // { text: '迷宮鑰匙', link: '/items/labyrinth-keys' },
           { text: '迷宮寶箱', link: '/items/labyrinth-chests' },
-          { text: '捕捉瓶', link: '/items/capture-bottle' },
         ]
       },
       {

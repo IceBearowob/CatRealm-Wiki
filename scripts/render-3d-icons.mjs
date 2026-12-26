@@ -1080,6 +1080,36 @@ const TARGETS = [
     out: 'textures/block/custom/boss_trial_empty_chest.png'
   },
   {
+    id: 'infinite_labyrinth_chest_common',
+    kind: 'block',
+    model: 'minecraft:block/custom/infinite_labyrinth_chest_common',
+    out: 'textures/block/custom/infinite_labyrinth_chest_common.png'
+  },
+  {
+    id: 'infinite_labyrinth_chest_rare',
+    kind: 'block',
+    model: 'minecraft:block/custom/infinite_labyrinth_chest_rare',
+    out: 'textures/block/custom/infinite_labyrinth_chest_rare.png'
+  },
+  {
+    id: 'infinite_labyrinth_chest_legendary',
+    kind: 'block',
+    model: 'minecraft:block/custom/infinite_labyrinth_chest_legendary',
+    out: 'textures/block/custom/infinite_labyrinth_chest_legendary.png'
+  },
+  {
+    id: 'infinite_labyrinth_chest_mythic',
+    kind: 'block',
+    model: 'minecraft:block/custom/infinite_labyrinth_chest_mythic',
+    out: 'textures/block/custom/infinite_labyrinth_chest_mythic.png'
+  },
+  {
+    id: 'infinite_labyrinth_chest_opened',
+    kind: 'block',
+    model: 'minecraft:block/custom/infinite_labyrinth_chest_opened',
+    out: 'textures/block/custom/infinite_labyrinth_chest_opened.png'
+  },
+  {
     id: 'magic_system_mana_block',
     kind: 'block',
     model: 'minecraft:block/custom/magic_system_mana_block',
