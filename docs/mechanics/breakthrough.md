@@ -50,7 +50,7 @@
 
 ### 材料取得與規則
 
-**[附魔突破台](/items/enchant-breakthrough-table)** 僅從 **[首領試煉](/mechanics/mode/boss-trial)** 的 [首領結算寶箱](/items/boss-trial-chest) 掉落，可重複使用不消耗（堆疊上限 **64**）；挖掘方式、操作距離與時限等細節請見方塊頁。
+**[附魔突破台](/items/enchant-breakthrough-table)** 僅從 **[首領試煉](/mechanics/mode/boss-trial)** 的 [結算寶箱](/items/boss-trial-chest) 掉落，可重複使用不消耗（堆疊上限 **64**）；挖掘方式、操作距離與時限等細節請見方塊頁。
 
 依目標裝備類型對應放入的 **[精煉板](/items/refining-plates)**（共 17 種）僅於突破成功時消耗 ×1，取得來源、裝備對應與道具精煉板規則請見物品頁。決定欲突破特殊附魔的 **[附魔石](/items/enchant-stones)**（共 28 種）同樣僅於突破成功時消耗 ×1，取得來源與三級稀有度分級請見物品頁。
 

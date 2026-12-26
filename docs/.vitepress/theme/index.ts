@@ -30,6 +30,7 @@ import CatRealmFishingCreatures from './components/CatRealmFishingCreatures.vue'
 import CatRealmLabyrinthCreatures from './components/CatRealmLabyrinthCreatures.vue'
 import CatRealmMagicWeapons from './components/CatRealmMagicWeapons.vue'
 import CatRealmManaOrbs from './components/CatRealmManaOrbs.vue'
+import CatRealmItemCatalog from './components/CatRealmItemCatalog.vue'
 import { inBrowser, type Theme } from 'vitepress'
 
 export default {
@@ -67,6 +68,7 @@ export default {
     app.component('CatRealmLabyrinthCreatures', CatRealmLabyrinthCreatures)
     app.component('CatRealmMagicWeapons', CatRealmMagicWeapons)
     app.component('CatRealmManaOrbs', CatRealmManaOrbs)
+    app.component('CatRealmItemCatalog', CatRealmItemCatalog)
 
     if (inBrowser) {
       const prevOnAfterRouteChange = router.onAfterRouteChange
