@@ -3,12 +3,12 @@ aside: false
 pageClass: commands-page
 ---
 
-# /room config 迷宮遠征（infinite_labyrinth）
+# /room config infinite_labyrinth
 
 本頁收錄 [`/room config`](/commands/room-config) 中 [**迷宮遠征**](/mechanics/mode/infinite-labyrinth)（`infinite_labyrinth`）的全部 **31 個** 管理員（OP）專用子指令，以及 `creature` 全部 **24 種奇幻生物** 與 `mob` 全部 **43 種迷宮怪物** 的代碼與遊戲內顯示名稱對照表。
 
 > [!WARNING] 管理員專用指令
-> `/room config infinite_labyrinth` 下全部子指令皆僅限管理員（OP）執行，一般玩家無法使用。
+> `/room config infinite_labyrinth` 下全部子指令皆僅限管理員（OP）執行，一般玩家無法使用。資料仍會調整，遊戲內容有可能變動。
 
 <div class="cmd-top-toc">
   <div class="cmd-top-toc-title">本頁目錄</div>

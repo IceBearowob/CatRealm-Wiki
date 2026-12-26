@@ -1,5 +1,8 @@
 # 魔力瓶
 
+> [!WARNING] 資料變動提醒
+> 資料仍會調整，遊戲內容有可能變動。
+
 魔力瓶是貓域伺服器用來隨身補充 [**魔力水晶**](/items/mana-orb) 的消耗性投擲道具，丟出碎裂後會掉出**魔力球**，方便在 **[迷宮遠征](/mechanics/mode/infinite-labyrinth)** 或外出戰鬥時快速補魔。
 
 <figure class="mc-block-showcase">
@@ -21,19 +24,19 @@
 
 ## 資料
 
-以下列出魔力瓶對應的資源／語系鍵：
+以下列出魔力瓶在遊戲內對應的 `UniqueKey`（物品 ID）：
 
 <div class="mc-data-table">
 
-| 物品 | 語系鍵 |
+| 物品 | 物品 ID |
 | :--- | :--- |
-| <img :src="withBase('/textures/item/custom/magic_system/mana_bottle.png')" width="24" alt="魔力瓶" /> **魔力瓶** | `items.magic_system.mana_bottle` |
+| <img :src="withBase('/textures/item/custom/magic_system/mana_bottle.png')" width="24" alt="魔力瓶" /> **魔力瓶** | `magic_system.mana_bottle` |
 
 </div>
 
 ---
 
-相關頁面：[**魔力塊**](/items/mana-block)｜[**魔力球**](/creatures/mana-ball)｜[**魔力水晶**](/items/mana-orb)｜[**魔法武器**](/items/magic-weapons)｜[**迷宮遠征**](/mechanics/mode/infinite-labyrinth)
+相關頁面：[**魔法**](/mechanics/magic)｜[**魔力塊**](/items/mana-block)｜[**魔力球**](/creatures/mana-ball)｜[**魔力水晶**](/items/mana-orb)｜[**魔法武器**](/items/magic-weapons)｜[**迷宮遠征**](/mechanics/mode/infinite-labyrinth)
 
 <script setup>
 import { withBase } from 'vitepress'

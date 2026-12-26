@@ -24,6 +24,9 @@
 
 ## 魔力空島
 
+> [!WARNING] 資料變動提醒
+> 資料仍會調整，遊戲內容有可能變動。
+
 <img :src="withBase('/textures/item/field_guide/island/mana_island.png')" width="24" alt="魔力空島" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> **魔力空島**是由會動的「**魔力塊**」組成的水晶簇形特殊空島（中型 `80%`、大型 `20%`，尺寸同隨機空島）。在領地選單生成新的隨機領地時有 **0.50%** 機率抽到（中型 `0.40%` ／ 大型 `0.10%`），詳見 **[領地抽選](/mechanics/land/odds)**。島所在區塊預設解鎖，其餘同區塊解鎖；可刪除（不退費）且不可重新生成。
 
 ### 島嶼特性

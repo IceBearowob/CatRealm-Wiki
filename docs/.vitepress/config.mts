@@ -17,10 +17,8 @@ export default defineConfigWithTheme<CatRealmThemeConfig>({
   lang: "zh-TW",
   // 尚未完成的頁面暫時排除建置與搜尋（完成後移除此處並取消側邊欄註解）
   srcExclude: [
-    'items/capture-bottle.md',
     'items/furniture.md',
     'items/headgear.md',
-    'items/labyrinth-chests.md',
     'items/labyrinth-keys.md',
     'items/labyrinth-relics.md',
     'items/lucky-clover.md',
@@ -31,9 +29,7 @@ export default defineConfigWithTheme<CatRealmThemeConfig>({
     'items/plush.md',
     'items/style-gear.md',
     'items/systemcat-cannon.md',
-    'creatures/labyrinth/**',
     'creatures/nekodragon.md',
-    'mechanics/magic.md',
     'tools/cumulative-furniture-history.md'
   ],
   markdown: {
@@ -42,6 +38,9 @@ export default defineConfigWithTheme<CatRealmThemeConfig>({
     }
   },
   themeConfig: {
+    logo: '/images/favicon.png',
+    siteTitle: 'CatRealm Wiki',
+
     // 全站統一顯示的資料版本（由 CatRealmPageVersion.vue 顯示於各頁頂部）
     dataVersion: '26.12.61',
 
@@ -106,7 +105,7 @@ export default defineConfigWithTheme<CatRealmThemeConfig>({
                   { text: '聖誕快樂', link: '/mechanics/mode/merry-christmas' }
                 ]
               },
-              // { text: '魔法', link: '/mechanics/magic' },
+              { text: '魔法', link: '/mechanics/magic' },
               { text: '突破', link: '/mechanics/breakthrough' },
               { text: '特殊附魔', link: '/mechanics/special-enchants' },
               { text: '進度', link: '/mechanics/advancements' }
@@ -197,7 +196,7 @@ export default defineConfigWithTheme<CatRealmThemeConfig>({
           // { text: '頭飾', link: '/items/headgear' },
           // { text: '遺物', link: '/items/labyrinth-relics' },
           // { text: '玩偶', link: '/items/plush' },
-          // { text: '捕捉瓶', link: '/items/capture-bottle' },
+          { text: '捕捉瓶', link: '/items/capture-bottle' },
           // { text: '能力卡', link: '/items/mimicry-card' },
           // { text: '家具', link: '/items/furniture' },
           // { text: '幸運草', link: '/items/lucky-clover' },
@@ -205,9 +204,9 @@ export default defineConfigWithTheme<CatRealmThemeConfig>({
           { text: '附魔突破台', link: '/items/enchant-breakthrough-table' },
           { text: '精煉板', link: '/items/refining-plates' },
           { text: '附魔石', link: '/items/enchant-stones' },
-          { text: '結算寶箱', link: '/items/boss-trial-chest' },
+          { text: '首領結算寶箱', link: '/items/boss-trial-chest' },
           // { text: '迷宮鑰匙', link: '/items/labyrinth-keys' },
-          // { text: '迷宮寶箱', link: '/items/labyrinth-chests' },
+          { text: '迷宮寶箱', link: '/items/labyrinth-chests' },
         ]
       },
       {
@@ -216,7 +215,7 @@ export default defineConfigWithTheme<CatRealmThemeConfig>({
         items: [
           // 尚未完成的頁面仍由 srcExclude 排除，完成後移除 srcExclude 對應項目並取消註解：
           {
-            text: '首領試煉 Boss',
+            text: '首領 Boss',
             link: '/creatures/boss-trial-bosses/',
             collapsed: true,
             items: [
@@ -226,17 +225,17 @@ export default defineConfigWithTheme<CatRealmThemeConfig>({
             ]
           },
           { text: '悠閒釣魚生物', link: '/creatures/leisure-fishing-creatures' },
-          { text: '魔力球', link: '/creatures/mana-ball' }
-          // {
-          //   text: '迷宮遠征生物',
-          //   link: '/creatures/labyrinth/',
-          //   collapsed: true,
-          //   items: [
-          //     { text: '奇幻生物', link: '/creatures/labyrinth/fantasy' },
-          //     { text: '敵對生物', link: '/creatures/labyrinth/hostile' },
-          //     { text: 'Boss 生物', link: '/creatures/labyrinth/bosses' }
-          //   ]
-          // },
+          { text: '魔力球', link: '/creatures/mana-ball' },
+          {
+            text: '迷宮遠征生物',
+            link: '/creatures/labyrinth/',
+            collapsed: true,
+            items: [
+              { text: '奇幻生物', link: '/creatures/labyrinth/fantasy' },
+              { text: '敵對生物', link: '/creatures/labyrinth/hostile' },
+              { text: 'Boss 生物', link: '/creatures/labyrinth/bosses' }
+            ]
+          }
           // { text: '貓龍', link: '/creatures/nekodragon' }
         ]
       },
@@ -272,7 +271,7 @@ export default defineConfigWithTheme<CatRealmThemeConfig>({
           { text: '貓草啟動器', link: 'https://catnip.live/' },
           { text: '公傳點網站', link: 'https://airdev.freedev.app/index.php' },
           { text: '貓域新手手冊', link: 'https://drive.google.com/file/d/1Eh_P6hJIwS0n8759GS3Q-n7Hd2ERRSDs/view?usp=sharing' },
-          { text: 'MyCompass小工具 (by 星光)', link: 'https://discord.com/channels/1546426739369058354/1583146633623904346' }
+          { text: 'MyCompass小工具', link: 'https://discord.com/channels/1546426739369058354/1583146633623904346' }
         ]
       },
       {
@@ -352,8 +351,14 @@ export default defineConfigWithTheme<CatRealmThemeConfig>({
             link: '/commands/room',
             collapsed: true,
             items: [
-              { text: 'room config 詳解', link: '/commands/room-config' },
-              { text: '迷宮遠征 config', link: '/commands/room-config-labyrinth' }
+              {
+                text: '/room config',
+                link: '/commands/room-config',
+                collapsed: true,
+                items: [
+                  { text: '迷宮遠征設置', link: '/commands/room-config-labyrinth' }
+                ]
+              }
             ]
           },
           { text: '/rule', link: '/commands/rule' },

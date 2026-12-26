@@ -1,5 +1,8 @@
 # 魔力塊
 
+> [!WARNING] 資料變動提醒
+> 資料仍會調整，遊戲內容有可能變動。
+
 魔力塊是構成特殊空島 **[魔力空島](/mechanics/land/special-islands#魔力空島)** 的自訂動態發光方塊，可挖掘帶走作為發光建材，或用來合成隨身補魔的 [**魔力瓶**](/items/mana-bottle)。
 
 <figure class="mc-block-showcase is-glowing">
@@ -18,7 +21,7 @@
 ## 用途與性質
 
 - **可挖掘與放置**：魔力塊可以挖下、會正常掉落，並可攜帶至其他地方擺放作為建材與裝飾。
-- **跨平台發光差異**：**Java 版**魔力塊本身具有發光效果（模型 `light_emission: 15`，在暗處會自行發光）；**基岩版**則會依周圍亮度顯示。
+- **跨平台發光差異**：**Java 版**魔力塊本身具有發光效果（在暗處會自行發光）；**基岩版**則會依周圍亮度顯示。
 - **合成魔力瓶**：**1 個魔力塊** 可合成 **9 個** [**魔力瓶**](/items/mana-bottle)（丟出去碎開後會掉出魔力球）。
 - **不會隨方塊帶走回魔**：將魔力塊挖走放到**魔力空島以外**的地方時，僅作建材與合成材料，**不會自動回復魔力**。
 
@@ -31,19 +34,19 @@
 
 ## 資料
 
-以下列出魔力塊對應的資源／語系鍵：
+以下列出魔力塊在遊戲內對應的 `UniqueKey`（物品 ID）：
 
 <div class="mc-data-table">
 
-| 方塊 | 語系鍵 |
+| 物品 | 物品 ID |
 | :--- | :--- |
-| <img :src="withBase('/textures/block/custom/magic_system_mana_block.png')" width="24" alt="魔力塊" /> **魔力塊** | `items.magic_system.mana_block` |
+| <img :src="withBase('/textures/block/custom/magic_system_mana_block.png')" width="24" alt="魔力塊" /> **魔力塊** | `magic_system.mana_block` |
 
 </div>
 
 ---
 
-相關頁面：[**魔力瓶**](/items/mana-bottle)｜[**魔力球**](/creatures/mana-ball)｜[**魔力水晶**](/items/mana-orb)｜[**魔法武器**](/items/magic-weapons)｜[**特殊空島・魔力空島**](/mechanics/land/special-islands#魔力空島)｜[**領地抽選**](/mechanics/land/odds)
+相關頁面：[**魔法**](/mechanics/magic)｜[**魔力瓶**](/items/mana-bottle)｜[**魔力球**](/creatures/mana-ball)｜[**魔力水晶**](/items/mana-orb)｜[**魔法武器**](/items/magic-weapons)｜[**特殊空島・魔力空島**](/mechanics/land/special-islands#魔力空島)｜[**領地抽選**](/mechanics/land/odds)
 
 <script setup>
 import { withBase } from 'vitepress'

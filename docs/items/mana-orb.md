@@ -5,6 +5,9 @@ pageClass: mc-wide-doc
 
 # 魔力水晶
 
+> [!WARNING] 資料變動提醒
+> 資料仍會調整，遊戲內容有可能變動。
+
 魔力水晶是貓域伺服器施放 [**魔法武器**](/items/magic-weapons) 招式時必備的魔力容器。每顆水晶可包含 **1～6 種屬性**（全數共有 **63 種**屬性組合），各屬性獨立儲存魔力，施法時必須將水晶放在**副手**。
 
 <div class="mc-block-showcase-group">
@@ -53,7 +56,7 @@ pageClass: mc-wide-doc
 - **迷宮遠征內**：首次進場會**補滿隨身所有水晶**；右鍵飲用場內**泉水**（每處限一次）會補滿副手水晶；打倒怪物或清完一層則會掉落 [**魔力球**](/creatures/mana-ball)。
 - **魔力球補給**：透過 **[迷宮遠征](/mechanics/mode/infinite-labyrinth)** 戰鬥、投擲 [**魔力瓶**](/items/mana-bottle)，或站在 **[魔力空島](/mechanics/land/special-islands#魔力空島)** 領地上皆會產生 [**魔力球**](/creatures/mana-ball)。主手或副手持有魔力水晶靠近即可自動吸附，詳細回復點數與魔力球行為規則請參閱 **[魔力球](/creatures/mana-ball)**。
 
-## 魔力水晶組合一覽（63 種）
+## 魔力水晶組合一覽
 
 六種屬性共有 `2⁶ − 1 = 63` 種非空組合。**單屬性（6 種）** 與 **雙屬性（15 種）** 各有專屬名稱；三／四／五屬性在遊戲內依序統一顯示為 **三相／四象／五曜魔力水晶**，六屬性則為 **全能魔力水晶**。
 
@@ -61,40 +64,78 @@ pageClass: mc-wide-doc
 
 ## 資料
 
-以下列出遊戲內具獨立顯示名稱的 25 個魔力水晶語系鍵（三～五屬性共用階級名稱）：
+以下列出全部 63 種魔力水晶在遊戲內對應的 `UniqueKey`（物品 ID）：
 
 <details>
-<summary>展開查看 25 個魔力水晶語系鍵</summary>
+<summary>展開查看 63 種魔力水晶物品 ID 對照表</summary>
 
 <div class="mc-data-table">
 
-| 名稱 | 屬性數 | 語系鍵 |
+| 名稱 | 屬性數 | 物品 ID |
 | :--- | :---: | :--- |
-| <img :src="withBase('/textures/item/custom/magic_system/orb/fire.png')" width="24" alt="火焰魔力水晶" /> **火焰魔力水晶** | 1 | `items.magic_system.orb.fire` |
-| <img :src="withBase('/textures/item/custom/magic_system/orb/ice.png')" width="24" alt="冰凍魔力水晶" /> **冰凍魔力水晶** | 1 | `items.magic_system.orb.ice` |
-| <img :src="withBase('/textures/item/custom/magic_system/orb/storm.png')" width="24" alt="風暴魔力水晶" /> **風暴魔力水晶** | 1 | `items.magic_system.orb.storm` |
-| <img :src="withBase('/textures/item/custom/magic_system/orb/thunder.png')" width="24" alt="雷暴魔力水晶" /> **雷暴魔力水晶** | 1 | `items.magic_system.orb.thunder` |
-| <img :src="withBase('/textures/item/custom/magic_system/orb/earth.png')" width="24" alt="土石魔力水晶" /> **土石魔力水晶** | 1 | `items.magic_system.orb.earth` |
-| <img :src="withBase('/textures/item/custom/magic_system/orb/void.png')" width="24" alt="虛空魔力水晶" /> **虛空魔力水晶** | 1 | `items.magic_system.orb.void` |
-| <img :src="withBase('/textures/item/custom/magic_system/orb/fire_ice.png')" width="24" alt="霜燄魔力水晶" /> **霜燄魔力水晶** | 2 | `items.magic_system.orb.fire_ice` |
-| <img :src="withBase('/textures/item/custom/magic_system/orb/fire_storm.png')" width="24" alt="燎風魔力水晶" /> **燎風魔力水晶** | 2 | `items.magic_system.orb.fire_storm` |
-| <img :src="withBase('/textures/item/custom/magic_system/orb/fire_thunder.png')" width="24" alt="熾雷魔力水晶" /> **熾雷魔力水晶** | 2 | `items.magic_system.orb.fire_thunder` |
-| <img :src="withBase('/textures/item/custom/magic_system/orb/fire_earth.png')" width="24" alt="熔岩魔力水晶" /> **熔岩魔力水晶** | 2 | `items.magic_system.orb.fire_earth` |
-| <img :src="withBase('/textures/item/custom/magic_system/orb/fire_void.png')" width="24" alt="冥火魔力水晶" /> **冥火魔力水晶** | 2 | `items.magic_system.orb.fire_void` |
-| <img :src="withBase('/textures/item/custom/magic_system/orb/ice_storm.png')" width="24" alt="雪嵐魔力水晶" /> **雪嵐魔力水晶** | 2 | `items.magic_system.orb.ice_storm` |
-| <img :src="withBase('/textures/item/custom/magic_system/orb/ice_thunder.png')" width="24" alt="霜雷魔力水晶" /> **霜雷魔力水晶** | 2 | `items.magic_system.orb.ice_thunder` |
-| <img :src="withBase('/textures/item/custom/magic_system/orb/ice_earth.png')" width="24" alt="凍土魔力水晶" /> **凍土魔力水晶** | 2 | `items.magic_system.orb.ice_earth` |
-| <img :src="withBase('/textures/item/custom/magic_system/orb/ice_void.png')" width="24" alt="寒淵魔力水晶" /> **寒淵魔力水晶** | 2 | `items.magic_system.orb.ice_void` |
-| <img :src="withBase('/textures/item/custom/magic_system/orb/storm_thunder.png')" width="24" alt="雷嵐魔力水晶" /> **雷嵐魔力水晶** | 2 | `items.magic_system.orb.storm_thunder` |
-| <img :src="withBase('/textures/item/custom/magic_system/orb/storm_earth.png')" width="24" alt="砂塵魔力水晶" /> **砂塵魔力水晶** | 2 | `items.magic_system.orb.storm_earth` |
-| <img :src="withBase('/textures/item/custom/magic_system/orb/storm_void.png')" width="24" alt="幽嵐魔力水晶" /> **幽嵐魔力水晶** | 2 | `items.magic_system.orb.storm_void` |
-| <img :src="withBase('/textures/item/custom/magic_system/orb/thunder_earth.png')" width="24" alt="磁石魔力水晶" /> **磁石魔力水晶** | 2 | `items.magic_system.orb.thunder_earth` |
-| <img :src="withBase('/textures/item/custom/magic_system/orb/thunder_void.png')" width="24" alt="冥雷魔力水晶" /> **冥雷魔力水晶** | 2 | `items.magic_system.orb.thunder_void` |
-| <img :src="withBase('/textures/item/custom/magic_system/orb/earth_void.png')" width="24" alt="星隕魔力水晶" /> **星隕魔力水晶** | 2 | `items.magic_system.orb.earth_void` |
-| <img :src="withBase('/textures/item/custom/magic_system/orb/fire_ice_storm.png')" width="24" alt="三相魔力水晶" /> **三相魔力水晶**（20 種組合共用） | 3 | `items.magic_system.orb.tri` |
-| <img :src="withBase('/textures/item/custom/magic_system/orb/fire_ice_storm_thunder.png')" width="24" alt="四象魔力水晶" /> **四象魔力水晶**（15 種組合共用） | 4 | `items.magic_system.orb.quad` |
-| <img :src="withBase('/textures/item/custom/magic_system/orb/fire_ice_storm_thunder_earth.png')" width="24" alt="五曜魔力水晶" /> **五曜魔力水晶**（6 種組合共用） | 5 | `items.magic_system.orb.penta` |
-| <img :src="withBase('/textures/item/custom/magic_system/orb/fire_ice_storm_thunder_earth_void.png')" width="24" alt="全能魔力水晶" /> **全能魔力水晶** | 6 | `items.magic_system.orb.omni` |
+| <img :src="withBase('/textures/item/custom/magic_system/orb/earth.png')" width="24" alt="土石魔力水晶" /> **土石魔力水晶** | 1 | `magic_system.orb.earth` |
+| <img :src="withBase('/textures/item/custom/magic_system/orb/fire.png')" width="24" alt="火焰魔力水晶" /> **火焰魔力水晶** | 1 | `magic_system.orb.fire` |
+| <img :src="withBase('/textures/item/custom/magic_system/orb/ice.png')" width="24" alt="冰凍魔力水晶" /> **冰凍魔力水晶** | 1 | `magic_system.orb.ice` |
+| <img :src="withBase('/textures/item/custom/magic_system/orb/storm.png')" width="24" alt="風暴魔力水晶" /> **風暴魔力水晶** | 1 | `magic_system.orb.storm` |
+| <img :src="withBase('/textures/item/custom/magic_system/orb/thunder.png')" width="24" alt="雷暴魔力水晶" /> **雷暴魔力水晶** | 1 | `magic_system.orb.thunder` |
+| <img :src="withBase('/textures/item/custom/magic_system/orb/void.png')" width="24" alt="虛空魔力水晶" /> **虛空魔力水晶** | 1 | `magic_system.orb.void` |
+| <img :src="withBase('/textures/item/custom/magic_system/orb/earth_void.png')" width="24" alt="星隕魔力水晶" /> **星隕魔力水晶** | 2 | `magic_system.orb.earth_void` |
+| <img :src="withBase('/textures/item/custom/magic_system/orb/fire_earth.png')" width="24" alt="熔岩魔力水晶" /> **熔岩魔力水晶** | 2 | `magic_system.orb.fire_earth` |
+| <img :src="withBase('/textures/item/custom/magic_system/orb/fire_ice.png')" width="24" alt="霜燄魔力水晶" /> **霜燄魔力水晶** | 2 | `magic_system.orb.fire_ice` |
+| <img :src="withBase('/textures/item/custom/magic_system/orb/fire_storm.png')" width="24" alt="燎風魔力水晶" /> **燎風魔力水晶** | 2 | `magic_system.orb.fire_storm` |
+| <img :src="withBase('/textures/item/custom/magic_system/orb/fire_thunder.png')" width="24" alt="熾雷魔力水晶" /> **熾雷魔力水晶** | 2 | `magic_system.orb.fire_thunder` |
+| <img :src="withBase('/textures/item/custom/magic_system/orb/fire_void.png')" width="24" alt="冥火魔力水晶" /> **冥火魔力水晶** | 2 | `magic_system.orb.fire_void` |
+| <img :src="withBase('/textures/item/custom/magic_system/orb/ice_earth.png')" width="24" alt="凍土魔力水晶" /> **凍土魔力水晶** | 2 | `magic_system.orb.ice_earth` |
+| <img :src="withBase('/textures/item/custom/magic_system/orb/ice_storm.png')" width="24" alt="雪嵐魔力水晶" /> **雪嵐魔力水晶** | 2 | `magic_system.orb.ice_storm` |
+| <img :src="withBase('/textures/item/custom/magic_system/orb/ice_thunder.png')" width="24" alt="霜雷魔力水晶" /> **霜雷魔力水晶** | 2 | `magic_system.orb.ice_thunder` |
+| <img :src="withBase('/textures/item/custom/magic_system/orb/ice_void.png')" width="24" alt="寒淵魔力水晶" /> **寒淵魔力水晶** | 2 | `magic_system.orb.ice_void` |
+| <img :src="withBase('/textures/item/custom/magic_system/orb/storm_earth.png')" width="24" alt="砂塵魔力水晶" /> **砂塵魔力水晶** | 2 | `magic_system.orb.storm_earth` |
+| <img :src="withBase('/textures/item/custom/magic_system/orb/storm_thunder.png')" width="24" alt="雷嵐魔力水晶" /> **雷嵐魔力水晶** | 2 | `magic_system.orb.storm_thunder` |
+| <img :src="withBase('/textures/item/custom/magic_system/orb/storm_void.png')" width="24" alt="幽嵐魔力水晶" /> **幽嵐魔力水晶** | 2 | `magic_system.orb.storm_void` |
+| <img :src="withBase('/textures/item/custom/magic_system/orb/thunder_earth.png')" width="24" alt="磁石魔力水晶" /> **磁石魔力水晶** | 2 | `magic_system.orb.thunder_earth` |
+| <img :src="withBase('/textures/item/custom/magic_system/orb/thunder_void.png')" width="24" alt="冥雷魔力水晶" /> **冥雷魔力水晶** | 2 | `magic_system.orb.thunder_void` |
+| <img :src="withBase('/textures/item/custom/magic_system/orb/fire_earth_void.png')" width="24" alt="三相魔力水晶" /> **三相魔力水晶** | 3 | `magic_system.orb.fire_earth_void` |
+| <img :src="withBase('/textures/item/custom/magic_system/orb/fire_ice_earth.png')" width="24" alt="三相魔力水晶" /> **三相魔力水晶** | 3 | `magic_system.orb.fire_ice_earth` |
+| <img :src="withBase('/textures/item/custom/magic_system/orb/fire_ice_storm.png')" width="24" alt="三相魔力水晶" /> **三相魔力水晶** | 3 | `magic_system.orb.fire_ice_storm` |
+| <img :src="withBase('/textures/item/custom/magic_system/orb/fire_ice_thunder.png')" width="24" alt="三相魔力水晶" /> **三相魔力水晶** | 3 | `magic_system.orb.fire_ice_thunder` |
+| <img :src="withBase('/textures/item/custom/magic_system/orb/fire_ice_void.png')" width="24" alt="三相魔力水晶" /> **三相魔力水晶** | 3 | `magic_system.orb.fire_ice_void` |
+| <img :src="withBase('/textures/item/custom/magic_system/orb/fire_storm_earth.png')" width="24" alt="三相魔力水晶" /> **三相魔力水晶** | 3 | `magic_system.orb.fire_storm_earth` |
+| <img :src="withBase('/textures/item/custom/magic_system/orb/fire_storm_thunder.png')" width="24" alt="三相魔力水晶" /> **三相魔力水晶** | 3 | `magic_system.orb.fire_storm_thunder` |
+| <img :src="withBase('/textures/item/custom/magic_system/orb/fire_storm_void.png')" width="24" alt="三相魔力水晶" /> **三相魔力水晶** | 3 | `magic_system.orb.fire_storm_void` |
+| <img :src="withBase('/textures/item/custom/magic_system/orb/fire_thunder_earth.png')" width="24" alt="三相魔力水晶" /> **三相魔力水晶** | 3 | `magic_system.orb.fire_thunder_earth` |
+| <img :src="withBase('/textures/item/custom/magic_system/orb/fire_thunder_void.png')" width="24" alt="三相魔力水晶" /> **三相魔力水晶** | 3 | `magic_system.orb.fire_thunder_void` |
+| <img :src="withBase('/textures/item/custom/magic_system/orb/ice_earth_void.png')" width="24" alt="三相魔力水晶" /> **三相魔力水晶** | 3 | `magic_system.orb.ice_earth_void` |
+| <img :src="withBase('/textures/item/custom/magic_system/orb/ice_storm_earth.png')" width="24" alt="三相魔力水晶" /> **三相魔力水晶** | 3 | `magic_system.orb.ice_storm_earth` |
+| <img :src="withBase('/textures/item/custom/magic_system/orb/ice_storm_thunder.png')" width="24" alt="三相魔力水晶" /> **三相魔力水晶** | 3 | `magic_system.orb.ice_storm_thunder` |
+| <img :src="withBase('/textures/item/custom/magic_system/orb/ice_storm_void.png')" width="24" alt="三相魔力水晶" /> **三相魔力水晶** | 3 | `magic_system.orb.ice_storm_void` |
+| <img :src="withBase('/textures/item/custom/magic_system/orb/ice_thunder_earth.png')" width="24" alt="三相魔力水晶" /> **三相魔力水晶** | 3 | `magic_system.orb.ice_thunder_earth` |
+| <img :src="withBase('/textures/item/custom/magic_system/orb/ice_thunder_void.png')" width="24" alt="三相魔力水晶" /> **三相魔力水晶** | 3 | `magic_system.orb.ice_thunder_void` |
+| <img :src="withBase('/textures/item/custom/magic_system/orb/storm_earth_void.png')" width="24" alt="三相魔力水晶" /> **三相魔力水晶** | 3 | `magic_system.orb.storm_earth_void` |
+| <img :src="withBase('/textures/item/custom/magic_system/orb/storm_thunder_earth.png')" width="24" alt="三相魔力水晶" /> **三相魔力水晶** | 3 | `magic_system.orb.storm_thunder_earth` |
+| <img :src="withBase('/textures/item/custom/magic_system/orb/storm_thunder_void.png')" width="24" alt="三相魔力水晶" /> **三相魔力水晶** | 3 | `magic_system.orb.storm_thunder_void` |
+| <img :src="withBase('/textures/item/custom/magic_system/orb/thunder_earth_void.png')" width="24" alt="三相魔力水晶" /> **三相魔力水晶** | 3 | `magic_system.orb.thunder_earth_void` |
+| <img :src="withBase('/textures/item/custom/magic_system/orb/fire_ice_earth_void.png')" width="24" alt="四象魔力水晶" /> **四象魔力水晶** | 4 | `magic_system.orb.fire_ice_earth_void` |
+| <img :src="withBase('/textures/item/custom/magic_system/orb/fire_ice_storm_earth.png')" width="24" alt="四象魔力水晶" /> **四象魔力水晶** | 4 | `magic_system.orb.fire_ice_storm_earth` |
+| <img :src="withBase('/textures/item/custom/magic_system/orb/fire_ice_storm_thunder.png')" width="24" alt="四象魔力水晶" /> **四象魔力水晶** | 4 | `magic_system.orb.fire_ice_storm_thunder` |
+| <img :src="withBase('/textures/item/custom/magic_system/orb/fire_ice_storm_void.png')" width="24" alt="四象魔力水晶" /> **四象魔力水晶** | 4 | `magic_system.orb.fire_ice_storm_void` |
+| <img :src="withBase('/textures/item/custom/magic_system/orb/fire_ice_thunder_earth.png')" width="24" alt="四象魔力水晶" /> **四象魔力水晶** | 4 | `magic_system.orb.fire_ice_thunder_earth` |
+| <img :src="withBase('/textures/item/custom/magic_system/orb/fire_ice_thunder_void.png')" width="24" alt="四象魔力水晶" /> **四象魔力水晶** | 4 | `magic_system.orb.fire_ice_thunder_void` |
+| <img :src="withBase('/textures/item/custom/magic_system/orb/fire_storm_earth_void.png')" width="24" alt="四象魔力水晶" /> **四象魔力水晶** | 4 | `magic_system.orb.fire_storm_earth_void` |
+| <img :src="withBase('/textures/item/custom/magic_system/orb/fire_storm_thunder_earth.png')" width="24" alt="四象魔力水晶" /> **四象魔力水晶** | 4 | `magic_system.orb.fire_storm_thunder_earth` |
+| <img :src="withBase('/textures/item/custom/magic_system/orb/fire_storm_thunder_void.png')" width="24" alt="四象魔力水晶" /> **四象魔力水晶** | 4 | `magic_system.orb.fire_storm_thunder_void` |
+| <img :src="withBase('/textures/item/custom/magic_system/orb/fire_thunder_earth_void.png')" width="24" alt="四象魔力水晶" /> **四象魔力水晶** | 4 | `magic_system.orb.fire_thunder_earth_void` |
+| <img :src="withBase('/textures/item/custom/magic_system/orb/ice_storm_earth_void.png')" width="24" alt="四象魔力水晶" /> **四象魔力水晶** | 4 | `magic_system.orb.ice_storm_earth_void` |
+| <img :src="withBase('/textures/item/custom/magic_system/orb/ice_storm_thunder_earth.png')" width="24" alt="四象魔力水晶" /> **四象魔力水晶** | 4 | `magic_system.orb.ice_storm_thunder_earth` |
+| <img :src="withBase('/textures/item/custom/magic_system/orb/ice_storm_thunder_void.png')" width="24" alt="四象魔力水晶" /> **四象魔力水晶** | 4 | `magic_system.orb.ice_storm_thunder_void` |
+| <img :src="withBase('/textures/item/custom/magic_system/orb/ice_thunder_earth_void.png')" width="24" alt="四象魔力水晶" /> **四象魔力水晶** | 4 | `magic_system.orb.ice_thunder_earth_void` |
+| <img :src="withBase('/textures/item/custom/magic_system/orb/storm_thunder_earth_void.png')" width="24" alt="四象魔力水晶" /> **四象魔力水晶** | 4 | `magic_system.orb.storm_thunder_earth_void` |
+| <img :src="withBase('/textures/item/custom/magic_system/orb/fire_ice_storm_earth_void.png')" width="24" alt="五曜魔力水晶" /> **五曜魔力水晶** | 5 | `magic_system.orb.fire_ice_storm_earth_void` |
+| <img :src="withBase('/textures/item/custom/magic_system/orb/fire_ice_storm_thunder_earth.png')" width="24" alt="五曜魔力水晶" /> **五曜魔力水晶** | 5 | `magic_system.orb.fire_ice_storm_thunder_earth` |
+| <img :src="withBase('/textures/item/custom/magic_system/orb/fire_ice_storm_thunder_void.png')" width="24" alt="五曜魔力水晶" /> **五曜魔力水晶** | 5 | `magic_system.orb.fire_ice_storm_thunder_void` |
+| <img :src="withBase('/textures/item/custom/magic_system/orb/fire_ice_thunder_earth_void.png')" width="24" alt="五曜魔力水晶" /> **五曜魔力水晶** | 5 | `magic_system.orb.fire_ice_thunder_earth_void` |
+| <img :src="withBase('/textures/item/custom/magic_system/orb/fire_storm_thunder_earth_void.png')" width="24" alt="五曜魔力水晶" /> **五曜魔力水晶** | 5 | `magic_system.orb.fire_storm_thunder_earth_void` |
+| <img :src="withBase('/textures/item/custom/magic_system/orb/ice_storm_thunder_earth_void.png')" width="24" alt="五曜魔力水晶" /> **五曜魔力水晶** | 5 | `magic_system.orb.ice_storm_thunder_earth_void` |
+| <img :src="withBase('/textures/item/custom/magic_system/orb/fire_ice_storm_thunder_earth_void.png')" width="24" alt="全能魔力水晶" /> **全能魔力水晶** | 6 | `magic_system.orb.fire_ice_storm_thunder_earth_void` |
 
 </div>
 
@@ -102,7 +143,7 @@ pageClass: mc-wide-doc
 
 ---
 
-相關頁面：[**魔法武器**](/items/magic-weapons)｜[**魔力瓶**](/items/mana-bottle)｜[**魔力球**](/creatures/mana-ball)｜[**魔力塊**](/items/mana-block)｜[**迷宮遠征**](/mechanics/mode/infinite-labyrinth)｜[**魔力空島**](/mechanics/land/special-islands#魔力空島)
+相關頁面：[**魔法**](/mechanics/magic)｜[**魔法武器**](/items/magic-weapons)｜[**魔力瓶**](/items/mana-bottle)｜[**魔力球**](/creatures/mana-ball)｜[**魔力塊**](/items/mana-block)｜[**迷宮遠征**](/mechanics/mode/infinite-labyrinth)｜[**魔力空島**](/mechanics/land/special-islands#魔力空島)
 
 <script setup>
 import { withBase } from 'vitepress'

@@ -1,10 +1,59 @@
 # 捕捉瓶
 
-> [!NOTE]
-> 本頁面尚未完成，待後續補充。以下先彙整站內既有資料。
+> [!WARNING] 資料變動提醒
+> 資料仍會調整，遊戲內容有可能變動。
 
-## 使用規則
+捕捉瓶是用來捕捉 [**迷宮遠征**](/mechanics/mode/infinite-labyrinth) 中 [**奇幻生物**](/creatures/labyrinth/fantasy) 的專屬道具，成功撤離後即可帶回領地放出飼養與互動。
 
-- 用於捕捉迷宮遠征內的**奇幻生物**，成功撤離後即可在有「**生成實體**」權限的領地對地面放出（**每塊領地最多 12 隻**）。
-- 放出後可摸摸、餵食、用命名牌取名（不會參與戰鬥或生產資源）；主人可**蹲下對牠按使用鍵收回**並保留名字。
-- **自帶空瓶撤離失敗**：若空瓶是從家裡帶進去的，捕捉後撤離失敗會變回空瓶。
+<div class="mc-block-showcase-group">
+  <figure class="mc-block-showcase">
+    <img :src="withBase('/textures/item/custom/infinite_labyrinth/bottle_common.png')" width="64" height="64" alt="捕捉瓶（外觀 1）" style="width:64px;height:64px" />
+    <figcaption>捕捉瓶外觀 1</figcaption>
+  </figure>
+  <figure class="mc-block-showcase">
+    <img :src="withBase('/textures/item/custom/infinite_labyrinth/bottle_rare.png')" width="64" height="64" alt="捕捉瓶（外觀 2）" style="width:64px;height:64px" />
+    <figcaption>捕捉瓶外觀 2</figcaption>
+  </figure>
+  <figure class="mc-block-showcase">
+    <img :src="withBase('/textures/item/custom/infinite_labyrinth/bottle_legendary.png')" width="64" height="64" alt="捕捉瓶（外觀 3）" style="width:64px;height:64px" />
+    <figcaption>捕捉瓶外觀 3</figcaption>
+  </figure>
+  <figure class="mc-block-showcase">
+    <img :src="withBase('/textures/item/custom/infinite_labyrinth/bottle_mythic.png')" width="64" height="64" alt="捕捉瓶（外觀 4）" style="width:64px;height:64px" />
+    <figcaption>捕捉瓶外觀 4</figcaption>
+  </figure>
+</div>
+
+## 使用與撤離規則
+
+- **捕捉奇幻生物**：在 [**迷宮遠征**](/mechanics/mode/infinite-labyrinth) 中，持空的捕捉瓶對 [**奇幻生物**](/creatures/labyrinth/fantasy) 按使用鍵即可將牠裝入瓶中（奇幻生物靠近時會逃跑，部分種類還會瞬移）。
+- **圖鑑解鎖**：[**生物圖鑑**](/guide/creature) 只需在迷宮中**遇見**奇幻生物即可解鎖（一般與異色外觀分開計算，**無須先抓進瓶子**）。
+- **撤離限制**：裝有奇幻生物的捕捉瓶須於精英層站上撤離陣**成功撤離**，才能帶回領地。
+- **自帶空瓶撤離失敗**：若空瓶是從家裡**自帶進場**的，捕捉奇幻生物後若撤離失敗，捕捉瓶會**變回空瓶**。
+
+## 領地放出與互動
+
+- **放出條件**：在具備「**生成實體**」權限的領地對地面按使用鍵，即可放出瓶中的奇幻生物。
+- **數量上限**：每塊領地最多可放出 **12 隻** 奇幻生物。
+- **互動與限制**：放出後可**摸摸**、**餵食**，也能用**命名牌**取名；奇幻生物**不會參與戰鬥或生產資源**。
+- **收回瓶中**：主人**蹲下對牠按使用鍵**即可收回捕捉瓶，並**保留原本的名字**。
+
+## 資料
+
+以下列出捕捉瓶在遊戲內對應的 `UniqueKey`（物品 ID）：
+
+<div class="mc-data-table">
+
+| 物品 | 物品 ID |
+| :--- | :--- |
+| <img :src="withBase('/textures/item/custom/infinite_labyrinth/bottle_common.png')" width="24" alt="捕捉瓶" /> **捕捉瓶** | `infinite_labyrinth.bottle` |
+
+</div>
+
+---
+
+相關頁面：[**迷宮遠征**](/mechanics/mode/infinite-labyrinth)｜[**迷宮遠征奇幻生物**](/creatures/labyrinth/fantasy)｜[**迷宮遠征生物**](/creatures/labyrinth/)｜[**生物圖鑑**](/guide/creature)
+
+<script setup>
+import { withBase } from 'vitepress'
+</script>

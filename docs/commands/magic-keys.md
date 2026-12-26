@@ -8,7 +8,7 @@ pageClass: commands-page
 本頁列出 [`/magic`](/commands/magic) 測試指令支援的全部 **45 把魔法武器**、**100 招技能**與 **63 種魔力水晶屬性組合** 代碼與遊戲內顯示名稱，皆依英文字母 **A–Z** 排序。
 
 > [!WARNING] 管理員專用測試指令
-> `/magic` 僅限具備管理員（OP）權限者用於測試，一般玩家無法執行。
+> `/magic` 僅限具備管理員（OP）權限者用於測試，一般玩家無法執行。資料仍會調整，遊戲內容有可能變動。
 
 <div class="cmd-top-toc">
   <div class="cmd-top-toc-title">本頁目錄</div>

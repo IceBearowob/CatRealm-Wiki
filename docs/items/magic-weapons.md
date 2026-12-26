@@ -5,6 +5,9 @@ pageClass: mc-wide-doc
 
 # 魔法武器
 
+> [!WARNING] 資料變動提醒
+> 資料仍會調整，遊戲內容有可能變動。
+
 魔法武器是貓域伺服器 **[迷宮遠征](/mechanics/mode/infinite-labyrinth)** 限定的戰鬥裝備，全服共有 **45 把魔法武器、100 招技能**，涵蓋火焰、冰凍、風暴、雷暴、土石、虛空與跨屬性七大分類。
 
 ## 基本資料與獲取方式
@@ -45,7 +48,7 @@ pageClass: mc-wide-doc
 - **PvP 與隊友保護**：對玩家施放魔法時，雙方皆須在受擊者所在領地擁有「玩家攻擊玩家」權限且不在同一個房間（召喚物、追蹤與連鎖招式同規，出手後加入同隊也不會命中隊友）；副本內不可用魔法打玩家，創造與旁觀模式不會成為目標。
 - **召喚上限**：同一召喚技能同時只能維持 **1 隻**召喚物。
 
-## 魔法武器圖鑑（45 把／100 招）
+## 魔法武器圖鑑
 
 可使用屬性、品階與關鍵字篩選全部 45 把魔法武器與 100 招技能。括號內數值為**基礎魔力消耗**與**未附魔基礎冷卻時間**。
 
@@ -53,14 +56,14 @@ pageClass: mc-wide-doc
 
 ## 資料
 
-以下列出全部 45 把魔法武器對應的資源／語系鍵（`items.magic_system.weapon.<鍵名>`）：
+以下列出全部 45 把魔法武器在遊戲內對應的 `UniqueKey`（物品 ID）：
 
 <details>
-<summary>展開查看 45 把魔法武器鍵名對照表</summary>
+<summary>展開查看 45 把魔法武器物品 ID 對照表</summary>
 
 <div class="mc-data-table">
 
-| 武器 | 語系鍵 |
+| 武器 | 物品 ID |
 | :--- | :--- |
 | <img :src="withBase('/textures/item/custom/magic_system/weapon/ember_wand.png')" width="24" alt="餘燼短杖" /> **餘燼短杖** | `magic_system.weapon.ember_wand` |
 | <img :src="withBase('/textures/item/custom/magic_system/weapon/flame_serpent_whip.png')" width="24" alt="炎蛇鞭" /> **炎蛇鞭** | `magic_system.weapon.flame_serpent_whip` |
@@ -114,7 +117,7 @@ pageClass: mc-wide-doc
 
 ---
 
-相關頁面：[**魔力水晶**](/items/mana-orb)｜[**魔力瓶**](/items/mana-bottle)｜[**魔力塊**](/items/mana-block)｜[**迷宮遠征**](/mechanics/mode/infinite-labyrinth)｜[**突破**](/mechanics/breakthrough)
+相關頁面：[**魔法**](/mechanics/magic)｜[**魔力水晶**](/items/mana-orb)｜[**魔力瓶**](/items/mana-bottle)｜[**魔力塊**](/items/mana-block)｜[**迷宮遠征**](/mechanics/mode/infinite-labyrinth)｜[**突破**](/mechanics/breakthrough)
 
 <script setup>
 import { withBase } from 'vitepress'

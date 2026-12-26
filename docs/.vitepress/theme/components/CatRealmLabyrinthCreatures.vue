@@ -71,20 +71,6 @@
             <span v-if="opt.sub" class="cr-lab-pill-sub">{{ opt.sub }}</span>
           </button>
         </div>
-
-        <div v-if="kind === 'friendly'" class="cr-cat-filter-row" role="group" aria-label="稀有度篩選">
-          <span class="cr-cat-filter-label">稀有</span>
-          <button
-            v-for="opt in TIER_OPTIONS"
-            :key="opt.value"
-            type="button"
-            class="cr-cat-pill"
-            :class="{ 'is-active': activeTier === opt.value }"
-            @click="activeTier = opt.value"
-          >
-            {{ opt.label }}
-          </button>
-        </div>
       </div>
     </div>
 
@@ -106,9 +92,6 @@
         @click="openFriendlyModal(item)"
       >
         <div class="cr-cat-card-badges">
-          <span class="cr-cat-badge cr-lab-badge" :class="`is-tier-${item.tier}`">
-            {{ TIER_LABELS[item.tier] }}
-          </span>
           <span v-if="showShinyGrid" class="cr-cat-badge cr-lab-badge is-shiny">✦ 異色</span>
           <span v-else-if="item.canTeleport" class="cr-cat-badge is-neutral">會瞬移</span>
         </div>
@@ -234,9 +217,6 @@
 
           <div class="cr-cat-modal-title-group">
             <div class="cr-cat-modal-badges">
-              <span class="cr-cat-badge cr-lab-badge" :class="`is-tier-${selectedFriendly.tier}`">
-                {{ TIER_LABELS[selectedFriendly.tier] }}
-              </span>
               <span v-if="modalShowShiny" class="cr-cat-badge cr-lab-badge is-shiny">✦ 異色外觀</span>
               <span v-else class="cr-cat-badge is-neutral">一般外觀</span>
               <span class="cr-cat-badge is-neutral">
@@ -280,7 +260,7 @@
           <div class="cr-cat-drop-card">
             <img
               :src="withBase(selectedFriendly.bottleIcon)"
-              :alt="`瓶裝${TIER_LABELS[selectedFriendly.tier]}奇幻生物`"
+              :alt="`瓶裝${selectedFriendly.name}`"
               class="cr-cat-pixel-icon"
             />
             <div class="cr-cat-drop-info">
@@ -404,7 +384,6 @@ import {
   LABYRINTH_ZONES,
   type LabyrinthBossCreature,
   type LabyrinthFriendlyCreature,
-  type LabyrinthFriendlyTier,
   type LabyrinthHostileMob,
   type LabyrinthZoneId
 } from '../data/labyrinthCreatureData'
@@ -414,26 +393,9 @@ const props = defineProps<{
 }>()
 
 type ZoneFilter = 'all' | LabyrinthZoneId | 'mimic'
-type TierFilter = 'all' | LabyrinthFriendlyTier
-
-const TIER_OPTIONS: readonly { label: string; value: TierFilter }[] = [
-  { label: '全部', value: 'all' },
-  { label: '一般', value: 'common' },
-  { label: '稀有', value: 'rare' },
-  { label: '傳說', value: 'legendary' },
-  { label: '神話', value: 'mythic' }
-]
-
-const TIER_LABELS: Record<LabyrinthFriendlyTier, string> = {
-  common: '一般',
-  rare: '稀有',
-  legendary: '傳說',
-  mythic: '神話'
-}
 
 const searchQuery = ref('')
 const activeZone = ref<ZoneFilter>('all')
-const activeTier = ref<TierFilter>('all')
 const showShinyGrid = ref(false)
 const selectedKey = ref<string | null>(null)
 const modalShowShiny = ref(false)
@@ -472,10 +434,7 @@ const totalCount = computed(() => {
 })
 
 const hasActiveFilter = computed(
-  () =>
-    searchQuery.value.trim() !== '' ||
-    activeZone.value !== 'all' ||
-    (props.kind === 'friendly' && activeTier.value !== 'all')
+  () => searchQuery.value.trim() !== '' || activeZone.value !== 'all'
 )
 
 const filteredFriendly = computed(() => {
@@ -483,7 +442,6 @@ const filteredFriendly = computed(() => {
   const q = searchQuery.value.trim().toLowerCase()
   return LABYRINTH_FRIENDLY_CREATURES.filter((item) => {
     if (activeZone.value !== 'all' && item.zoneId !== activeZone.value) return false
-    if (activeTier.value !== 'all' && item.tier !== activeTier.value) return false
     if (q) {
       const hay = `${item.name} ${item.shinyName} ${item.zone} ${item.key}`.toLowerCase()
       if (!hay.includes(q)) return false
@@ -584,7 +542,6 @@ const activeModal = computed(() => {
 function resetFilters() {
   searchQuery.value = ''
   activeZone.value = 'all'
-  activeTier.value = 'all'
 }
 
 function openFriendlyModal(item: LabyrinthFriendlyCreature) {
@@ -694,28 +651,6 @@ function stepModal(delta: number) {
 .cr-lab-boss-card {
   padding: 32px 14px 14px;
 }
-
-.cr-lab-badge.is-tier-common {
-  background: rgba(100, 116, 139, 0.14);
-  color: #475569;
-}
-.cr-lab-badge.is-tier-rare {
-  background: rgba(59, 130, 246, 0.16);
-  color: #2563eb;
-}
-.cr-lab-badge.is-tier-legendary {
-  background: rgba(168, 85, 247, 0.16);
-  color: #7c3aed;
-}
-.cr-lab-badge.is-tier-mythic {
-  background: rgba(217, 119, 6, 0.2);
-  color: #b45309;
-}
-
-.dark .cr-lab-badge.is-tier-common { color: #cbd5e1; }
-.dark .cr-lab-badge.is-tier-rare { color: #93c5fd; }
-.dark .cr-lab-badge.is-tier-legendary { color: #c4b5fd; }
-.dark .cr-lab-badge.is-tier-mythic { color: #fbbf24; }
 
 .cr-lab-badge.is-shiny {
   background: rgba(245, 158, 11, 0.18);

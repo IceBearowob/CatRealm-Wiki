@@ -3,7 +3,16 @@ layout: doc
 title: CatRealm Wiki
 ---
 
-# CatRealm Wiki
+<div class="catrealm-home-logo catrealm-logo-light">
+
+![CatRealm Wiki](/images/logo-light.png)
+
+</div>
+<div class="catrealm-home-logo catrealm-logo-dark">
+
+![CatRealm Wiki](/images/logo-dark.png)
+
+</div>
 
 歡迎來到 **貓域伺服器 (CatRealm)** 非官方 Wiki！本百科整理了伺服器內的系統機制、圖鑑條目與實用小工具。
 
@@ -30,7 +39,7 @@ title: CatRealm Wiki
 - **[貓草啟動器](https://catnip.live/)**
 - **[公傳點網站](https://airdev.freedev.app/index.php)**
 - **[貓域新手手冊](https://drive.google.com/file/d/1Eh_P6hJIwS0n8759GS3Q-n7Hd2ERRSDs/view?usp=sharing)**
-- **[MyCompass小工具 (by 星光)](https://discord.com/channels/1546426739369058354/1583146633623904346)**
+- **[MyCompass小工具](https://discord.com/channels/1546426739369058354/1583146633623904346)**
 
 ## 新手起步
 

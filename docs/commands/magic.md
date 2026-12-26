@@ -8,7 +8,7 @@ pageClass: commands-page
 魔法系統的測試指令（OP 測試用）。
 
 > [!WARNING] 管理員專用測試指令
-> 此指令僅限具備管理員（OP）權限者用於測試，一般玩家無法執行。
+> 此指令僅限具備管理員（OP）權限者用於測試，一般玩家無法執行。資料仍會調整，遊戲內容有可能變動。
 
 <div class="cmd-top-toc">
   <div class="cmd-top-toc-title">本頁目錄</div>
@@ -26,7 +26,7 @@ pageClass: commands-page
 | **權限** | 管理員（OP 測試用） |
 | **所屬插件** | `magicsystem` |
 | **完整／別名指令** | `/magicsystem:magic` |
-| **相關頁面** | [**魔法武器**](/items/magic-weapons)、[**魔力水晶**](/items/mana-orb)、[**魔力瓶**](/items/mana-bottle)、[**魔力塊**](/items/mana-block) |
+| **相關頁面** | [**魔法**](/mechanics/magic)、[**魔法武器**](/items/magic-weapons)、[**魔力水晶**](/items/mana-orb)、[**魔力瓶**](/items/mana-bottle)、[**魔力塊**](/items/mana-block) |
 
 ## 指令用法 {#sec-2}
 

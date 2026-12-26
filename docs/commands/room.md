@@ -50,7 +50,7 @@ pageClass: commands-page
 
 ## 模式代碼與設定選項（`/room config`） {#sec-3}
 
-各模式常見一般玩家設定（`channel`、`difficulty`、`setup`、`terrain`）與完整管理員（OP）選項（含 [**迷宮遠征**](/mechanics/mode/infinite-labyrinth) 全部 31 個子指令），請見專屬頁面：[**`/room config` 詳解**](/commands/room-config)。
+各模式常見一般玩家設定（`channel`、`difficulty`、`setup`、`terrain`）與完整管理員（OP）選項（含 [**迷宮遠征**](/mechanics/mode/infinite-labyrinth) 全部 31 個子指令），請見專屬頁面：[**`/room config`**](/commands/room-config)。
 
 > [!TIP] 模式清單差異
 > `/room mode` 與 `/room help` 僅列出可切換／遊玩的 **12 種** 模式；`knowledge_guide`、`newbie_starter` 與 `rule_description` 僅出現在 `/room config` 中（共 15 種）。

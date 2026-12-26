@@ -3,7 +3,7 @@ aside: false
 pageClass: commands-page
 ---
 
-# /room config 詳解
+# /room config
 
 本頁整理 [`/room`](/commands/room) 中 `config` 子指令的完整用法與下層參數，涵蓋一般玩家常見設定與全部 15 個模式的選項（[**迷宮遠征**](/commands/room-config-labyrinth) 的 31 個管理員子指令與 67 種生物／怪物代碼已獨立整理於專頁）。
 
@@ -63,7 +63,7 @@ pageClass: commands-page
 
 對應模式：[**迷宮遠征**](/mechanics/mode/infinite-labyrinth)
 
-迷宮遠征共有 **31 個** 管理員（OP）專用子指令、**24 種**奇幻生物（`creature`）與 **43 種**迷宮怪物（`mob`）代碼，完整表格與遊戲內顯示名稱請見專屬頁面：[**迷宮遠征 config（31 子指令／生物／怪物）**](/commands/room-config-labyrinth)。
+迷宮遠征共有 **31 個** 管理員（OP）專用子指令、**24 種**奇幻生物（`creature`）與 **43 種**迷宮怪物（`mob`）代碼，完整表格與遊戲內顯示名稱請見專屬頁面：[**迷宮遠征設置**](/commands/room-config-labyrinth)。
 
 ### 日本麻將（`japanese_mahjong`） {#japanese-mahjong}
 

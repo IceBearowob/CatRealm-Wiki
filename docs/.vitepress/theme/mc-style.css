@@ -1,5 +1,41 @@
 /* 全站樣式覆寫 */
 
+/* 導覽列小 Logo 像素銳化 */
+.VPNavBarTitle .logo {
+  border-radius: 5px;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* 首頁大 Logo（依淺／深色主題自動切換） */
+.catrealm-home-logo {
+  margin: 8px 0 24px;
+}
+
+.catrealm-home-logo p {
+  margin: 0;
+}
+
+.catrealm-home-logo img {
+  display: block;
+  width: min(100%, 460px);
+  height: auto;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.catrealm-logo-dark {
+  display: none;
+}
+
+.dark .catrealm-logo-light {
+  display: none;
+}
+
+.dark .catrealm-logo-dark {
+  display: block;
+}
+
 /* 徹底隱藏頁面底部的上一頁 / 下一頁導航框 */
 .VPDocFooter .prev-next,
 .VPDocFooter .pager,

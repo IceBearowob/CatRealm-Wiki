@@ -44,7 +44,7 @@
 
 ---
 
-返回 **[首領試煉 Boss](/creatures/boss-trial-bosses/)**｜查看模式規則與掉落率：**[首領試煉](/mechanics/mode/boss-trial)**
+返回 **[首領 Boss](/creatures/boss-trial-bosses/)**｜查看模式規則與掉落率：**[首領試煉](/mechanics/mode/boss-trial)**
 
 <script setup>
 import { withBase } from 'vitepress'
