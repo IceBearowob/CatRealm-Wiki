@@ -167,10 +167,10 @@ const manifest = {
   totalSkills: skills.length,
   pilotKeys: ['ember_bolt', 'skyburn_sun', 'stone_golem'],
   cameras: {
-    close: { right: 5.0, up: 3.3, forward: 2.2, lookRight: 0.0, lookUp: 1.2, lookForward: 2.6, fov: 58 },
-    normal: { right: 7.8, up: 4.4, forward: 4.0, lookRight: 0.0, lookUp: 1.25, lookForward: 4.2, fov: 58 },
-    wide: { right: 13.5, up: 8.6, forward: 5.2, lookRight: 0.0, lookUp: 1.8, lookForward: 4.8, fov: 62 },
-    summon: { right: 9.0, up: 5.2, forward: 4.4, lookRight: 0.0, lookUp: 1.6, lookForward: 4.6, fov: 58 }
+    close: { right: 11.5, up: 10.5, forward: 9.5, lookRight: 0.0, lookUp: 1.0, lookForward: 2.8, fov: 30 },
+    normal: { right: 15.5, up: 13.0, forward: 12.0, lookRight: 0.0, lookUp: 1.0, lookForward: 4.2, fov: 30 },
+    wide: { right: 23.0, up: 19.0, forward: 16.5, lookRight: 0.0, lookUp: 1.4, lookForward: 4.5, fov: 32 },
+    summon: { right: 17.5, up: 14.5, forward: 13.0, lookRight: 0.0, lookUp: 1.3, lookForward: 4.6, fov: 30 }
   },
   skills
 }

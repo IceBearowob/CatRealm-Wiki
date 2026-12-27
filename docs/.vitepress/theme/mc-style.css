@@ -383,6 +383,10 @@
   white-space: nowrap;
 }
 
+.vp-doc td img {
+  max-width: none;
+}
+
 .vp-doc
   tr:not(:has(> td:first-child img))
   > td:not(:first-child):not(:last-child):not([style*="text-align:center" i]):not([style*="text-align: center" i]):not([style*="text-align:right" i]):not([style*="text-align: right" i]) {
