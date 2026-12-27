@@ -28,7 +28,7 @@
 
 ## 取得方式與龍蛋殼
 
-- **龍蛋殼**：將**龍蛋孵化機**放在具「**建造方塊**」權限的領地並保持區塊載入滿 **20 分鐘**，孵出小貓龍時會一併掉出記著該隻貓龍的**龍蛋殼**。
+- **龍蛋殼**：由 [**龍蛋孵化機**](/items/nekodragon-incubator) 孵出小貓龍時一併掉落，記著該隻貓龍的資料（完整孵化流程與條件請見 [**龍蛋孵化機**](/items/nekodragon-incubator)）。
 - **合成龍哨子**：於工作台放入該顆**龍蛋殼**，即可合成綁定該隻貓龍的**龍哨子**。
 
 ## 操作方式一覽
@@ -67,7 +67,7 @@
 
 ---
 
-相關頁面：[**貓龍**](/creatures/nekodragon)｜[**魔力水晶**](/items/mana-orb)｜[**領地設定**](/mechanics/land/config)｜[**首領試煉**](/mechanics/mode/boss-trial)｜[**迷宮遠征**](/mechanics/mode/infinite-labyrinth)
+相關頁面：[**貓龍**](/creatures/nekodragon)｜[**龍蛋孵化機**](/items/nekodragon-incubator)｜[**貓龍成長餐**](/items/nekodragon-feed)｜[**魔力水晶**](/items/mana-orb)｜[**領地設定**](/mechanics/land/config)｜[**首領試煉**](/mechanics/mode/boss-trial)｜[**迷宮遠征**](/mechanics/mode/infinite-labyrinth)
 
 <script setup>
 import { withBase } from 'vitepress'

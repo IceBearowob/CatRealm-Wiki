@@ -1118,6 +1118,12 @@ const TARGETS = [
     out: 'textures/block/custom/magic_system_mana_block.png'
   },
   {
+    id: 'nekodragon_incubator',
+    kind: 'block',
+    model: 'minecraft:block/custom/nekodragon_incubator',
+    out: 'textures/block/custom/nekodragon_incubator.png'
+  },
+  {
     id: 'arrow_block__up__off',
     kind: 'block',
     model: 'minecraft:block/custom/arrow_block__up__off',
@@ -1158,6 +1164,30 @@ const TARGETS = [
     kind: 'block',
     model: 'minecraft:block/custom/enderman_exile_core__off',
     out: 'textures/block/custom/enderman_exile_core__off.png'
+  },
+  {
+    id: 'gift_box',
+    kind: 'block',
+    model: 'minecraft:block/custom/gift_box',
+    out: 'textures/block/custom/gift_box.png'
+  },
+  {
+    id: 'damaged_gift_box',
+    kind: 'block',
+    model: 'minecraft:block/custom/damaged_gift_box',
+    out: 'textures/block/custom/damaged_gift_box.png'
+  },
+  {
+    id: 'surprise_box',
+    kind: 'block',
+    model: 'minecraft:block/custom/surprise_box',
+    out: 'textures/block/custom/surprise_box.png'
+  },
+  {
+    id: 'damaged_surprise_box',
+    kind: 'block',
+    model: 'minecraft:block/custom/damaged_surprise_box',
+    out: 'textures/block/custom/damaged_surprise_box.png'
   },
   {
     id: 'nether_bricks',

@@ -1,8 +1,10 @@
 import { accessoryPages } from './accessoryData'
 import { AUCTION_ROUNDS } from './auctionData'
+import { LEISURE_FISHING_CREATURES, type FishingMethod, type FishingZone } from './leisureFishingData'
 import { MONTHLY_FURNITURE_RECORDS } from './monthlyFurnitureData'
 import { plushPage1, plushPage2, plushPages } from './plushData'
 import { COIN_RAFFLE_ITEMS, DIAMOND_RAFFLE_ITEMS } from './raffleData'
+import { SEASON_AWARDS, type SeasonAwardStatus } from './seasonAwardData'
 
 export type ItemCatalogKind =
   | 'furniture'
@@ -11,6 +13,8 @@ export type ItemCatalogKind =
   | 'plush'
   | 'style-gear'
   | 'mimicry-card'
+  | 'cooked-seafood'
+  | 'season-weapons'
 export type ItemCatalogTone = 'neutral' | 'common' | 'rare' | 'legendary' | 'mythic'
 
 export interface ItemCatalogFilterOption {
@@ -544,6 +548,90 @@ const MIMICRY_CARD_ITEMS: ItemCatalogEntry[] = [
 ]
 
 // ============================================================================
+// 海洋生物(物品)（生 144 + 熟 144 = 288 項）
+// ============================================================================
+
+const FISHING_METHOD_LABELS: Record<FishingMethod, string> = {
+  hand: '空手抓取',
+  net: '網子撈捕',
+  rod: '釣竿垂釣'
+}
+
+const FISHING_ZONE_ORDER: readonly FishingZone[] = [
+  '小島陸地',
+  '潮間帶',
+  '淺海',
+  '外海水面',
+  '外海',
+  '深海'
+]
+
+const SEA_CREATURE_ITEMS: readonly ItemCatalogEntry[] = LEISURE_FISHING_CREATURES.flatMap((c) => {
+  const tags: string[] = []
+  if (c.season) tags.push(`${c.season}季限定`)
+  if (c.rarity === 'ancient') tags.push('遠古')
+  else if (c.rarity === 'rare') tags.push('稀有')
+  else if (c.rarity === 'uncommon') tags.push('少見')
+  const note = tags.length > 0 ? tags.join(' · ') : undefined
+  return [
+    {
+      id: `leisure_fishing.creature_${c.key}`,
+      name: c.name,
+      icon: c.rawIcon,
+      group: 'raw',
+      groupLabel: '生',
+      tone: 'rare' as ItemCatalogTone,
+      subGroup: c.zone,
+      subGroupLabel: c.zone,
+      meta: `${c.zone} · ${FISHING_METHOD_LABELS[c.method]} · 離水${c.dryOut}`,
+      note
+    },
+    {
+      id: `leisure_fishing.cooked_${c.key}`,
+      name: c.cookedName,
+      icon: c.cookedIcon,
+      group: 'cooked',
+      groupLabel: '熟',
+      tone: 'legendary' as ItemCatalogTone,
+      subGroup: c.zone,
+      subGroupLabel: c.zone,
+      meta: `由${c.name}烤熟 · ${c.zone} · ${FISHING_METHOD_LABELS[c.method]}`,
+      note
+    }
+  ]
+})
+
+// ============================================================================
+// 賽季武器（14 件）
+// ============================================================================
+
+const SEASON_STATUS_META: Record<
+  SeasonAwardStatus,
+  { label: string; tone: ItemCatalogTone }
+> = {
+  ended: { label: '已結束', tone: 'neutral' },
+  current: { label: '當季', tone: 'legendary' },
+  upcoming: { label: '後續', tone: 'rare' }
+}
+
+const SEASON_WEAPON_ITEMS: readonly ItemCatalogEntry[] = SEASON_AWARDS.flatMap((rec) =>
+  rec.weapons.map((w) => {
+    const weaponType = w.icon.split('/').pop()?.replace(/\.png$/, '') ?? w.key
+    const statusMeta = SEASON_STATUS_META[rec.status]
+    return {
+      id: `season.${rec.season}.${weaponType}`,
+      name: `${w.name}（賽季 ${rec.season} 限定）`,
+      icon: w.icon,
+      group: rec.status,
+      groupLabel: statusMeta.label,
+      tone: statusMeta.tone,
+      meta: `${rec.label}（${rec.period}）`,
+      note: w.note
+    }
+  })
+)
+
+// ============================================================================
 // 匯出設定表
 // ============================================================================
 
@@ -627,5 +715,36 @@ export const ITEM_CATALOG_CONFIGS: Record<ItemCatalogKind, ItemCatalogConfig> = 
       { value: 'purple', label: '史詩（3）' }
     ],
     items: MIMICRY_CARD_ITEMS
+  },
+  'cooked-seafood': {
+    searchPlaceholder: '搜尋生物或料理名稱、區域、捕獲方式或物品 ID…',
+    unitLabel: '項',
+    primaryFilterLabel: '類型',
+    primaryFilters: [
+      { value: 'all', label: `全部（${SEA_CREATURE_ITEMS.length}）` },
+      { value: 'raw', label: '生（未烹飪）' },
+      { value: 'cooked', label: '熟（烤熟）' }
+    ],
+    secondaryFilterLabel: '來源區域',
+    secondaryFilters: [
+      { value: 'all', label: '全部' },
+      ...FISHING_ZONE_ORDER.map((zone) => ({
+        value: zone,
+        label: zone
+      }))
+    ],
+    items: SEA_CREATURE_ITEMS
+  },
+  'season-weapons': {
+    searchPlaceholder: '搜尋武器名稱、賽季或物品 ID…',
+    unitLabel: '件',
+    primaryFilterLabel: '狀態',
+    primaryFilters: [
+      { value: 'all', label: `全部（${SEASON_WEAPON_ITEMS.length}）` },
+      { value: 'current', label: `當季（${SEASON_WEAPON_ITEMS.filter((i) => i.group === 'current').length}）` },
+      { value: 'ended', label: `已結束（${SEASON_WEAPON_ITEMS.filter((i) => i.group === 'ended').length}）` },
+      { value: 'upcoming', label: `後續（${SEASON_WEAPON_ITEMS.filter((i) => i.group === 'upcoming').length}）` }
+    ],
+    items: SEASON_WEAPON_ITEMS
   }
 }

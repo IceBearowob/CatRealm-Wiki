@@ -14,7 +14,7 @@ pageClass: commands-page
 | **權限** | 一般玩家 |
 | **所屬插件** | `leisurefishing` |
 | **完整／別名指令** | `/leisurefishing:fishing` |
-| **相關頁面** | [**悠閒釣魚**](/mechanics/mode/leisure-fishing)、[**悠閒釣魚生物**](/creatures/leisure-fishing-creatures) |
+| **相關頁面** | [**悠閒釣魚**](/mechanics/mode/leisure-fishing)、[**海洋生物**](/creatures/leisure-fishing-creatures) |
 
 ## 指令用法 {#sec-2}
 

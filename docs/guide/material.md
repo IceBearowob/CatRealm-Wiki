@@ -7,4 +7,4 @@
 
 <CatRealmFieldGuide category="material" />
 
-其中用於捕捉海底生物的「網子」合成配方與使用方式，請參閱 **[悠閒釣魚](/mechanics/mode/leisure-fishing)**。
+其中用於捕捉海底生物的「[**網子**](/items/fishing-net)」合成配方與使用方式，請參閱專頁或 **[悠閒釣魚](/mechanics/mode/leisure-fishing)**。

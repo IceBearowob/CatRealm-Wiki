@@ -1,4 +1,4 @@
-# 悠閒釣魚生物
+# 海洋生物
 
 **[悠閒釣魚](/mechanics/mode/leisure-fishing)** 海域共收錄 **144 種**海洋生物，生成於玩家周圍 **16～44 格**（體型小／中／大機率 **90%／9%／1%**，大小與血量 **0.75／1／1.5 倍**，同種同體型堆疊上限 **16**）。本頁彙整全部 144 種生物的 3D 外觀、棲息海域、捕獲方式、季節限定、特殊危險與捕獲／烹飪物品圖示。
 
@@ -17,4 +17,4 @@
 
 ---
 
-相關頁面：[**悠閒釣魚**](/mechanics/mode/leisure-fishing)｜[**生物圖鑑**](/guide/creature)｜[**食譜圖鑑**](/guide/recipe)
+相關頁面：[**悠閒釣魚**](/mechanics/mode/leisure-fishing)｜[**海洋生物(物品)**](/items/cooked-sea-creatures)｜[**生物圖鑑**](/guide/creature)｜[**食譜圖鑑**](/guide/recipe)

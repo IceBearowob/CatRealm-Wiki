@@ -53,14 +53,6 @@ export default defineConfigWithTheme<CatRealmThemeConfig>({
   title: SITE_TITLE,
   description: SITE_DESCRIPTION,
   lang: "zh-TW",
-  // 尚未完成的頁面暫時排除建置與搜尋（完成後移除此處並取消側邊欄註解）
-  srcExclude: [
-    'items/lucky-clover.md',
-    'items/nekodragon-feed.md',
-    'items/nekodragon-incubator.md',
-    'items/systemcat-cannon.md',
-    'tools/cumulative-furniture-history.md'
-  ],
   markdown: {
     languageAlias: {
       gradle: 'groovy'
@@ -79,7 +71,6 @@ export default defineConfigWithTheme<CatRealmThemeConfig>({
         text: '⚙️ 機制與系統',
         collapsed: true,
         items: [
-          // 尚未完成的頁面仍由 srcExclude 排除，完成後移除 srcExclude 對應項目並取消註解：
           {
             text: '玩家與社交',
             collapsed: true,
@@ -276,20 +267,43 @@ export default defineConfigWithTheme<CatRealmThemeConfig>({
             collapsed: true,
             items: [
               { text: '貓龍', link: '/creatures/nekodragon' },
-              { text: '龍哨子', link: '/items/nekodragon-whistle' }
-              // 尚未完成的頁面仍由 srcExclude 排除，完成後移除 srcExclude 對應項目並取消註解：
-              // { text: '龍蛋孵化機', link: '/items/nekodragon-incubator' },
-              // { text: '貓龍成長餐', link: '/items/nekodragon-feed' }
+              { text: '龍哨子', link: '/items/nekodragon-whistle' },
+              { text: '龍蛋孵化機', link: '/items/nekodragon-incubator' },
+              { text: '貓龍成長餐', link: '/items/nekodragon-feed' }
             ]
           },
-          { text: '悠閒釣魚生物', link: '/creatures/leisure-fishing-creatures' },
+          {
+            text: '悠閒釣魚',
+            collapsed: true,
+            items: [
+              { text: '海洋生物', link: '/creatures/leisure-fishing-creatures' },
+              { text: '網子', link: '/items/fishing-net' },
+              { text: '海洋生物(物品)', link: '/items/cooked-sea-creatures' }
+            ]
+          },
+          {
+            text: '商店與實用道具',
+            collapsed: true,
+            items: [
+              { text: '擬人化盔甲座', link: '/items/humanoid-armor-stand' },
+              { text: '擬人化盔甲座靈魂', link: '/items/humanoid-armor-stand-spirit' },
+              { text: '指令代理器', link: '/items/command-proxy' },
+              { text: '放逐核心', link: '/items/exile-core' },
+              { text: '電源警報器', link: '/items/power-alarm' },
+              { text: '貓薄荷', link: '/items/catnip' },
+              { text: '能力卡', link: '/items/mimicry-card' },
+              { text: '其他', link: '/items/utility-items' }
+            ]
+          },
+          { text: '選單書', link: '/items/menu-book' },
+          { text: '賽季武器', link: '/items/season-weapons' },
+          { text: '禮物盒與驚喜盒', link: '/items/gift-and-surprise-box' },
           { text: '造型物品', link: '/items/style-gear' },
           { text: '頭飾', link: '/items/headgear' },
           { text: '玩偶', link: '/items/plush' },
-          { text: '能力卡', link: '/items/mimicry-card' },
-          { text: '家具', link: '/items/furniture' }
-          // { text: '幸運草', link: '/items/lucky-clover' },
-          // { text: '系統貓炮', link: '/items/systemcat-cannon' },
+          { text: '家具', link: '/items/furniture' },
+          { text: '幸運草', link: '/items/lucky-clover' },
+          { text: '系統貓炮', link: '/items/systemcat-cannon' }
         ]
       },
       {
@@ -310,8 +324,6 @@ export default defineConfigWithTheme<CatRealmThemeConfig>({
               { text: '簽到家具', link: '/tools/monthly-sign-furniture' }
             ]
           },
-          // 以下頁面尚未完成，完成後移除 srcExclude 對應項目並取消註解：
-          // { text: '歷史累儲家具紀錄', link: '/tools/cumulative-furniture-history' },
           { text: '公傳點列表', link: '/tools/public-warps' }
         ]
       },

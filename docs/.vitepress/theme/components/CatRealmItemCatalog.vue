@@ -50,6 +50,25 @@
             {{ opt.label }}
           </button>
         </div>
+
+        <div
+          v-if="config.secondaryFilters?.length"
+          class="cr-cat-filter-row"
+          role="group"
+          :aria-label="`${config.secondaryFilterLabel ?? '篩選'}篩選`"
+        >
+          <span class="cr-cat-filter-label">{{ config.secondaryFilterLabel }}</span>
+          <button
+            v-for="opt in config.secondaryFilters"
+            :key="opt.value"
+            type="button"
+            class="cr-cat-pill"
+            :class="{ 'is-active': activeSubGroup === opt.value }"
+            @click="activeSubGroup = opt.value"
+          >
+            {{ opt.label }}
+          </button>
+        </div>
       </div>
     </div>
 
@@ -95,20 +114,26 @@ const props = defineProps<{
 const config = computed(() => ITEM_CATALOG_CONFIGS[props.kind])
 const searchQuery = ref('')
 const activeGroup = ref(props.defaultFilter ?? 'all')
+const activeSubGroup = ref('all')
 
 const hasActiveFilter = computed(
-  () => searchQuery.value.trim() !== '' || activeGroup.value !== 'all'
+  () =>
+    searchQuery.value.trim() !== '' ||
+    activeGroup.value !== 'all' ||
+    activeSubGroup.value !== 'all'
 )
 
 const filteredItems = computed(() => {
   const q = searchQuery.value.trim().toLowerCase()
   return config.value.items.filter((item) => {
     if (activeGroup.value !== 'all' && item.group !== activeGroup.value) return false
+    if (activeSubGroup.value !== 'all' && item.subGroup !== activeSubGroup.value) return false
     if (!q) return true
     return (
       item.name.toLowerCase().includes(q) ||
       item.id.toLowerCase().includes(q) ||
       item.groupLabel.toLowerCase().includes(q) ||
+      (item.subGroupLabel?.toLowerCase().includes(q) ?? false) ||
       (item.meta?.toLowerCase().includes(q) ?? false) ||
       (item.note?.toLowerCase().includes(q) ?? false)
     )
@@ -118,6 +143,7 @@ const filteredItems = computed(() => {
 function resetFilters() {
   searchQuery.value = ''
   activeGroup.value = 'all'
+  activeSubGroup.value = 'all'
 }
 </script>
 
