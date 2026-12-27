@@ -5,9 +5,24 @@ pageClass: mc-wide-doc
 
 # 玩偶
 
+<div class="mc-item-overview">
+<div class="mc-item-intro">
+
 玩偶是透過 [**鑽石抽獎**](/mechanics/raffle/diamond) 取得的可收集裝飾物品，共 **90 款**（89 種原版具生怪蛋生物玩偶，**巨人與幻術師除外**，另加 1 款 **系統貓玩偶**）。取得後即可解鎖 [**裝飾圖鑑**](/guide/plush) 對應條目。
 
-## 稀有度分級與鑽石抽獎機率
+</div>
+<div class="mc-item-infobox">
+
+| 項目 | 資料 |
+| :--- | :--- |
+| 類型 | 裝飾物品（可配戴） |
+| 可堆疊數量 | 1（不可堆疊） |
+| 正常遊玩是否可以獲得 | 可以 |
+
+</div>
+</div>
+
+## 獲取方式
 
 | 分級 | 數量 | 單項出現機率 | 內容範圍 |
 | :--- | :---: | :---: | :--- |
@@ -19,23 +34,25 @@ pageClass: mc-wide-doc
 > [!NOTE]
 > 想查看鑽石抽獎的完整獎池與 9 連抽消耗規則，請前往 [**鑽石抽獎**](/mechanics/raffle/diamond)，或試玩 [**鑽石抽獎模擬器**](/tools/diamond-raffle-simulator)。
 
-## 使用規則與外觀
+## 使用方法
 
 - 可拿在手上、放進 **物品展示框**，或 **按右鍵／放進頭盔欄戴在頭上**（**戴著被打不會壞**）。
 - **不可堆疊**，不可於鐵砧或砂輪合併。
 - 第三人稱拿在左手或右手時，底部平貼手臂、臉朝下。
 - 首次取得後會解鎖 [**裝飾圖鑑**](/guide/plush)（圖鑑總覽中計入裝飾分類 137 種之 90 種）。
 
-## 玩偶一覽（90 款）
+## 其他
 
-可使用稀有度分級或搜尋關鍵字瀏覽全部 **90 款** 玩偶（支援搜尋名稱與物品 ID，完整物品 ID 請見頁底）：
+### 玩偶圖鑑
+
+可使用稀有度分級或搜尋關鍵字瀏覽全部玩偶（支援搜尋名稱與物品 ID，完整物品 ID 請見頁底）：
 
 <CatRealmItemCatalog kind="plush" />
 
 ## 物品 ID
 
-<CatRealmItemIds kind="plush" summary="展開查看 90 款玩偶物品 ID" />
+<CatRealmItemIds kind="plush" summary="展開查看玩偶物品 ID" />
 
 ---
 
-相關頁面：[**鑽石抽獎**](/mechanics/raffle/diamond)｜[**鑽石抽獎模擬器**](/tools/diamond-raffle-simulator)｜[**裝飾圖鑑**](/guide/plush)｜[**`/special item` 物品代碼一覽**](/commands/special-items#plush)
+相關頁面：[**鑽石抽獎**](/mechanics/raffle/diamond)｜[**鑽石抽獎模擬器**](/tools/diamond-raffle-simulator)｜[**裝飾圖鑑**](/guide/plush)

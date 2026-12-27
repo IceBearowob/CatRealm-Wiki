@@ -1035,6 +1035,20 @@ const MONTHLY_FURNITURE_IDS = [
   'snowy_rocker', 'snowy_window'
 ]
 
+const PUBLISHED_EXTRA_FURNITURE_IDS = [
+  'paw_chest_tier.1', 'paw_chest_tier.2', 'paw_chest_tier.3',
+  'paw_chest_tier.4', 'paw_chest_tier.5', 'paw_chest_tier.6',
+  'paw_chest_tier.7', 'little_snowman'
+]
+
+const UNANNOUNCED_FURNITURE_IDS = [
+  'garden_birdhouse', 'garden_bonsai', 'garden_can', 'garden_cart', 'garden_daisies', 'garden_fountain',
+  'lunar_candy', 'lunar_drum', 'lunar_firecrackers', 'lunar_koi', 'lunar_lantern', 'lunar_money_tree',
+  'seaside_buoy', 'seaside_castle', 'seaside_lighthouse', 'seaside_lounger', 'seaside_pail', 'seaside_sailboat',
+  'valentine_cake', 'valentine_chocolates', 'valentine_dinner', 'valentine_loveseat', 'valentine_mailbox', 'valentine_roses',
+  'witch_broom', 'witch_cauldron', 'witch_crystal', 'witch_lectern', 'witch_mirror', 'witch_potions'
+]
+
 const LABYRINTH_RELIC_LIBRARY_IDS = [
   'inkwell', 'wax_seal', 'hand_bell', 'thread_spool', 'bitten_book',
   'card_drawer', 'scroll_pile', 'book_press', 'cat_bookends', 'hollow_helm',
@@ -1435,6 +1449,18 @@ const TARGETS = [
     out: `textures/item/custom/furniture/${id}.png`
   })),
   ...MONTHLY_FURNITURE_IDS.map((id) => ({
+    id: `furniture_${id}`,
+    kind: 'block',
+    model: `minecraft:item/custom/furniture/${id}`,
+    out: `textures/item/custom/furniture/${id}.png`
+  })),
+  ...PUBLISHED_EXTRA_FURNITURE_IDS.map((id) => ({
+    id: `furniture_${id}`,
+    kind: 'block',
+    model: `minecraft:item/custom/furniture/${id}`,
+    out: `textures/item/custom/furniture/${id}.png`
+  })),
+  ...UNANNOUNCED_FURNITURE_IDS.map((id) => ({
     id: `furniture_${id}`,
     kind: 'block',
     model: `minecraft:item/custom/furniture/${id}`,

@@ -627,6 +627,60 @@
   text-align: center;
 }
 
+/* 物品／方塊頁首雙欄（左側簡介＋右側資料表） */
+.vp-doc .mc-item-overview {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 360px);
+  gap: 20px 28px;
+  align-items: start;
+  margin: 12px 0 20px;
+}
+
+.vp-doc .mc-item-intro > :first-child {
+  margin-top: 0;
+}
+
+.vp-doc .mc-item-intro > :last-child {
+  margin-bottom: 0;
+}
+
+.vp-doc .mc-item-infobox {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.vp-doc .mc-item-infobox table {
+  display: table;
+  width: 100%;
+  margin: 0;
+  overflow-x: visible;
+  font-size: 0.92rem;
+}
+
+.vp-doc .mc-item-infobox th,
+.vp-doc .mc-item-infobox td {
+  padding: 7px 10px;
+  vertical-align: top;
+  white-space: normal !important;
+  min-width: 0 !important;
+  word-break: break-word;
+}
+
+.vp-doc .mc-item-infobox td:first-child {
+  width: 1%;
+  font-weight: 600;
+  color: var(--vp-c-text-2);
+  white-space: nowrap !important;
+  background: var(--vp-c-bg-soft);
+}
+
+@media (max-width: 768px) {
+  .vp-doc .mc-item-overview {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+}
+
 /* 物品／方塊資料表（圖片+名稱 / 物品 ID） */
 .vp-doc .mc-data-table {
   width: 100%;

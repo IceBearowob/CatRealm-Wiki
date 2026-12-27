@@ -1,5 +1,8 @@
 # 其他
 
+<div class="mc-item-overview">
+<div class="mc-item-intro">
+
 本頁收錄 [**商店（零售）**](/mechanics/shop/retail) 中未獨立成頁的自訂方塊與實用工具道具：**地標**、**箭頭方塊**、**物品展示框透明遮罩**、**地圖不可複製化材料**與**生物靜音針**。
 
 <div class="mc-block-showcase-group">
@@ -25,17 +28,24 @@
   </figure>
 </div>
 
-## 總覽與價格
+</div>
+<div class="mc-item-infobox">
 
-| 圖示 | 名稱 | 零售價 | 物品 ID | 用途摘要 |
-| :---: | :--- | :---: | :--- | :--- |
-| <img :src="withBase('/textures/block/custom/landmark__off.png')" width="24" alt="地標" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> | **地標** | **300** <img :src="withBase('/textures/emoji/currency.png')" width="16" alt="貓幣" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> | `landmark` | 通紅石後在上方顯示可隔牆看見的圖示與名稱 |
-| <img :src="withBase('/textures/block/custom/arrow_block__up__off.png')" width="24" alt="箭頭方塊" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> | **箭頭方塊** | **5** <img :src="withBase('/textures/emoji/currency.png')" width="16" alt="貓幣" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> | `arrow_block` | 依視線決定朝向的裝飾方塊，通紅石時發亮 |
-| <img :src="withBase('/textures/item/custom/item_frame_transparent_masking.png')" width="24" alt="物品展示框透明遮罩" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> | **物品展示框透明遮罩** | **50** <img :src="withBase('/textures/emoji/currency.png')" width="16" alt="貓幣" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> | `item_frame_transparent_masking` | 使已放入物品的展示框變透明，可直接穿透開啟後方容器 |
-| <img :src="withBase('/textures/item/custom/map_uncopyable_ingredient.png')" width="24" alt="地圖不可複製化材料" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> | **地圖不可複製化材料** | **10** <img :src="withBase('/textures/emoji/currency.png')" width="16" alt="貓幣" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> | `map_uncopyable_ingredient` | 與已繪製地圖合成，防止地圖被複製 |
-| <img :src="withBase('/textures/item/custom/silent_mob_needle.png')" width="24" alt="生物靜音針" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> | **生物靜音針** | **50** <img :src="withBase('/textures/emoji/currency.png')" width="16" alt="貓幣" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> | `silent_mob_needle` | 使生物不再發出聲音，死亡時掉落歸還 |
+| 項目 | 資料 |
+| :--- | :--- |
+| 類型 | 自訂方塊／實用道具 |
+| 可堆疊數量 | 1 |
+| 是否可以挖（敲）掉 | 方塊類（地標／箭頭方塊）可以 |
+| 正常遊玩是否可以獲得 | 可以 |
 
-## 詳細規則
+</div>
+</div>
+
+## 獲取方式
+
+- [**商店（零售）**](/mechanics/shop/retail) 使用貓幣購買（亦可使用 [`/shop`](/commands/shop) 指令購買；注意零售指令中箭頭方塊代碼為 `arrow`）。
+
+## 使用方法
 
 ### 地標
 
@@ -73,13 +83,35 @@
   - 不可對**已經靜音**的生物使用（會提示「`不能使用在已經靜音的生物`」）。
 - **返還規則**：插上後**無法拔除**，僅在該生物**死亡時**掉落歸還。
 
-## 取得方式
+## 其他
 
-- [**商店（零售）**](/mechanics/shop/retail) 使用貓幣購買（亦可使用 [`/shop`](/commands/shop) 指令購買；注意零售指令中箭頭方塊代碼為 `arrow`，而 `/special item` 代碼為 `arrow_block`）。
+### 價格與用途總覽
+
+| 圖示 | 名稱 | 零售價 | 用途摘要 |
+| :---: | :--- | :---: | :--- |
+| <img :src="withBase('/textures/block/custom/landmark__off.png')" width="24" alt="地標" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> | **地標** | **300** <img :src="withBase('/textures/emoji/currency.png')" width="16" alt="貓幣" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> | 通紅石後在上方顯示可隔牆看見的圖示與名稱 |
+| <img :src="withBase('/textures/block/custom/arrow_block__up__off.png')" width="24" alt="箭頭方塊" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> | **箭頭方塊** | **5** <img :src="withBase('/textures/emoji/currency.png')" width="16" alt="貓幣" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> | 依視線決定朝向的裝飾方塊，通紅石時發亮 |
+| <img :src="withBase('/textures/item/custom/item_frame_transparent_masking.png')" width="24" alt="物品展示框透明遮罩" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> | **物品展示框透明遮罩** | **50** <img :src="withBase('/textures/emoji/currency.png')" width="16" alt="貓幣" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> | 使已放入物品的展示框變透明，可直接穿透開啟後方容器 |
+| <img :src="withBase('/textures/item/custom/map_uncopyable_ingredient.png')" width="24" alt="地圖不可複製化材料" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> | **地圖不可複製化材料** | **10** <img :src="withBase('/textures/emoji/currency.png')" width="16" alt="貓幣" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> | 與已繪製地圖合成，防止地圖被複製 |
+| <img :src="withBase('/textures/item/custom/silent_mob_needle.png')" width="24" alt="生物靜音針" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> | **生物靜音針** | **50** <img :src="withBase('/textures/emoji/currency.png')" width="16" alt="貓幣" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> | 使生物不再發出聲音，死亡時掉落歸還 |
+
+## 物品 ID
+
+<div class="mc-data-table">
+
+| 物品 | 物品 ID |
+| :--- | :--- |
+| <img :src="withBase('/textures/block/custom/landmark__off.png')" width="24" alt="地標" /> **地標** | `landmark` |
+| <img :src="withBase('/textures/block/custom/arrow_block__up__off.png')" width="24" alt="箭頭方塊" /> **箭頭方塊** | `arrow_block` |
+| <img :src="withBase('/textures/item/custom/item_frame_transparent_masking.png')" width="24" alt="物品展示框透明遮罩" /> **物品展示框透明遮罩** | `item_frame_transparent_masking` |
+| <img :src="withBase('/textures/item/custom/map_uncopyable_ingredient.png')" width="24" alt="地圖不可複製化材料" /> **地圖不可複製化材料** | `map_uncopyable_ingredient` |
+| <img :src="withBase('/textures/item/custom/silent_mob_needle.png')" width="24" alt="生物靜音針" /> **生物靜音針** | `silent_mob_needle` |
+
+</div>
 
 ---
 
-相關頁面：[**商店（零售）**](/mechanics/shop/retail)｜[**`/shop`**](/commands/shop)｜[**領地設定**](/mechanics/land/config)｜[**`/special item`**](/commands/special-items#general)
+相關頁面：[**商店（零售）**](/mechanics/shop/retail)｜[**`/shop`**](/commands/shop)｜[**領地設定**](/mechanics/land/config)
 
 <script setup>
 import { withBase } from 'vitepress'

@@ -1,5 +1,8 @@
 # 貓薄荷
 
+<div class="mc-item-overview">
+<div class="mc-item-intro">
+
 貓薄荷是 [**商店（零售）**](/mechanics/shop/retail) 販售的多用途消耗品，可供玩家食用，或用於與**貓**、[**擬人化盔甲座**](/items/humanoid-armor-stand) 與 [**貓龍**](/creatures/nekodragon) 互動。
 
 <figure class="mc-block-showcase">
@@ -7,7 +10,23 @@
   <figcaption>貓薄荷</figcaption>
 </figure>
 
-## 用途與效果
+</div>
+<div class="mc-item-infobox">
+
+| 項目 | 資料 |
+| :--- | :--- |
+| 類型 | 消耗品 |
+| 可堆疊數量 | 1 |
+| 正常遊玩是否可以獲得 | 可以 |
+
+</div>
+</div>
+
+## 獲取方式
+
+- [**商店（零售）**](/mechanics/shop/retail)（單價 **1** <img :src="withBase('/textures/emoji/currency.png')" width="16" alt="貓幣" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> 貓幣，或 [`/shop catnip buy`](/commands/shop)）。
+
+## 使用方法
 
 | 使用對象 | 操作方式 | 效果 | 權限／限制 |
 | :--- | :--- | :--- | :--- |
@@ -19,13 +38,15 @@
 > [!TIP] 創造模式與消耗
 > 對貓、擬人化盔甲座或貓龍使用時，每次消耗 **1 個**貓薄荷（**創造模式下不消耗**）。想讓貓龍推進成長進度，請改餵 [**貓龍成長餐**](/items/nekodragon-feed)。
 
-## 基本資訊
+## 物品 ID
 
-| 項目 | 內容 |
+<div class="mc-data-table">
+
+| 物品 | 物品 ID |
 | :--- | :--- |
-| **遊戲內名稱** | 貓薄荷 |
-| **物品 ID** | `catnip` |
-| **取得方式** | [**商店（零售）**](/mechanics/shop/retail)（單價 **1** <img :src="withBase('/textures/emoji/currency.png')" width="16" alt="貓幣" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> 貓幣，或 [`/shop catnip buy`](/commands/shop)） |
+| <img :src="withBase('/textures/item/custom/catnip.png')" width="24" alt="貓薄荷" /> **貓薄荷** | `catnip` |
+
+</div>
 
 ---
 

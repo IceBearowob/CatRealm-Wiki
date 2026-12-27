@@ -46,7 +46,7 @@ export interface ItemCatalogConfig {
 }
 
 // ============================================================================
-// 家具（有貼圖的 41 件：競標 32 + 每月主題 6 + 引路人獎盃 3）
+// 家具（79 件：競標 32 + 每月主題 6 + 引路人獎盃 3 + 累儲寶箱 7 + 活動限定 1 + 暫未公布來源 30）
 // ============================================================================
 
 const SWORD_PEDESTAL_IDS = new Set(['frostvow', 'pyreheart', 'voidmaw'])
@@ -116,10 +116,132 @@ const guideTrophyItems: ItemCatalogEntry[] = [
   }
 ]
 
+const totalRechargeFurnitureItems: ItemCatalogEntry[] = [
+  {
+    id: 'furniture.paw_chest_tier.1',
+    name: '貓掌寶箱 I',
+    icon: '/textures/item/custom/furniture/paw_chest_tier.1.png',
+    group: 'total_recharge',
+    groupLabel: '累計儲值',
+    tone: 'common',
+    meta: '累計儲值滿 3,000 貓幣',
+    note: '銘牌刻有獲獎者名字'
+  },
+  {
+    id: 'furniture.paw_chest_tier.2',
+    name: '貓掌寶箱 II',
+    icon: '/textures/item/custom/furniture/paw_chest_tier.2.png',
+    group: 'total_recharge',
+    groupLabel: '累計儲值',
+    tone: 'common',
+    meta: '累計儲值滿 9,000 貓幣',
+    note: '銘牌刻有獲獎者名字'
+  },
+  {
+    id: 'furniture.paw_chest_tier.3',
+    name: '貓掌寶箱 III',
+    icon: '/textures/item/custom/furniture/paw_chest_tier.3.png',
+    group: 'total_recharge',
+    groupLabel: '累計儲值',
+    tone: 'rare',
+    meta: '累計儲值滿 30,000 貓幣',
+    note: '銘牌刻有獲獎者名字'
+  },
+  {
+    id: 'furniture.paw_chest_tier.4',
+    name: '貓掌寶箱 IV',
+    icon: '/textures/item/custom/furniture/paw_chest_tier.4.png',
+    group: 'total_recharge',
+    groupLabel: '累計儲值',
+    tone: 'rare',
+    meta: '累計儲值滿 60,000 貓幣',
+    note: '零件會轉動／浮動，銘牌刻有獲獎者名字'
+  },
+  {
+    id: 'furniture.paw_chest_tier.5',
+    name: '貓掌寶箱 V',
+    icon: '/textures/item/custom/furniture/paw_chest_tier.5.png',
+    group: 'total_recharge',
+    groupLabel: '累計儲值',
+    tone: 'legendary',
+    meta: '累計儲值滿 100,000 貓幣',
+    note: '零件會轉動／浮動，銘牌刻有獲獎者名字'
+  },
+  {
+    id: 'furniture.paw_chest_tier.6',
+    name: '貓掌寶箱 VI',
+    icon: '/textures/item/custom/furniture/paw_chest_tier.6.png',
+    group: 'total_recharge',
+    groupLabel: '累計儲值',
+    tone: 'legendary',
+    meta: '累計儲值滿 200,000 貓幣',
+    note: '零件會轉動／浮動，銘牌刻有獲獎者名字'
+  },
+  {
+    id: 'furniture.paw_chest_tier.7',
+    name: '貓掌寶箱 VII',
+    icon: '/textures/item/custom/furniture/paw_chest_tier.7.png',
+    group: 'total_recharge',
+    groupLabel: '累計儲值',
+    tone: 'mythic',
+    meta: '累計儲值滿 400,000 貓幣',
+    note: '零件會轉動／浮動，銘牌刻有獲獎者名字'
+  }
+]
+
+const eventFurnitureItems: ItemCatalogEntry[] = [
+  {
+    id: 'furniture.little_snowman',
+    name: '小雪人',
+    icon: '/textures/item/custom/furniture/little_snowman.png',
+    group: 'event',
+    groupLabel: '活動限定',
+    tone: 'legendary',
+    meta: '聖誕快樂各分流積分第一名',
+    note: '可重複獲得'
+  }
+]
+
+const unannouncedFurnitureItems: ItemCatalogEntry[] = [
+  { id: 'furniture.garden_birdhouse', name: '鳥屋', icon: '/textures/item/custom/furniture/garden_birdhouse.png', group: 'unannounced', groupLabel: '暫未公布', tone: 'neutral', meta: '花園主題 · 取得方式暫未公布' },
+  { id: 'furniture.garden_bonsai', name: '櫻花盆景', icon: '/textures/item/custom/furniture/garden_bonsai.png', group: 'unannounced', groupLabel: '暫未公布', tone: 'neutral', meta: '花園主題 · 取得方式暫未公布' },
+  { id: 'furniture.garden_can', name: '澆水壺', icon: '/textures/item/custom/furniture/garden_can.png', group: 'unannounced', groupLabel: '暫未公布', tone: 'neutral', meta: '花園主題 · 取得方式暫未公布' },
+  { id: 'furniture.garden_cart', name: '園藝花車', icon: '/textures/item/custom/furniture/garden_cart.png', group: 'unannounced', groupLabel: '暫未公布', tone: 'neutral', meta: '花園主題 · 取得方式暫未公布' },
+  { id: 'furniture.garden_daisies', name: '雛菊花箱', icon: '/textures/item/custom/furniture/garden_daisies.png', group: 'unannounced', groupLabel: '暫未公布', tone: 'neutral', meta: '花園主題 · 取得方式暫未公布' },
+  { id: 'furniture.garden_fountain', name: '花園噴泉', icon: '/textures/item/custom/furniture/garden_fountain.png', group: 'unannounced', groupLabel: '暫未公布', tone: 'neutral', meta: '花園主題 · 取得方式暫未公布' },
+  { id: 'furniture.lunar_candy', name: '糖果盒', icon: '/textures/item/custom/furniture/lunar_candy.png', group: 'unannounced', groupLabel: '暫未公布', tone: 'neutral', meta: '新春主題 · 取得方式暫未公布' },
+  { id: 'furniture.lunar_drum', name: '新春大鼓', icon: '/textures/item/custom/furniture/lunar_drum.png', group: 'unannounced', groupLabel: '暫未公布', tone: 'neutral', meta: '新春主題 · 取得方式暫未公布' },
+  { id: 'furniture.lunar_firecrackers', name: '鞭炮串', icon: '/textures/item/custom/furniture/lunar_firecrackers.png', group: 'unannounced', groupLabel: '暫未公布', tone: 'neutral', meta: '新春主題 · 取得方式暫未公布' },
+  { id: 'furniture.lunar_koi', name: '年年有餘魚缸', icon: '/textures/item/custom/furniture/lunar_koi.png', group: 'unannounced', groupLabel: '暫未公布', tone: 'neutral', meta: '新春主題 · 取得方式暫未公布' },
+  { id: 'furniture.lunar_lantern', name: '宮燈', icon: '/textures/item/custom/furniture/lunar_lantern.png', group: 'unannounced', groupLabel: '暫未公布', tone: 'neutral', meta: '新春主題 · 取得方式暫未公布' },
+  { id: 'furniture.lunar_money_tree', name: '搖錢樹', icon: '/textures/item/custom/furniture/lunar_money_tree.png', group: 'unannounced', groupLabel: '暫未公布', tone: 'neutral', meta: '新春主題 · 取得方式暫未公布' },
+  { id: 'furniture.seaside_buoy', name: '救生圈與船錨', icon: '/textures/item/custom/furniture/seaside_buoy.png', group: 'unannounced', groupLabel: '暫未公布', tone: 'neutral', meta: '海邊主題 · 取得方式暫未公布' },
+  { id: 'furniture.seaside_castle', name: '沙堡', icon: '/textures/item/custom/furniture/seaside_castle.png', group: 'unannounced', groupLabel: '暫未公布', tone: 'neutral', meta: '海邊主題 · 取得方式暫未公布' },
+  { id: 'furniture.seaside_lighthouse', name: '小燈塔', icon: '/textures/item/custom/furniture/seaside_lighthouse.png', group: 'unannounced', groupLabel: '暫未公布', tone: 'neutral', meta: '海邊主題 · 取得方式暫未公布' },
+  { id: 'furniture.seaside_lounger', name: '沙灘椅與陽傘', icon: '/textures/item/custom/furniture/seaside_lounger.png', group: 'unannounced', groupLabel: '暫未公布', tone: 'neutral', meta: '海邊主題 · 取得方式暫未公布' },
+  { id: 'furniture.seaside_pail', name: '沙桶與鏟子', icon: '/textures/item/custom/furniture/seaside_pail.png', group: 'unannounced', groupLabel: '暫未公布', tone: 'neutral', meta: '海邊主題 · 取得方式暫未公布' },
+  { id: 'furniture.seaside_sailboat', name: '小帆船', icon: '/textures/item/custom/furniture/seaside_sailboat.png', group: 'unannounced', groupLabel: '暫未公布', tone: 'neutral', meta: '海邊主題 · 取得方式暫未公布' },
+  { id: 'furniture.valentine_cake', name: '愛心蛋糕', icon: '/textures/item/custom/furniture/valentine_cake.png', group: 'unannounced', groupLabel: '暫未公布', tone: 'neutral', meta: '情人節主題 · 取得方式暫未公布' },
+  { id: 'furniture.valentine_chocolates', name: '巧克力禮盒', icon: '/textures/item/custom/furniture/valentine_chocolates.png', group: 'unannounced', groupLabel: '暫未公布', tone: 'neutral', meta: '情人節主題 · 取得方式暫未公布' },
+  { id: 'furniture.valentine_dinner', name: '燭光晚餐桌', icon: '/textures/item/custom/furniture/valentine_dinner.png', group: 'unannounced', groupLabel: '暫未公布', tone: 'neutral', meta: '情人節主題 · 取得方式暫未公布' },
+  { id: 'furniture.valentine_loveseat', name: '愛心雙人椅', icon: '/textures/item/custom/furniture/valentine_loveseat.png', group: 'unannounced', groupLabel: '暫未公布', tone: 'neutral', meta: '情人節主題 · 取得方式暫未公布' },
+  { id: 'furniture.valentine_mailbox', name: '情書信箱', icon: '/textures/item/custom/furniture/valentine_mailbox.png', group: 'unannounced', groupLabel: '暫未公布', tone: 'neutral', meta: '情人節主題 · 取得方式暫未公布' },
+  { id: 'furniture.valentine_roses', name: '玫瑰花瓶', icon: '/textures/item/custom/furniture/valentine_roses.png', group: 'unannounced', groupLabel: '暫未公布', tone: 'neutral', meta: '情人節主題 · 取得方式暫未公布' },
+  { id: 'furniture.witch_broom', name: '掃帚架', icon: '/textures/item/custom/furniture/witch_broom.png', group: 'unannounced', groupLabel: '暫未公布', tone: 'neutral', meta: '魔女主題 · 取得方式暫未公布' },
+  { id: 'furniture.witch_cauldron', name: '魔女大釜', icon: '/textures/item/custom/furniture/witch_cauldron.png', group: 'unannounced', groupLabel: '暫未公布', tone: 'neutral', meta: '魔女主題 · 取得方式暫未公布' },
+  { id: 'furniture.witch_crystal', name: '水晶球', icon: '/textures/item/custom/furniture/witch_crystal.png', group: 'unannounced', groupLabel: '暫未公布', tone: 'neutral', meta: '魔女主題 · 取得方式暫未公布' },
+  { id: 'furniture.witch_lectern', name: '魔法書台', icon: '/textures/item/custom/furniture/witch_lectern.png', group: 'unannounced', groupLabel: '暫未公布', tone: 'neutral', meta: '魔女主題 · 取得方式暫未公布' },
+  { id: 'furniture.witch_mirror', name: '落地魔鏡', icon: '/textures/item/custom/furniture/witch_mirror.png', group: 'unannounced', groupLabel: '暫未公布', tone: 'neutral', meta: '魔女主題 · 取得方式暫未公布' },
+  { id: 'furniture.witch_potions', name: '魔藥架', icon: '/textures/item/custom/furniture/witch_potions.png', group: 'unannounced', groupLabel: '暫未公布', tone: 'neutral', meta: '魔女主題 · 取得方式暫未公布' }
+]
+
 const FURNITURE_ITEMS: ItemCatalogEntry[] = [
   ...auctionFurnitureItems,
   ...monthlyFurnitureItems,
-  ...guideTrophyItems
+  ...guideTrophyItems,
+  ...totalRechargeFurnitureItems,
+  ...eventFurnitureItems,
+  ...unannouncedFurnitureItems
 ]
 
 // ============================================================================
@@ -645,7 +767,10 @@ export const ITEM_CATALOG_CONFIGS: Record<ItemCatalogKind, ItemCatalogConfig> = 
       { value: 'auction', label: `競標（${auctionFurnitureItems.length}）` },
       { value: 'monthly_sign', label: '月內簽到（4）' },
       { value: 'monthly_recharge', label: '月內累儲（2）' },
-      { value: 'companion', label: `陪玩獎盃（${guideTrophyItems.length}）` }
+      { value: 'companion', label: `陪玩獎盃（${guideTrophyItems.length}）` },
+      { value: 'total_recharge', label: `累計儲值（${totalRechargeFurnitureItems.length}）` },
+      { value: 'event', label: `活動限定（${eventFurnitureItems.length}）` },
+      { value: 'unannounced', label: `暫未公布（${unannouncedFurnitureItems.length}）` }
     ],
     items: FURNITURE_ITEMS
   },

@@ -3,6 +3,9 @@
 > [!WARNING] 資料變動提醒
 > 資料仍會調整，遊戲內容有可能變動。
 
+<div class="mc-item-overview">
+<div class="mc-item-intro">
+
 迷宮場內物件是分布於 [**迷宮遠征**](/mechanics/mode/infinite-labyrinth) 各層走廊與房間中的可互動場景物件與機關，包含可打破的**罐子**、可搜尋的**遺骸**、可飲用的**泉水**，以及藏於地板下方的**地板陷阱**。
 
 <div class="mc-block-showcase-group">
@@ -24,11 +27,28 @@
   </figure>
 </div>
 
+</div>
+<div class="mc-item-infobox">
+
+| 項目 | 資料 |
+| :--- | :--- |
+| 類型 | 場內互動物件（方塊實體） |
+| 可堆疊數量 | 1 |
+| 是否可以挖（敲）掉 | 不可以（罐子可打碎，其餘不可挖走） |
+| 正常遊玩是否可以獲得 | 不可以（場內自動生成） |
+
+</div>
+</div>
+
 > [!NOTE] 起點保護與撤離限制
 > - 每層開戰後的**起點保護**期間（離開起點 **1.5 格**或主動出手前），無法撿取物品或與場內物件互動。
 > - 從罐子與遺骸取得的物品及金幣，須在精英層站上 [**撤離陣**](/items/labyrinth-pads) 成功撤離才能帶回家（金幣 1:1 兌換為 <img :src="withBase('/textures/emoji/currency.png')" width="16" alt="貓幣" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> **貓幣**）；場內倒下時該場戰利品會掉在原地（隊友可撿起）。
 
-## 互動物件
+## 獲取方式
+
+罐子、遺骸、泉水與地板陷阱皆為 [**迷宮遠征**](/mechanics/mode/infinite-labyrinth) 場內自動生成的場景物件與機關，無法在生存模式挖掘或取得。
+
+## 使用方法
 
 | 物件 | 互動方式 | 效果與掉落 |
 | :--- | :--- | :--- |
@@ -39,7 +59,9 @@
 > [!TIP] 泉水使用建議
 > 每處泉水皆為一次性補給，建議在血量或魔力偏低，或是準備喚醒精英大廳的首領前再飲用。
 
-## 地板陷阱
+## 其他
+
+### 地板陷阱
 
 迷宮各層的地板下方亦藏有環境陷阱：
 
@@ -47,9 +69,9 @@
 - **觸發延遲**：踩到陷阱時會先發出「喀」一聲，有大約 **1 秒**的反應時間可供閃避，隨後才會發動效果（例如射箭）。
 - **已知類型**：依管理員測試指令，系統收錄 **6 種**陷阱類型——`arrows`（箭矢）、`darkness`（黑暗）、`flames`（火焰）、`gas`（毒氣）、`laser`（雷射）、`magma`（岩漿），以及裂痕程度 `0～9`（詳見 [`/room config infinite_labyrinth`](/commands/room-config-labyrinth)）。
 
-## 取得與場內限制
+## 物品 ID
 
-罐子、遺骸、泉水與地板陷阱皆為 [**迷宮遠征**](/mechanics/mode/infinite-labyrinth) 場內自動生成的場景物件與機關，無法在生存模式挖掘或取得。
+暫無公開方塊／物品 ID。
 
 ---
 
