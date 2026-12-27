@@ -58,9 +58,7 @@ export default defineConfigWithTheme<CatRealmThemeConfig>({
     'items/lucky-clover.md',
     'items/nekodragon-feed.md',
     'items/nekodragon-incubator.md',
-    'items/nekodragon-whistle.md',
     'items/systemcat-cannon.md',
-    'creatures/nekodragon.md',
     'tools/cumulative-furniture-history.md'
   ],
   markdown: {
@@ -211,10 +209,9 @@ export default defineConfigWithTheme<CatRealmThemeConfig>({
         ]
       },
       {
-        text: '📦 物品與方塊',
+        text: '📦 方塊、物品與實體',
         collapsed: true,
         items: [
-          { text: '物品總覽', link: '/items/' },
           {
             text: '魔法',
             collapsed: true,
@@ -222,7 +219,8 @@ export default defineConfigWithTheme<CatRealmThemeConfig>({
               { text: '魔法武器', link: '/items/magic-weapons' },
               { text: '魔力水晶', link: '/items/mana-orb' },
               { text: '魔力瓶', link: '/items/mana-bottle' },
-              { text: '魔力塊', link: '/items/mana-block' }
+              { text: '魔力塊', link: '/items/mana-block' },
+              { text: '魔力球', link: '/creatures/mana-ball' }
             ]
           },
           {
@@ -235,6 +233,23 @@ export default defineConfigWithTheme<CatRealmThemeConfig>({
             ]
           },
           {
+            text: '首領試煉',
+            collapsed: true,
+            items: [
+              { text: '結算寶箱', link: '/items/boss-trial-chest' },
+              {
+                text: '首領 Boss',
+                link: '/creatures/boss-trial-bosses/',
+                collapsed: true,
+                items: [
+                  { text: '三相術士', link: '/creatures/boss-trial-bosses/tri-mage' },
+                  { text: '戰旗統領', link: '/creatures/boss-trial-bosses/banner-warlord' },
+                  { text: '晶簇巨像', link: '/creatures/boss-trial-bosses/crystal-colossus' }
+                ]
+              }
+            ]
+          },
+          {
             text: '迷宮遠征',
             collapsed: true,
             items: [
@@ -243,51 +258,38 @@ export default defineConfigWithTheme<CatRealmThemeConfig>({
               { text: '捕捉瓶', link: '/items/capture-bottle' },
               { text: '迷宮寶箱', link: '/items/labyrinth-chests' },
               { text: '傳送陣與撤離陣', link: '/items/labyrinth-pads' },
-              { text: '迷宮場內物件', link: '/items/labyrinth-props' }
+              { text: '迷宮場內物件', link: '/items/labyrinth-props' },
+              {
+                text: '迷宮遠征生物',
+                link: '/creatures/labyrinth/',
+                collapsed: true,
+                items: [
+                  { text: '奇幻生物', link: '/creatures/labyrinth/fantasy' },
+                  { text: '敵對生物', link: '/creatures/labyrinth/hostile' },
+                  { text: 'Boss 生物', link: '/creatures/labyrinth/bosses' }
+                ]
+              }
             ]
           },
-          // 尚未完成的頁面仍由 srcExclude 排除，完成後移除 srcExclude 對應項目並取消註解：
-          // { text: '龍蛋孵化機', link: '/items/nekodragon-incubator' },
-          // { text: '貓龍成長餐', link: '/items/nekodragon-feed' },
-          // { text: '龍哨子', link: '/items/nekodragon-whistle' },
+          {
+            text: '貓龍',
+            collapsed: true,
+            items: [
+              { text: '貓龍', link: '/creatures/nekodragon' },
+              { text: '龍哨子', link: '/items/nekodragon-whistle' }
+              // 尚未完成的頁面仍由 srcExclude 排除，完成後移除 srcExclude 對應項目並取消註解：
+              // { text: '龍蛋孵化機', link: '/items/nekodragon-incubator' },
+              // { text: '貓龍成長餐', link: '/items/nekodragon-feed' }
+            ]
+          },
+          { text: '悠閒釣魚生物', link: '/creatures/leisure-fishing-creatures' },
           { text: '造型物品', link: '/items/style-gear' },
           { text: '頭飾', link: '/items/headgear' },
           { text: '玩偶', link: '/items/plush' },
           { text: '能力卡', link: '/items/mimicry-card' },
-          { text: '家具', link: '/items/furniture' },
+          { text: '家具', link: '/items/furniture' }
           // { text: '幸運草', link: '/items/lucky-clover' },
           // { text: '系統貓炮', link: '/items/systemcat-cannon' },
-          { text: '結算寶箱', link: '/items/boss-trial-chest' },
-        ]
-      },
-      {
-        text: '🐾 實體',
-        collapsed: true,
-        items: [
-          // 尚未完成的頁面仍由 srcExclude 排除，完成後移除 srcExclude 對應項目並取消註解：
-          {
-            text: '首領 Boss',
-            link: '/creatures/boss-trial-bosses/',
-            collapsed: true,
-            items: [
-              { text: '三相術士', link: '/creatures/boss-trial-bosses/tri-mage' },
-              { text: '戰旗統領', link: '/creatures/boss-trial-bosses/banner-warlord' },
-              { text: '晶簇巨像', link: '/creatures/boss-trial-bosses/crystal-colossus' }
-            ]
-          },
-          { text: '悠閒釣魚生物', link: '/creatures/leisure-fishing-creatures' },
-          { text: '魔力球', link: '/creatures/mana-ball' },
-          {
-            text: '迷宮遠征生物',
-            link: '/creatures/labyrinth/',
-            collapsed: true,
-            items: [
-              { text: '奇幻生物', link: '/creatures/labyrinth/fantasy' },
-              { text: '敵對生物', link: '/creatures/labyrinth/hostile' },
-              { text: 'Boss 生物', link: '/creatures/labyrinth/bosses' }
-            ]
-          }
-          // { text: '貓龍', link: '/creatures/nekodragon' }
         ]
       },
       {

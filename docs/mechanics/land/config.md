@@ -28,7 +28,7 @@
 
 領地權限分為**所有人預設權限**與**個別玩家權限**兩層設定。所有人預設權限套用於所有未單獨覆寫權限的訪客玩家，共 12 項可調，預設僅開啟「傳送到此處」與「自由飛行」；個別玩家權限則可針對特定玩家單獨開啟、關閉或恢復「使用預設值」，也能點擊右側 <img :src="withBase('/textures/item/menu/delete_on.png')" width="18" alt="撤銷全部權限" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> **撤銷全部權限**。第 13 項「管理員」**僅提供於個別玩家權限中**，不包含在所有人預設權限內。
 
-領地擁有者永遠擁有該領地的全部權限。生物保護方面，沒取名的敵對生物誰都能打，其餘生物則受保護；自己馴服的寵物不需權限即可互動，而寵物龍（貓龍）替主人出手時會照主人權限計算（攻擊受保護生物須「攻擊非敵對實體」權限且主人在線）。
+領地擁有者永遠擁有該領地的全部權限。生物保護方面，沒取名的敵對生物誰都能打，其餘生物則受保護；自己馴服的寵物不需權限即可互動，而寵物龍（[**貓龍**](/creatures/nekodragon)）替主人出手時會照主人權限計算（攻擊受保護生物須「攻擊非敵對實體」權限且主人在線）。
 
 可於上方按鈕切換檢視**所有人預設權限**與**特定玩家權限**：
 
@@ -41,7 +41,7 @@
 | <img :src="withBase('/textures/item/menu/land/license/attack_on.png')" width="22" alt="攻擊非敵對實體" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> | **攻擊非敵對實體** | **關閉** | 允許攻擊友善／中立生物、破壞盔甲座與使用水桶撈魚 |
 | <img :src="withBase('/textures/item/menu/land/license/teleport_on.png')" width="22" alt="傳送到此處" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> | **傳送到此處** | **開啟** | 允許透過傳送功能或死亡重生來到此領地；**沒有此權限時無法待在別人的領地** |
 | <img :src="withBase('/textures/item/menu/land/license/destroy_on.png')" width="22" alt="破壞方塊" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> | **破壞方塊** | **關閉** | 允許於領地內挖掘與破壞方塊 |
-| <img :src="withBase('/textures/item/menu/land/license/spawn_on.png')" width="22" alt="生成實體" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> | **生成實體** | **關閉** | 允許於領地內使用生怪蛋、放置船隻／礦車或召喚貓龍等生成實體 |
+| <img :src="withBase('/textures/item/menu/land/license/spawn_on.png')" width="22" alt="生成實體" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> | **生成實體** | **關閉** | 允許於領地內使用生怪蛋、放置船隻／礦車或召喚 [**貓龍**](/creatures/nekodragon) 等生成實體 |
 | <img :src="withBase('/textures/item/menu/land/license/interact_on.png')" width="22" alt="使用實體" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> | **使用實體** | **關閉** | 允許與村民交易、為綿羊剪羊毛等實體互動 |
 | <img :src="withBase('/textures/item/menu/land/license/fly_on.png')" width="22" alt="自由飛行" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> | **自由飛行** | **開啟** | 允許於領地內進行仿創造模式飛行（會消耗領地飛行體力） |
 | <img :src="withBase('/textures/item/menu/land/license/container_on.png')" width="22" alt="改變容器" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> | **改變容器** | **關閉** | 允許從容器取出或放入物品、更改告示牌內容，以及**設定原版信標（烽火台）效果** |
