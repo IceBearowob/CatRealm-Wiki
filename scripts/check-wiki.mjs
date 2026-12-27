@@ -243,14 +243,33 @@ for (const boss of LABYRINTH_BOSS_CREATURES) {
   referencedTextures.add(boss.modelImage)
 }
 
-// 4. 掃描原始碼與 Markdown 的靜態 / 動態資源（貼圖／音效）引用，檢查缺漏與孤立資源
+// 3d. 驗證魔法武器 100 招施放預覽影片（docs/public/media/magic/<skill_key>.mp4）
+const { MAGIC_WEAPONS } = loadTsModule(
+  path.join(docsDir, '.vitepress/theme/data/magicSystemData.ts')
+)
+const seenMagicSkillKeys = new Set()
+for (const weapon of MAGIC_WEAPONS) {
+  for (const skill of weapon.skills) {
+    if (seenMagicSkillKeys.has(skill.key)) {
+      errors.push(`[MagicWeapons] 重複的技能 key: ${skill.key}`)
+    }
+    seenMagicSkillKeys.add(skill.key)
+    const videoAsset = `/media/magic/${skill.key}.mp4`
+    if (!publicSet.has(videoAsset)) {
+      errors.push(`[MagicWeapons] 缺少技能預覽影片 (${skill.key}): ${videoAsset}`)
+    }
+    referencedTextures.add(videoAsset)
+  }
+}
+
+// 4. 掃描原始碼與 Markdown 的靜態 / 動態資源（貼圖／音效／圖片／影片）引用，檢查缺漏與孤立資源
 const sourceFiles = walkFiles(docsDir, new Set(['public', 'dist', 'cache', 'node_modules'])).filter((file) =>
   /\.(ts|mts|vue|md|css)$/.test(file)
 )
 
 for (const sourceFile of sourceFiles) {
   const content = fs.readFileSync(sourceFile, 'utf8')
-  const matches = content.match(/\/(?:textures|sounds|images)\/[^'"` )>\r\n]+/g) || []
+  const matches = content.match(/\/(?:textures|sounds|images|media)\/[^'"` )>\r\n]+/g) || []
   for (const match of matches) {
     if (!match.includes('${')) {
       referencedTextures.add(match)
@@ -317,7 +336,8 @@ if (errors.length > 0) {
 const textureCount = publicFiles.filter((file) => file.startsWith('/textures/')).length
 const soundCount = publicFiles.filter((file) => file.startsWith('/sounds/')).length
 const imageCount = publicFiles.filter((file) => file.startsWith('/images/')).length
+const mediaCount = publicFiles.filter((file) => file.startsWith('/media/')).length
 
 console.log(
-  `Wiki check passed: ${mdFiles.length} pages (version ${siteDataVersion}), ${FIELD_GUIDE_LIST.length} guides (${totalGuideItems} items), ${textureCount} textures, ${soundCount} sounds, ${imageCount} images (0 missing, 0 unused).`
+  `Wiki check passed: ${mdFiles.length} pages (version ${siteDataVersion}), ${FIELD_GUIDE_LIST.length} guides (${totalGuideItems} items), ${textureCount} textures, ${soundCount} sounds, ${imageCount} images, ${mediaCount} media (0 missing, 0 unused).`
 )

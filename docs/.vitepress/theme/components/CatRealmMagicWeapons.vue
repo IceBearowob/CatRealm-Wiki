@@ -152,6 +152,15 @@
                   <span>{{ cost }}</span>
                 </span>
                 <span class="cr-mw-cd">冷卻 {{ skill.cooldown }}s</span>
+                <button
+                  type="button"
+                  class="cr-mw-preview-btn"
+                  :aria-label="`預覽 ${skill.name} 施放動畫`"
+                  @click="openPreview(weapon, skill)"
+                >
+                  <span class="cr-mw-play-tri" aria-hidden="true">▶</span>
+                  <span>預覽</span>
+                </button>
               </span>
             </div>
             <p class="cr-mw-skill-desc">{{ skill.description }}</p>
@@ -159,11 +168,99 @@
         </ul>
       </article>
     </div>
+
+    <!-- 技能動畫預覽燈箱（點擊才載入，零首屏流量） -->
+    <Teleport to="body">
+      <div
+        v-if="activePreview"
+        class="cr-mw-modal-backdrop"
+        role="dialog"
+        aria-modal="true"
+        :aria-label="`${activePreview.weapon.name} — ${activePreview.skill.name} 施放預覽`"
+        @click.self="closePreview"
+      >
+        <div class="cr-mw-modal">
+          <header class="cr-mw-modal-head">
+            <div class="cr-mw-modal-title-wrap">
+              <img
+                :src="withBase(activePreview.weapon.icon)"
+                :alt="activePreview.weapon.name"
+                class="cr-mw-modal-weapon-icon"
+              />
+              <div>
+                <div class="cr-mw-modal-sub">
+                  {{ activePreview.weapon.name }} · {{ MAGIC_STAGE_LABELS[activePreview.skill.stage] }}
+                </div>
+                <h3 class="cr-mw-modal-title">
+                  {{ activePreview.skill.name }}
+                  <code class="cr-mw-modal-key">{{ activePreview.skill.key }}</code>
+                </h3>
+              </div>
+            </div>
+            <button
+              type="button"
+              class="cr-mw-modal-close"
+              aria-label="關閉預覽"
+              @click="closePreview"
+            >
+              ✕
+            </button>
+          </header>
+
+          <div class="cr-mw-modal-video-wrap">
+            <video
+              :key="activePreview.skill.key"
+              :src="withBase(`/media/magic/${activePreview.skill.key}.mp4`)"
+              class="cr-mw-modal-video"
+              autoplay
+              loop
+              muted
+              playsinline
+              controls
+            />
+          </div>
+
+          <footer class="cr-mw-modal-foot">
+            <p class="cr-mw-modal-desc">{{ activePreview.skill.description }}</p>
+            <div class="cr-mw-modal-bottom">
+              <div class="cr-mw-modal-stats">
+                <span
+                  v-for="(cost, elKey) in activePreview.skill.costs"
+                  :key="elKey"
+                  class="cr-mw-cost"
+                >
+                  <img
+                    :src="withBase(MAGIC_ELEMENT_MAP[elKey as MagicElementKey].icon)"
+                    :alt="MAGIC_ELEMENT_MAP[elKey as MagicElementKey].name"
+                    class="cr-mw-cost-icon"
+                  />
+                  <span>{{ cost }}</span>
+                </span>
+                <span class="cr-mw-cd">冷卻 {{ activePreview.skill.cooldown }}s</span>
+              </div>
+
+              <div v-if="activePreview.weapon.skills.length > 1" class="cr-mw-modal-tabs">
+                <button
+                  v-for="sk in activePreview.weapon.skills"
+                  :key="sk.key"
+                  type="button"
+                  class="cr-mw-modal-tab"
+                  :class="{ 'is-active': sk.key === activePreview.skill.key }"
+                  @click="openPreview(activePreview.weapon, sk)"
+                >
+                  {{ MAGIC_STAGE_LABELS[sk.stage] }}・{{ sk.name }}
+                </button>
+              </div>
+            </div>
+          </footer>
+        </div>
+      </div>
+    </Teleport>
   </div>
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { withBase } from 'vitepress'
 import {
   MAGIC_ELEMENTS,
@@ -172,8 +269,10 @@ import {
   MAGIC_STAGE_LABELS,
   MAGIC_WEAPONS,
   type MagicElementKey,
+  type MagicWeaponEntry,
   type MagicWeaponGroup,
-  type MagicWeaponRarity
+  type MagicWeaponRarity,
+  type MagicWeaponSkill
 } from '../data/magicSystemData'
 
 type GroupFilter = 'all' | MagicWeaponGroup
@@ -229,6 +328,40 @@ function resetFilters() {
   activeGroup.value = 'all'
   activeRarity.value = 'all'
 }
+
+const activePreview = ref<{ weapon: MagicWeaponEntry; skill: MagicWeaponSkill } | null>(null)
+
+function openPreview(weapon: MagicWeaponEntry, skill: MagicWeaponSkill) {
+  activePreview.value = { weapon, skill }
+}
+
+function closePreview() {
+  activePreview.value = null
+}
+
+function handleKeydown(e: KeyboardEvent) {
+  if (!activePreview.value) return
+  if (e.key === 'Escape') {
+    closePreview()
+    return
+  }
+  const skills = activePreview.value.weapon.skills
+  if (skills.length <= 1) return
+  if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+    const idx = skills.findIndex((s) => s.key === activePreview.value?.skill.key)
+    if (idx < 0) return
+    const nextIdx = (idx + (e.key === 'ArrowRight' ? 1 : -1) + skills.length) % skills.length
+    activePreview.value = { weapon: activePreview.value.weapon, skill: skills[nextIdx] }
+  }
+}
+
+onMounted(() => {
+  window.addEventListener('keydown', handleKeydown)
+})
+
+onBeforeUnmount(() => {
+  window.removeEventListener('keydown', handleKeydown)
+})
 </script>
 
 <style scoped>
@@ -499,5 +632,201 @@ function resetFilters() {
   font-size: 0.84rem;
   line-height: 1.5;
   color: var(--vp-c-text-2);
+}
+
+.cr-mw-preview-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--vp-c-divider);
+  background: var(--vp-c-bg-soft);
+  color: var(--vp-c-text-1);
+  font-size: 0.74rem;
+  font-weight: 600;
+  line-height: 1.5;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+
+.cr-mw-preview-btn:hover {
+  border-color: var(--vp-c-brand-1);
+  color: var(--vp-c-brand-1);
+  background: var(--vp-c-brand-soft);
+}
+
+.cr-mw-play-tri {
+  font-size: 0.62rem;
+  line-height: 1;
+}
+
+.cr-mw-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(8, 10, 14, 0.78);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.cr-mw-modal {
+  width: min(820px, 100%);
+  max-height: 92vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  border-radius: 12px;
+  border: 1px solid var(--vp-c-divider);
+  background: var(--vp-c-bg);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+}
+
+.cr-mw-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--vp-c-divider);
+  background: var(--vp-c-bg-soft);
+}
+
+.cr-mw-modal-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.cr-mw-modal-weapon-icon {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.cr-mw-modal-sub {
+  font-size: 0.76rem;
+  color: var(--vp-c-text-2);
+  line-height: 1.3;
+}
+
+.cr-mw-modal-title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--vp-c-text-1);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.cr-mw-modal-key {
+  font-size: 0.74rem;
+  font-weight: 500;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: var(--vp-c-bg);
+  color: var(--vp-c-text-2);
+}
+
+.cr-mw-modal-close {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid var(--vp-c-divider);
+  background: var(--vp-c-bg);
+  color: var(--vp-c-text-1);
+  cursor: pointer;
+  flex-shrink: 0;
+  font-size: 0.9rem;
+}
+
+.cr-mw-modal-close:hover {
+  border-color: var(--vp-c-brand-1);
+  color: var(--vp-c-brand-1);
+}
+
+.cr-mw-modal-video-wrap {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #1a1c22;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cr-mw-modal-video {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  background: #1a1c22;
+}
+
+.cr-mw-modal-foot {
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border-top: 1px solid var(--vp-c-divider);
+  background: var(--vp-c-bg-soft);
+}
+
+.cr-mw-modal-desc {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--vp-c-text-1);
+}
+
+.cr-mw-modal-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.cr-mw-modal-stats {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+}
+
+.cr-mw-modal-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.cr-mw-modal-tab {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--vp-c-divider);
+  background: var(--vp-c-bg);
+  color: var(--vp-c-text-2);
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+
+.cr-mw-modal-tab:hover {
+  border-color: var(--vp-c-brand-1);
+  color: var(--vp-c-text-1);
+}
+
+.cr-mw-modal-tab.is-active {
+  border-color: var(--vp-c-brand-1);
+  background: var(--vp-c-brand-soft);
+  color: var(--vp-c-brand-1);
 }
 </style>
