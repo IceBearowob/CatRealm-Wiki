@@ -15,8 +15,47 @@ const OUTPUT_PATH = path.join(PUBLIC_DIR, 'api', 'wiki-items.json')
 const MP4_DIR = path.join(PUBLIC_DIR, 'media', 'magic')
 
 const SITE_BASE_URL = 'https://icebearowob.github.io/CatRealm-Wiki'
-const MAX_SECTIONS_PER_ITEM = 5
-const MAX_LINES_PER_SECTION = 8
+const SCHEMA_VERSION = 7
+const MAX_OBTAIN_LINES = 3
+const MAX_USAGE_LINES = 3
+const MAX_TABLE_ROWS = 8
+
+const NOISE_LINE_RE = /(?:資料仍會調整|請前往|可先使用.*模擬器|完整.*請直接前往)/
+const HTML_TAG_RE = /<\/?(?:img|div|span|figure|figcaption|br|a|p|code|strong|em|details|summary|table|thead|tbody|tr|th|td|script)\b[^>]*>/gi
+
+const MIMICRY_GROUP_ODDS = {
+  少見: '品階 95%，單張約 10.6%',
+  稀有: '品階 4%，單張約 0.67%',
+  史詩: '品階 1%，單張約 0.33%'
+}
+
+const RARE_ENCHANT_STONES = new Set([
+  'overclocking',
+  'miniaturize',
+  'giganticize',
+  'multi_jump',
+  'auto_repair'
+])
+
+const PLATE_TARGETS = {
+  pickaxe: '鎬。',
+  axe: '斧。',
+  shovel: '鏟。',
+  hoe: '鋤。',
+  tool: '剪刀、釣竿（含胡蘿蔔釣竿、扭曲蕈菇釣竿）、打火石、刷子、網子、魔法武器。',
+  sword: '劍。',
+  spear: '矛。',
+  mace: '重錘。',
+  bow: '弓（僅能突破 4 種通用特殊附魔：自動修補、損毀救援、不滅、無限耐久）。',
+  crossbow: '弩（僅能突破 4 種通用特殊附魔：自動修補、損毀救援、不滅、無限耐久）。',
+  trident: '三叉戟（僅能突破 4 種通用特殊附魔：自動修補、損毀救援、不滅、無限耐久）。',
+  helmet: '頭盔（含海龜殼）。',
+  chestplate: '胸甲。',
+  leggings: '護腿。',
+  boots: '靴子。',
+  elytra: '鞘翅。',
+  shield: '盾牌。'
+}
 
 function loadTsModule(entryPath) {
   const result = esbuild.buildSync({
@@ -41,18 +80,116 @@ function readDataVersion() {
 
 function stripInlineMarkdown(raw) {
   let s = String(raw || '')
-  // Replace inline <img ... alt="X" ...> with its alt text (e.g. 貓幣 icon -> 貓幣)
-  s = s.replace(/<img\b[^>]*\balt="([^"]*)"[^>]*\/?>/gi, '$1')
-  s = s.replace(/<[^>]+>/g, '')
-  // Markdown links [text](url) -> text
+  s = s.replace(/<img\b[^>]*\balt="貓幣"[^>]*\/?>/gi, '貓幣')
+  s = s.replace(/<img\b[^>]*\/?>/gi, '')
+  // Unwrap markdown links BEFORE stripping HTML so placeholders like [<內文>] stay intact
   s = s.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
-  // Bold / italic / strike / inline code
+  s = s.replace(HTML_TAG_RE, '')
   s = s.replace(/\*\*([^*]+)\*\*/g, '$1')
   s = s.replace(/__([^_]+)__/g, '$1')
   s = s.replace(/~~([^~]+)~~/g, '$1')
   s = s.replace(/`([^`]+)`/g, '$1')
+  // Avoid "100 貓幣 貓幣" when markdown has "<img alt='貓幣'/> 貓幣"
+  s = s.replace(/貓幣\s*貓幣/g, '貓幣')
+  s = s.replace(/([\u4e00-\u9fff\u3000-\u303f\uff00-\uffef])\s+([\u4e00-\u9fff\u3000-\u303f\uff00-\uffef])/g, '$1$2')
+  s = s.replace(/([\u4e00-\u9fff\u3000-\u303f\uff00-\uffef])\s+([\u4e00-\u9fff\u3000-\u303f\uff00-\uffef])/g, '$1$2')
   s = s.replace(/\s+/g, ' ').trim()
   return s
+}
+
+function stripParentheticalNotes(text) {
+  return String(text || '')
+    .replace(/（(?:詳見|見|請見|請參閱|完整[^）]*|目前[^）]*|其餘[^）]*|亦可使用[^）]*|注意[^）]*|圖鑑總覽[^）]*|例如[^）]*|花費與模式[^）]*)[^）]*）/g, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+}
+
+/**
+ * Simplifies prose without ever cutting mid-sentence or appending "...":
+ * 1) drops long parenthetical asides (>=14 chars) and cross-reference notes
+ * 2) keeps the complete first sentence (or first semicolon clause) intact.
+ */
+function simplifySentence(text, keepSemicolonClause = false) {
+  if (!text) return ''
+  let s = stripParentheticalNotes(text)
+    .replace(/（[^（）%]{14,}）/g, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+
+  const firstStop = s.indexOf('。')
+  if (firstStop > 0) {
+    const first = s.slice(0, firstStop + 1)
+    // Preserve a following sentence when it holds probability (%) details omitted by the lead sentence
+    if (!first.includes('%') && s.includes('%')) {
+      const rest = s.slice(firstStop + 1).trim()
+      const nextStop = rest.indexOf('。')
+      const second = nextStop > 0 ? rest.slice(0, nextStop + 1) : rest
+      s = second.includes('%') ? `${first}${second}` : first
+    } else {
+      s = first
+    }
+  }
+  if (keepSemicolonClause) {
+    const semi = s.indexOf('；')
+    const openParensBeforeSemi = semi > 0 ? (s.slice(0, semi).match(/（/g) || []).length : 0
+    const closeParensBeforeSemi = semi > 0 ? (s.slice(0, semi).match(/）/g) || []).length : 0
+    if (semi >= 12 && openParensBeforeSemi <= closeParensBeforeSemi && !s.slice(semi).includes('%')) {
+      s = s.slice(0, semi) + '。'
+    }
+  }
+  return s.replace(/[，、；：]+$/, '。').trim()
+}
+
+function simplifyCell(text) {
+  if (!text) return ''
+  return stripParentheticalNotes(text)
+    .replace(/（[^（）]{18,}）/g, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+}
+
+function parseSpecialEnchants() {
+  const filePath = path.join(DOCS_DIR, 'mechanics', 'special-enchants.md')
+  if (!fs.existsSync(filePath)) return new Map()
+  const raw = fs.readFileSync(filePath, 'utf8')
+  const byId = new Map()
+
+  for (const line of raw.split(/\r?\n/)) {
+    const trimmed = line.trim()
+    // Table rows: | <img ...> [**超頻**](#enchant-overclocking) | V | 附魔內容 | 衝突附魔 | 可突破物品 | 獲取方式 |
+    if (trimmed.startsWith('|') && trimmed.includes('#enchant-')) {
+      const idMatch = trimmed.match(/#enchant-([a-z0-9_]+)/)
+      if (!idMatch) continue
+      const cells = parseTableRow(trimmed)
+      if (cells.length >= 6) {
+        const id = idMatch[1]
+        byId.set(id, {
+          id,
+          name: stripInlineMarkdown(cells[0]),
+          maxLevel: stripInlineMarkdown(cells[1]),
+          effect: stripInlineMarkdown(cells[2]),
+          conflicts: stripInlineMarkdown(cells[3]),
+          targets: stripInlineMarkdown(cells[4]),
+          obtain: stripInlineMarkdown(cells[5]),
+          detail: ''
+        })
+      }
+      continue
+    }
+
+    // Detail bullets: - <span id="enchant-overclocking" ...></span>**超頻**：...
+    if (trimmed.startsWith('- ') && trimmed.includes('id="enchant-')) {
+      const ids = [...trimmed.matchAll(/id="enchant-([a-z0-9_]+)"/g)].map((m) => m[1])
+      const cleanDetail = stripParentheticalNotes(stripInlineMarkdown(trimmed.slice(2)))
+      for (const id of ids) {
+        const entry = byId.get(id)
+        if (entry && cleanDetail) {
+          entry.detail = cleanDetail
+        }
+      }
+    }
+  }
+  return byId
 }
 
 function parseTableRow(line) {
@@ -69,6 +206,35 @@ function extractFirstCodeToken(cell) {
   return m ? m[1] : null
 }
 
+function buildCompactTable(headerLabels, rawRows) {
+  // Drop purely visual icon columns (e.g. "圖示")
+  const keepCols = []
+  for (let c = 0; c < headerLabels.length; c++) {
+    if (headerLabels[c] === '圖示') continue
+    keepCols.push(c)
+  }
+  if (keepCols.length === 0 || rawRows.length === 0) return null
+
+  const headers = keepCols.map((c) => headerLabels[c])
+  const rows = []
+  for (const row of rawRows.slice(0, MAX_TABLE_ROWS)) {
+    const cells = keepCols.map((c) => simplifyCell(stripInlineMarkdown(row[c] || '')))
+    if (cells.some((cell) => cell.length > 0)) {
+      rows.push(cells)
+    }
+  }
+  if (rows.length === 0) return null
+  return { headers, rows }
+}
+
+function isUsableLine(rawClean) {
+  const withoutNotes = stripParentheticalNotes(rawClean)
+  if (!withoutNotes || withoutNotes.length < 4) return false
+  if (/[：:]$/.test(withoutNotes)) return false
+  if (NOISE_LINE_RE.test(withoutNotes)) return false
+  return true
+}
+
 function parseItemMarkdown(filePath) {
   const raw = fs.readFileSync(filePath, 'utf8')
   const withoutFm = raw.replace(/^---\r?\n[\s\S]*?\r?\n---(?:\r?\n|$)/, '')
@@ -76,49 +242,60 @@ function parseItemMarkdown(filePath) {
   const lines = withoutScript.split(/\r?\n/)
 
   let pageTitle = ''
-  let introLines = []
+  const introLines = []
+  const infobox = []
   let currentH2 = null
   let currentH3 = null
-  const h2Blocks = []
-  const h3ByName = new Map()
+  const obtainLines = []
+  let obtainTable = null
+  const usageLines = []
+  let usageTable = null
+  const h3UsageByName = new Map() // itemName -> string[]
   const catalogKinds = []
-  const explicitItems = new Map() // key -> { name, meta, note }
+  const explicitItems = new Map() // key -> { name }
+  const summaryByName = new Map() // itemName -> { what?, obtain? }
   const modelPaths = new Set()
 
-  // Extract custom texture model paths for fallback ITEM_MODEL matching
   for (const m of withoutScript.matchAll(/\/textures\/(?:item|block)\/custom\/([a-z0-9_/-]+)\.png/gi)) {
     const clean = m[1].replace(/__(?:off|on|up|down|north|south|east|west).*$/i, '')
     if (clean) modelPaths.add(clean.toLowerCase())
   }
-
   for (const m of withoutScript.matchAll(/<CatRealmItemIds[^>]*kind="([^"]+)"/g)) {
     catalogKinds.push(m[1])
   }
 
+  let inIntro = false
+  let inInfobox = false
   let inFigure = false
   let inDetails = false
-  let inCallout = false
-  let calloutTitle = ''
   let i = 0
-
-  const pushBulletToCurrent = (text) => {
-    const cleaned = stripInlineMarkdown(text)
-    if (!cleaned) return
-    if (currentH3) {
-      let arr = h3ByName.get(currentH3)
-      if (!arr) {
-        arr = []
-        h3ByName.set(currentH3, arr)
-      }
-      arr.push(cleaned)
-    } else if (currentH2) {
-      currentH2.lines.push(cleaned)
-    }
-  }
 
   while (i < lines.length) {
     const line = lines[i]
     const trimmed = line.trim()
+
+    if (trimmed === '<div class="mc-item-intro">') {
+      inIntro = true
+      i++
+      continue
+    }
+    if (trimmed === '<div class="mc-item-infobox">') {
+      inIntro = false
+      inInfobox = true
+      i++
+      continue
+    }
+    if (trimmed === '</div>') {
+      if (inFigure) {
+        inFigure = false
+      } else if (inInfobox) {
+        inInfobox = false
+      } else if (inIntro) {
+        inIntro = false
+      }
+      i++
+      continue
+    }
 
     if (trimmed.startsWith('<figure') || trimmed.startsWith('<div class="mc-block-showcase')) {
       inFigure = true
@@ -126,9 +303,7 @@ function parseItemMarkdown(filePath) {
       continue
     }
     if (inFigure) {
-      if (trimmed.includes('</figure>') || trimmed === '</div>') {
-        inFigure = false
-      }
+      if (trimmed.includes('</figure>')) inFigure = false
       i++
       continue
     }
@@ -144,12 +319,8 @@ function parseItemMarkdown(filePath) {
       continue
     }
 
-    // Stop before footer "相關頁面："
-    if (trimmed === '---' || trimmed.startsWith('相關頁面：')) {
-      break
-    }
+    if (trimmed === '---' || trimmed.startsWith('相關頁面：')) break
 
-    // Headings
     const h1Match = trimmed.match(/^#\s+(.+)$/)
     if (h1Match && !pageTitle) {
       pageTitle = stripInlineMarkdown(h1Match[1])
@@ -159,10 +330,10 @@ function parseItemMarkdown(filePath) {
 
     const h2Match = trimmed.match(/^##\s+(.+?)(?:\s*\{#[^}]+\})?$/)
     if (h2Match) {
-      const title = stripInlineMarkdown(h2Match[1])
+      inIntro = false
+      inInfobox = false
       currentH3 = null
-      currentH2 = { title, lines: [] }
-      h2Blocks.push(currentH2)
+      currentH2 = stripInlineMarkdown(h2Match[1])
       i++
       continue
     }
@@ -170,31 +341,17 @@ function parseItemMarkdown(filePath) {
     const h3Match = trimmed.match(/^###\s+(.+?)(?:\s*\{#[^}]+\})?$/)
     if (h3Match) {
       currentH3 = stripInlineMarkdown(h3Match[1])
-      if (!h3ByName.has(currentH3)) {
-        h3ByName.set(currentH3, [])
+      if (currentH2 === '使用方法' && !h3UsageByName.has(currentH3)) {
+        h3UsageByName.set(currentH3, [])
       }
       i++
       continue
     }
 
-    // Callout blocks (> [!TIP] / > [!WARNING] / > [!NOTE])
+    // Skip callouts to keep cards focused
     if (trimmed.startsWith('>')) {
-      const calloutHeader = trimmed.match(/^>\s*\[!(NOTE|TIP|WARNING|IMPORTANT|CAUTION)\]\s*(.*)$/i)
-      if (calloutHeader) {
-        inCallout = true
-        calloutTitle = calloutHeader[2]?.trim() || ''
-      } else if (inCallout) {
-        const body = stripInlineMarkdown(trimmed.replace(/^>\s*/, ''))
-        if (body && !body.includes('資料仍會調整')) {
-          pushBulletToCurrent(calloutTitle ? `${calloutTitle}：${body}` : body)
-          calloutTitle = ''
-        }
-      }
       i++
       continue
-    } else {
-      inCallout = false
-      calloutTitle = ''
     }
 
     // Markdown tables
@@ -210,63 +367,57 @@ function parseItemMarkdown(filePath) {
         }
 
         const headerLabels = headerCells.map(stripInlineMarkdown)
-        const idCol = headerLabels.findIndex((h) => h === '物品 ID' || h === '代碼')
-        const nameCol = headerLabels.findIndex((h) => h === '名稱' || h === '物品')
 
-        if (idCol >= 0) {
-          // Multi-item table with explicit 物品 ID column
-          for (const row of tableRows) {
-            const key = extractFirstCodeToken(row[idCol] || '')
-            if (!key) continue
-            const itemName = nameCol >= 0 ? stripInlineMarkdown(row[nameCol] || '') : pageTitle
-            const extras = []
-            for (let c = 0; c < headerLabels.length && c < row.length; c++) {
-              if (c === idCol || c === nameCol || headerLabels[c] === '圖示') continue
-              const val = stripInlineMarkdown(row[c] || '')
-              if (val) extras.push(`${headerLabels[c]}：${val}`)
-            }
-            if (!explicitItems.has(key)) {
-              explicitItems.set(key, {
-                name: itemName || pageTitle,
-                meta: extras.join(' · ')
-              })
-            }
-          }
-        } else if (headerLabels.length === 2 && (headerLabels[0] === '項目' || headerLabels[0] === '屬性')) {
-          // 2-column key-value info table (e.g. command-proxy.md, catnip.md)
-          const kv = {}
-          let foundId = null
+        if (inInfobox) {
           for (const row of tableRows) {
             const k = stripInlineMarkdown(row[0] || '')
-            const vRaw = row[1] || ''
-            const v = stripInlineMarkdown(vRaw)
-            if (k === '物品 ID') {
-              foundId = extractFirstCodeToken(vRaw)
-            } else if (k && v) {
-              kv[k] = v
+            const v = simplifyCell(stripInlineMarkdown(row[1] || ''))
+            if (k && v) {
+              infobox.push([k, v])
             }
           }
-          if (foundId) {
-            const name = kv['遊戲內名稱'] || pageTitle
-            const metaParts = Object.entries(kv)
-              .filter(([k]) => k !== '遊戲內名稱')
-              .map(([k, v]) => `${k}：${v}`)
-            explicitItems.set(foundId, { name, meta: metaParts.join(' · ') })
-          } else if (!inDetails && currentH2) {
-            for (const [k, v] of Object.entries(kv)) {
-              pushBulletToCurrent(`${k}：${v}`)
-            }
-          }
-        } else if (!inDetails && currentH2 && tableRows.length <= 8 && headerLabels.length <= 4) {
-          // Small informative table -> condense rows into readable lines
+          continue
+        }
+
+        const idCol = headerLabels.findIndex((h) => h === '物品 ID' || h === '代碼')
+        const nameCol = headerLabels.findIndex((h) => h === '名稱' || h === '物品' || h === '鑰匙')
+
+        if (idCol >= 0) {
           for (const row of tableRows) {
-            const parts = []
+            const key = extractFirstCodeToken(row[idCol] || '')
+            if (!key || explicitItems.has(key)) continue
+            const itemName = nameCol >= 0 ? stripInlineMarkdown(row[nameCol] || '') : pageTitle
+            explicitItems.set(key, { name: itemName || pageTitle })
+          }
+          continue
+        }
+
+        // Capture structured tables inside 獲取方式 / 使用方法 / 其他機率分節
+        if (currentH2 === '獲取方式' && !obtainTable) {
+          obtainTable = buildCompactTable(headerLabels, tableRows)
+        } else if (currentH2 === '使用方法' && !usageTable) {
+          usageTable = buildCompactTable(headerLabels, tableRows)
+        } else if (currentH2 === '其他' && currentH3 && currentH3.includes('機率') && !usageTable) {
+          usageTable = buildCompactTable(headerLabels, tableRows)
+        } else if (currentH2 === '其他' && nameCol >= 0) {
+          // Harvest per-item retail price / summary from "價格與用途總覽" tables (e.g. utility-items.md)
+          for (const row of tableRows) {
+            const itemName = stripInlineMarkdown(row[nameCol] || '')
+            if (!itemName) continue
+            const info = summaryByName.get(itemName) || {}
             for (let c = 0; c < headerLabels.length && c < row.length; c++) {
+              if (c === nameCol || headerLabels[c] === '圖示') continue
+              const col = headerLabels[c]
               const val = stripInlineMarkdown(row[c] || '')
-              if (val) parts.push(c === 0 ? val : `${headerLabels[c]} ${val}`)
+              if (!val) continue
+              if (/零售價|價格/.test(col)) {
+                info.obtain = `零售價 ${val}`
+              } else if (/用途|摘要|行為|個性|效果/.test(col)) {
+                info.what = simplifySentence(val, true)
+              }
             }
-            if (parts.length > 0) {
-              pushBulletToCurrent(parts.join('｜'))
+            if (info.what || info.obtain) {
+              summaryByName.set(itemName, info)
             }
           }
         }
@@ -274,47 +425,83 @@ function parseItemMarkdown(filePath) {
       }
     }
 
-    if (inDetails || !trimmed || trimmed.startsWith('<')) {
+    if (inDetails || inInfobox || !trimmed || trimmed.startsWith('<')) {
       i++
       continue
     }
 
-    // Bullet points or plain text paragraphs
+    // Intro text (before first H2)
     if (!currentH2) {
       const cleaned = stripInlineMarkdown(trimmed)
-      if (cleaned) introLines.push(cleaned)
-    } else {
-      const bulletMatch = trimmed.match(/^[-*]\s+(.+)$/)
-      if (bulletMatch) {
-        pushBulletToCurrent(bulletMatch[1])
-      } else if (!trimmed.startsWith('|')) {
-        pushBulletToCurrent(trimmed)
+      if (cleaned && !NOISE_LINE_RE.test(cleaned)) {
+        introLines.push(cleaned)
       }
+      i++
+      continue
+    }
+
+    // Skip indented sub-bullets so summaries stay crisp
+    if (/^\s{2,}[-*]\s+/.test(line)) {
+      i++
+      continue
+    }
+
+    const bulletMatch = trimmed.match(/^[-*]\s+(.+)$/)
+    const contentText = bulletMatch ? bulletMatch[1] : (!trimmed.startsWith('|') ? trimmed : '')
+    const rawClean = stripInlineMarkdown(contentText)
+
+    if (currentH2 === '獲取方式' && isUsableLine(rawClean) && obtainLines.length < MAX_OBTAIN_LINES) {
+      obtainLines.push(simplifySentence(rawClean, true))
+    } else if (currentH2 === '使用方法' && isUsableLine(rawClean)) {
+      const simplified = simplifySentence(rawClean, true)
+      if (currentH3) {
+        const arr = h3UsageByName.get(currentH3)
+        if (arr && arr.length < MAX_USAGE_LINES) {
+          arr.push(simplified)
+        }
+      }
+      if (usageLines.length < MAX_USAGE_LINES) {
+        usageLines.push(simplified)
+      }
+    } else if (
+      currentH2 === '其他' &&
+      currentH3 &&
+      currentH3.includes('機率') &&
+      rawClean.includes('%') &&
+      isUsableLine(rawClean) &&
+      usageLines.length <= MAX_USAGE_LINES
+    ) {
+      usageLines.push(simplifySentence(rawClean, true))
     }
     i++
   }
 
-  const sections = []
-  for (const block of h2Blocks) {
-    if (/^(物品\s*ID|基本資訊|總覽與價格|.*一覽|物品屬性與\s*ID)$/i.test(block.title)) {
-      continue
-    }
-    const trimmedLines = block.lines.slice(0, MAX_LINES_PER_SECTION)
-    if (trimmedLines.length > 0) {
-      sections.push({ title: block.title, lines: trimmedLines })
-    }
-    if (sections.length >= MAX_SECTIONS_PER_ITEM) break
-  }
-
   return {
     pageTitle,
-    summary: introLines.join(' ').trim(),
-    sections,
-    h3ByName,
+    what: simplifySentence(introLines.join(' ').trim(), false),
+    infobox,
+    obtain: obtainLines,
+    obtainTable,
+    usage: usageLines,
+    usageTable,
+    h3UsageByName,
+    summaryByName,
     catalogKinds,
     explicitItems,
     modelPaths: [...modelPaths]
   }
+}
+
+function filterTableForItem(table, itemName) {
+  if (!table || !itemName || table.rows.length <= 1) return null
+  // Only filter if first column looks like an item/key name column matching this exact item
+  const firstHeader = table.headers[0] || ''
+  if (!/^(?:名稱|物品|鑰匙|類型|寶箱)$/.test(firstHeader)) return null
+  const matched = table.rows.filter((r) => r[0] === itemName)
+  if (matched.length === 1) {
+    return { headers: table.headers, rows: matched }
+  }
+  return null
 }
 
 function main() {
@@ -369,8 +556,23 @@ function main() {
     }
   }
 
-  // 2. CatRealm items from docs/items/*.md + itemCatalogData.ts (pages deduplicated by pagePath)
+  // 2. CatRealm items: standardized what / infobox / obtain(+table) / usage(+table)
+  const specialEnchants = parseSpecialEnchants()
   const pages = {}
+  const magicWeaponsMdPath = path.join(ITEMS_DIR, 'magic-weapons.md')
+  if (fs.existsSync(magicWeaponsMdPath)) {
+    const parsedMagic = parseItemMarkdown(magicWeaponsMdPath)
+    const magicPageObj = {
+      title: parsedMagic.pageTitle,
+      what: parsedMagic.what,
+      infobox: parsedMagic.infobox,
+      obtain: parsedMagic.obtain,
+      usage: parsedMagic.usage
+    }
+    if (parsedMagic.obtainTable) magicPageObj.obtainTable = parsedMagic.obtainTable
+    if (parsedMagic.usageTable) magicPageObj.usageTable = parsedMagic.usageTable
+    pages['/items/magic-weapons.html'] = magicPageObj
+  }
   const items = {}
   const modelAliasMap = {}
   const mdFiles = fs
@@ -384,52 +586,165 @@ function main() {
     const parsed = parseItemMarkdown(path.join(ITEMS_DIR, file))
     let registeredAny = false
 
-    // Collect items from <CatRealmItemIds kind="..." />
     for (const kind of parsed.catalogKinds) {
       const cfg = ITEM_CATALOG_CONFIGS[kind]
       if (!cfg) continue
       for (const entry of cfg.items) {
-        const metaParts = []
-        if (entry.groupLabel) metaParts.push(entry.groupLabel)
-        if (entry.subGroupLabel) metaParts.push(entry.subGroupLabel)
-        if (entry.meta) metaParts.push(entry.meta)
-        if (entry.note) metaParts.push(entry.note)
-        items[entry.id] = {
+        const itemEntry = {
           itemKey: entry.id,
           name: entry.name,
-          meta: metaParts.join(' · '),
           pagePath
         }
+
+        if (kind === 'mimicry-card') {
+          // For mimicry cards, entry.meta is the skill usage/cooldown and entry.note is passive/constraints
+          if (entry.groupLabel) {
+            const odds = MIMICRY_GROUP_ODDS[entry.groupLabel]
+            itemEntry.obtain = odds
+              ? `開啟能力卡包取得（${entry.groupLabel}：${odds}）。`
+              : `開啟能力卡包取得（${entry.groupLabel}）。`
+          }
+          const usageList = []
+          if (entry.meta) usageList.push(entry.meta)
+          if (entry.note) usageList.push(entry.note)
+          if (usageList.length > 0) itemEntry.usage = usageList
+        } else if (kind === 'relics') {
+          itemEntry.obtain = `${entry.groupLabel}（迷宮遠征寶箱／遺骸，須成功撤離）：一般寶箱 15%／稀有 30%／傳說 50%／神話 100%。`
+          if (entry.note) {
+            itemEntry.usage = [simplifySentence(entry.note, true)]
+          }
+        } else if (kind === 'cooked-seafood') {
+          if (entry.meta) {
+            itemEntry.obtain = entry.meta
+          }
+          if (entry.group === 'raw') {
+            itemEntry.usage = [
+              '生的不能吃，須放入熔爐（10 秒）、煙燻爐（5 秒）或營火（30 秒）烤熟後食用。',
+              '對空中右鍵可放進準星 5 格內水裡。'
+            ]
+          } else {
+            itemEntry.usage = ['食用後可回復飢餓值並解鎖食譜圖鑑，體型越大回復越多。']
+          }
+          if (entry.note) {
+            itemEntry.usage.push(entry.note)
+          }
+        } else if (kind === 'style-gear') {
+          const obtainParts = ['貓幣抽獎']
+          if (entry.groupLabel) obtainParts.push(entry.groupLabel)
+          if (entry.meta) obtainParts.push(entry.meta)
+          itemEntry.obtain = obtainParts.join(' · ')
+          if (entry.note) {
+            itemEntry.usage = [entry.note, '功能、耐久度與附魔皆與原版底材相同，僅外觀不同。']
+          }
+        } else if (kind === 'season-weapons') {
+          const parts = []
+          if (entry.meta) parts.push(`${entry.meta} 王者牌位結算獎勵`)
+          if (entry.groupLabel) parts.push(entry.groupLabel)
+          if (parts.length > 0) itemEntry.obtain = parts.join(' · ')
+          if (entry.note) itemEntry.usage = [entry.note]
+        } else {
+          const obtainParts = []
+          if (entry.groupLabel) obtainParts.push(entry.groupLabel)
+          if (entry.subGroupLabel) obtainParts.push(entry.subGroupLabel)
+          if (entry.meta) obtainParts.push(entry.meta)
+          if (obtainParts.length > 0) {
+            itemEntry.obtain = obtainParts.join(' · ')
+          }
+          if (entry.note) {
+            itemEntry.usage = [simplifySentence(entry.note, true)]
+          }
+        }
+
+        items[entry.id] = itemEntry
         registeredAny = true
       }
     }
 
-    // Collect items explicitly listed in tables
     for (const [itemKey, info] of parsed.explicitItems.entries()) {
-      const h3Lines = parsed.h3ByName.get(info.name)
-      const entry = {
+      const itemName = info.name || parsed.pageTitle
+      const itemEntry = {
         itemKey,
-        name: info.name || parsed.pageTitle,
-        meta: info.meta || '',
+        name: itemName,
         pagePath
       }
+      const extra = parsed.summaryByName.get(itemName)
+      if (extra?.what) itemEntry.what = extra.what
+      if (extra?.obtain) itemEntry.obtain = extra.obtain
+
+      const h3Lines = parsed.h3UsageByName.get(itemName)
       if (h3Lines && h3Lines.length > 0) {
-        entry.extraSection = {
-          title: info.name,
-          lines: h3Lines.slice(0, MAX_LINES_PER_SECTION)
+        itemEntry.usage = h3Lines.slice(0, MAX_USAGE_LINES)
+      }
+
+      const matchedObtainRow = filterTableForItem(parsed.obtainTable, itemName)
+      if (matchedObtainRow) {
+        itemEntry.obtainTable = matchedObtainRow
+      }
+      const matchedUsageRow = filterTableForItem(parsed.usageTable, itemName)
+      if (matchedUsageRow) {
+        itemEntry.usageTable = matchedUsageRow
+      }
+
+      // Enrich enchant stones with per-enchant effect, limits, and full details from special-enchants.md
+      if (itemKey.startsWith('enchant_breakthrough.stone.')) {
+        const enchantId = itemKey.slice('enchant_breakthrough.stone.'.length)
+        const ench = specialEnchants.get(enchantId)
+        if (ench) {
+          itemEntry.what = `${ench.name}（最高 ${ench.maxLevel} 級）：${ench.effect}`
+          itemEntry.infobox = [
+            ['類型', '突破材料（附魔石）'],
+            ['最高等級', ench.maxLevel],
+            ['可突破物品', ench.targets],
+            ['衝突附魔', ench.conflicts],
+            ['可堆疊數量', '1（不可堆疊）'],
+            ['正常遊玩是否可以獲得', ench.obtain === '暫無' ? '不可以（目前暫無來源）' : '可以']
+          ]
+          if (ench.obtain === '暫無') {
+            itemEntry.obtain = '目前尚未開放取得。'
+          } else if (RARE_ENCHANT_STONES.has(enchantId)) {
+            itemEntry.obtain = '首領試煉結算寶箱掉落（稀有附魔石，單種：簡單 0.20%／普通 1.00%／困難 2.00%）；或王者賽季獎勵隨機 × 2。'
+          } else {
+            itemEntry.obtain = '首領試煉結算寶箱掉落（一般附魔石，單種約：簡單 1.36%／普通 1.82%／困難 2.05%）；或王者賽季獎勵隨機 × 2。'
+          }
+          const stoneUsage = ['於附魔突破台搭配對應精煉板、鑽石與經驗進行突破，僅成功時消耗。']
+          if (ench.detail) {
+            stoneUsage.push(ench.detail)
+          }
+          itemEntry.usage = stoneUsage
         }
       }
-      items[itemKey] = entry
+
+      // Enrich refining plates with exact drop odds and target tools/equipment
+      if (itemKey.startsWith('enchant_breakthrough.plate.')) {
+        const plateSlug = itemKey.slice('enchant_breakthrough.plate.'.length)
+        itemEntry.obtain = plateSlug === 'tool'
+          ? '首領試煉結算寶箱掉落（簡單 13.60%／普通 10.60%／困難 8.40%）；或王者賽季獎勵隨機 × 1。'
+          : '首領試煉結算寶箱掉落（簡單 3.40%／普通 2.65%／困難 2.10%）；或王者賽季獎勵隨機 × 1。'
+        const targetTools = PLATE_TARGETS[plateSlug]
+        if (targetTools) {
+          itemEntry.usage = [
+            `適用裝備：${targetTools}`,
+            '於附魔突破台搭配附魔石、鑽石與經驗進行突破，僅成功時消耗。'
+          ]
+        }
+      }
+
+      if (itemKey === 'mimicry_card_draw') {
+        itemEntry.usage = [
+          '主手拿著能力卡包按右鍵，直接抽出一張綁定本人的能力卡。',
+          '開包機率：少見 95%（9 種，單張約 10.6%）、稀有 4%（6 種，單張約 0.67%）、史詩 1%（3 種，單張約 0.33%）。'
+        ]
+      }
+
+      items[itemKey] = itemEntry
       registeredAny = true
     }
 
-    // Pages without /special item IDs (e.g. nekodragon-whistle, lucky-clover): key by synthetic wiki.<slug> + modelPaths
     if (parsed.catalogKinds.length === 0 && parsed.explicitItems.size === 0 && parsed.modelPaths.length > 0) {
       const syntheticKey = `wiki.${slug.replace(/-/g, '_')}`
       items[syntheticKey] = {
         itemKey: syntheticKey,
         name: parsed.pageTitle,
-        meta: '',
         pagePath
       }
       for (const mp of parsed.modelPaths) {
@@ -439,16 +754,21 @@ function main() {
     }
 
     if (registeredAny) {
-      pages[pagePath] = {
+      const pageObj = {
         title: parsed.pageTitle,
-        summary: parsed.summary,
-        sections: parsed.sections
+        what: parsed.what,
+        infobox: parsed.infobox,
+        obtain: parsed.obtain,
+        usage: parsed.usage
       }
+      if (parsed.obtainTable) pageObj.obtainTable = parsed.obtainTable
+      if (parsed.usageTable) pageObj.usageTable = parsed.usageTable
+      pages[pagePath] = pageObj
     }
   }
 
   const payload = {
-    schemaVersion: 1,
+    schemaVersion: SCHEMA_VERSION,
     dataVersion,
     baseUrl: SITE_BASE_URL,
     elements,
@@ -463,7 +783,7 @@ function main() {
 
   const sizeKB = (fs.statSync(OUTPUT_PATH).size / 1024).toFixed(1)
   console.log(
-    `Built ${path.relative(ROOT_DIR, OUTPUT_PATH)} (${sizeKB} KB): ${Object.keys(magicWeapons).length} magic weapons (${totalSkills} skills, ${gifCount} GIFs), ${Object.keys(items).length} items, ${Object.keys(modelAliasMap).length} model aliases.`
+    `Built ${path.relative(ROOT_DIR, OUTPUT_PATH)} (${sizeKB} KB, schema v${SCHEMA_VERSION}): ${Object.keys(magicWeapons).length} magic weapons (${totalSkills} skills, ${gifCount} GIFs), ${Object.keys(items).length} items, ${Object.keys(modelAliasMap).length} model aliases.`
   )
 }
 

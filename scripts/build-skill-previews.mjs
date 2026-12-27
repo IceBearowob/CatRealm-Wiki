@@ -153,7 +153,7 @@ async function encodePreviewGif(srcMp4, dstGif) {
   const ffArgs = [
     '-y', '-hide_banner', '-loglevel', 'error',
     '-i', srcMp4,
-    '-vf', 'fps=10,scale=288:-1:flags=lanczos,split[s0][s1];[s0]palettegen=max_colors=96:stats_mode=diff[p];[s1][p]paletteuse=dither=bayer:bayer_scale=3',
+    '-vf', 'fps=12,scale=640:-1:flags=lanczos,split[s0][s1];[s0]palettegen=max_colors=256:stats_mode=diff[p];[s1][p]paletteuse=dither=sierra2_4a',
     '-loop', '0',
     dstGif
   ]

@@ -50,7 +50,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: docs/public/media/magic/gif
-          key: magic-gif-v1-${{ hashFiles('docs/public/media/magic/*.mp4') }}
+          key: magic-gif-v2-${{ hashFiles('docs/public/media/magic/*.mp4') }}
 
       - name: Generate magic skill preview GIFs
         if: steps.cache-magic-gif.outputs.cache-hit != 'true'
