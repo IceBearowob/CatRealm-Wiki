@@ -259,6 +259,28 @@ for (const weapon of MAGIC_WEAPONS) {
       errors.push(`[MagicWeapons] 缺少技能預覽影片 (${skill.key}): ${videoAsset}`)
     }
     referencedTextures.add(videoAsset)
+    // GIF 預覽由 CI 建置時轉檔產出，不納入版控；若本機存在則視為合法資源
+    const gifAsset = `/media/magic/gif/${skill.key}.gif`
+    if (publicSet.has(gifAsset)) {
+      referencedTextures.add(gifAsset)
+    }
+  }
+}
+
+// 3e. 驗證模組連動用靜態 JSON API（docs/public/api/wiki-items.json）
+const wikiItemsApiAsset = '/api/wiki-items.json'
+if (!publicSet.has(wikiItemsApiAsset)) {
+  errors.push(`[WikiApi] 缺少靜態索引檔: ${wikiItemsApiAsset}（請執行 npm run build:api）`)
+} else {
+  referencedTextures.add(wikiItemsApiAsset)
+  try {
+    const parsedApi = JSON.parse(fs.readFileSync(path.join(publicDir, 'api', 'wiki-items.json'), 'utf8'))
+    const apiWeaponCount = Object.keys(parsedApi.magicWeapons || {}).length
+    if (apiWeaponCount !== MAGIC_WEAPONS.length) {
+      errors.push(`[WikiApi] wiki-items.json 魔法武器數 (${apiWeaponCount}) 與 magicSystemData.ts (${MAGIC_WEAPONS.length}) 不符`)
+    }
+  } catch (err) {
+    errors.push(`[WikiApi] wiki-items.json 解析失敗: ${err.message}`)
   }
 }
 
