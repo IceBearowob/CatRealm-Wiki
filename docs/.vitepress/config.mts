@@ -324,7 +324,8 @@ export default defineConfigWithTheme<CatRealmThemeConfig>({
           { text: '貓草啟動器', link: 'https://catnip.live/' },
           { text: '公傳點網站', link: 'https://airdev.freedev.app/index.php' },
           { text: '貓域新手手冊', link: 'https://drive.google.com/file/d/1Eh_P6hJIwS0n8759GS3Q-n7Hd2ERRSDs/view?usp=sharing' },
-          { text: 'MyCompass小工具', link: 'https://discord.com/channels/1546426739369058354/1583146633623904346' }
+          { text: 'MyCompass小工具', link: 'https://discord.com/channels/1546426739369058354/1583146633623904346' },
+          { text: 'CatRealm-Additions', link: 'https://github.com/IceBearowob/CatRealm-Additions' }
         ]
       },
       {
