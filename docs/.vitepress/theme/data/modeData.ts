@@ -123,18 +123,9 @@ export const MODE_CATEGORIES: readonly ModeCategoryDefinition[] = [
     id: 'limited',
     rawName: '活動',
     title: '&f&l活動',
-    lore: '&f 定期舉辦的比賽\n\n&7  天魔滅世（測試中）\n&7  天魔滅世',
+    lore: '&f 定期舉辦的比賽\n\n&7  天魔滅世',
     icon: '/textures/item/menu/root/mode/category/limited.png',
     modes: [
-      {
-        id: 'armageddon_war_trial',
-        rawName: '天魔滅世（測試中）',
-        title: '&f天魔滅世（測試中）',
-        tile0: '/textures/item/menu/root/mode/armageddon_war_trial__tile_0.png',
-        tile1: '/textures/item/menu/root/mode/armageddon_war_trial__tile_1.png',
-        link: '/mechanics/mode/armageddon-trial',
-        ready: true
-      },
       {
         id: 'armageddon_war',
         rawName: '天魔滅世',

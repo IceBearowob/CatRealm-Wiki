@@ -523,7 +523,7 @@ const MIMICRY_CARD_ITEMS: ItemCatalogEntry[] = [
     groupLabel: '少見',
     tone: 'legendary',
     meta: '注視 14 格內生物蓄力 4 秒射雷射（3 傷／困難 5 傷＋挖掘疲勞 III 5 分鐘） · 冷卻 0.5 秒 · 耗耐久 12（約 83 次）',
-    note: '蓄力期間須保持視線；主手水中不耗氧'
+    note: '蓄力期間須保持視線；主手水中不耗氧；對玩家須實際造成傷害才會賦予挖掘疲勞'
   },
   {
     id: 'mimicry_card.guardian',
@@ -655,7 +655,7 @@ const MIMICRY_CARD_ITEMS: ItemCatalogEntry[] = [
     groupLabel: '史詩',
     tone: 'mythic',
     meta: '右鍵對 20 格內視線上第一隻生物施放穿牆音爆（10 傷＋擊退） · 冷卻 1 秒 · 耗耐久 20（約 50 次）',
-    note: '未對到目標不發動不扣耐久'
+    note: '未對到目標不發動不扣耐久；對玩家須實際造成傷害才會擊退'
   },
   {
     id: 'mimicry_card.wither',

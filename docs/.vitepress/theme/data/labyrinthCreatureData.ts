@@ -40,6 +40,7 @@ export interface LabyrinthFriendlyCreature {
   modelImage: string
   shinyModelImage: string
   bottleIcon: string
+  shinyBottleIcon: string
 }
 
 export interface LabyrinthHostileMob {
@@ -191,7 +192,8 @@ export const LABYRINTH_FRIENDLY_CREATURES: readonly LabyrinthFriendlyCreature[] 
       canTeleport: tier !== 'common',
       modelImage: `/images/creatures/labyrinth_creature_${key}.png`,
       shinyModelImage: `/images/creatures/labyrinth_creature_${key}_shiny.png`,
-      bottleIcon: `/textures/item/custom/infinite_labyrinth/bottle_${tier}.png`
+      bottleIcon: `/textures/item/custom/infinite_labyrinth/bottle/${key}.png`,
+      shinyBottleIcon: `/textures/item/custom/infinite_labyrinth/bottle/${key}_shiny.png`
     }
   }
 )

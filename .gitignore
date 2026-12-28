@@ -16,7 +16,6 @@ lerna-debug.log*
 # VitePress / 前端構建產物與快取
 docs/.vitepress/dist/
 docs/.vitepress/cache/
-docs/public/media/magic/gif/
 .vitepress/dist/
 .vitepress/cache/
 dist/

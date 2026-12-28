@@ -1180,18 +1180,6 @@ const TARGETS = [
     out: 'textures/block/custom/enderman_exile_core__off.png'
   },
   {
-    id: 'gift_box',
-    kind: 'block',
-    model: 'minecraft:block/custom/gift_box',
-    out: 'textures/block/custom/gift_box.png'
-  },
-  {
-    id: 'damaged_gift_box',
-    kind: 'block',
-    model: 'minecraft:block/custom/damaged_gift_box',
-    out: 'textures/block/custom/damaged_gift_box.png'
-  },
-  {
     id: 'surprise_box',
     kind: 'block',
     model: 'minecraft:block/custom/surprise_box',

@@ -63,7 +63,7 @@ export default defineConfigWithTheme<CatRealmThemeConfig>({
     siteTitle: 'CatRealm Wiki',
 
     // 全站統一顯示的資料版本（由 CatRealmPageVersion.vue 顯示於各頁頂部）
-    dataVersion: '26.12.61',
+    dataVersion: '26.12.64',
 
     // 左側側邊欄
     sidebar: [
@@ -119,7 +119,6 @@ export default defineConfigWithTheme<CatRealmThemeConfig>({
                   { text: '緊急任務', link: '/mechanics/mode/emergency-task' },
                   { text: '悠閒釣魚', link: '/mechanics/mode/leisure-fishing' },
                   { text: '休閒跑酷', link: '/mechanics/mode/leisure-parkour' },
-                  { text: '天魔滅世（測試中）', link: '/mechanics/mode/armageddon-trial' },
                   { text: '天魔滅世', link: '/mechanics/mode/armageddon' },
                   { text: '周年快樂', link: '/mechanics/mode/happy-anniversary' },
                   { text: '聖誕快樂', link: '/mechanics/mode/merry-christmas' }
@@ -297,7 +296,7 @@ export default defineConfigWithTheme<CatRealmThemeConfig>({
           },
           { text: '選單書', link: '/items/menu-book' },
           { text: '賽季武器', link: '/items/season-weapons' },
-          { text: '禮物盒與驚喜盒', link: '/items/gift-and-surprise-box' },
+          { text: '驚喜盒', link: '/items/surprise-box' },
           { text: '造型物品', link: '/items/style-gear' },
           { text: '頭飾', link: '/items/headgear' },
           { text: '玩偶', link: '/items/plush' },

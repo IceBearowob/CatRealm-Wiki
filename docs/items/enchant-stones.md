@@ -12,14 +12,14 @@
 | :--- | :--- |
 | 類型 | 突破材料 |
 | 可堆疊數量 | 1（不可堆疊） |
-| 正常遊玩是否可以獲得 | 可以（頂級「無限耐久」暫無來源） |
+| 正常遊玩是否可以獲得 | 可以（頂級「無限耐久」：天魔滅世贏得冠軍） |
 
 </div>
 </div>
 
 ## 獲取方式
 
-除頂級「無限耐久」目前尚未開放取得外，其餘 **27 種**附魔石皆可透過以下管道取得：
+除頂級「無限耐久」僅由 **[天魔滅世](/mechanics/mode/armageddon)** 贏得冠軍取得外，其餘 **27 種**附魔石皆可透過以下管道取得：
 
 - **[首領試煉](/mechanics/mode/boss-trial)**：通關後開啟 **[結算寶箱](/items/boss-trial-chest)** 依難度機率掉落（各難度一般／稀有附魔石與指定單種機率詳見寶箱頁）。
 - **[賽季獎勵](/mechanics/rank-live/rank)**：換季結算達 **王者（3,000 點以上）** 牌位時，系統會透過信件發放 **隨機附魔石 × 2**。
@@ -38,7 +38,7 @@
 | :--- | :--- | :--- |
 | **一般** | 鐵框、黃色名稱 | 共 **22 種** |
 | **稀有** | 金框、青色名稱 | `超頻`、`迷你化`、`巨大化`、`連跳`、`自動修補` 共 **5 種** |
-| **頂級** | 鑽石框、紫色名稱 | `無限耐久` 共 **1 種**（目前尚未開放取得） |
+| **頂級** | 鑽石框、紫色名稱 | `無限耐久` 共 **1 種**（天魔滅世贏得冠軍） |
 
 ### 附魔石圖鑑
 
@@ -73,7 +73,7 @@
 | <img :src="withBase('/textures/item/custom/enchant_breakthrough/stone/auto_repair.png')" width="24" alt="自動修補附魔石" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> [**自動修補附魔石**](/mechanics/special-enchants#enchant-auto_repair) | 稀有 |
 | <img :src="withBase('/textures/item/custom/enchant_breakthrough/stone/break_recovery.png')" width="24" alt="損毀救援附魔石" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> [**損毀救援附魔石**](/mechanics/special-enchants#enchant-break_recovery) | 一般 |
 | <img :src="withBase('/textures/item/custom/enchant_breakthrough/stone/eternal.png')" width="24" alt="不滅附魔石" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> [**不滅附魔石**](/mechanics/special-enchants#enchant-eternal) | 一般 |
-| <img :src="withBase('/textures/item/custom/enchant_breakthrough/stone/infinite_durability.png')" width="24" alt="無限耐久附魔石" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> [**無限耐久附魔石**](/mechanics/special-enchants#enchant-infinite_durability) | 頂級（暫無來源） |
+| <img :src="withBase('/textures/item/custom/enchant_breakthrough/stone/infinite_durability.png')" width="24" alt="無限耐久附魔石" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> [**無限耐久附魔石**](/mechanics/special-enchants#enchant-infinite_durability) | 頂級（天魔滅世贏得冠軍） |
 
 ## 物品 ID
 

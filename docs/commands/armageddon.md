@@ -14,7 +14,7 @@ pageClass: commands-page
 | **權限** | 一般玩家 |
 | **所屬插件** | `armageddonwar` |
 | **完整／別名指令** | `/armageddonwar:armageddon` |
-| **相關頁面** | [**天魔滅世**](/mechanics/mode/armageddon)、[**天魔滅世（測試中）**](/mechanics/mode/armageddon-trial) |
+| **相關頁面** | [**天魔滅世**](/mechanics/mode/armageddon) |
 
 ## 指令用法 {#sec-2}
 

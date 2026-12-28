@@ -133,7 +133,7 @@
 :::
 
 > [!NOTE]
-> 「無限耐久」附魔石目前尚未開放取得（來源暫無）；各特殊附魔的總表與詳細機制請參閱 **[特殊附魔](/mechanics/special-enchants)**，遊戲內物品說明請參閱 **[突破圖鑑](/guide/enchant)**。
+> 「無限耐久」附魔石取得來源為「天魔滅世贏得冠軍」；各特殊附魔的總表與詳細機制請參閱 **[特殊附魔](/mechanics/special-enchants)**，遊戲內物品說明請參閱 **[突破圖鑑](/guide/enchant)**。
 
 <script setup>
 import { withBase } from 'vitepress'

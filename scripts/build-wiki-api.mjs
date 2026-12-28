@@ -651,7 +651,7 @@ function main() {
   // 1. Magic weapons (45 weapons, 100 skills)
   const magicWeapons = {}
   let totalSkills = 0
-  let gifCount = 0
+  let mp4Count = 0
   for (const weapon of MAGIC_WEAPONS) {
     const itemKey = `magic_system.weapon.${weapon.key}`
     const skills = weapon.skills.map((sk) => {
@@ -659,7 +659,7 @@ function main() {
       const mp4Path = path.join(MP4_DIR, `${sk.key}.mp4`)
       const hasMp4 = fs.existsSync(mp4Path)
       const mp4Info = hasMp4 ? readMp4PreviewMeta(mp4Path) : null
-      if (hasMp4) gifCount++
+      if (hasMp4) mp4Count++
       const entry = {
         key: sk.key,
         name: sk.name,
@@ -667,7 +667,6 @@ function main() {
         costs: sk.costs,
         cooldown: sk.cooldown,
         description: sk.description,
-        previewGif: hasMp4 ? `/media/magic/gif/${sk.key}.gif` : null,
         previewMp4: hasMp4 ? `/media/magic/${sk.key}.mp4` : null
       }
       if (mp4Info) {
@@ -916,7 +915,7 @@ function main() {
 
   const sizeKB = (fs.statSync(OUTPUT_PATH).size / 1024).toFixed(1)
   console.log(
-    `Built ${path.relative(ROOT_DIR, OUTPUT_PATH)} (${sizeKB} KB, schema v${SCHEMA_VERSION}): ${Object.keys(magicWeapons).length} magic weapons (${totalSkills} skills, ${gifCount} GIFs), ${Object.keys(items).length} items, ${Object.keys(modelAliasMap).length} model aliases.`
+    `Built ${path.relative(ROOT_DIR, OUTPUT_PATH)} (${sizeKB} KB, schema v${SCHEMA_VERSION}): ${Object.keys(magicWeapons).length} magic weapons (${totalSkills} skills, ${mp4Count} MP4s), ${Object.keys(items).length} items, ${Object.keys(modelAliasMap).length} model aliases.`
   )
 }
 

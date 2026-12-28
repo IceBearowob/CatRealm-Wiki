@@ -39,7 +39,7 @@ function createCreatureItem(seed: CreatureSeed): FieldGuideItem {
       name: `&f${rawName}`,
       rawName,
       lore,
-      icon: `/textures/item/custom/infinite_labyrinth/bottle_${tier}.png`,
+      icon: `/textures/item/custom/infinite_labyrinth/bottle/${key}${shiny ? '_shiny' : ''}.png`,
       category: 'labyrinth',
       source
     }

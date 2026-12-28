@@ -40,10 +40,9 @@ pageClass: commands-page
 | `boss_trial_spawn_egg_mage` | 三相術士生怪蛋 | `boss_trial_spawn_egg_warlord` | 戰旗統領生怪蛋 |
 | `brown_mushroom_block` | 棕色蘑菇方塊 | `catnip` | 貓薄荷 |
 | `colored_headband` | 彩色頭帶 | `command_proxy` | 指令代理器 |
-| `damaged_gift_box` | 拆開的禮物盒 | `damaged_surprise_box` | 損壞的驚喜盒 |
-| `emergency_task_spawn_egg_bouncer` | 狂刃蹦魔生怪蛋 | `emergency_task_spawn_egg_gorge` | 噬界獄顎生怪蛋 |
-| `emergency_task_spawn_egg_strider` | 萬瞳蹺魔生怪蛋 | `enderman_exile_core` | 終界使者放逐核心 |
-| `gift_box` | 禮物盒 | `humanoid_armor_stand` | 盔甲座擬人化 |
+| `damaged_surprise_box` | 損壞的驚喜盒 | `emergency_task_spawn_egg_bouncer` | 狂刃蹦魔生怪蛋 |
+| `emergency_task_spawn_egg_gorge` | 噬界獄顎生怪蛋 | `emergency_task_spawn_egg_strider` | 萬瞳蹺魔生怪蛋 |
+| `enderman_exile_core` | 終界使者放逐核心 | `humanoid_armor_stand` | 盔甲座擬人化 |
 | `humanoid_armor_stand_spirit_enthusiastic` | 擬人化盔甲座靈魂（熱情） | `humanoid_armor_stand_spirit_grumpy` | 擬人化盔甲座靈魂（討厭） |
 | `humanoid_armor_stand_spirit_guardian` | 擬人化盔甲座靈魂（守衛） | `humanoid_armor_stand_spirit_hostile` | 擬人化盔甲座靈魂（敵對） |
 | `humanoid_armor_stand_spirit_mischievous` | 擬人化盔甲座靈魂（調皮） | `humanoid_armor_stand_spirit_timid` | 擬人化盔甲座靈魂（膽小） |

@@ -205,7 +205,7 @@ for (const item of LABYRINTH_FRIENDLY_CREATURES) {
       errors.push(`[Labyrinth] 奇幻生物區域不一致 (${item.key})`)
     }
   }
-  for (const asset of [item.modelImage, item.shinyModelImage, item.bottleIcon]) {
+  for (const asset of [item.modelImage, item.shinyModelImage, item.bottleIcon, item.shinyBottleIcon]) {
     if (!publicSet.has(asset)) {
       errors.push(`[Labyrinth] 缺少奇幻生物資源檔 (${item.key}): ${asset}`)
     }
@@ -259,11 +259,6 @@ for (const weapon of MAGIC_WEAPONS) {
       errors.push(`[MagicWeapons] 缺少技能預覽影片 (${skill.key}): ${videoAsset}`)
     }
     referencedTextures.add(videoAsset)
-    // GIF 預覽由 CI 建置時轉檔產出，不納入版控；若本機存在則視為合法資源
-    const gifAsset = `/media/magic/gif/${skill.key}.gif`
-    if (publicSet.has(gifAsset)) {
-      referencedTextures.add(gifAsset)
-    }
   }
 }
 

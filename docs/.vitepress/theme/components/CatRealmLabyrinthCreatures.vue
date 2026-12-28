@@ -259,8 +259,8 @@
           <div class="cr-cat-drops-title">對應捕捉瓶</div>
           <div class="cr-cat-drop-card">
             <img
-              :src="withBase(selectedFriendly.bottleIcon)"
-              :alt="`瓶裝${selectedFriendly.name}`"
+              :src="withBase(modalShowShiny ? selectedFriendly.shinyBottleIcon : selectedFriendly.bottleIcon)"
+              :alt="`瓶裝${modalShowShiny ? selectedFriendly.shinyName : selectedFriendly.name}`"
               class="cr-cat-pixel-icon"
             />
             <div class="cr-cat-drop-info">

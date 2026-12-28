@@ -44,7 +44,7 @@ pageClass: mc-wide-doc
 | <img :src="withBase('/textures/item/custom/enchant_breakthrough/stone/auto_repair.png')" width="20" alt="自動修補" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> [**自動修補**](#enchant-auto_repair) | III | 手持或裝備時每 **3～1 秒**修復 **5%** 損傷耐久（每點扣 **5～3** 經驗） | 修補、無限耐久 | 所有能突破的裝備 | [首領試煉](/mechanics/mode/boss-trial)、[賽季獎勵](/mechanics/rank-live/rank) |
 | <img :src="withBase('/textures/item/custom/enchant_breakthrough/stone/break_recovery.png')" width="20" alt="損毀救援" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> [<span class="mc-enchant-gold">**損毀救援**</span>](#enchant-break_recovery) | I | 物品即將損毀時立即回滿耐久並消耗此附魔 | 無限耐久 | 所有能突破的裝備 | [首領試煉](/mechanics/mode/boss-trial)、[賽季獎勵](/mechanics/rank-live/rank) |
 | <img :src="withBase('/textures/item/custom/enchant_breakthrough/stone/eternal.png')" width="20" alt="不滅" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> [<span class="mc-enchant-gold">**不滅**</span>](#enchant-eternal) | I | 掉落物不自然消失，免疫火、熔岩、仙人掌、爆炸與虛空 | 無 | 所有能突破的裝備 | [首領試煉](/mechanics/mode/boss-trial)、[賽季獎勵](/mechanics/rank-live/rank) |
-| <img :src="withBase('/textures/item/custom/enchant_breakthrough/stone/infinite_durability.png')" width="20" alt="無限耐久" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> [<span class="mc-enchant-gold">**無限耐久**</span>](#enchant-infinite_durability) | I | 使用時不消耗任何耐久度 | 損毀救援、修補、自動修補、耐久 | 所有能突破的裝備 | 暫無 |
+| <img :src="withBase('/textures/item/custom/enchant_breakthrough/stone/infinite_durability.png')" width="20" alt="無限耐久" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> [<span class="mc-enchant-gold">**無限耐久**</span>](#enchant-infinite_durability) | I | 使用時不消耗任何耐久度 | 損毀救援、修補、自動修補、耐久 | 所有能突破的裝備 | 天魔滅世贏得冠軍 |
 
 </div>
 
@@ -60,10 +60,10 @@ pageClass: mc-wide-doc
 
 - <span id="enchant-overclocking" class="mc-enchant-anchor"></span>**超頻**：主手生效，1～5 級方塊破壞速度增加 **20%／40%／60%／80%／100%**，**僅對玩家有效**。魔法武器也能使用「道具精煉板」突破超頻，每級縮短蓄力時間 **4%**（5 級縮短 **20%**）；若想縮短技能冷卻則須附原版「效率」。
 - <span id="enchant-ore_refining" class="mc-enchant-anchor"></span>**礦石熔煉**：主手生效，僅作用於以下方塊並直接掉落熔煉後成品（數量不變，保留幸運加成）：**鐵礦、銅礦、金礦**（含深板岩變體）→ 對應礦錠；**鐵／銅／金原礦方塊** → 鐵／銅／金方塊；**地獄金礦** → 無論掉幾粒皆統一換成 **1 個金錠**；**遠古遺骸** → 獄髓碎片。其他方塊不受影響。
-- <span id="enchant-critical_chance" class="mc-enchant-anchor"></span>**爆擊可能**：主手近戰生效，1～4 級有 **8%／12%／16%／20%** 機率造成兩倍傷害，觸發時會有音效與電火花；橫掃攻擊不算，身上有**虛弱**效果時不會觸發。
-- <span id="enchant-bloodsucking" class="mc-enchant-anchor"></span>**吸血**：近戰打中時（含矛的衝刺），1～4 級分別將造成傷害的 **4%／6%／8%／10%** 回復為生命值；攻擊被擋下或取消時不回血，弓箭等遠程攻擊不算。
+- <span id="enchant-critical_chance" class="mc-enchant-anchor"></span>**爆擊可能**：主手近戰生效，1～4 級有 **8%／12%／16%／20%** 機率造成兩倍傷害，觸發時會有音效與電火花；橫掃攻擊不算，身上有**虛弱**效果時不會觸發；**魔法武器的招式不會觸發**。
+- <span id="enchant-bloodsucking" class="mc-enchant-anchor"></span>**吸血**：近戰打中時（含矛的衝刺），1～4 級分別將造成傷害的 **4%／6%／8%／10%** 回復為生命值；攻擊被擋下或取消時不回血，弓箭等遠程攻擊不算；**魔法武器的招式不會觸發**。
 - <span id="enchant-wisdom" class="mc-enchant-anchor"></span>**智慧**：主手生效，擊殺生物時 1～5 級掉落經驗值增加 **10%／20%／30%／40%／50%**（四捨五入）；**終界龍與凋零怪**不適用。
-- <span id="enchant-frozen" class="mc-enchant-anchor"></span>**冰凍**：近戰打中一下即凍滿（如同陷在粉雪裡會變慢、凍滿時持續受傷），含重錘的下墜重擊；弓箭及被擋下或取消的攻擊不算。1～3 級每下延長結冰時間約 **5／6.25／7.5 秒**，可累加至最多約 **23.5 秒**。
+- <span id="enchant-frozen" class="mc-enchant-anchor"></span>**冰凍**：近戰打中一下即凍滿（如同陷在粉雪裡會變慢、凍滿時持續受傷），含重錘的下墜重擊；弓箭及被擋下或取消的攻擊不算；**魔法武器的招式不會觸發**。1～3 級每下延長結冰時間約 **5／6.25／7.5 秒**，可累加至最多約 **23.5 秒**。
 
 ### 盔甲、鞘翅與盾牌附魔
 

@@ -46,7 +46,7 @@
 | <img :src="withBase('/textures/item/menu/land/license/fly_on.png')" width="22" alt="自由飛行" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> | **自由飛行** | **開啟** | 允許於領地內進行仿創造模式飛行（會消耗領地飛行體力） |
 | <img :src="withBase('/textures/item/menu/land/license/container_on.png')" width="22" alt="改變容器" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> | **改變容器** | **關閉** | 允許從容器取出或放入物品、更改告示牌內容，以及**設定原版信標（烽火台）效果** |
 | <img :src="withBase('/textures/item/menu/land/license/drop_on.png')" width="22" alt="丟出物品" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> | **丟出物品** | **關閉** | 允許於領地內丟棄物品 |
-| <img :src="withBase('/textures/item/menu/land/license/pvp_on.png')" width="22" alt="玩家攻擊玩家" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> | **玩家攻擊玩家** | **關閉** | 雙方玩家皆須擁有此權限才能互相攻擊 |
+| <img :src="withBase('/textures/item/menu/land/license/pvp_on.png')" width="22" alt="玩家攻擊玩家" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> | **玩家攻擊玩家** | **關閉** | 雙方玩家皆須在受擊者所在領地擁有此權限才能互相攻擊（含魔法攻擊，同房隊友不會互傷） |
 | <img :src="withBase('/textures/item/menu/land/license/waypoint_on.png')" width="22" alt="設置傳送點" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> | **設置傳送點** | **關閉** | 允許使用床、重生錨、信標等設置傳送點 |
 | <img :src="withBase('/textures/item/menu/land/license/admin_on.png')" width="22" alt="管理員" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> | **管理員** | **關閉** | 允許編輯群組的成員與配置、提高分離上限、解鎖空島的區塊（只能在玩家權限設置） |
 

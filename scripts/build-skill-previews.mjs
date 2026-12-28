@@ -14,11 +14,9 @@ const CAPTURES_DIR = path.join(ROOT_DIR, 'tools', 'skill-recorder', 'captures')
 const OVERRIDES_PATH = path.join(ROOT_DIR, 'tools', 'skill-recorder', 'overrides.json')
 const REVIEW_HTML_PATH = path.join(ROOT_DIR, 'tools', 'skill-recorder', 'review.html')
 const PUBLISH_DIR = path.join(ROOT_DIR, 'docs', 'public', 'media', 'magic')
-const GIF_PUBLISH_DIR = path.join(PUBLISH_DIR, 'gif')
 
 const args = new Set(process.argv.slice(2))
 const shouldPublish = args.has('--publish')
-const shouldBuildGif = args.has('--gif')
 const shouldCheck = args.has('--check')
 const fromPublished = args.has('--from-published')
 const forceReencode = args.has('--force')
@@ -279,17 +277,6 @@ async function runComplianceCheck(weapons) {
   )
 }
 
-async function encodePreviewGif(srcMp4, dstGif) {
-  const ffArgs = [
-    '-y', '-hide_banner', '-loglevel', 'error',
-    '-i', srcMp4,
-    '-vf', 'fps=12,scale=640:-1:flags=lanczos,split[s0][s1];[s0]palettegen=max_colors=256:stats_mode=diff[p];[s1][p]paletteuse=dither=sierra2_4a',
-    '-loop', '0',
-    dstGif
-  ]
-  await execFileAsync('ffmpeg', ffArgs)
-}
-
 async function main() {
   const weapons = loadMagicWeapons()
 
@@ -302,9 +289,6 @@ async function main() {
 
   if (shouldPublish) {
     fs.mkdirSync(PUBLISH_DIR, { recursive: true })
-  }
-  if (shouldBuildGif) {
-    fs.mkdirSync(GIF_PUBLISH_DIR, { recursive: true })
   }
 
   const tasks = []
@@ -356,20 +340,6 @@ async function main() {
         publishBytes = fs.statSync(dstMp4).size
       }
 
-      if (shouldBuildGif) {
-        const pubMp4 = path.join(PUBLISH_DIR, `${sk.key}.mp4`)
-        if (fs.existsSync(pubMp4)) {
-          const dstGif = path.join(GIF_PUBLISH_DIR, `${sk.key}.gif`)
-          const needsGif =
-            forceReencode ||
-            !fs.existsSync(dstGif) ||
-            fs.statSync(pubMp4).mtimeMs > fs.statSync(dstGif).mtimeMs
-          if (needsGif) {
-            await encodePreviewGif(pubMp4, dstGif)
-          }
-        }
-      }
-
       entries[idx] = {
         key: sk.key,
         name: sk.name,
@@ -388,22 +358,6 @@ async function main() {
   }
 
   await Promise.all(Array.from({ length: CONCURRENCY }, () => worker()))
-
-  if (shouldBuildGif && !shouldPublish) {
-    let gifBuilt = 0
-    let gifBytes = 0
-    for (const e of entries) {
-      const dstGif = path.join(GIF_PUBLISH_DIR, `${e.key}.gif`)
-      if (fs.existsSync(dstGif)) {
-        gifBuilt++
-        gifBytes += fs.statSync(dstGif).size
-      }
-    }
-    console.log(
-      `Generated GIF previews in ${GIF_PUBLISH_DIR}: ${gifBuilt}/${entries.length} (${(gifBytes / 1024 / 1024).toFixed(2)} MB)`
-    )
-    return
-  }
 
   const presentCount = entries.filter((e) => e.exists).length
   const totalCaptureBytes = entries.reduce((s, e) => s + e.sizeBytes, 0)

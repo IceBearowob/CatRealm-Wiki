@@ -5,7 +5,7 @@ pageClass: commands-page
 
 # /room config
 
-本頁整理 [`/room`](/commands/room) 中 `config` 子指令的完整用法與下層參數，涵蓋一般玩家常見設定與全部 15 個模式的選項（[**迷宮遠征**](/commands/room-config-labyrinth) 的 31 個管理員子指令與 67 種生物／怪物代碼已獨立整理於專頁）。
+本頁整理 [`/room`](/commands/room) 中 `config` 子指令的完整用法與下層參數，涵蓋一般玩家常見設定與全部 14 個模式的選項（[**迷宮遠征**](/commands/room-config-labyrinth) 的 31 個管理員子指令與 67 種生物／怪物代碼已獨立整理於專頁）。
 
 > [!NOTE] 權限提醒
 > 房主可透過 `/room config <模式>` 調整一般玩家可用的房間設定（例如難度、分流、桌型與跑酷場地）；標示為「管理員（OP）」的選項僅限具備 OP 權限者執行。
@@ -81,7 +81,7 @@ pageClass: commands-page
 | :--- | :--- | :--- |
 | `/room config mini_games execute` | 管理員（OP） | 讓所有正在列隊的玩家立刻進入模式 |
 | `/room config mini_games game <遊戲代碼>` | 管理員（OP） | 指定遊戲類型立刻開一輪（全部 11 種代碼見下表） |
-| `/room config mini_games test <BOT 數量>` | 管理員（OP） | 測試用，帶指定數量的模擬玩家（`1～9`）立刻開場 |
+| `/room config mini_games test <BOT 數量> [<遊戲代碼>]` | 管理員（OP） | 測試用，帶指定數量的模擬玩家（`1～9`）立刻開場；可選填下方 11 種遊戲代碼 |
 
 #### 小遊戲代碼（`game`）
 
@@ -112,7 +112,7 @@ pageClass: commands-page
 | `/room config emergency_task execute` | 管理員（OP） | 讓所有正在列隊的玩家立刻進入模式 |
 | `/room config emergency_task exit` | 管理員（OP） | 結束並離開目前所在場次（**只能在模式內使用**） |
 | `/room config emergency_task script <Boss 代碼>` | 管理員（OP） | 選定特定 Boss 立刻開場：`bouncer_0`（狂刃蹦魔）、`gorge_0`（噬界獄顎）、`strider_0`（萬瞳蹺魔） |
-| `/room config emergency_task test <BOT 數量>` | 管理員（OP） | 測試用，帶指定數量的模擬玩家（`1～9`）立刻開場 |
+| `/room config emergency_task test <BOT 數量> [<Boss 代碼>]` | 管理員（OP） | 測試用，帶指定數量的模擬玩家（`1～9`）立刻開場；可選填 `bouncer_0`、`gorge_0`、`strider_0` |
 
 ### 悠閒釣魚（`leisure_fishing`） {#leisure-fishing}
 
@@ -130,15 +130,15 @@ pageClass: commands-page
 | :--- | :--- | :--- |
 | `/room config leisure_parkour terrain <場地>` | 一般玩家 | 選定指定場地：`medium_dungeon`（中型地下城）、`sky_ruins`（天空遺跡）、`spaceship`（太空船）、`stone_pillars`（石柱簇）、`random`（隨機） |
 
-### 天魔滅世（`armageddon_war` ／ `armageddon_war_trial`） {#armageddon}
+### 天魔滅世（`armageddon_war`） {#armageddon}
 
-對應模式：[**天魔滅世**](/mechanics/mode/armageddon)、[**天魔滅世（測試中）**](/mechanics/mode/armageddon-trial)
+對應模式：[**天魔滅世**](/mechanics/mode/armageddon)
 
 | 語法 | 權限 | 參數選項與說明 |
 | :--- | :--- | :--- |
-| `/room config <模式> execute` | 管理員（OP） | 讓所有正在列隊的玩家立刻進入模式 |
-| `/room config <模式> exit` | 管理員（OP） | 結束並離開目前所在場次（**只能在模式內使用**） |
-| `/room config <模式> test <BOT 數量>` | 管理員（OP） | 測試用，帶指定數量的模擬玩家（`1～9`）立刻開場 |
+| `/room config armageddon_war execute` | 管理員（OP） | 讓所有正在列隊的玩家立刻進入模式 |
+| `/room config armageddon_war exit` | 管理員（OP） | 結束並離開目前所在場次（**只能在模式內使用**） |
+| `/room config armageddon_war test <BOT 數量>` | 管理員（OP） | 測試用，帶指定數量的模擬玩家（`1～9`）立刻開場 |
 
 ### 周年快樂（`happy_anniversary`） {#happy-anniversary}
 
@@ -149,8 +149,7 @@ pageClass: commands-page
 | `/room config happy_anniversary channel <0～4>` | 一般玩家 | 選擇房間的分流編號（`0～4`） |
 | `/room config happy_anniversary execute` | 管理員（OP） | 讓所有正在列隊的玩家立刻進入模式 |
 | `/room config happy_anniversary exit` | 管理員（OP） | 結束並離開目前所在場次（**只能在模式內使用**） |
-| `/room config happy_anniversary santa <動作>` | 管理員（OP） | 在模式內操控「聖誕貓」（**預計棄用**）：`come`、`hit`、`idle`、`jump`、`laugh`、`remove`、`spawn`、`throw`、`walk` |
-| `/room config happy_anniversary terrain <場地>` | 管理員（OP） | 選定指定場地立刻開場：`castle_0`（城堡小鎮）、`christmas_town_0`（聖誕小鎮） |
+| `/room config happy_anniversary terrain <場地>` | 管理員（OP） | 選定指定場地立刻開場：`castle_0`（城堡小鎮） |
 
 ### 聖誕快樂（`merry_christmas`） {#merry-christmas}
 
@@ -161,9 +160,8 @@ pageClass: commands-page
 | `/room config merry_christmas channel <0～2>` | 一般玩家 | 選擇房間的分流編號（`0～2`） |
 | `/room config merry_christmas execute` | 管理員（OP） | 讓所有正在列隊的玩家立刻進入模式 |
 | `/room config merry_christmas exit` | 管理員（OP） | 結束並離開目前所在場次（**只能在模式內使用**） |
-| `/room config merry_christmas santa <動作>` | 管理員（OP） | 在模式內操控「聖誕貓」（**預計棄用**）：`come`、`hit`、`idle`、`jump`、`laugh`、`remove`、`spawn`、`throw`、`walk` |
-| `/room config merry_christmas terrain <場地>` | 管理員（OP） | 選定指定場地立刻開場：`castle_0`（城堡小鎮）、`christmas_town_0`（聖誕小鎮） |
-| `/room config merry_christmas test <數量>` | 管理員（OP） | 測試用，指定模擬玩家數量（`0～9`）進入模式 |
+| `/room config merry_christmas terrain <場地>` | 管理員（OP） | 選定指定場地立刻開場：`christmas_town_0`（聖誕小鎮） |
+| `/room config merry_christmas test <數量> [<設定>]` | 管理員（OP） | 測試用，指定模擬玩家數量（`0～9`）進入模式；可選填 `casual`、`mixed`、`normal`、`skilled` |
 
 ### 無額外選項之模式 {#other-modes}
 
