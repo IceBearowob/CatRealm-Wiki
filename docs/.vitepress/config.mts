@@ -240,6 +240,16 @@ export default defineConfigWithTheme<CatRealmThemeConfig>({
             ]
           },
           {
+            text: '緊急任務 Boss',
+            link: '/creatures/emergency-task-bosses/',
+            collapsed: true,
+            items: [
+              { text: '噬界獄顎', link: '/creatures/emergency-task-bosses/gorge' },
+              { text: '狂刃蹦魔', link: '/creatures/emergency-task-bosses/bouncer' },
+              { text: '萬瞳蹺魔', link: '/creatures/emergency-task-bosses/strider' }
+            ]
+          },
+          {
             text: '迷宮遠征',
             collapsed: true,
             items: [

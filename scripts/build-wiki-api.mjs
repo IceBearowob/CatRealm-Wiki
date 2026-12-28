@@ -833,8 +833,12 @@ function main() {
           ]
           if (ench.obtain === '暫無') {
             itemEntry.obtain = '目前尚未開放取得。'
+          } else if (enchantId === 'infinite_durability') {
+            itemEntry.obtain = '天魔滅世贏得冠軍取得（各分流冠軍隊伍的房主透過郵件獲得 1 顆）；不包含在首領試煉結算寶箱或王者賽季獎勵中。'
           } else if (RARE_ENCHANT_STONES.has(enchantId)) {
             itemEntry.obtain = '首領試煉結算寶箱掉落（稀有附魔石，單種：簡單 0.20%／普通 1.00%／困難 2.00%）；或王者賽季獎勵隨機 × 2。'
+          } else if (ench.obtain && !ench.obtain.includes('首領試煉') && !ench.obtain.includes('賽季獎勵')) {
+            itemEntry.obtain = ench.obtain
           } else {
             itemEntry.obtain = '首領試煉結算寶箱掉落（一般附魔石，單種約：簡單 1.36%／普通 1.82%／困難 2.05%）；或王者賽季獎勵隨機 × 2。'
           }

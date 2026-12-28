@@ -1,0 +1,1368 @@
+{
+  "species": "emergency_gorge",
+  "capturedAt": "2026-12-28T10:24:37.275092500Z",
+  "dimension": "minecraft:overworld",
+  "partCount": 25,
+  "rootPos": [
+    10768.5,
+    -60.0,
+    33266.090087890625
+  ],
+  "rootYRot": -180.0,
+  "rootXRot": 0.0,
+  "vehicleType": "minecraft:item_display",
+  "vehicleUuid": "55a3679b-30af-49f8-94d2-51f1168780e7",
+  "anchorBone": null,
+  "parts": [
+    {
+      "bone": "arm_l",
+      "kind": "item_display",
+      "entityUuid": "c1c9bc1c-3932-454a-8e5e-bd40c91899c0",
+      "vehicleUuid": "55a3679b-30af-49f8-94d2-51f1168780e7",
+      "itemId": "minecraft:paper",
+      "itemModel": "minecraft:custom/entity_skeleton/emergency_gorge/arm_l",
+      "customModelData": {
+        "strings": [
+          "default"
+        ],
+        "colors": []
+      },
+      "relPos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "worldPos": [
+        10768.5,
+        -60.0,
+        33266.090087890625
+      ],
+      "yRot": 0.0,
+      "xRot": 0.0,
+      "translation": [
+        -3.915039,
+        5.2905273,
+        2.0219727
+      ],
+      "leftRotation": [
+        -0.2295227,
+        0.028137207,
+        -0.1144104,
+        0.966156
+      ],
+      "scale": [
+        2.6,
+        2.6000001,
+        2.6000001
+      ],
+      "rightRotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "billboard": "fixed",
+      "brightnessOverride": {
+        "block": 11,
+        "sky": 11
+      },
+      "itemTransform": "none"
+    },
+    {
+      "bone": "arm_r",
+      "kind": "item_display",
+      "entityUuid": "314aea47-c95d-4ea5-a601-9d48192e1092",
+      "vehicleUuid": "55a3679b-30af-49f8-94d2-51f1168780e7",
+      "itemId": "minecraft:paper",
+      "itemModel": "minecraft:custom/entity_skeleton/emergency_gorge/arm_r",
+      "customModelData": {
+        "strings": [
+          "default"
+        ],
+        "colors": []
+      },
+      "relPos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "worldPos": [
+        10768.5,
+        -60.0,
+        33266.090087890625
+      ],
+      "yRot": 0.0,
+      "xRot": 0.0,
+      "translation": [
+        3.9345703,
+        4.0004883,
+        2.3730469
+      ],
+      "leftRotation": [
+        -0.15585327,
+        -0.1413269,
+        -0.006378174,
+        0.9776001
+      ],
+      "scale": [
+        2.6,
+        2.6000001,
+        2.6000001
+      ],
+      "rightRotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "billboard": "fixed",
+      "brightnessOverride": {
+        "block": 11,
+        "sky": 11
+      },
+      "itemTransform": "none"
+    },
+    {
+      "bone": "body",
+      "kind": "item_display",
+      "entityUuid": "a4aec8f4-8777-4894-8b3a-337a5b71c866",
+      "vehicleUuid": "55a3679b-30af-49f8-94d2-51f1168780e7",
+      "itemId": "minecraft:paper",
+      "itemModel": "minecraft:custom/entity_skeleton/emergency_gorge/body",
+      "customModelData": {
+        "strings": [
+          "default"
+        ],
+        "colors": []
+      },
+      "relPos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "worldPos": [
+        10768.5,
+        -60.0,
+        33266.090087890625
+      ],
+      "yRot": 0.0,
+      "xRot": 0.0,
+      "translation": [
+        -0.0,
+        4.341797,
+        1.2998047
+      ],
+      "leftRotation": [
+        0.10620117,
+        -0.030639648,
+        -0.07849121,
+        0.9907837
+      ],
+      "scale": [
+        5.2,
+        5.2000003,
+        5.2000003
+      ],
+      "rightRotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "billboard": "fixed",
+      "brightnessOverride": {
+        "block": 11,
+        "sky": 11
+      },
+      "itemTransform": "none"
+    },
+    {
+      "bone": "club",
+      "kind": "item_display",
+      "entityUuid": "8f121ec8-418b-452c-b998-41ae188b484a",
+      "vehicleUuid": "55a3679b-30af-49f8-94d2-51f1168780e7",
+      "itemId": "minecraft:paper",
+      "itemModel": "minecraft:custom/entity_skeleton/emergency_gorge/club",
+      "customModelData": {
+        "strings": [
+          "default"
+        ],
+        "colors": []
+      },
+      "relPos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "worldPos": [
+        10768.5,
+        -60.0,
+        33266.090087890625
+      ],
+      "yRot": 0.0,
+      "xRot": 0.0,
+      "translation": [
+        -0.5131836,
+        3.614746,
+        5.2924805
+      ],
+      "leftRotation": [
+        -0.099731445,
+        -0.39172363,
+        -0.15740967,
+        0.901001
+      ],
+      "scale": [
+        2.6,
+        2.6000001,
+        2.6000001
+      ],
+      "rightRotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "billboard": "fixed",
+      "brightnessOverride": {
+        "block": 11,
+        "sky": 11
+      },
+      "itemTransform": "none"
+    },
+    {
+      "bone": "club_glow",
+      "kind": "item_display",
+      "entityUuid": "c7766740-06e4-45dd-b4f3-e8d0ce639310",
+      "vehicleUuid": "55a3679b-30af-49f8-94d2-51f1168780e7",
+      "itemId": "minecraft:paper",
+      "itemModel": "minecraft:custom/entity_skeleton/emergency_gorge/club_glow",
+      "customModelData": {
+        "strings": [
+          "default"
+        ],
+        "colors": []
+      },
+      "relPos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "worldPos": [
+        10768.5,
+        -60.0,
+        33266.090087890625
+      ],
+      "yRot": 0.0,
+      "xRot": 0.0,
+      "translation": [
+        -0.5131836,
+        3.614746,
+        5.2924805
+      ],
+      "leftRotation": [
+        -0.099731445,
+        -0.39172363,
+        -0.15740967,
+        0.901001
+      ],
+      "scale": [
+        2.6,
+        2.6000001,
+        2.6000001
+      ],
+      "rightRotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "billboard": "fixed",
+      "brightnessOverride": {
+        "block": 14,
+        "sky": 14
+      },
+      "itemTransform": "none"
+    },
+    {
+      "bone": "cracks_glow",
+      "kind": "item_display",
+      "entityUuid": "1b79c6a6-fb88-4571-be8d-826f34e8c547",
+      "vehicleUuid": "55a3679b-30af-49f8-94d2-51f1168780e7",
+      "itemId": "minecraft:paper",
+      "itemModel": "minecraft:custom/entity_skeleton/emergency_gorge/cracks_glow",
+      "customModelData": {
+        "strings": [
+          "default"
+        ],
+        "colors": []
+      },
+      "relPos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "worldPos": [
+        10768.5,
+        -60.0,
+        33266.090087890625
+      ],
+      "yRot": 0.0,
+      "xRot": 0.0,
+      "translation": [
+        0.43554688,
+        5.9785156,
+        0.86328125
+      ],
+      "leftRotation": [
+        0.20050049,
+        -0.035491943,
+        -0.14422607,
+        0.9683533
+      ],
+      "scale": [
+        2.6,
+        2.6000001,
+        2.6000001
+      ],
+      "rightRotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "billboard": "fixed",
+      "brightnessOverride": {
+        "block": 14,
+        "sky": 14
+      },
+      "itemTransform": "none"
+    },
+    {
+      "bone": "eyes_glow",
+      "kind": "item_display",
+      "entityUuid": "ca23f2bd-f5b4-4dfd-9864-db9062322591",
+      "vehicleUuid": "55a3679b-30af-49f8-94d2-51f1168780e7",
+      "itemId": "minecraft:paper",
+      "itemModel": "minecraft:custom/entity_skeleton/emergency_gorge/eyes_glow",
+      "customModelData": {
+        "strings": [
+          "default"
+        ],
+        "colors": []
+      },
+      "relPos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "worldPos": [
+        10768.5,
+        -60.0,
+        33266.090087890625
+      ],
+      "yRot": 0.0,
+      "xRot": 0.0,
+      "translation": [
+        0.6411133,
+        6.5927734,
+        -0.6269531
+      ],
+      "leftRotation": [
+        0.20050049,
+        -0.035461426,
+        -0.14422607,
+        0.9683838
+      ],
+      "scale": [
+        2.6,
+        2.6000001,
+        2.6000001
+      ],
+      "rightRotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "billboard": "fixed",
+      "brightnessOverride": {
+        "block": 9,
+        "sky": 9
+      },
+      "itemTransform": "none"
+    },
+    {
+      "bone": "foot_l",
+      "kind": "item_display",
+      "entityUuid": "22b9e62f-78a9-49fc-a467-fc32afa0a8b2",
+      "vehicleUuid": "55a3679b-30af-49f8-94d2-51f1168780e7",
+      "itemId": "minecraft:paper",
+      "itemModel": "minecraft:custom/entity_skeleton/emergency_gorge/foot_l",
+      "customModelData": {
+        "strings": [
+          "default"
+        ],
+        "colors": []
+      },
+      "relPos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "worldPos": [
+        10768.5,
+        -60.0,
+        33266.090087890625
+      ],
+      "yRot": 0.0,
+      "xRot": 0.0,
+      "translation": [
+        -1.7875977,
+        0.58496094,
+        3.25
+      ],
+      "leftRotation": [
+        -0.0,
+        0.0,
+        -0.0,
+        1.0
+      ],
+      "scale": [
+        2.6,
+        2.6,
+        2.6
+      ],
+      "rightRotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "billboard": "fixed",
+      "brightnessOverride": {
+        "block": 11,
+        "sky": 11
+      },
+      "itemTransform": "none"
+    },
+    {
+      "bone": "foot_r",
+      "kind": "item_display",
+      "entityUuid": "5197bc82-8d21-4f1b-b3dd-95e7811021ba",
+      "vehicleUuid": "55a3679b-30af-49f8-94d2-51f1168780e7",
+      "itemId": "minecraft:paper",
+      "itemModel": "minecraft:custom/entity_skeleton/emergency_gorge/foot_r",
+      "customModelData": {
+        "strings": [
+          "default"
+        ],
+        "colors": []
+      },
+      "relPos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "worldPos": [
+        10768.5,
+        -60.0,
+        33266.090087890625
+      ],
+      "yRot": 0.0,
+      "xRot": 0.0,
+      "translation": [
+        1.7875977,
+        0.58496094,
+        3.25
+      ],
+      "leftRotation": [
+        -0.0,
+        -0.0,
+        -0.0,
+        1.0
+      ],
+      "scale": [
+        2.6,
+        2.6,
+        2.6
+      ],
+      "rightRotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "billboard": "fixed",
+      "brightnessOverride": {
+        "block": 11,
+        "sky": 11
+      },
+      "itemTransform": "none"
+    },
+    {
+      "bone": "fore_glow_l",
+      "kind": "item_display",
+      "entityUuid": "24b9f5b6-4f89-4b7f-bffd-a3796868469f",
+      "vehicleUuid": "55a3679b-30af-49f8-94d2-51f1168780e7",
+      "itemId": "minecraft:paper",
+      "itemModel": "minecraft:custom/entity_skeleton/emergency_gorge/fore_glow_l",
+      "customModelData": {
+        "strings": [
+          "default"
+        ],
+        "colors": []
+      },
+      "relPos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "worldPos": [
+        10768.5,
+        -60.0,
+        33266.090087890625
+      ],
+      "yRot": 0.0,
+      "xRot": 0.0,
+      "translation": [
+        -4.5913086,
+        2.4682617,
+        3.484375
+      ],
+      "leftRotation": [
+        0.6225281,
+        -0.07312012,
+        -0.09237671,
+        0.77368164
+      ],
+      "scale": [
+        2.6,
+        2.6000001,
+        2.6000001
+      ],
+      "rightRotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "billboard": "fixed",
+      "brightnessOverride": {
+        "block": 11,
+        "sky": 11
+      },
+      "itemTransform": "none"
+    },
+    {
+      "bone": "fore_glow_r",
+      "kind": "item_display",
+      "entityUuid": "174353d5-f595-4ca2-b9cd-5bba89a14066",
+      "vehicleUuid": "55a3679b-30af-49f8-94d2-51f1168780e7",
+      "itemId": "minecraft:paper",
+      "itemModel": "minecraft:custom/entity_skeleton/emergency_gorge/fore_glow_r",
+      "customModelData": {
+        "strings": [
+          "default"
+        ],
+        "colors": []
+      },
+      "relPos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "worldPos": [
+        10768.5,
+        -60.0,
+        33266.090087890625
+      ],
+      "yRot": 0.0,
+      "xRot": 0.0,
+      "translation": [
+        3.7509766,
+        0.9086914,
+        3.3574219
+      ],
+      "leftRotation": [
+        0.7628784,
+        -0.07727051,
+        0.118499756,
+        0.6308899
+      ],
+      "scale": [
+        2.6,
+        2.6000001,
+        2.6000001
+      ],
+      "rightRotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "billboard": "fixed",
+      "brightnessOverride": {
+        "block": 11,
+        "sky": 11
+      },
+      "itemTransform": "none"
+    },
+    {
+      "bone": "fore_l",
+      "kind": "item_display",
+      "entityUuid": "da865898-3e53-4fdb-8e17-ab4ffec990ba",
+      "vehicleUuid": "55a3679b-30af-49f8-94d2-51f1168780e7",
+      "itemId": "minecraft:paper",
+      "itemModel": "minecraft:custom/entity_skeleton/emergency_gorge/fore_l",
+      "customModelData": {
+        "strings": [
+          "default"
+        ],
+        "colors": []
+      },
+      "relPos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "worldPos": [
+        10768.5,
+        -60.0,
+        33266.090087890625
+      ],
+      "yRot": 0.0,
+      "xRot": 0.0,
+      "translation": [
+        -4.5913086,
+        2.4682617,
+        3.484375
+      ],
+      "leftRotation": [
+        0.6225281,
+        -0.07312012,
+        -0.09237671,
+        0.77368164
+      ],
+      "scale": [
+        2.6,
+        2.6000001,
+        2.6000001
+      ],
+      "rightRotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "billboard": "fixed",
+      "brightnessOverride": {
+        "block": 11,
+        "sky": 11
+      },
+      "itemTransform": "none"
+    },
+    {
+      "bone": "fore_r",
+      "kind": "item_display",
+      "entityUuid": "f7d023d8-cc31-42c9-8183-cd0f9d668b1e",
+      "vehicleUuid": "55a3679b-30af-49f8-94d2-51f1168780e7",
+      "itemId": "minecraft:paper",
+      "itemModel": "minecraft:custom/entity_skeleton/emergency_gorge/fore_r",
+      "customModelData": {
+        "strings": [
+          "default"
+        ],
+        "colors": []
+      },
+      "relPos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "worldPos": [
+        10768.5,
+        -60.0,
+        33266.090087890625
+      ],
+      "yRot": 0.0,
+      "xRot": 0.0,
+      "translation": [
+        3.7509766,
+        0.9086914,
+        3.3574219
+      ],
+      "leftRotation": [
+        0.7628784,
+        -0.07727051,
+        0.118499756,
+        0.6308899
+      ],
+      "scale": [
+        2.6,
+        2.6000001,
+        2.6000001
+      ],
+      "rightRotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "billboard": "fixed",
+      "brightnessOverride": {
+        "block": 11,
+        "sky": 11
+      },
+      "itemTransform": "none"
+    },
+    {
+      "bone": "hand_l",
+      "kind": "item_display",
+      "entityUuid": "9f7bbdd3-511f-4035-9a6d-19170c21fbe6",
+      "vehicleUuid": "55a3679b-30af-49f8-94d2-51f1168780e7",
+      "itemId": "minecraft:paper",
+      "itemModel": "minecraft:custom/entity_skeleton/emergency_gorge/hand_l",
+      "customModelData": {
+        "strings": [
+          "default"
+        ],
+        "colors": []
+      },
+      "relPos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "worldPos": [
+        10768.5,
+        -60.0,
+        33266.090087890625
+      ],
+      "yRot": 0.0,
+      "xRot": 0.0,
+      "translation": [
+        -4.7939453,
+        1.6577148,
+        -0.3251953
+      ],
+      "leftRotation": [
+        -0.0,
+        -0.0,
+        -0.0,
+        1.0
+      ],
+      "scale": [
+        2.6,
+        2.6,
+        2.6
+      ],
+      "rightRotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "billboard": "fixed",
+      "brightnessOverride": {
+        "block": 11,
+        "sky": 11
+      },
+      "itemTransform": "none"
+    },
+    {
+      "bone": "hand_r",
+      "kind": "item_display",
+      "entityUuid": "520af8d9-22c1-43d5-9b95-d802119dc829",
+      "vehicleUuid": "55a3679b-30af-49f8-94d2-51f1168780e7",
+      "itemId": "minecraft:paper",
+      "itemModel": "minecraft:custom/entity_skeleton/emergency_gorge/hand_r",
+      "customModelData": {
+        "strings": [
+          "default"
+        ],
+        "colors": []
+      },
+      "relPos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "worldPos": [
+        10768.5,
+        -60.0,
+        33266.090087890625
+      ],
+      "yRot": 0.0,
+      "xRot": 0.0,
+      "translation": [
+        4.7939453,
+        1.6577148,
+        -0.3251953
+      ],
+      "leftRotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "scale": [
+        2.6,
+        2.6,
+        2.6
+      ],
+      "rightRotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "billboard": "fixed",
+      "brightnessOverride": {
+        "block": 11,
+        "sky": 11
+      },
+      "itemTransform": "none"
+    },
+    {
+      "bone": "head",
+      "kind": "item_display",
+      "entityUuid": "60962612-1fd2-4d84-b113-a00b971e42be",
+      "vehicleUuid": "55a3679b-30af-49f8-94d2-51f1168780e7",
+      "itemId": "minecraft:paper",
+      "itemModel": "minecraft:custom/entity_skeleton/emergency_gorge/head",
+      "customModelData": {
+        "strings": [
+          "default"
+        ],
+        "colors": []
+      },
+      "relPos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "worldPos": [
+        10768.5,
+        -60.0,
+        33266.090087890625
+      ],
+      "yRot": 0.0,
+      "xRot": 0.0,
+      "translation": [
+        0.03466797,
+        4.7124023,
+        1.8803711
+      ],
+      "leftRotation": [
+        0.20050049,
+        -0.035491943,
+        -0.14424133,
+        0.96836853
+      ],
+      "scale": [
+        5.2,
+        5.2000003,
+        5.2000003
+      ],
+      "rightRotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "billboard": "fixed",
+      "brightnessOverride": {
+        "block": 11,
+        "sky": 11
+      },
+      "itemTransform": "none"
+    },
+    {
+      "bone": "jaw",
+      "kind": "item_display",
+      "entityUuid": "19bd5fb0-f2f3-4f50-a848-38679d529b42",
+      "vehicleUuid": "55a3679b-30af-49f8-94d2-51f1168780e7",
+      "itemId": "minecraft:paper",
+      "itemModel": "minecraft:custom/entity_skeleton/emergency_gorge/jaw",
+      "customModelData": {
+        "strings": [
+          "default"
+        ],
+        "colors": []
+      },
+      "relPos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "worldPos": [
+        10768.5,
+        -60.0,
+        33266.090087890625
+      ],
+      "yRot": 0.0,
+      "xRot": 0.0,
+      "translation": [
+        0.15429688,
+        5.041504,
+        0.2607422
+      ],
+      "leftRotation": [
+        -0.27207947,
+        0.03553772,
+        -0.14422607,
+        0.9507446
+      ],
+      "scale": [
+        5.2,
+        5.2,
+        5.2
+      ],
+      "rightRotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "billboard": "fixed",
+      "brightnessOverride": {
+        "block": 11,
+        "sky": 11
+      },
+      "itemTransform": "none"
+    },
+    {
+      "bone": "jaw_glow",
+      "kind": "item_display",
+      "entityUuid": "17027ca3-ad70-4319-afca-b5faf00b561a",
+      "vehicleUuid": "55a3679b-30af-49f8-94d2-51f1168780e7",
+      "itemId": "minecraft:paper",
+      "itemModel": "minecraft:custom/entity_skeleton/emergency_gorge/jaw_glow",
+      "customModelData": {
+        "strings": [
+          "default"
+        ],
+        "colors": []
+      },
+      "relPos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "worldPos": [
+        10768.5,
+        -60.0,
+        33266.090087890625
+      ],
+      "yRot": 0.0,
+      "xRot": 0.0,
+      "translation": [
+        0.15429688,
+        5.041504,
+        0.2607422
+      ],
+      "leftRotation": [
+        -0.2720642,
+        0.03555298,
+        -0.14422607,
+        0.9507446
+      ],
+      "scale": [
+        5.2,
+        5.2,
+        5.2
+      ],
+      "rightRotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "billboard": "fixed",
+      "brightnessOverride": {
+        "block": 15,
+        "sky": 15
+      },
+      "itemTransform": "none"
+    },
+    {
+      "bone": "shin_l",
+      "kind": "item_display",
+      "entityUuid": "22a17119-72fa-49d9-9133-59f39162615f",
+      "vehicleUuid": "55a3679b-30af-49f8-94d2-51f1168780e7",
+      "itemId": "minecraft:paper",
+      "itemModel": "minecraft:custom/entity_skeleton/emergency_gorge/shin_l",
+      "customModelData": {
+        "strings": [
+          "default"
+        ],
+        "colors": []
+      },
+      "relPos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "worldPos": [
+        10768.5,
+        -60.0,
+        33266.090087890625
+      ],
+      "yRot": 0.0,
+      "xRot": 0.0,
+      "translation": [
+        -1.7988281,
+        2.0654297,
+        2.109375
+      ],
+      "leftRotation": [
+        -0.3215332,
+        -0.058654785,
+        0.02319336,
+        0.9448242
+      ],
+      "scale": [
+        2.6,
+        2.6,
+        2.6
+      ],
+      "rightRotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "billboard": "fixed",
+      "brightnessOverride": {
+        "block": 11,
+        "sky": 11
+      },
+      "itemTransform": "none"
+    },
+    {
+      "bone": "shin_r",
+      "kind": "item_display",
+      "entityUuid": "7e24da5d-2e47-45cb-86b0-b3178016a39b",
+      "vehicleUuid": "55a3679b-30af-49f8-94d2-51f1168780e7",
+      "itemId": "minecraft:paper",
+      "itemModel": "minecraft:custom/entity_skeleton/emergency_gorge/shin_r",
+      "customModelData": {
+        "strings": [
+          "default"
+        ],
+        "colors": []
+      },
+      "relPos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "worldPos": [
+        10768.5,
+        -60.0,
+        33266.090087890625
+      ],
+      "yRot": 0.0,
+      "xRot": 0.0,
+      "translation": [
+        1.7670898,
+        1.921875,
+        1.9448242
+      ],
+      "leftRotation": [
+        -0.37561035,
+        -0.06945801,
+        0.034118652,
+        0.92352295
+      ],
+      "scale": [
+        2.6,
+        2.6,
+        2.6
+      ],
+      "rightRotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "billboard": "fixed",
+      "brightnessOverride": {
+        "block": 11,
+        "sky": 11
+      },
+      "itemTransform": "none"
+    },
+    {
+      "bone": "tail",
+      "kind": "item_display",
+      "entityUuid": "225f39ac-329e-4355-9874-e8d2abf2e087",
+      "vehicleUuid": "55a3679b-30af-49f8-94d2-51f1168780e7",
+      "itemId": "minecraft:paper",
+      "itemModel": "minecraft:custom/entity_skeleton/emergency_gorge/tail",
+      "customModelData": {
+        "strings": [
+          "default"
+        ],
+        "colors": []
+      },
+      "relPos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "worldPos": [
+        10768.5,
+        -60.0,
+        33266.090087890625
+      ],
+      "yRot": 0.0,
+      "xRot": 0.0,
+      "translation": [
+        -0.27148438,
+        3.6201172,
+        4.724121
+      ],
+      "leftRotation": [
+        0.026855469,
+        -0.1977539,
+        -0.10913086,
+        0.9737549
+      ],
+      "scale": [
+        2.6,
+        2.6000001,
+        2.6000001
+      ],
+      "rightRotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "billboard": "fixed",
+      "brightnessOverride": {
+        "block": 11,
+        "sky": 11
+      },
+      "itemTransform": "none"
+    },
+    {
+      "bone": "thigh_l",
+      "kind": "item_display",
+      "entityUuid": "65aab736-98c5-499f-9127-da4fb79973eb",
+      "vehicleUuid": "55a3679b-30af-49f8-94d2-51f1168780e7",
+      "itemId": "minecraft:paper",
+      "itemModel": "minecraft:custom/entity_skeleton/emergency_gorge/thigh_l",
+      "customModelData": {
+        "strings": [
+          "default"
+        ],
+        "colors": []
+      },
+      "relPos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "worldPos": [
+        10768.5,
+        -60.0,
+        33266.090087890625
+      ],
+      "yRot": 0.0,
+      "xRot": 0.0,
+      "translation": [
+        -2.053711,
+        3.4863281,
+        3.5385742
+      ],
+      "leftRotation": [
+        0.3834839,
+        -0.028686523,
+        0.05621338,
+        0.9213867
+      ],
+      "scale": [
+        2.6,
+        2.6000001,
+        2.6000001
+      ],
+      "rightRotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "billboard": "fixed",
+      "brightnessOverride": {
+        "block": 11,
+        "sky": 11
+      },
+      "itemTransform": "none"
+    },
+    {
+      "bone": "thigh_r",
+      "kind": "item_display",
+      "entityUuid": "5d4702d0-e7bd-4f7e-a427-c4ad5ced2801",
+      "vehicleUuid": "55a3679b-30af-49f8-94d2-51f1168780e7",
+      "itemId": "minecraft:paper",
+      "itemModel": "minecraft:custom/entity_skeleton/emergency_gorge/thigh_r",
+      "customModelData": {
+        "strings": [
+          "default"
+        ],
+        "colors": []
+      },
+      "relPos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "worldPos": [
+        10768.5,
+        -60.0,
+        33266.090087890625
+      ],
+      "yRot": 0.0,
+      "xRot": 0.0,
+      "translation": [
+        1.4702148,
+        2.9072266,
+        3.696289
+      ],
+      "leftRotation": [
+        0.50177,
+        -0.0154418945,
+        0.0758667,
+        0.86151123
+      ],
+      "scale": [
+        2.6,
+        2.6000001,
+        2.6000001
+      ],
+      "rightRotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "billboard": "fixed",
+      "brightnessOverride": {
+        "block": 11,
+        "sky": 11
+      },
+      "itemTransform": "none"
+    },
+    {
+      "bone": "throat_glow",
+      "kind": "item_display",
+      "entityUuid": "e00840c8-94f1-41ec-94cd-cfa2288f9ce4",
+      "vehicleUuid": "55a3679b-30af-49f8-94d2-51f1168780e7",
+      "itemId": "minecraft:paper",
+      "itemModel": "minecraft:custom/entity_skeleton/emergency_gorge/throat_glow",
+      "customModelData": {
+        "strings": [
+          "default"
+        ],
+        "colors": []
+      },
+      "relPos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "worldPos": [
+        10768.5,
+        -60.0,
+        33266.090087890625
+      ],
+      "yRot": 0.0,
+      "xRot": 0.0,
+      "translation": [
+        -0.16015625,
+        4.060547,
+        1.4077148
+      ],
+      "leftRotation": [
+        0.20050049,
+        -0.035461426,
+        -0.14422607,
+        0.9683838
+      ],
+      "scale": [
+        2.6,
+        2.6000001,
+        2.6000001
+      ],
+      "rightRotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "billboard": "fixed",
+      "brightnessOverride": {
+        "block": 15,
+        "sky": 15
+      },
+      "itemTransform": "none"
+    },
+    {
+      "bone": "trunk_glow",
+      "kind": "item_display",
+      "entityUuid": "512b2e2e-e13a-4dd7-9ef9-fdceb31554b4",
+      "vehicleUuid": "55a3679b-30af-49f8-94d2-51f1168780e7",
+      "itemId": "minecraft:paper",
+      "itemModel": "minecraft:custom/entity_skeleton/emergency_gorge/trunk_glow",
+      "customModelData": {
+        "strings": [
+          "default"
+        ],
+        "colors": []
+      },
+      "relPos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "worldPos": [
+        10768.5,
+        -60.0,
+        33266.090087890625
+      ],
+      "yRot": 0.0,
+      "xRot": 0.0,
+      "translation": [
+        -0.12597656,
+        4.0078125,
+        2.885254
+      ],
+      "leftRotation": [
+        0.10620117,
+        -0.030639648,
+        -0.07849121,
+        0.9907837
+      ],
+      "scale": [
+        2.6,
+        2.6000001,
+        2.6000001
+      ],
+      "rightRotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "billboard": "fixed",
+      "brightnessOverride": {
+        "block": 14,
+        "sky": 14
+      },
+      "itemTransform": "none"
+    }
+  ]
+}
