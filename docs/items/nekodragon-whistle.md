@@ -83,10 +83,6 @@
 > [!WARNING] 注意虛空遺失風險
 > 龍哨子與龍蛋殼雖然不會自然消失且免疫爆炸、火焰與岩漿，但一旦**掉入虛空即會永久消失**，請在空島邊緣操作時多加留意。
 
-## 物品 ID
-
-暫無公開物品 ID。
-
 ---
 
 相關頁面：[**貓龍**](/creatures/nekodragon)｜[**龍蛋孵化機**](/items/nekodragon-incubator)｜[**貓龍成長餐**](/items/nekodragon-feed)｜[**魔力水晶**](/items/mana-orb)｜[**領地設定**](/mechanics/land/config)｜[**首領試煉**](/mechanics/mode/boss-trial)｜[**迷宮遠征**](/mechanics/mode/infinite-labyrinth)

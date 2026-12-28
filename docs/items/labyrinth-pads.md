@@ -66,10 +66,6 @@
 - 迷宮內取得的物品（說明最後一行標示「**必須成功撤離才帶得走**」），包含 [**魔法武器**](/items/magic-weapons)、[**魔力水晶**](/items/mana-orb)、[**魔力瓶**](/items/mana-bottle)、[**迷宮鑰匙**](/items/labyrinth-keys)、[**迷宮遺物**](/items/labyrinth-relics) 與裝有奇幻生物的 [**捕捉瓶**](/items/capture-bottle)，皆須透過**撤離陣**成功撤離才能帶回家。
 - 成功撤離時，身上持有的迷宮**金幣**會以 **1:1 兌換成** <img :src="withBase('/textures/emoji/currency.png')" width="16" alt="貓幣" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> **貓幣**。
 
-## 物品 ID
-
-暫無公開方塊／物品 ID。
-
 ---
 
 相關頁面：[**迷宮遠征**](/mechanics/mode/infinite-labyrinth)｜[**迷宮場內物件**](/items/labyrinth-props)｜[**迷宮寶箱**](/items/labyrinth-chests)｜[**迷宮鑰匙**](/items/labyrinth-keys)｜[**捕捉瓶**](/items/capture-bottle)

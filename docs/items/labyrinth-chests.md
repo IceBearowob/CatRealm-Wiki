@@ -88,10 +88,6 @@
 > [!NOTE]
 > 寶庫寶箱的遺物與掉落規則與同稀有度的迷宮寶箱相同。
 
-## 物品 ID
-
-暫無公開方塊／物品 ID。
-
 ---
 
 相關頁面：[**迷宮遠征**](/mechanics/mode/infinite-labyrinth)｜[**迷宮鑰匙**](/items/labyrinth-keys)｜[**傳送陣與撤離陣**](/items/labyrinth-pads)｜[**迷宮場內物件**](/items/labyrinth-props)｜[**迷宮遺物**](/items/labyrinth-relics)｜[**魔法武器**](/items/magic-weapons)｜[**魔力水晶**](/items/mana-orb)｜[**魔力瓶**](/items/mana-bottle)｜[**迷宮遠征敵對生物**](/creatures/labyrinth/hostile)｜[**裝飾圖鑑**](/guide/plush)

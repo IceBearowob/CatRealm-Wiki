@@ -262,6 +262,16 @@ export default defineConfigWithTheme<CatRealmThemeConfig>({
             ]
           },
           {
+            text: '天魔滅世',
+            collapsed: true,
+            items: [
+              { text: '神晶', link: '/items/armageddon-crystal' },
+              { text: '擊退法杖', link: '/items/armageddon-push-staff' },
+              { text: '傳送法杖', link: '/items/armageddon-blink-staff' },
+              { text: '超級擊退法杖', link: '/items/armageddon-super-staff' }
+            ]
+          },
+          {
             text: '貓龍',
             collapsed: true,
             items: [

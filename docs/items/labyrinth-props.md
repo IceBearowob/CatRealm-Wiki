@@ -69,10 +69,6 @@
 - **觸發延遲**：踩到陷阱時會先發出「喀」一聲，有大約 **1 秒**的反應時間可供閃避，隨後才會發動效果（例如射箭）。
 - **已知類型**：依管理員測試指令，系統收錄 **6 種**陷阱類型——`arrows`（箭矢）、`darkness`（黑暗）、`flames`（火焰）、`gas`（毒氣）、`laser`（雷射）、`magma`（岩漿），以及裂痕程度 `0～9`（詳見 [`/room config infinite_labyrinth`](/commands/room-config-labyrinth)）。
 
-## 物品 ID
-
-暫無公開方塊／物品 ID。
-
 ---
 
 相關頁面：[**迷宮遠征**](/mechanics/mode/infinite-labyrinth)｜[**傳送陣與撤離陣**](/items/labyrinth-pads)｜[**迷宮寶箱**](/items/labyrinth-chests)｜[**迷宮鑰匙**](/items/labyrinth-keys)｜[**迷宮遺物**](/items/labyrinth-relics)｜[**魔力瓶**](/items/mana-bottle)｜[**魔力水晶**](/items/mana-orb)｜[**`/room config infinite_labyrinth`**](/commands/room-config-labyrinth)
