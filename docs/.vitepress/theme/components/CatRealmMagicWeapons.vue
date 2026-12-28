@@ -209,6 +209,7 @@
 
           <div class="cr-mw-modal-video-wrap">
             <video
+              ref="videoRef"
               :key="activePreview.skill.key"
               :src="withBase(`/media/magic/${activePreview.skill.key}.mp4`)"
               class="cr-mw-modal-video"
@@ -216,11 +217,71 @@
               loop
               muted
               playsinline
-              controls
+              preload="auto"
+              @click="togglePlay"
+              @loadedmetadata="onLoadedMetadata"
+              @play="onPlay"
+              @pause="onPause"
+              @timeupdate="onTimeUpdate"
             />
           </div>
 
+          <div class="cr-mw-player-bar" role="group" aria-label="影片播放控制">
+            <button
+              type="button"
+              class="cr-mw-ctrl-btn"
+              :aria-label="isPlaying ? '暫停' : '播放'"
+              @click="togglePlay"
+            >
+              <span>{{ isPlaying ? '⏸' : '▶' }}</span>
+              <span>{{ isPlaying ? '暫停' : '播放' }}</span>
+            </button>
+
+            <button
+              type="button"
+              class="cr-mw-ctrl-btn"
+              aria-label="重播"
+              @click="replayVideo"
+            >
+              <span>↺</span>
+              <span>重播</span>
+            </button>
+
+            <button
+              type="button"
+              class="cr-mw-ctrl-btn"
+              :class="{ 'is-active': isSlowMo }"
+              :aria-pressed="isSlowMo"
+              aria-label="切換慢動作倍速"
+              @click="toggleSlowMo"
+            >
+              <span>{{ isSlowMo ? '0.35x 慢動作' : '1.0x 原速' }}</span>
+            </button>
+
+            <input
+              type="range"
+              class="cr-mw-scrubber"
+              aria-label="播放進度條"
+              min="0"
+              :max="duration > 0 ? duration : 1"
+              step="0.01"
+              :value="currentTime"
+              :disabled="duration <= 0"
+              @pointerdown="onSeekStart"
+              @pointerup="onSeekEnd"
+              @pointercancel="onSeekEnd"
+              @input="onSeekInput"
+            />
+
+            <span class="cr-mw-time">
+              {{ formatSec(currentTime) }} / {{ formatSec(duration) }}
+            </span>
+          </div>
+
           <footer class="cr-mw-modal-foot">
+            <div class="cr-mw-studio-hint">
+              場地方向：左側為施放者，右側為標靶（地上一格 = 1 方塊）；點影片或按 <code>Space</code> 可暫停，<code>←</code>／<code>→</code> 切換招式
+            </div>
             <p class="cr-mw-modal-desc">{{ activePreview.skill.description }}</p>
             <div class="cr-mw-modal-bottom">
               <div class="cr-mw-modal-stats">
@@ -330,12 +391,133 @@ function resetFilters() {
 }
 
 const activePreview = ref<{ weapon: MagicWeaponEntry; skill: MagicWeaponSkill } | null>(null)
+const videoRef = ref<HTMLVideoElement | null>(null)
+const isPlaying = ref(true)
+const isSlowMo = ref(false)
+const currentTime = ref(0)
+const duration = ref(0)
+const isScrubbing = ref(false)
+
+let rafId: number | null = null
+
+function stopProgressLoop() {
+  if (rafId !== null) {
+    window.cancelAnimationFrame(rafId)
+    rafId = null
+  }
+}
+
+function startProgressLoop() {
+  stopProgressLoop()
+  const step = () => {
+    const el = videoRef.value
+    if (!el || el.paused) {
+      rafId = null
+      return
+    }
+    if (!isScrubbing.value) {
+      currentTime.value = el.currentTime
+      if (el.duration && Number.isFinite(el.duration)) {
+        duration.value = el.duration
+      }
+    }
+    rafId = window.requestAnimationFrame(step)
+  }
+  rafId = window.requestAnimationFrame(step)
+}
+
+function applyPlaybackRate() {
+  const el = videoRef.value
+  if (el) {
+    el.playbackRate = isSlowMo.value ? 0.35 : 1.0
+  }
+}
+
+function onLoadedMetadata() {
+  const el = videoRef.value
+  if (!el) return
+  duration.value = Number.isFinite(el.duration) ? el.duration : 0
+  currentTime.value = el.currentTime || 0
+  applyPlaybackRate()
+}
+
+function onPlay() {
+  isPlaying.value = true
+  applyPlaybackRate()
+  startProgressLoop()
+}
+
+function onPause() {
+  isPlaying.value = false
+  stopProgressLoop()
+}
+
+function onTimeUpdate() {
+  const el = videoRef.value
+  if (!el || isScrubbing.value) return
+  currentTime.value = el.currentTime
+  if (el.duration && Number.isFinite(el.duration)) {
+    duration.value = el.duration
+  }
+}
+
+function togglePlay() {
+  const el = videoRef.value
+  if (!el) return
+  if (el.paused) {
+    applyPlaybackRate()
+    el.play().catch(() => {})
+  } else {
+    el.pause()
+  }
+}
+
+function replayVideo() {
+  const el = videoRef.value
+  if (!el) return
+  el.currentTime = 0
+  currentTime.value = 0
+  applyPlaybackRate()
+  el.play().catch(() => {})
+}
+
+function toggleSlowMo() {
+  isSlowMo.value = !isSlowMo.value
+  applyPlaybackRate()
+}
+
+function onSeekStart() {
+  isScrubbing.value = true
+}
+
+function onSeekEnd() {
+  isScrubbing.value = false
+}
+
+function onSeekInput(e: Event) {
+  const val = Number((e.target as HTMLInputElement).value)
+  currentTime.value = val
+  const el = videoRef.value
+  if (el && Number.isFinite(val)) {
+    el.currentTime = val
+  }
+}
+
+function formatSec(sec: number) {
+  const safe = Number.isFinite(sec) && sec > 0 ? sec : 0
+  return `${safe.toFixed(1)}s`
+}
 
 function openPreview(weapon: MagicWeaponEntry, skill: MagicWeaponSkill) {
+  stopProgressLoop()
+  currentTime.value = 0
+  duration.value = 0
+  isPlaying.value = true
   activePreview.value = { weapon, skill }
 }
 
 function closePreview() {
+  stopProgressLoop()
   activePreview.value = null
 }
 
@@ -345,13 +527,23 @@ function handleKeydown(e: KeyboardEvent) {
     closePreview()
     return
   }
+  const target = e.target as HTMLElement | null
+  const isRangeInput = target?.tagName === 'INPUT'
+  const isButton = target?.tagName === 'BUTTON'
+
+  if ((e.code === 'Space' || e.key === ' ') && !isButton && !isRangeInput) {
+    e.preventDefault()
+    togglePlay()
+    return
+  }
+
   const skills = activePreview.value.weapon.skills
-  if (skills.length <= 1) return
+  if (skills.length <= 1 || isRangeInput) return
   if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
     const idx = skills.findIndex((s) => s.key === activePreview.value?.skill.key)
     if (idx < 0) return
     const nextIdx = (idx + (e.key === 'ArrowRight' ? 1 : -1) + skills.length) % skills.length
-    activePreview.value = { weapon: activePreview.value.weapon, skill: skills[nextIdx] }
+    openPreview(activePreview.value.weapon, skills[nextIdx])
   }
 }
 
@@ -360,6 +552,7 @@ onMounted(() => {
 })
 
 onBeforeUnmount(() => {
+  stopProgressLoop()
   window.removeEventListener('keydown', handleKeydown)
 })
 </script>
@@ -768,6 +961,76 @@ onBeforeUnmount(() => {
   display: block;
   object-fit: contain;
   background: #1a1c22;
+  cursor: pointer;
+}
+
+.cr-mw-player-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px 14px;
+  border-top: 1px solid var(--vp-c-divider);
+  background: var(--vp-c-bg);
+}
+
+.cr-mw-ctrl-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--vp-c-divider);
+  background: var(--vp-c-bg-soft);
+  color: var(--vp-c-text-1);
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.4;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+
+.cr-mw-ctrl-btn:hover {
+  border-color: var(--vp-c-brand-1);
+  color: var(--vp-c-brand-1);
+}
+
+.cr-mw-ctrl-btn.is-active {
+  border-color: var(--vp-c-brand-1);
+  background: var(--vp-c-brand-soft);
+  color: var(--vp-c-brand-1);
+}
+
+.cr-mw-scrubber {
+  flex: 1 1 140px;
+  min-width: 100px;
+  height: 6px;
+  accent-color: var(--vp-c-brand-1);
+  cursor: pointer;
+}
+
+.cr-mw-time {
+  font-size: 0.76rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--vp-c-text-2);
+  white-space: nowrap;
+  min-width: 78px;
+  text-align: right;
+}
+
+.cr-mw-studio-hint {
+  font-size: 0.76rem;
+  line-height: 1.45;
+  color: var(--vp-c-text-2);
+}
+
+.cr-mw-studio-hint code {
+  font-size: 0.72rem;
+  padding: 1px 4px;
+  border-radius: 4px;
+  background: var(--vp-c-bg);
+  color: var(--vp-c-text-1);
 }
 
 .cr-mw-modal-foot {

@@ -57,6 +57,132 @@ const PLATE_TARGETS = {
   shield: '盾牌。'
 }
 
+function findMp4Box(buf, start, end, targetType) {
+  let offset = start
+  while (offset + 8 <= end) {
+    let size = buf.readUInt32BE(offset)
+    const type = buf.toString('ascii', offset + 4, offset + 8)
+    let headerSize = 8
+    if (size === 1) {
+      if (offset + 16 > end) break
+      size = Number(buf.readBigUInt64BE(offset + 8))
+      headerSize = 16
+    } else if (size === 0) {
+      size = end - offset
+    }
+    if (size < headerSize || offset + size > end) break
+    if (type === targetType) {
+      return { start: offset, dataStart: offset + headerSize, end: offset + size }
+    }
+    offset += size
+  }
+  return null
+}
+
+function readMp4PreviewMeta(mp4Path) {
+  const buf = fs.readFileSync(mp4Path)
+  const bytes = buf.length
+  const moov = findMp4Box(buf, 0, bytes, 'moov')
+  if (!moov) return null
+
+  let offset = moov.dataStart
+  while (offset + 8 <= moov.end) {
+    let size = buf.readUInt32BE(offset)
+    const type = buf.toString('ascii', offset + 4, offset + 8)
+    let headerSize = 8
+    if (size === 1) {
+      if (offset + 16 > moov.end) break
+      size = Number(buf.readBigUInt64BE(offset + 8))
+      headerSize = 16
+    } else if (size === 0) {
+      size = moov.end - offset
+    }
+    if (size < headerSize || offset + size > moov.end) break
+
+    if (type === 'trak') {
+      const trakEnd = offset + size
+      const mdia = findMp4Box(buf, offset + headerSize, trakEnd, 'mdia')
+      if (mdia) {
+        const hdlr = findMp4Box(buf, mdia.dataStart, mdia.end, 'hdlr')
+        const handlerType = hdlr && hdlr.dataStart + 12 <= hdlr.end
+          ? buf.toString('ascii', hdlr.dataStart + 8, hdlr.dataStart + 12)
+          : null
+
+        if (handlerType === 'vide') {
+          let timescale = 0
+          const mdhd = findMp4Box(buf, mdia.dataStart, mdia.end, 'mdhd')
+          if (mdhd) {
+            const version = buf[mdhd.dataStart]
+            if (version === 1 && mdhd.dataStart + 24 <= mdhd.end) {
+              timescale = buf.readUInt32BE(mdhd.dataStart + 20)
+            } else if (mdhd.dataStart + 16 <= mdhd.end) {
+              timescale = buf.readUInt32BE(mdhd.dataStart + 12)
+            }
+          }
+
+          let width = null
+          let height = null
+          let profileIdc = null
+          let fps = null
+
+          const minf = findMp4Box(buf, mdia.dataStart, mdia.end, 'minf')
+          const stbl = minf ? findMp4Box(buf, minf.dataStart, minf.end, 'stbl') : null
+          if (stbl) {
+            const stsd = findMp4Box(buf, stbl.dataStart, stbl.end, 'stsd')
+            if (stsd && stsd.dataStart + 8 <= stsd.end) {
+              const sampleEntry =
+                findMp4Box(buf, stsd.dataStart + 8, stsd.end, 'avc1') ||
+                findMp4Box(buf, stsd.dataStart + 8, stsd.end, 'avc3')
+              if (sampleEntry && sampleEntry.dataStart + 78 <= sampleEntry.end) {
+                width = buf.readUInt16BE(sampleEntry.dataStart + 24)
+                height = buf.readUInt16BE(sampleEntry.dataStart + 26)
+                const avcC = findMp4Box(buf, sampleEntry.dataStart + 78, sampleEntry.end, 'avcC')
+                if (avcC && avcC.dataStart + 4 <= avcC.end) {
+                  profileIdc = buf[avcC.dataStart + 1]
+                }
+              }
+            }
+
+            const stts = findMp4Box(buf, stbl.dataStart, stbl.end, 'stts')
+            if (stts && stts.dataStart + 8 <= stts.end && timescale > 0) {
+              const entryCount = buf.readUInt32BE(stts.dataStart + 4)
+              let totalSamples = 0
+              let totalDelta = 0
+              for (let i = 0; i < entryCount; i++) {
+                const pos = stts.dataStart + 8 + i * 8
+                if (pos + 8 > stts.end) break
+                const count = buf.readUInt32BE(pos)
+                const delta = buf.readUInt32BE(pos + 4)
+                totalSamples += count
+                totalDelta += count * delta
+              }
+              if (totalSamples > 0 && totalDelta > 0) {
+                const rawFps = (totalSamples * timescale) / totalDelta
+                fps = Math.abs(rawFps - Math.round(rawFps)) < 0.05
+                  ? Math.round(rawFps)
+                  : Number(rawFps.toFixed(2))
+              }
+            }
+          }
+
+          return {
+            mp4Codec: profileIdc === 66 ? 'h264-baseline' : 'h264',
+            previewMeta: {
+              width,
+              height,
+              fps,
+              bytes
+            }
+          }
+        }
+      }
+    }
+
+    offset += size
+  }
+  return null
+}
+
 function loadTsModule(entryPath) {
   const result = esbuild.buildSync({
     entryPoints: [entryPath],
@@ -530,9 +656,11 @@ function main() {
     const itemKey = `magic_system.weapon.${weapon.key}`
     const skills = weapon.skills.map((sk) => {
       totalSkills++
-      const hasMp4 = fs.existsSync(path.join(MP4_DIR, `${sk.key}.mp4`))
+      const mp4Path = path.join(MP4_DIR, `${sk.key}.mp4`)
+      const hasMp4 = fs.existsSync(mp4Path)
+      const mp4Info = hasMp4 ? readMp4PreviewMeta(mp4Path) : null
       if (hasMp4) gifCount++
-      return {
+      const entry = {
         key: sk.key,
         name: sk.name,
         stage: sk.stage,
@@ -542,6 +670,11 @@ function main() {
         previewGif: hasMp4 ? `/media/magic/gif/${sk.key}.gif` : null,
         previewMp4: hasMp4 ? `/media/magic/${sk.key}.mp4` : null
       }
+      if (mp4Info) {
+        entry.mp4Codec = mp4Info.mp4Codec
+        entry.previewMeta = mp4Info.previewMeta
+      }
+      return entry
     })
     magicWeapons[itemKey] = {
       key: weapon.key,

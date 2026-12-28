@@ -275,9 +275,21 @@ if (!publicSet.has(wikiItemsApiAsset)) {
   referencedTextures.add(wikiItemsApiAsset)
   try {
     const parsedApi = JSON.parse(fs.readFileSync(path.join(publicDir, 'api', 'wiki-items.json'), 'utf8'))
-    const apiWeaponCount = Object.keys(parsedApi.magicWeapons || {}).length
-    if (apiWeaponCount !== MAGIC_WEAPONS.length) {
-      errors.push(`[WikiApi] wiki-items.json 魔法武器數 (${apiWeaponCount}) 與 magicSystemData.ts (${MAGIC_WEAPONS.length}) 不符`)
+    const apiWeapons = Object.values(parsedApi.magicWeapons || {})
+    if (apiWeapons.length !== MAGIC_WEAPONS.length) {
+      errors.push(`[WikiApi] wiki-items.json 魔法武器數 (${apiWeapons.length}) 與 magicSystemData.ts (${MAGIC_WEAPONS.length}) 不符`)
+    }
+    for (const weapon of apiWeapons) {
+      for (const skill of weapon.skills || []) {
+        if (!skill.previewMp4) continue
+        if (skill.mp4Codec !== 'h264-baseline') {
+          errors.push(`[WikiApi] 技能 ${skill.key} 缺少或不符預期的 mp4Codec: ${skill.mp4Codec}`)
+        }
+        const meta = skill.previewMeta
+        if (!meta || !meta.width || !meta.height || !meta.fps || !meta.bytes) {
+          errors.push(`[WikiApi] 技能 ${skill.key} 缺少完整的 previewMeta（width/height/fps/bytes）`)
+        }
+      }
     }
   } catch (err) {
     errors.push(`[WikiApi] wiki-items.json 解析失敗: ${err.message}`)

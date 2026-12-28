@@ -19,8 +19,16 @@ const GIF_PUBLISH_DIR = path.join(PUBLISH_DIR, 'gif')
 const args = new Set(process.argv.slice(2))
 const shouldPublish = args.has('--publish')
 const shouldBuildGif = args.has('--gif')
+const shouldCheck = args.has('--check')
+const fromPublished = args.has('--from-published')
 const forceReencode = args.has('--force')
 const CONCURRENCY = 4
+
+const TARGET_WIDTH = 960
+const TARGET_HEIGHT = 540
+const TARGET_FPS = 24
+const TARGET_GOP = 24
+const DEFAULT_CRF = 21
 
 function execFileAsync(cmd, cmdArgs, opts = {}) {
   return new Promise((resolve, reject) => {
@@ -118,35 +126,157 @@ async function detectSmartEndSec(mp4Path) {
   return { duration, trimEnd: targetEnd }
 }
 
-async function optimizeAndPublishClip(srcMp4, dstMp4, ov) {
-  const { duration, trimEnd: autoTrimEnd } = await detectSmartEndSec(srcMp4)
+async function optimizeAndPublishClip(srcMp4, dstMp4, ov, { skipSmartTrim = false } = {}) {
+  const { duration, trimEnd: autoTrimEnd } = skipSmartTrim
+    ? { duration: 0, trimEnd: null }
+    : await detectSmartEndSec(srcMp4)
   const trimStart = ov?.trimStart ?? null
   const trimEnd = ov?.trimEnd ?? autoTrimEnd
-  const crf = ov?.crf ?? 21
+  const crf = ov?.crf ?? DEFAULT_CRF
 
+  const vfParts = []
+  if (ov?.crop) {
+    vfParts.push(`crop=${ov.crop}`)
+  }
+  vfParts.push(
+    `scale=${TARGET_WIDTH}:${TARGET_HEIGHT}:flags=lanczos`,
+    `fps=${TARGET_FPS}`,
+    'setsar=1'
+  )
+
+  const tmpMp4 = `${dstMp4}.tmp.mp4`
   const ffArgs = ['-y', '-hide_banner', '-loglevel', 'error']
   if (trimStart) ffArgs.push('-ss', String(trimStart))
   ffArgs.push('-i', srcMp4)
   if (trimEnd) ffArgs.push('-to', String(trimEnd))
-  if (ov?.crop) {
-    ffArgs.push('-vf', `crop=${ov.crop},scale=1280:720:flags=lanczos,setsar=1`)
-  }
   ffArgs.push(
+    '-vf', vfParts.join(','),
     '-c:v', 'libx264',
     '-preset', 'slow',
-    '-profile:v', 'high',
+    '-profile:v', 'baseline',
+    '-level:v', '3.1',
+    '-bf', '0',
+    '-g', String(TARGET_GOP),
     '-crf', String(crf),
     '-pix_fmt', 'yuv420p',
     '-movflags', '+faststart',
     '-an',
-    dstMp4
+    tmpMp4
   )
-  await execFileAsync('ffmpeg', ffArgs)
+  try {
+    await execFileAsync('ffmpeg', ffArgs)
+    fs.renameSync(tmpMp4, dstMp4)
+  } catch (err) {
+    if (fs.existsSync(tmpMp4)) fs.rmSync(tmpMp4, { force: true })
+    throw err
+  }
   return {
     origDur: +duration.toFixed(2),
     outDur: trimEnd ? +trimEnd.toFixed(2) : +duration.toFixed(2),
-    trimmed: Boolean(trimEnd && trimEnd < duration - 0.1)
+    trimmed: Boolean(trimEnd && duration > 0 && trimEnd < duration - 0.1)
   }
+}
+
+async function probeMp4Compliance(mp4Path) {
+  const { stdout } = await execFileAsync('ffprobe', [
+    '-v', 'error',
+    '-show_entries', 'stream=codec_type,codec_name,profile,width,height,r_frame_rate,pix_fmt,has_b_frames',
+    '-of', 'json',
+    mp4Path
+  ])
+  const parsed = JSON.parse(stdout)
+  const streams = parsed.streams || []
+  const videoStreams = streams.filter((s) => s.codec_type === 'video')
+  const audioStreams = streams.filter((s) => s.codec_type === 'audio')
+  const issues = []
+
+  if (videoStreams.length !== 1) {
+    issues.push(`預期 1 條視訊軌，實際 ${videoStreams.length} 條`)
+  }
+  if (audioStreams.length > 0) {
+    issues.push(`不應包含音軌（偵測到 ${audioStreams.length} 條）`)
+  }
+
+  const v = videoStreams[0]
+  if (v) {
+    if (v.codec_name !== 'h264') {
+      issues.push(`codec 應為 h264，實際 ${v.codec_name}`)
+    }
+    if (v.profile !== 'Constrained Baseline' && v.profile !== 'Baseline') {
+      issues.push(`profile 應為 Constrained Baseline，實際 ${v.profile}`)
+    }
+    if (v.pix_fmt !== 'yuv420p') {
+      issues.push(`pix_fmt 應為 yuv420p，實際 ${v.pix_fmt}`)
+    }
+    if (Number(v.has_b_frames) !== 0) {
+      issues.push(`has_b_frames 應為 0，實際 ${v.has_b_frames}`)
+    }
+    if (Number(v.width) !== TARGET_WIDTH || Number(v.height) !== TARGET_HEIGHT) {
+      issues.push(`解析度應為 ${TARGET_WIDTH}x${TARGET_HEIGHT}，實際 ${v.width}x${v.height}`)
+    }
+    const [num, den] = String(v.r_frame_rate || '0/1').split('/').map(Number)
+    const fps = den ? num / den : 0
+    if (Math.abs(fps - TARGET_FPS) > 0.05) {
+      issues.push(`FPS 應為 ${TARGET_FPS}，實際 ${fps.toFixed(2)} (${v.r_frame_rate})`)
+    }
+  }
+
+  return {
+    issues,
+    bytes: fs.statSync(mp4Path).size,
+    video: v || null
+  }
+}
+
+async function runComplianceCheck(weapons) {
+  const skills = []
+  for (const w of weapons) {
+    for (const sk of w.skills) {
+      skills.push(sk)
+    }
+  }
+
+  const errors = []
+  const sizes = []
+  let cursor = 0
+
+  async function checkWorker() {
+    while (cursor < skills.length) {
+      const sk = skills[cursor++]
+      const mp4Path = path.join(PUBLISH_DIR, `${sk.key}.mp4`)
+      if (!fs.existsSync(mp4Path)) {
+        errors.push(`[Missing] ${sk.key}.mp4 不存在`)
+        continue
+      }
+      const res = await probeMp4Compliance(mp4Path)
+      sizes.push({ key: sk.key, bytes: res.bytes })
+      if (res.issues.length > 0) {
+        errors.push(`[${sk.key}.mp4] ${res.issues.join('；')}`)
+      }
+    }
+  }
+
+  await Promise.all(Array.from({ length: Math.min(8, CONCURRENCY * 2) }, () => checkWorker()))
+
+  if (errors.length > 0) {
+    console.error(`Magic MP4 check failed with ${errors.length} error(s):`)
+    for (const err of errors) {
+      console.error(`  - ${err}`)
+    }
+    process.exit(1)
+  }
+
+  const totalBytes = sizes.reduce((sum, s) => sum + s.bytes, 0)
+  const avgKB = Math.round(totalBytes / sizes.length / 1024)
+  sizes.sort((a, b) => a.bytes - b.bytes)
+  const smallest = sizes[0]
+  const largest = sizes[sizes.length - 1]
+  console.log(
+    `Magic MP4 check passed: ${sizes.length}/${skills.length} clips OK (Constrained Baseline H.264, ${TARGET_WIDTH}x${TARGET_HEIGHT} @ ${TARGET_FPS}fps, yuv420p, 0 B-frames, no audio).`
+  )
+  console.log(
+    `Total: ${(totalBytes / 1024 / 1024).toFixed(2)} MB | Avg: ${avgKB} KB | Min: ${Math.round(smallest.bytes / 1024)} KB (${smallest.key}) | Max: ${Math.round(largest.bytes / 1024)} KB (${largest.key})`
+  )
 }
 
 async function encodePreviewGif(srcMp4, dstGif) {
@@ -162,6 +292,12 @@ async function encodePreviewGif(srcMp4, dstGif) {
 
 async function main() {
   const weapons = loadMagicWeapons()
+
+  if (shouldCheck) {
+    await runComplianceCheck(weapons)
+    return
+  }
+
   const overrides = loadOverrides()
 
   if (shouldPublish) {
@@ -187,8 +323,13 @@ async function main() {
     while (cursor < tasks.length) {
       const idx = cursor++
       const { w, sk } = tasks[idx]
-      const srcMp4 = path.join(CAPTURES_DIR, `${sk.key}.mp4`)
-      const exists = fs.existsSync(srcMp4) && fs.statSync(srcMp4).size > 1024
+      const captureMp4 = path.join(CAPTURES_DIR, `${sk.key}.mp4`)
+      const dstMp4 = path.join(PUBLISH_DIR, `${sk.key}.mp4`)
+      const hasCapture = !fromPublished && fs.existsSync(captureMp4) && fs.statSync(captureMp4).size > 1024
+      const hasPublishedSrc = fs.existsSync(dstMp4) && fs.statSync(dstMp4).size > 1024
+      const usePublishedAsSrc = !hasCapture && (fromPublished || shouldPublish) && hasPublishedSrc
+      const srcMp4 = hasCapture ? captureMp4 : dstMp4
+      const exists = hasCapture || usePublishedAsSrc
       const sizeBytes = exists ? fs.statSync(srcMp4).size : 0
 
       let published = false
@@ -196,15 +337,16 @@ async function main() {
       let trimInfo = null
 
       if (shouldPublish && exists) {
-        const dstMp4 = path.join(PUBLISH_DIR, `${sk.key}.mp4`)
         const ov = overrides[sk.key]
         const needsUpdate =
           forceReencode ||
           !fs.existsSync(dstMp4) ||
-          fs.statSync(srcMp4).mtimeMs > fs.statSync(dstMp4).mtimeMs
+          (hasCapture && fs.statSync(srcMp4).mtimeMs > fs.statSync(dstMp4).mtimeMs)
 
         if (needsUpdate) {
-          trimInfo = await optimizeAndPublishClip(srcMp4, dstMp4, ov)
+          trimInfo = await optimizeAndPublishClip(srcMp4, dstMp4, ov, {
+            skipSmartTrim: usePublishedAsSrc
+          })
           if (trimInfo.trimmed) {
             trimmedCount++
             savedSecTotal += trimInfo.origDur - trimInfo.outDur
