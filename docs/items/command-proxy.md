@@ -17,7 +17,7 @@
 | :--- | :--- |
 | 類型 | 自訂功能方塊 |
 | 零售價 | **100** <img :src="withBase('/textures/emoji/currency.png')" width="16" alt="貓幣" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> 貓幣 |
-| 可堆疊數量 | 1 |
+| 可堆疊數量 | 64 |
 | 是否可以挖（敲）掉 | 可以（挖起保留名稱） |
 | 正常遊玩是否可以獲得 | 可以 |
 

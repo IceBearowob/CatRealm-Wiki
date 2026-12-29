@@ -683,6 +683,19 @@ function parseItemMarkdown(filePath) {
       usageLines.length <= MAX_USAGE_LINES
     ) {
       usageLines.push(simplifySentence(rawClean, true))
+    } else if (
+      currentH2 === '其他' &&
+      currentH3 &&
+      currentH3.includes('獲取方法') &&
+      /^\d+\.\s+/.test(trimmed) &&
+      isUsableLine(rawClean) &&
+      obtainLines.length < MAX_OBTAIN_LINES + 3
+    ) {
+      const prefix = `${currentH3}：`
+      if (!obtainLines.includes(prefix)) {
+        obtainLines.push(prefix)
+      }
+      obtainLines.push(simplifySentence(rawClean, true))
     }
     i++
   }
