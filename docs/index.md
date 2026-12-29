@@ -22,7 +22,7 @@ title: CatRealm Wiki
 
 - `catrealm.net` — 使用「預設」線路
 - `cloudflare.catrealm.net` · **預設**
-- ~~`tcpshield.catrealm.net`~~ — 未來 TCPShield 將會棄用，由貓草自行研究的節點網替代。
+- `tcpshield.catrealm.net`
 
 ### Bedrock 版（基岩版）
 
@@ -30,7 +30,7 @@ title: CatRealm Wiki
 
 - `be.catrealm.net` : `19132` — 使用「預設」線路
 - `cloudflare.be.catrealm.net` : `19132` · **預設**
-- ~~`tcpshield.be.catrealm.net` : `19132`~~ — 未來 TCPShield 將會棄用，目前還不確定基岩版能不能實現節點網。
+- `tcpshield.be.catrealm.net` : `19132`
 
 ## 群組與外部連結
 
@@ -39,7 +39,8 @@ title: CatRealm Wiki
 - **[貓草啟動器](https://catnip.live/)**
 - **[公傳點網站](https://airdev.freedev.app/index.php)**
 - **[貓域新手手冊](https://drive.google.com/file/d/1Eh_P6hJIwS0n8759GS3Q-n7Hd2ERRSDs/view?usp=sharing)**
-- **[MyCompass小工具](https://discord.com/channels/1546426739369058354/1583146633623904346)**
+- **[MyCompass](https://discord.com/channels/1546426739369058354/1583146633623904346)**
+- **[MyCompass迷宮圖鑑](https://twstarshine.github.io/mycompass-codex/)**
 - **[CatRealm-Additions](https://github.com/IceBearowob/CatRealm-Additions)**
 
 ## 新手起步
