@@ -35,7 +35,7 @@
 進場後有 **20 秒**準備時間。開戰後**不能直接攻擊**其他玩家，必須運用場內發放的三把法杖（**不用準備魔力**，瞄準地面使用，法陣會在短暫預警後生效，**不會推動隊友和自己**）把對手推下島，活到最後的隊伍就是冠軍：
 
 - <img :src="withBase('/textures/item/custom/armageddon_war/push.png')" width="20" alt="擊退法杖" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> [**擊退法杖**](/items/armageddon-push-staff)：瞄準 **18 格內**的地面放出**綠色法陣**，**1.2 秒**後把圈內的對手往外推，冷卻 **8 秒**。
-- <img :src="withBase('/textures/item/custom/armageddon_war/blink.png')" width="20" alt="傳送法杖" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> [**傳送法杖**](/items/armageddon-blink-staff)：瞄準 **20 格內**的地面放出**紫色法陣**，**0.8 秒**後把自己傳過去；掉下島時瞄準島面也能自救。
+- <img :src="withBase('/textures/item/custom/armageddon_war/blink.png')" width="20" alt="傳送法杖" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> [**傳送法杖**](/items/armageddon-blink-staff)：瞄準 **20 格內**的方塊面放出**紫色法陣**，**0.8 秒**後依所瞄準的面傳送（瞄準側面／底面會傳到外側，回島須瞄準**頂面**；預警期間若方塊崩落或落點被擋，會取消傳送並退還冷卻）。
 - <img :src="withBase('/textures/item/custom/armageddon_war/super.png')" width="20" alt="超級擊退法杖" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> [**超級擊退法杖**](/items/armageddon-super-staff)：放出**金色雙圈法陣**，**1.5 秒**後生效，範圍和推力都更大；每把只能使用一次，最多攜帶 **2 把**，與擊退法杖共用冷卻。前 **6 分鐘**在島上碰到浮在半空的金色「<img :src="withBase('/textures/item/custom/armageddon_war/crystal.png')" width="20" alt="神晶" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> [**神晶**](/items/armageddon-crystal)」（跟著 <img :src="withBase('/textures/item/custom/armageddon_war/crystal_beam.png')" width="12" height="20" alt="神晶光柱" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> **金色光柱**即可找到）就能獲得 **1 把**；此外，入場牌位點數排**前 1/4** 的玩家開場會多拿 **1 把**（名額無條件進位，壓線同分也算）。
 
 同時，空島會從外圈往內崩落，能站的地方越來越小，掉下島就會出局。
@@ -70,7 +70,7 @@
 
 ## 獎勵
 
-**各分流分別選出冠軍**，冠軍隊伍的**房主**可獲得 **1 顆「無限耐久」附魔石**，透過郵件寄出。
+**各分流分別選出冠軍**，冠軍隊伍的**房主**會在**信箱**收到 **1 顆「無限耐久」附魔石**。
 
 貓幣獎池同樣於**每個分流各算一次**，計算方式為**每隊 100 加每人 50** <img :src="withBase('/textures/emoji/currency.png')" width="16" alt="貓幣" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> **貓幣**。冠軍隊拿走**一半**，之後每名依序減半；各隊按**開場人數**平分，個人所得**無條件捨去**。隊伍出局後可以留下來觀戰，也可以輸入 `/armageddon quit` 提前離開，獎勵仍會照常發放。
 

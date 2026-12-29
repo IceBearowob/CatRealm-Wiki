@@ -63,7 +63,7 @@ export default defineConfigWithTheme<CatRealmThemeConfig>({
     siteTitle: 'CatRealm Wiki',
 
     // 全站統一顯示的資料版本（由 CatRealmPageVersion.vue 顯示於各頁頂部）
-    dataVersion: '26.12.64',
+    dataVersion: '26.12.65',
 
     // 左側側邊欄
     sidebar: [

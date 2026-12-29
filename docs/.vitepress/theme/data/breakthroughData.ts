@@ -554,18 +554,18 @@ export const breakthroughPage2: FieldGuideItem[] = [
     "id": "stone_infinite_durability",
     "name": "&6無限耐久",
     "rawName": "無限耐久",
-    "lore": "&f無論如何都不會消耗耐久度。\n&7最高等級：I\n&7互斥：損毀救援、修補、自動修補、耐久\n&7可突破：所有能突破的裝備\n&7取得：天魔滅世贏得冠軍",
+    "lore": "&f無論如何都不會消耗耐久度。\n&7最高等級：I\n&7互斥：修補、自動修補、耐久、損毀救援\n&7可突破：所有能突破的裝備\n&7取得：天魔滅世冠軍獎勵，限房主",
     "icon": "/textures/item/custom/enchant_breakthrough/stone/infinite_durability.png",
     "category": "stone",
     "gear": "所有能突破的裝備",
     "maxLevel": "I",
     "conflicts": [
-      "損毀救援",
       "修補",
       "自動修補",
-      "耐久"
+      "耐久",
+      "損毀救援"
     ],
-    "source": "暫無"
+    "source": "天魔滅世冠軍獎勵，限房主"
   }
 ]
 
