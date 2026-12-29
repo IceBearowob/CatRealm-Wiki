@@ -274,6 +274,38 @@ if (!publicSet.has(wikiItemsApiAsset)) {
     if (apiWeapons.length !== MAGIC_WEAPONS.length) {
       errors.push(`[WikiApi] wiki-items.json 魔法武器數 (${apiWeapons.length}) 與 magicSystemData.ts (${MAGIC_WEAPONS.length}) 不符`)
     }
+    const apiCreatures = Object.values(parsedApi.creatures || {})
+    const expectedMinCreatures =
+      LABYRINTH_BOSS_CREATURES.length +
+      LABYRINTH_HOSTILE_MOBS.length +
+      LABYRINTH_FRIENDLY_CREATURES.length +
+      LEISURE_FISHING_CREATURES.length +
+      13
+    if (apiCreatures.length < expectedMinCreatures) {
+      errors.push(`[WikiApi] wiki-items.json 生物數 (${apiCreatures.length}) 少於預期 (${expectedMinCreatures})`)
+    }
+    let apiRecipeCount = 0
+    for (const [pagePath, page] of Object.entries(parsedApi.pages || {})) {
+      for (const field of ['obtainRecipe', 'usageRecipe']) {
+        const recipe = page?.[field]
+        if (!recipe) continue
+        apiRecipeCount++
+        if (!Array.isArray(recipe.slots) || recipe.slots.length !== 9) {
+          errors.push(`[WikiApi] ${pagePath} ${field} 必須包含 9 個 slots`)
+        }
+        if (!recipe.output || !recipe.output.name) {
+          errors.push(`[WikiApi] ${pagePath} ${field} 缺少 output`)
+        }
+        for (const slot of [...(recipe.slots || []), recipe.output]) {
+          if (slot?.icon && !publicSet.has(slot.icon)) {
+            errors.push(`[WikiApi] ${pagePath} ${field} 圖示不存在: ${slot.icon}`)
+          }
+        }
+      }
+    }
+    if (apiRecipeCount < 5) {
+      errors.push(`[WikiApi] wiki-items.json 合成表數 (${apiRecipeCount}) 少於預期 (5)`)
+    }
     for (const weapon of apiWeapons) {
       for (const skill of weapon.skills || []) {
         if (!skill.previewMp4) continue
