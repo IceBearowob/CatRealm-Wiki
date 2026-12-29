@@ -43,29 +43,25 @@
 
 ## 隨行小怪（三位元素使者）
 
-簡單難度隨機出現 **1 位**、普通難度隨機出現 **2 位**、困難難度 **3 位全上**。打倒任一使者皆會掉落元素核；三相術士與三位使者的生怪蛋僅存在於創造模式物品欄（於具生成權限的領地放置照普通難度開戰，無掉落）。
+簡單／普通／困難隨機出現 **1 ／ 2 ／ 3 位**。打倒任一使者皆掉落元素核；擋下充能光束的玩家會承受對應負面效果。生怪蛋規則見 **[首領 Boss](/creatures/boss-trial-bosses/)**。
 
 <div class="mc-creature-grid">
   <figure class="mc-creature-card">
     <img :src="withBase('/images/creatures/boss_trial_envoy_fire.png')" alt="焰相使者" />
     <figcaption>焰相使者</figcaption>
-    <span class="mc-creature-card-desc">投擲隕火並留下火區</span>
+    <span class="mc-creature-card-desc">隕火留下火區（躲冰奧義）；擋光束灼燒</span>
   </figure>
   <figure class="mc-creature-card">
     <img :src="withBase('/images/creatures/boss_trial_envoy_frost.png')" alt="霜相使者" />
     <figcaption>霜相使者</figcaption>
-    <span class="mc-creature-card-desc">立起冰牆與緩速雪地</span>
+    <span class="mc-creature-card-desc">冰牆（擋風奧義）與緩速雪地；擋光束冰凍</span>
   </figure>
   <figure class="mc-creature-card">
     <img :src="withBase('/images/creatures/boss_trial_envoy_wind.png')" alt="風相使者" />
     <figcaption>風相使者</figcaption>
-    <span class="mc-creature-card-desc">彈開遠程，須近戰攻擊</span>
+    <span class="mc-creature-card-desc">風眼（躲火奧義）、拉下高處、彈開遠程須近戰；擋光束吹開</span>
   </figure>
 </div>
-
-- **焰相使者**：投擲隕火，落地後在場地上留下**火區**（可用來躲避冰之奧義）。阻擋其充能光束的玩家會被灼燒。
-- **霜相使者**：立起**冰牆**（可用來遮蔽風之奧義視線），並在玩家腳下鋪設會造成緩速的雪地。阻擋其充能光束的玩家會被冰凍。
-- **風相使者**：施放**風眼**（可用來躲避火之奧義）與擊退陣風，並會將離地太久或站太高的玩家拉下來。**會彈開箭與三叉戟，必須以近戰攻擊**；阻擋其充能光束的玩家會被吹開。
 
 ---
 

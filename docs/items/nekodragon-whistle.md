@@ -34,6 +34,22 @@
 - **龍蛋殼**：由 [**龍蛋孵化機**](/items/nekodragon-incubator) 孵出小貓龍時一併掉落，記著該隻貓龍的資料（完整孵化流程與條件請見 [**龍蛋孵化機**](/items/nekodragon-incubator)）。
 - **合成龍哨子**：於工作台放入該顆**龍蛋殼**，即可合成綁定該隻貓龍的**龍哨子**。
 
+<CatRealmCraftingRecipe
+  shapeless
+  :slots="[
+    { icon: '/textures/item/custom/nekodragon/egg_shell.png', name: '龍蛋殼' },
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+  ]"
+  :output="{ icon: '/textures/item/custom/nekodragon/whistle.png', name: '龍哨子' }"
+/>
+
 ## 使用方法
 
 主手拿著綁定的龍哨子即可依情境操作；物品說明內附各項操作的圖示，手持時動作列也會即時顯示**現在按右鍵會執行的指令**、**貓龍血量（5 顆心）**與**三種型態解鎖狀態**，貓龍頭頂亦會冒出當前指令的泡泡。

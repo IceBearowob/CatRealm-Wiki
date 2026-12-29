@@ -25,9 +25,23 @@
 ## 獲取方式
 
 - **新手發放**：完成 [**新手初始化**](/mechanics/newbie-starter) 並傳送至個人 [**一格空島**](/mechanics/land/one-block-island) 時會自動領取 **1 本**。
-- **自行合成**：若不慎遺失，可使用以下材料在工作台合成：
-  - <img :src="withBase('/textures/item/book.png')" width="20" alt="書" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> **書** × 1
-  - <img :src="withBase('/textures/item/gold_nugget.png')" width="20" alt="金粒" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> **金粒** × 1
+- **自行合成**：若不慎遺失，可使用 **書 × 1、金粒 × 1** 在工作台合成。
+
+<CatRealmCraftingRecipe
+  shapeless
+  :slots="[
+    { icon: '/textures/item/book.png', name: '書' },
+    { icon: '/textures/item/gold_nugget.png', name: '金粒' },
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+  ]"
+  :output="{ icon: '/textures/item/custom/primary_menu/menu_book.png', name: '選單' }"
+/>
 
 ## 使用方法
 

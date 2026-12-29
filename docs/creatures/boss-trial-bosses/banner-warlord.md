@@ -36,23 +36,20 @@
 
 ## 隨行小怪（衛兵）
 
-衛兵人數依難度固定為簡單 **2 斧＋1 弩**、普通 **4 斧＋2 弩**、困難 **6 斧＋3 弩**。戰旗附近的衛兵會獲得強化，在旗旁倒下的衛兵 **5 秒**後會於旗下重整；戰旗統領、斧兵與弩手的生怪蛋僅存在於創造模式物品欄（於具生成權限的領地放置照普通難度開戰，無掉落）。
+衛兵人數固定為簡單 **2 斧＋1 弩**、普通 **4 斧＋2 弩**、困難 **6 斧＋3 弩**，在戰旗旁獲得強化，倒下 **5 秒**後於旗下重整（大軍旗立著時全場皆會重整，推倒則全數潰散）。生怪蛋規則見 **[首領 Boss](/creatures/boss-trial-bosses/)**。
 
 <div class="mc-creature-grid">
   <figure class="mc-creature-card">
     <img :src="withBase('/images/creatures/boss_trial_axeman.png')" alt="斧兵" />
     <figcaption>斧兵</figcaption>
-    <span class="mc-creature-card-desc">近戰衛兵，依點名集火追擊</span>
+    <span class="mc-creature-card-desc">近戰衛兵；被號角點名時集火目標 8 秒</span>
   </figure>
   <figure class="mc-creature-card">
     <img :src="withBase('/images/creatures/boss_trial_crossbowman.png')" alt="弩手" />
     <figcaption>弩手</figcaption>
-    <span class="mc-creature-card-desc">遠程衛兵，60% 血起發動齊射</span>
+    <span class="mc-creature-card-desc">遠程衛兵；60% 血起發動齊射（可掩體斷視線或攻擊打斷）</span>
   </figure>
 </div>
-
-- **斧兵**：近戰衝鋒衛兵，在戰旗附近時會變強且倒下 **5 秒**後於旗下重整；統領吹號角點名時會優先集火目標 **8 秒**。大軍旗立著時即使遠離旗子倒下也會重整，推倒大軍旗則會全數潰散。
-- **弩手**：遠程射擊衛兵。**60% 血「全軍集結」**後會定期發動**齊射**，所有弩手同時瞄準同一名玩家 **3.5／3／2.5 秒**；結束時只要仍有任一名弩手保有視線即觸發秒殺。可利用矮牆或木箱斷開視線，或攻擊拉弩中的弩手打斷。
 
 ---
 

@@ -39,6 +39,23 @@
 - **可挖掘與放置**：魔力塊可以挖下、會正常掉落，並可攜帶至其他地方擺放作為建材與裝飾。
 - **跨平台發光差異**：**Java 版**魔力塊本身具有發光效果（在暗處會自行發光）；**基岩版**則會依周圍亮度顯示。
 - **合成魔力瓶**：**1 個魔力塊** 可合成 **9 個** [**魔力瓶**](/items/mana-bottle)（丟出去碎開後會掉出魔力球）。
+
+<CatRealmCraftingRecipe
+  shapeless
+  :slots="[
+    { icon: '/textures/block/custom/magic_system_mana_block.png', name: '魔力塊' },
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+  ]"
+  :output="{ icon: '/textures/item/custom/magic_system/mana_bottle.png', name: '魔力瓶', count: 9 }"
+/>
+
 - **不會隨方塊帶走回魔**：將魔力塊挖走放到**魔力空島以外**的地方時，僅作建材與合成材料，**不會自動回復魔力**。
 
 ## 其他

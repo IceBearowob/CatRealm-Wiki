@@ -26,11 +26,22 @@
 
 ## 獲取方式
 
-在工作台使用以下材料合成（**木棒 2 + 線 2 + 鐵錠 1**）：
+在工作台使用 **木棒 × 2、線 × 2、鐵錠 × 1** 合成。
 
-- <img :src="withBase('/textures/item/stick.png')" width="20" alt="木棒" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> **木棒** × 2
-- <img :src="withBase('/textures/item/string.png')" width="20" alt="線" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> **線** × 2
-- <img :src="withBase('/textures/item/iron_ingot.png')" width="20" alt="鐵錠" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> **鐵錠** × 1
+<CatRealmCraftingRecipe
+  :slots="[
+    null,
+    { icon: '/textures/item/string.png', name: '線' },
+    { icon: '/textures/item/iron_ingot.png', name: '鐵錠' },
+    null,
+    { icon: '/textures/item/stick.png', name: '木棒' },
+    { icon: '/textures/item/string.png', name: '線' },
+    { icon: '/textures/item/stick.png', name: '木棒' },
+    null,
+    null
+  ]"
+  :output="{ icon: '/textures/item/custom/leisure_fishing/net.png', name: '網子' }"
+/>
 
 ## 使用方法
 

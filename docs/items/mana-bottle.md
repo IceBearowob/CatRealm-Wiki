@@ -28,6 +28,23 @@
 ## 獲取方式
 
 - **合成**：**1 個** [**魔力塊**](/items/mana-block) 可合成 **9 個魔力瓶**。
+
+<CatRealmCraftingRecipe
+  shapeless
+  :slots="[
+    { icon: '/textures/block/custom/magic_system_mana_block.png', name: '魔力塊' },
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+  ]"
+  :output="{ icon: '/textures/item/custom/magic_system/mana_bottle.png', name: '魔力瓶', count: 9 }"
+/>
+
 - **迷宮遠征**：可在 **[迷宮遠征](/mechanics/mode/infinite-labyrinth)** 的**寶箱**、**罐子**與**遺骸**中取得；迷宮內取得者須**成功撤離**才能帶回家。
 
 ## 使用方法

@@ -394,6 +394,7 @@ function parseItemMarkdown(filePath) {
   let inInfobox = false
   let inFigure = false
   let inDetails = false
+  let inComponent = false
   let i = 0
 
   while (i < lines.length) {
@@ -441,6 +442,17 @@ function parseItemMarkdown(filePath) {
     }
     if (trimmed.startsWith('</details>')) {
       inDetails = false
+      i++
+      continue
+    }
+
+    if (inComponent) {
+      if (trimmed.endsWith('/>') || trimmed.includes('</CatRealm')) inComponent = false
+      i++
+      continue
+    }
+    if (trimmed.startsWith('<CatRealm')) {
+      if (!trimmed.endsWith('/>') && !trimmed.includes('</CatRealm')) inComponent = true
       i++
       continue
     }

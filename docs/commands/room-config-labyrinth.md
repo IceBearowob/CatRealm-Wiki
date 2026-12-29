@@ -25,35 +25,35 @@ pageClass: commands-page
 | :--- | :--- |
 | `/room config infinite_labyrinth autoplay <模式> [<數字>]` | 自動遊玩測試：`beginner`、`mainstream`、`endgame`（可接數字參數），或 `stop` 停止 |
 | `/room config infinite_labyrinth blocks give` | 取得迷宮方塊相關測試道具 |
-| `/room config infinite_labyrinth bottle <數字>` | 捕捉瓶相關測試（接數字參數） |
+| `/room config infinite_labyrinth bottle <數字>` | 取得捕捉瓶 |
 | `/room config infinite_labyrinth clear` | 清除當前迷宮測試狀態或場上目標 |
 | `/room config infinite_labyrinth creature <生物> [shiny]` | 生成或測試指定奇幻生物（全部 24 種見下方 [奇幻生物代碼](#creatures)，後方可加 `shiny` 指定異色） |
-| `/room config infinite_labyrinth director` | 迷宮導控／生成測試 |
-| `/room config infinite_labyrinth elite` | 精英相關測試 |
-| `/room config infinite_labyrinth exit` | 離開模式（**只能在模式內使用**） |
-| `/room config infinite_labyrinth extra <類型>` | 測試迷宮額外物件：`cursed`、`fountain`（泉水）、`mimic`（寶箱怪）、`pot`（罐子）、`remains`（遺骸） |
+| `/room config infinite_labyrinth director` | 效果未知 |
+| `/room config infinite_labyrinth elite` | 播放音效 |
+| `/room config infinite_labyrinth exit` | 離開迷宮遠征（可用於強制其他玩家退出） |
+| `/room config infinite_labyrinth extra <類型>` | 可以傳送到迷宮物件的位置：`cursed`、`fountain`（泉水）、`mimic`（寶箱怪）、`pot`（罐子）、`remains`（遺骸） |
 | `/room config infinite_labyrinth goto <位置>` | 傳送至迷宮指定區域：`boss`、`chest`、`corridor`、`extraction`、`monster`、`shaft`、`start`、`trap` |
 | `/room config infinite_labyrinth kill` | 擊殺當前場內目標／怪物 |
 | `/room config infinite_labyrinth level <層數>` | 指定或切換迷宮樓層（接數字參數） |
-| `/room config infinite_labyrinth loot` | 戰利品／寶箱掉落測試 |
-| `/room config infinite_labyrinth magic` | 迷宮內魔法相關測試 |
+| `/room config infinite_labyrinth loot` | 獲得一星餘燼短杖和火焰魔力水晶（100/100） |
+| `/room config infinite_labyrinth magic` | 獲得三星餘燼短杖和火焰魔力水晶（20/100） |
 | `/room config infinite_labyrinth mimic <稀有度>` | 生成或測試指定稀有度寶箱怪：`common`、`rare`、`legendary`、`mythic` |
 | `/room config infinite_labyrinth mob <怪物> [<數量>]` | 生成指定迷宮怪物並可接數量（全部 43 種見下方 [迷宮怪物代碼](#mobs)） |
-| `/room config infinite_labyrinth mobblocks` | 怪物方塊相關測試 |
-| `/room config infinite_labyrinth open` | 開啟當層出口或鎖定門 |
-| `/room config infinite_labyrinth pack` | 迷宮套組／測試補給 |
-| `/room config infinite_labyrinth pad <home\|next>` | 傳送陣測試：`home`（撤離陣）、`next`（攀爬傳送陣） |
-| `/room config infinite_labyrinth pit` | 坑洞地形測試 |
-| `/room config infinite_labyrinth pool` | 抽選池相關測試 |
-| `/room config infinite_labyrinth showcase` | 展示／預覽模式測試 |
-| `/room config infinite_labyrinth stage <階段>` | 切換迷宮區域階段（接數字參數） |
+| `/room config infinite_labyrinth mobblocks` | 生成怪物會產生的方塊 |
+| `/room config infinite_labyrinth open` | 效果未知 |
+| `/room config infinite_labyrinth pack` | 效果未知 |
+| `/room config infinite_labyrinth pad <home\|next>` | 傳送到傳送陣所在位置：`home`（撤離陣）、`next`（攀爬傳送陣） |
+| `/room config infinite_labyrinth pit` | 效果未知 |
+| `/room config infinite_labyrinth pool` | 生成熔岩池 |
+| `/room config infinite_labyrinth showcase` | 一個包含迷宮大多道具的箱子 |
+| `/room config infinite_labyrinth stage <層數>` | 指定或切換迷宮樓層（接數字參數） |
 | `/room config infinite_labyrinth start` | 啟動迷宮流程 |
 | `/room config infinite_labyrinth test <0～4>` | 測試用，指定模擬玩家數量進入模式（`0～4`） |
 | `/room config infinite_labyrinth trap <類型>` | 測試指定陷阱類型：`arrows`、`darkness`、`flames`、`gas`、`laser`、`magma` |
-| `/room config infinite_labyrinth trapcrack <0～9>` | 測試陷阱裂痕等級（`0～9`） |
-| `/room config infinite_labyrinth trapstep` | 測試陷阱踩踏觸發 |
+| `/room config infinite_labyrinth trapcrack <0～9>` | 效果未知 |
+| `/room config infinite_labyrinth trapstep` | 效果未知 |
 | `/room config infinite_labyrinth walk <數字>` | 迷宮行走／路徑測試（接數字參數） |
-| `/room config infinite_labyrinth wall` | 牆面／邊界測試 |
+| `/room config infinite_labyrinth wall` | 生成包圍自己的鵝卵石牆 |
 
 ## 奇幻生物代碼（`creature`） {#creatures}
 
