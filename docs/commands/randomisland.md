@@ -5,10 +5,10 @@ pageClass: commands-page
 
 # /randomisland
 
-生成指定生態域、結構或魔力空島（OP 測試用）。
+生成指定生態域、結構或魔力空島（測試服限定，一般玩家無法執行）。
 
-> [!WARNING] 管理員專用測試指令
-> 此指令僅限具備管理員（OP）權限者用於測試，一般玩家無法執行。
+> [!WARNING] 測試服限定指令（一般玩家無法執行）
+> 此指令僅限測試伺服器使用，一般玩家無法執行。
 
 <div class="cmd-top-toc">
   <div class="cmd-top-toc-title">本頁目錄</div>
@@ -25,7 +25,7 @@ pageClass: commands-page
 
 | 項目 | 內容 |
 | :--- | :--- |
-| **權限** | 管理員（OP 測試用） |
+| **權限** | 測試服限定（一般玩家無法執行） |
 | **所屬插件** | `randomisland` |
 | **完整／別名指令** | `/randomisland:randomisland` |
 | **相關頁面** | [**領地抽選**](/mechanics/land/odds)、[**特殊空島**](/mechanics/land/special-islands) |

@@ -50,7 +50,7 @@
 
 ---
 
-相關頁面：[**魔法武器**](/items/magic-weapons)｜[**魔力水晶**](/items/mana-orb)｜[**魔力瓶**](/items/mana-bottle)｜[**魔力塊**](/items/mana-block)｜[**魔力球**](/creatures/mana-ball)｜[**迷宮遠征**](/mechanics/mode/infinite-labyrinth)｜[**魔力空島**](/mechanics/land/special-islands#魔力空島)｜[**`/magic`（管理員）**](/commands/magic)
+相關頁面：[**魔法武器**](/items/magic-weapons)｜[**魔力水晶**](/items/mana-orb)｜[**魔力瓶**](/items/mana-bottle)｜[**魔力塊**](/items/mana-block)｜[**魔力球**](/creatures/mana-ball)｜[**迷宮遠征**](/mechanics/mode/infinite-labyrinth)｜[**魔力空島**](/mechanics/land/special-islands#魔力空島)｜[**`/magic`（測試服限定）**](/commands/magic)
 
 <script setup>
 import { withBase } from 'vitepress'

@@ -18,14 +18,14 @@
 | 類型 | 奢侈品（盾牌外觀） |
 | 所屬插件 | `luxuryitem` |
 | 可堆疊數量 | 1 |
-| 正常遊玩是否可以獲得 | 不可以（僅管理員指令） |
+| 正常遊玩是否可以獲得 | 不可以（僅測試服限定指令） |
 
 </div>
 </div>
 
 ## 獲取方式
 
-- 管理員（OP）指令 [`/lucky <player>`](/commands/lucky)（完整指令：`/luxuryitem:lucky`），取得印有指定玩家印記的幸運草。
+- 測試服限定指令（一般玩家無法執行） [`/lucky <player>`](/commands/lucky)（完整指令：`/luxuryitem:lucky`），取得印有指定玩家印記的幸運草。
 
 ## 使用方法
 

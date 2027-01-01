@@ -167,7 +167,8 @@ export default defineConfigWithTheme<CatRealmThemeConfig>({
                   { text: '直播', link: '/mechanics/rank-live/live' }
                 ]
               },
-              { text: '知識指導', link: '/mechanics/knowledge' }
+              { text: '知識指導', link: '/mechanics/knowledge' },
+              { text: '測試服', link: '/mechanics/test-server' }
             ]
           },
           {
@@ -373,16 +374,15 @@ export default defineConfigWithTheme<CatRealmThemeConfig>({
           { text: '/armageddon', link: '/commands/armageddon' },
           { text: '/auction', link: '/commands/auction' },
           { text: '/award', link: '/commands/award' },
-          { text: '/ban-day（管理員）', link: '/commands/ban-day' },
           { text: '/beacon', link: '/commands/beacon' },
-          { text: '/broadcast（管理員）', link: '/commands/broadcast' },
+          { text: '/broadcast（測試服限定）', link: '/commands/broadcast' },
           { text: '/buff', link: '/commands/buff' },
           { text: '/code', link: '/commands/code' },
           { text: '/coin', link: '/commands/coin' },
           { text: '/companion', link: '/commands/companion' },
           { text: '/config', link: '/commands/config' },
           { text: '/detached', link: '/commands/detached' },
-          { text: '/erase（管理員）', link: '/commands/erase' },
+          { text: '/erase（測試服限定）', link: '/commands/erase' },
           { text: '/event', link: '/commands/event' },
           { text: '/fishing', link: '/commands/fishing' },
           { text: '/friend', link: '/commands/friend' },
@@ -390,17 +390,15 @@ export default defineConfigWithTheme<CatRealmThemeConfig>({
           { text: '/go', link: '/commands/go' },
           { text: '/guide', link: '/commands/guide' },
           { text: '/help', link: '/commands/help' },
-          { text: '/hide（管理員）', link: '/commands/hide' },
           { text: '/img', link: '/commands/img' },
-          { text: '/inspect（管理員）', link: '/commands/inspect' },
           { text: '/knowledge', link: '/commands/knowledge' },
           { text: '/land', link: '/commands/land' },
           { text: '/linkdiscord', link: '/commands/linkdiscord' },
           { text: '/live', link: '/commands/live' },
           { text: '/log', link: '/commands/log' },
-          { text: '/lucky（管理員）', link: '/commands/lucky' },
+          { text: '/lucky（測試服限定）', link: '/commands/lucky' },
           {
-            text: '/magic（管理員）',
+            text: '/magic（測試服限定）',
             link: '/commands/magic',
             collapsed: true,
             items: [
@@ -417,7 +415,7 @@ export default defineConfigWithTheme<CatRealmThemeConfig>({
           { text: '/pass', link: '/commands/pass' },
           { text: '/player', link: '/commands/player' },
           { text: '/pool', link: '/commands/pool' },
-          { text: '/provide（管理員）', link: '/commands/provide' },
+          { text: '/provide（測試服限定）', link: '/commands/provide' },
           { text: '/pvp', link: '/commands/pvp' },
           {
             text: '/raffle',
@@ -427,14 +425,10 @@ export default defineConfigWithTheme<CatRealmThemeConfig>({
               { text: '保底兌換代碼一覽', link: '/commands/raffle-exchange' }
             ]
           },
-          { text: '/randomisland（管理員）', link: '/commands/randomisland' },
+          { text: '/randomisland（測試服限定）', link: '/commands/randomisland' },
           { text: '/rank', link: '/commands/rank' },
-          { text: '/reboot（管理員）', link: '/commands/reboot' },
-          { text: '/recycle（管理員）', link: '/commands/recycle' },
-          { text: '/region（管理員）', link: '/commands/region' },
-          { text: '/renewbie（管理員）', link: '/commands/renewbie' },
-          { text: '/resave（管理員）', link: '/commands/resave' },
-          { text: '/resn（管理員）', link: '/commands/resn' },
+          { text: '/renewbie（測試服限定）', link: '/commands/renewbie' },
+          { text: '/resave（測試服限定）', link: '/commands/resave' },
           {
             text: '/room',
             link: '/commands/room',
@@ -454,10 +448,9 @@ export default defineConfigWithTheme<CatRealmThemeConfig>({
           { text: '/shield', link: '/commands/shield' },
           { text: '/shop', link: '/commands/shop' },
           { text: '/sign', link: '/commands/sign' },
-          { text: '/sn（管理員）', link: '/commands/sn' },
+          { text: '/sn（測試服限定）', link: '/commands/sn' },
           { text: '/sort', link: '/commands/sort' },
           { text: '/soul', link: '/commands/soul' },
-          { text: '/space（管理員）', link: '/commands/space' },
           {
             text: '/special（測試服）',
             link: '/commands/special',
@@ -466,14 +459,12 @@ export default defineConfigWithTheme<CatRealmThemeConfig>({
               { text: '物品代碼一覽', link: '/commands/special-items' }
             ]
           },
-          { text: '/syscat（管理員）', link: '/commands/syscat' },
+          { text: '/syscat（測試服限定）', link: '/commands/syscat' },
           { text: '/task', link: '/commands/task' },
-          { text: '/testland（管理員）', link: '/commands/testland' },
+          { text: '/testland（測試服限定）', link: '/commands/testland' },
           { text: '/to', link: '/commands/to' },
           { text: '/trail', link: '/commands/trail' },
-          { text: '/transferland（管理員）', link: '/commands/transferland' },
-          { text: '/unmap（管理員）', link: '/commands/unmap' },
-          { text: '/vitality（管理員）', link: '/commands/vitality' }
+          { text: '/transferland（測試服限定）', link: '/commands/transferland' }
         ]
       },
       {

@@ -7,8 +7,8 @@ pageClass: commands-page
 
 管理組隊房間：邀請成員、選擇模式與列隊。
 
-> [!NOTE] 部分子指令限管理員使用
-> 此指令的主要功能開放一般玩家使用，但下方標示為「管理員（OP）」的子指令僅限管理員執行。
+> [!NOTE] 部分子指令限測試服使用
+> 此指令的主要功能開放一般玩家使用，但下方標示為「測試服限定（一般玩家無法執行）」的子指令僅限測試伺服器使用，一般玩家無法執行。
 
 <div class="cmd-top-toc">
   <div class="cmd-top-toc-title">本頁目錄</div>
@@ -23,7 +23,7 @@ pageClass: commands-page
 
 | 項目 | 內容 |
 | :--- | :--- |
-| **權限** | 一般玩家（含管理員子指令） |
+| **權限** | 一般玩家（含測試服限定子指令） |
 | **所屬插件** | `venuemanager` |
 | **完整／別名指令** | `/venuemanager:room` |
 | **相關頁面** | [**模式**](/mechanics/mode/) |
@@ -46,23 +46,23 @@ pageClass: commands-page
 | `/room help <mode>` | 查看指定模式的說明（支援 13 種模式） | 一般玩家 |
 | `/room queue` | 開始列隊 | 一般玩家 |
 | `/room stop` | 結束列隊 | 一般玩家 |
-| `/room config <mode> [<選項...>]` | 設定模式選項（支援 16 種模式） | 一般玩家（部分選項限 OP） |
+| `/room config <mode> [<選項...>]` | 設定模式選項（支援 16 種模式） | 一般玩家（部分選項限測試服，一般玩家無法執行） |
 
 ## 模式代碼與設定選項（`/room config`） {#sec-3}
 
-各模式常見一般玩家設定（`channel`、`difficulty`、`setup`、`terrain`）與完整管理員（OP）選項（含 [**迷宮遠征**](/mechanics/mode/infinite-labyrinth) 全部 31 個子指令），請見專屬頁面：[**`/room config`**](/commands/room-config)。
+各模式一般玩家與測試服限定（一般玩家無法執行）選項（含 [**迷宮遠征**](/mechanics/mode/infinite-labyrinth) 全部 10 個子指令），請見專屬頁面：[**`/room config`**](/commands/room-config)。
 
 > [!TIP] 模式清單差異
 > `/room mode` 與 `/room help` 僅列出可切換／遊玩的 **13 種** 模式；`knowledge_guide`、`newbie_starter` 與 `rule_description` 僅出現在 `/room config` 中（共 16 種）。
 
-| 模式代碼 | 模式名稱 | 一般玩家選項 | 管理員（OP）選項 |
+| 模式代碼 | 模式名稱 | 一般玩家選項 | 測試服限定（一般玩家無法執行） |
 | :--- | :--- | :--- | :--- |
 | `armageddon_war` | 天魔滅世 | — | `execute`、`exit`、`test` |
 | `boss_trial` | 首領試煉 | `difficulty` | `encounter`、`exit`、`health` |
 | `emergency_task` | 緊急任務 | `channel` | `execute`、`exit`、`script`、`test` |
 | `happy_anniversary` | 周年快樂 | `channel` | `execute`、`exit`、`terrain` |
 | `happy_new_year` | 跨年快樂 | — | `test` |
-| `infinite_labyrinth` | 迷宮遠征 | — | 共 31 項管理員選項 |
+| `infinite_labyrinth` | 迷宮遠征 | — | 共 10 項選項 |
 | `japanese_mahjong` | 日本麻將 | `setup` | — |
 | `knowledge_guide` | 知識指導 | — | — |
 | `lag_test` | 卡頓測試 | `stop` | — |

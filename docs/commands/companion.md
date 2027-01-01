@@ -7,8 +7,8 @@ pageClass: commands-page
 
 開啟陪玩選單：找老玩家陪你玩，或去陪剛來的新玩家。
 
-> [!NOTE] 部分子指令限管理員使用
-> 此指令的主要功能開放一般玩家使用，但下方標示為「管理員（OP）」的子指令僅限管理員執行。
+> [!NOTE] 部分子指令限測試服使用
+> 此指令的主要功能開放一般玩家使用，但下方標示為「測試服限定（一般玩家無法執行）」的子指令僅限測試伺服器使用，一般玩家無法執行。
 
 <div class="cmd-top-toc">
   <div class="cmd-top-toc-title">本頁目錄</div>
@@ -23,7 +23,7 @@ pageClass: commands-page
 
 | 項目 | 內容 |
 | :--- | :--- |
-| **權限** | 一般玩家（含管理員子指令） |
+| **權限** | 一般玩家（含測試服限定子指令） |
 | **所屬插件** | `gamingcompanion` |
 | **完整／別名指令** | `/gamingcompanion:companion` |
 | **相關頁面** | [**陪玩**](/mechanics/companion) |
@@ -46,7 +46,7 @@ pageClass: commands-page
 | `/companion rate <good\|bad>` | 評價這次的陪玩（好評／負評） | 一般玩家 |
 | `/companion guide` | 查看引路人獎盃進度 | 一般玩家 |
 | `/companion rules` | 查看陪玩守則 | 一般玩家 |
-| `/companion staff end <player>` | 強制結束指定玩家的陪玩 | 管理員（OP） |
+| `/companion staff end <player>` | 強制結束指定玩家的陪玩 | 測試服限定（一般玩家無法執行） |
 
 ## 子指令參數選項 {#sec-3}
 
