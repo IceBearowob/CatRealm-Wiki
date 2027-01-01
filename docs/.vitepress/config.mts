@@ -357,7 +357,7 @@ export default defineConfigWithTheme<CatRealmThemeConfig>({
           { text: '貓域新手手冊', link: 'https://drive.google.com/file/d/1Eh_P6hJIwS0n8759GS3Q-n7Hd2ERRSDs/view?usp=sharing' },
           { text: 'MyCompass', link: 'https://discord.com/channels/1546426739369058354/1583146633623904346' },
           { text: 'MyCompass迷宮圖鑑', link: 'https://twstarshine.github.io/mycompass-codex/' },
-          { text: 'CatRealm-Additions', link: 'https://github.com/IceBearowob/CatRealm-Additions' }
+          { text: 'CatRealm Tools', link: 'https://github.com/IceBearowob/CatRealm-Tools' }
         ]
       },
       {

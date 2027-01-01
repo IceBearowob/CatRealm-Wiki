@@ -25,6 +25,7 @@ export const MC_EMOJI_DEFS = {
   warning: { src: '/textures/emoji/warning.png', alt: '注意' },
   steve: { src: '/textures/emoji/mob/steve.png', alt: '玩家' },
   copper_rank: { src: '/textures/item/menu/rank/copper_rank.png', alt: '銅牌' },
+  iron_rank: { src: '/textures/item/menu/rank/iron_rank.png', alt: '鐵牌' },
   mail_unread: { src: '/textures/item/menu/mail/entry_unread.png', alt: '未讀' }
 } as const satisfies Record<string, McEmojiDef>
 

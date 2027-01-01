@@ -86,8 +86,8 @@
       <McMobileDetailCard
         v-if="isMobileView && mobileSelection"
         :title="mobileSelection.kind === 'category' ? mobileSelection.category.title : mobileSelection.mode.title"
-        :lore="mobileSelection.kind === 'category' ? mobileSelection.category.lore : undefined"
-        :format="formatMinecraftText"
+        :lore="mobileSelection.kind === 'category' ? mobileSelection.category.lore : mobileSelection.mode.lore"
+        :format="formatTooltipText"
         @close="mobileSelection = null"
       >
         <template #icon>
@@ -117,7 +117,7 @@
     <McFloatingTooltip
       ref="tooltipRef"
       :tooltip="tooltip"
-      :format="formatMinecraftText"
+      :format="formatTooltipText"
       extra-class="mc-mode-tooltip"
     />
   </div>
@@ -133,6 +133,7 @@ import {
   type ModeItemDefinition
 } from '../data/modeData'
 import { formatMinecraftText } from '../utils/minecraftText'
+import { pickMcEmojis } from '../utils/mcEmoji'
 import { useMcTooltip } from '../utils/useMcTooltip'
 import McFloatingTooltip from './McFloatingTooltip.vue'
 import McMobileDetailCard from './McMobileDetailCard.vue'
@@ -174,6 +175,22 @@ const router = useRouter()
 const { tooltipRef, tooltip, isMobileView, showTooltip, hideTooltip } = useMcTooltip()
 const activeCategoryId = ref<ModeCategoryId>(props.initialCategory)
 const mobileSelection = ref<MobileSelection>(null)
+const inlineEmojiMap = pickMcEmojis([
+  'check',
+  'close',
+  'warning',
+  'clock',
+  'steve',
+  'command',
+  'diamond',
+  'currency',
+  'rank',
+  'iron_rank'
+])
+
+function formatTooltipText(text: string): string {
+  return formatMinecraftText(text, inlineEmojiMap)
+}
 
 const activeCategory = computed<ModeCategoryDefinition>(
   () => MODE_CATEGORIES.find((cat) => cat.id === activeCategoryId.value) ?? MODE_CATEGORIES[0]
@@ -220,7 +237,7 @@ function onCategoryClick(cat: ModeCategoryDefinition) {
 
 function onModeHover(event: MouseEvent | FocusEvent, mode: ModeItemDefinition) {
   if (isMobileView.value) return
-  showTooltip(event as MouseEvent, mode.title)
+  showTooltip(event as MouseEvent, mode.title, mode.lore)
 }
 
 function onModeClick(mode: ModeItemDefinition) {
