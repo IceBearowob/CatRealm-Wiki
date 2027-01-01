@@ -1027,12 +1027,17 @@ const AUCTION_FURNITURE_IDS = [
   'christmas_tree', 'brick_fireplace', 'gingerbread_house', 'christmas_sleigh', 'voidmaw',
   'beach_lounger', 'ship_wheel', 'ship_in_bottle', 'shell_lamp', 'lifebuoy_rack',
   'anniversary_box', 'training_dummy', 'gorge_skull', 'tnt_run_tiers', 'gacha_machine',
-  'labyrinth_chest', 'one_block_island', 'boss_trophy', 'mahjong_table', 'mana_crystal_stand'
+  'labyrinth_chest', 'one_block_island', 'boss_trophy', 'mahjong_table', 'mana_crystal_stand',
+  'brass_espresso', 'rosetta_latte', 'berry_case', 'cafe_blackboard', 'croissant_table',
+  'brass_scope', 'pocket_orrery', 'crescent_lantern', 'star_atlas', 'astral_hourglass',
+  'yuzu_bath', 'bamboo_basin', 'bath_linen', 'paper_parasols', 'moss_lantern'
 ]
 
 const MONTHLY_FURNITURE_IDS = [
   'snowy_cocoa', 'snowy_yarn', 'snowy_stove', 'snowy_kotatsu',
-  'snowy_rocker', 'snowy_window'
+  'snowy_rocker', 'snowy_window',
+  'lunar_candy', 'lunar_lantern', 'lunar_firecrackers', 'lunar_drum',
+  'lunar_koi', 'lunar_money_tree'
 ]
 
 const PUBLISHED_EXTRA_FURNITURE_IDS = [
@@ -1043,7 +1048,6 @@ const PUBLISHED_EXTRA_FURNITURE_IDS = [
 
 const UNANNOUNCED_FURNITURE_IDS = [
   'garden_birdhouse', 'garden_bonsai', 'garden_can', 'garden_cart', 'garden_daisies', 'garden_fountain',
-  'lunar_candy', 'lunar_drum', 'lunar_firecrackers', 'lunar_koi', 'lunar_lantern', 'lunar_money_tree',
   'seaside_buoy', 'seaside_castle', 'seaside_lighthouse', 'seaside_lounger', 'seaside_pail', 'seaside_sailboat',
   'valentine_cake', 'valentine_chocolates', 'valentine_dinner', 'valentine_loveseat', 'valentine_mailbox', 'valentine_roses',
   'witch_broom', 'witch_cauldron', 'witch_crystal', 'witch_lectern', 'witch_mirror', 'witch_potions'

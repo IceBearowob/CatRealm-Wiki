@@ -46,7 +46,7 @@ export interface ItemCatalogConfig {
 }
 
 // ============================================================================
-// 家具（79 件：競標 32 + 每月主題 6 + 引路人獎盃 3 + 累儲寶箱 7 + 活動限定 1 + 暫未公布來源 30）
+// 家具（94 件：競標 47 + 每月主題 12 + 引路人獎盃 3 + 累儲寶箱 7 + 活動限定 1 + 暫未公布來源 24）
 // ============================================================================
 
 const SWORD_PEDESTAL_IDS = new Set(['frostvow', 'pyreheart', 'voidmaw'])
@@ -65,7 +65,15 @@ const auctionFurnitureItems: ItemCatalogEntry[] = AUCTION_ROUNDS.flatMap((round)
       tone: isSword ? 'mythic' : 'rare',
       meta: `${round.endDate.replace(/-/g, '/')} 截標 · ${priceText} · ${lot.slots} 名額`,
       note: isSword ? '右鍵可旋轉劍身' : undefined,
-      subGroup: round.theme.includes('海邊') ? '海邊' : round.theme.includes('貓咪') ? '貓咪' : round.theme.includes('聖誕') ? '聖誕' : '模式紀念',
+      subGroup: round.theme.includes('海邊')
+        ? '海邊'
+        : round.theme.includes('貓咪')
+          ? '貓咪'
+          : round.theme.includes('聖誕')
+            ? '聖誕'
+            : round.theme.includes('模式紀念')
+              ? '模式紀念'
+              : round.theme,
       subGroupLabel: round.theme
     }
   })
@@ -209,12 +217,6 @@ const unannouncedFurnitureItems: ItemCatalogEntry[] = [
   { id: 'furniture.garden_cart', name: '園藝花車', icon: '/textures/item/custom/furniture/garden_cart.png', group: 'unannounced', groupLabel: '暫未公布', tone: 'neutral', meta: '花園主題 · 取得方式暫未公布' },
   { id: 'furniture.garden_daisies', name: '雛菊花箱', icon: '/textures/item/custom/furniture/garden_daisies.png', group: 'unannounced', groupLabel: '暫未公布', tone: 'neutral', meta: '花園主題 · 取得方式暫未公布' },
   { id: 'furniture.garden_fountain', name: '花園噴泉', icon: '/textures/item/custom/furniture/garden_fountain.png', group: 'unannounced', groupLabel: '暫未公布', tone: 'neutral', meta: '花園主題 · 取得方式暫未公布' },
-  { id: 'furniture.lunar_candy', name: '糖果盒', icon: '/textures/item/custom/furniture/lunar_candy.png', group: 'unannounced', groupLabel: '暫未公布', tone: 'neutral', meta: '新春主題 · 取得方式暫未公布' },
-  { id: 'furniture.lunar_drum', name: '新春大鼓', icon: '/textures/item/custom/furniture/lunar_drum.png', group: 'unannounced', groupLabel: '暫未公布', tone: 'neutral', meta: '新春主題 · 取得方式暫未公布' },
-  { id: 'furniture.lunar_firecrackers', name: '鞭炮串', icon: '/textures/item/custom/furniture/lunar_firecrackers.png', group: 'unannounced', groupLabel: '暫未公布', tone: 'neutral', meta: '新春主題 · 取得方式暫未公布' },
-  { id: 'furniture.lunar_koi', name: '年年有餘魚缸', icon: '/textures/item/custom/furniture/lunar_koi.png', group: 'unannounced', groupLabel: '暫未公布', tone: 'neutral', meta: '新春主題 · 取得方式暫未公布' },
-  { id: 'furniture.lunar_lantern', name: '宮燈', icon: '/textures/item/custom/furniture/lunar_lantern.png', group: 'unannounced', groupLabel: '暫未公布', tone: 'neutral', meta: '新春主題 · 取得方式暫未公布' },
-  { id: 'furniture.lunar_money_tree', name: '搖錢樹', icon: '/textures/item/custom/furniture/lunar_money_tree.png', group: 'unannounced', groupLabel: '暫未公布', tone: 'neutral', meta: '新春主題 · 取得方式暫未公布' },
   { id: 'furniture.seaside_buoy', name: '救生圈與船錨', icon: '/textures/item/custom/furniture/seaside_buoy.png', group: 'unannounced', groupLabel: '暫未公布', tone: 'neutral', meta: '海邊主題 · 取得方式暫未公布' },
   { id: 'furniture.seaside_castle', name: '沙堡', icon: '/textures/item/custom/furniture/seaside_castle.png', group: 'unannounced', groupLabel: '暫未公布', tone: 'neutral', meta: '海邊主題 · 取得方式暫未公布' },
   { id: 'furniture.seaside_lighthouse', name: '小燈塔', icon: '/textures/item/custom/furniture/seaside_lighthouse.png', group: 'unannounced', groupLabel: '暫未公布', tone: 'neutral', meta: '海邊主題 · 取得方式暫未公布' },
@@ -765,8 +767,8 @@ export const ITEM_CATALOG_CONFIGS: Record<ItemCatalogKind, ItemCatalogConfig> = 
     primaryFilters: [
       { value: 'all', label: `全部（${FURNITURE_ITEMS.length}）` },
       { value: 'auction', label: `競標（${auctionFurnitureItems.length}）` },
-      { value: 'monthly_sign', label: '月內簽到（4）' },
-      { value: 'monthly_recharge', label: '月內累儲（2）' },
+      { value: 'monthly_sign', label: `月內簽到（${monthlyFurnitureItems.filter((i) => i.group === 'monthly_sign').length}）` },
+      { value: 'monthly_recharge', label: `月內累儲（${monthlyFurnitureItems.filter((i) => i.group === 'monthly_recharge').length}）` },
       { value: 'companion', label: `陪玩獎盃（${guideTrophyItems.length}）` },
       { value: 'total_recharge', label: `累計儲值（${totalRechargeFurnitureItems.length}）` },
       { value: 'event', label: `活動限定（${eventFurnitureItems.length}）` },

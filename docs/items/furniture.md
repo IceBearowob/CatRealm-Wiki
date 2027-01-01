@@ -27,7 +27,7 @@ pageClass: mc-wide-doc
 
 | 來源 | 目前數量 | 說明 |
 | :--- | :---: | :--- |
-| **[競標](/mechanics/shop/auction)** | 32 件 | 每週日 20:30 截標並換輪（一般家具 10 名額、劍座 2 名額）；歷輪明細請見 [**歷史競標紀錄**](/tools/auction-history) |
+| **[競標](/mechanics/shop/auction)** | 47 件 | 每週日 20:30 截標並換輪（一般家具 10 名額、劍座 2 名額）；歷輪明細請見 [**歷史競標紀錄**](/tools/auction-history) |
 | **[月內簽到](/mechanics/sign)** | 4 件／月 | 當月累計簽到第 6、12、18、24 天寄送；歷月紀錄請見 [**每月簽到家具**](/tools/monthly-sign-furniture) |
 | **[月內儲值滿額](/mechanics/wallet)** | 2 件／月 | 當月儲值滿 6,000、20,000 貓幣寄送；歷月紀錄請見 [**每月累儲家具**](/tools/monthly-recharge-furniture) |
 | **[陪玩・引路人獎盃](/mechanics/companion#guide-trophy)** | 3 座 | 帶過的新人留下來滿 1／3／10 位時贈送（不重置） |

@@ -51,7 +51,7 @@ export const MONTHLY_FURNITURE_RECORDS: readonly MonthlyFurnitureMonth[] = [
   {
     monthId: '2026-12',
     label: '2026 年 12 月',
-    status: 'current',
+    status: 'ended',
     note: '本月月內簽到起始預設已簽 5 天；之後每月皆從 0 開始。',
     noteSource: 'sign',
     items: [
@@ -99,6 +99,61 @@ export const MONTHLY_FURNITURE_RECORDS: readonly MonthlyFurnitureMonth[] = [
         id: 'snowy_window',
         name: '雪夜窗台',
         icon: '/textures/item/custom/furniture/snowy_window.png',
+        source: 'recharge',
+        threshold: 20000,
+        condition: '當月儲值滿 20,000 貓幣'
+      }
+    ]
+  },
+  {
+    monthId: '2027-01',
+    label: '2027 年 1 月',
+    status: 'current',
+    items: [
+      {
+        id: 'lunar_candy',
+        name: '糖果盒',
+        icon: '/textures/item/custom/furniture/lunar_candy.png',
+        source: 'sign',
+        threshold: 6,
+        condition: '累計簽到第 6 天'
+      },
+      {
+        id: 'lunar_lantern',
+        name: '宮燈',
+        icon: '/textures/item/custom/furniture/lunar_lantern.png',
+        source: 'sign',
+        threshold: 12,
+        condition: '累計簽到第 12 天'
+      },
+      {
+        id: 'lunar_firecrackers',
+        name: '鞭炮串',
+        icon: '/textures/item/custom/furniture/lunar_firecrackers.png',
+        source: 'sign',
+        threshold: 18,
+        condition: '累計簽到第 18 天'
+      },
+      {
+        id: 'lunar_drum',
+        name: '新春大鼓',
+        icon: '/textures/item/custom/furniture/lunar_drum.png',
+        source: 'sign',
+        threshold: 24,
+        condition: '累計簽到第 24 天'
+      },
+      {
+        id: 'lunar_koi',
+        name: '年年有餘魚缸',
+        icon: '/textures/item/custom/furniture/lunar_koi.png',
+        source: 'recharge',
+        threshold: 6000,
+        condition: '當月儲值滿 6,000 貓幣'
+      },
+      {
+        id: 'lunar_money_tree',
+        name: '搖錢樹',
+        icon: '/textures/item/custom/furniture/lunar_money_tree.png',
         source: 'recharge',
         threshold: 20000,
         condition: '當月儲值滿 20,000 貓幣'

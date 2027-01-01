@@ -5,7 +5,7 @@ pageClass: commands-page
 
 # /special item 物品代碼一覽
 
-本頁收錄 [`/special`](/commands/special) 中 `/special item <key>` 支援的全部 **930 項** 自訂物品代碼與遊戲內顯示名稱，依前綴分類並按英文字母 **A–Z** 排序（可直接 `Ctrl+F` 搜尋中文名稱或代碼）。
+本頁收錄 [`/special`](/commands/special) 中 `/special item <key> [數量]` 支援的全部 **946 項** 自訂物品代碼與遊戲內顯示名稱，依前綴分類並按英文字母 **A–Z** 排序（可直接 `Ctrl+F` 搜尋中文名稱或代碼）。
 
 > [!NOTE] 測試服限定指令
 > `/special` 於測試伺服器開放玩家測試自訂物品與實體；正式服僅限管理員（OP）使用。
@@ -97,37 +97,44 @@ pageClass: commands-page
 | 代碼 | 遊戲內顯示名稱 | 代碼 | 遊戲內顯示名稱 |
 | :--- | :--- | :--- | :--- |
 | `furniture.anchor` | 船錨 | `furniture.anniversary_box` | 驚喜盒 |
-| `furniture.aquarium` | 海洋魚缸 | `furniture.beach_lounger` | 海灘躺椅 |
-| `furniture.boss_trophy` | 首領獎盃 | `furniture.brick_fireplace` | 紅磚壁爐 |
-| `furniture.buoy_lamp` | 浮標燈 | `furniture.cat_bed` | 貓耳籃窩 |
-| `furniture.cat_feeder` | 貓耳碗架 | `furniture.cat_tree` | 貓跳台 |
-| `furniture.catnip_pot` | 貓草盆栽 | `furniture.christmas_sleigh` | 聖誕雪橇 |
-| `furniture.christmas_tree` | 聖誕樹 | `furniture.fishing_rack` | 釣具架 |
-| `furniture.frostvow` | 霜誓・天穹 | `furniture.gacha_machine` | 扭蛋機 |
-| `furniture.garden_birdhouse` | 鳥屋 | `furniture.garden_bonsai` | 櫻花盆景 |
-| `furniture.garden_can` | 澆水壺 | `furniture.garden_cart` | 園藝花車 |
-| `furniture.garden_daisies` | 雛菊花箱 | `furniture.garden_fountain` | 花園噴泉 |
-| `furniture.gingerbread_house` | 薑餅屋 | `furniture.gorge_skull` | 獄顎頭骨 |
-| `furniture.guide_trophy_bronze` | 引路人銅獎盃 | `furniture.guide_trophy_gold` | 引路人金獎盃 |
-| `furniture.guide_trophy_silver` | 引路人銀獎盃 | `furniture.labyrinth_chest` | 迷宮寶箱 |
-| `furniture.lifebuoy_rack` | 救生圈掛架 | `furniture.little_snowman` | 小雪人 |
-| `furniture.lunar_candy` | 糖果盒 | `furniture.lunar_drum` | 新春大鼓 |
-| `furniture.lunar_firecrackers` | 鞭炮串 | `furniture.lunar_koi` | 年年有餘魚缸 |
-| `furniture.lunar_lantern` | 宮燈 | `furniture.lunar_money_tree` | 搖錢樹 |
-| `furniture.mahjong_table` | 麻將桌 | `furniture.mana_crystal_stand` | 魔力水晶座 |
-| `furniture.one_block_island` | 一格空島 | `furniture.paw_chest_tier.1` | 貓掌寶箱 I |
-| `furniture.paw_chest_tier.2` | 貓掌寶箱 II | `furniture.paw_chest_tier.3` | 貓掌寶箱 III |
-| `furniture.paw_chest_tier.4` | 貓掌寶箱 IV | `furniture.paw_chest_tier.5` | 貓掌寶箱 V |
-| `furniture.paw_chest_tier.6` | 貓掌寶箱 VI | `furniture.paw_chest_tier.7` | 貓掌寶箱 VII |
-| `furniture.paw_lamp` | 貓掌燈 | `furniture.pyreheart` | 焚天・獄心 |
-| `furniture.sailfish_trophy` | 旗魚標本 | `furniture.seaside_buoy` | 救生圈與船錨 |
-| `furniture.seaside_castle` | 沙堡 | `furniture.seaside_lighthouse` | 小燈塔 |
-| `furniture.seaside_lounger` | 沙灘椅與陽傘 | `furniture.seaside_pail` | 沙桶與鏟子 |
-| `furniture.seaside_sailboat` | 小帆船 | `furniture.shell_lamp` | 貝殼燈 |
-| `furniture.ship_in_bottle` | 瓶中船 | `furniture.ship_wheel` | 船舵 |
-| `furniture.snowy_cocoa` | 熱可可 | `furniture.snowy_kotatsu` | 暖桌 |
-| `furniture.snowy_rocker` | 毛毯搖椅 | `furniture.snowy_stove` | 小暖爐 |
-| `furniture.snowy_window` | 雪夜窗台 | `furniture.snowy_yarn` | 毛線籃 |
+| `furniture.aquarium` | 海洋魚缸 | `furniture.astral_hourglass` | 流星沙漏 |
+| `furniture.bamboo_basin` | 竹筧水鉢 | `furniture.bath_linen` | 湯屋毛巾櫃 |
+| `furniture.beach_lounger` | 海灘躺椅 | `furniture.berry_case` | 草莓甜點櫃 |
+| `furniture.boss_trophy` | 首領獎盃 | `furniture.brass_espresso` | 復古義式咖啡機 |
+| `furniture.brass_scope` | 黃銅望遠鏡 | `furniture.brick_fireplace` | 紅磚壁爐 |
+| `furniture.buoy_lamp` | 浮標燈 | `furniture.cafe_blackboard` | 街角咖啡黑板 |
+| `furniture.cat_bed` | 貓耳籃窩 | `furniture.cat_feeder` | 貓耳碗架 |
+| `furniture.cat_tree` | 貓跳台 | `furniture.catnip_pot` | 貓草盆栽 |
+| `furniture.christmas_sleigh` | 聖誕雪橇 | `furniture.christmas_tree` | 聖誕樹 |
+| `furniture.crescent_lantern` | 弦月星燈 | `furniture.croissant_table` | 可頌早餐桌 |
+| `furniture.fishing_rack` | 釣具架 | `furniture.frostvow` | 霜誓・天穹 |
+| `furniture.gacha_machine` | 扭蛋機 | `furniture.garden_birdhouse` | 鳥屋 |
+| `furniture.garden_bonsai` | 櫻花盆景 | `furniture.garden_can` | 澆水壺 |
+| `furniture.garden_cart` | 園藝花車 | `furniture.garden_daisies` | 雛菊花箱 |
+| `furniture.garden_fountain` | 花園噴泉 | `furniture.gingerbread_house` | 薑餅屋 |
+| `furniture.gorge_skull` | 獄顎頭骨 | `furniture.guide_trophy_bronze` | 引路人銅獎盃 |
+| `furniture.guide_trophy_gold` | 引路人金獎盃 | `furniture.guide_trophy_silver` | 引路人銀獎盃 |
+| `furniture.labyrinth_chest` | 迷宮寶箱 | `furniture.lifebuoy_rack` | 救生圈掛架 |
+| `furniture.little_snowman` | 小雪人 | `furniture.lunar_candy` | 糖果盒 |
+| `furniture.lunar_drum` | 新春大鼓 | `furniture.lunar_firecrackers` | 鞭炮串 |
+| `furniture.lunar_koi` | 年年有餘魚缸 | `furniture.lunar_lantern` | 宮燈 |
+| `furniture.lunar_money_tree` | 搖錢樹 | `furniture.mahjong_table` | 麻將桌 |
+| `furniture.mana_crystal_stand` | 魔力水晶座 | `furniture.moss_lantern` | 苔庭石燈籠 |
+| `furniture.one_block_island` | 一格空島 | `furniture.paper_parasols` | 和傘木屐架 |
+| `furniture.paw_chest_tier.1` | 貓掌寶箱 I | `furniture.paw_chest_tier.2` | 貓掌寶箱 II |
+| `furniture.paw_chest_tier.3` | 貓掌寶箱 III | `furniture.paw_chest_tier.4` | 貓掌寶箱 IV |
+| `furniture.paw_chest_tier.5` | 貓掌寶箱 V | `furniture.paw_chest_tier.6` | 貓掌寶箱 VI |
+| `furniture.paw_chest_tier.7` | 貓掌寶箱 VII | `furniture.paw_lamp` | 貓掌燈 |
+| `furniture.pocket_orrery` | 行星儀 | `furniture.pyreheart` | 焚天・獄心 |
+| `furniture.rosetta_latte` | 葉紋拉花拿鐵 | `furniture.sailfish_trophy` | 旗魚標本 |
+| `furniture.seaside_buoy` | 救生圈與船錨 | `furniture.seaside_castle` | 沙堡 |
+| `furniture.seaside_lighthouse` | 小燈塔 | `furniture.seaside_lounger` | 沙灘椅與陽傘 |
+| `furniture.seaside_pail` | 沙桶與鏟子 | `furniture.seaside_sailboat` | 小帆船 |
+| `furniture.shell_lamp` | 貝殼燈 | `furniture.ship_in_bottle` | 瓶中船 |
+| `furniture.ship_wheel` | 船舵 | `furniture.snowy_cocoa` | 熱可可 |
+| `furniture.snowy_kotatsu` | 暖桌 | `furniture.snowy_rocker` | 毛毯搖椅 |
+| `furniture.snowy_stove` | 小暖爐 | `furniture.snowy_window` | 雪夜窗台 |
+| `furniture.snowy_yarn` | 毛線籃 | `furniture.star_atlas` | 星圖書桌 |
 | `furniture.tnt_run_tiers` | TNT RUN 三層台 | `furniture.training_dummy` | 訓練假人 |
 | `furniture.valentine_cake` | 愛心蛋糕 | `furniture.valentine_chocolates` | 巧克力禮盒 |
 | `furniture.valentine_dinner` | 燭光晚餐桌 | `furniture.valentine_loveseat` | 愛心雙人椅 |
@@ -135,7 +142,7 @@ pageClass: commands-page
 | `furniture.voidmaw` | 噬淵・魂顎 | `furniture.witch_broom` | 掃帚架 |
 | `furniture.witch_cauldron` | 魔女大釜 | `furniture.witch_crystal` | 水晶球 |
 | `furniture.witch_lectern` | 魔法書台 | `furniture.witch_mirror` | 落地魔鏡 |
-| `furniture.witch_potions` | 魔藥架 |  |  |
+| `furniture.witch_potions` | 魔藥架 | `furniture.yuzu_bath` | 柚香木浴桶 |
 
 ## 迷宮遠征（infinite_labyrinth） {#infinite-labyrinth}
 
@@ -344,29 +351,30 @@ pageClass: commands-page
 | `magic_system.orb.storm_thunder_void` | 三相魔力水晶 | `magic_system.orb.storm_void` | 幽嵐魔力水晶 |
 | `magic_system.orb.thunder` | 雷暴魔力水晶 | `magic_system.orb.thunder_earth` | 磁石魔力水晶 |
 | `magic_system.orb.thunder_earth_void` | 三相魔力水晶 | `magic_system.orb.thunder_void` | 冥雷魔力水晶 |
-| `magic_system.orb.void` | 虛空魔力水晶 | `magic_system.weapon.absolute_zero_scroll` | 絕對零度古卷 |
-| `magic_system.weapon.abyss_jaw` | 深淵顎骨 | `magic_system.weapon.afterecho_staff` | 殘響杖 |
-| `magic_system.weapon.allwinds_scepter` | 萬風權杖 | `magic_system.weapon.astral_compass` | 星界羅盤 |
-| `magic_system.weapon.boulder_javelin` | 磐石投矛 | `magic_system.weapon.cinderwing_staff` | 燼羽杖 |
-| `magic_system.weapon.darkflame_blade` | 冥火魔刃 | `magic_system.weapon.deepwinter_codex` | 凜冬法典 |
-| `magic_system.weapon.echo_chime` | 回音風鈴 | `magic_system.weapon.eclipse_star_staff` | 蝕星杖 |
-| `magic_system.weapon.ember_wand` | 餘燼短杖 | `magic_system.weapon.falcon_staff` | 翔隼之杖 |
-| `magic_system.weapon.finality_scroll` | 終焉古卷 | `magic_system.weapon.fire_tornado_codex` | 火龍捲法典 |
-| `magic_system.weapon.firefeather_bow` | 燎羽魔弓 | `magic_system.weapon.flame_serpent_whip` | 炎蛇鞭 |
-| `magic_system.weapon.forked_lightning_staff` | 叉雷杖 | `magic_system.weapon.frostflame_twin_staff` | 霜燄雙生杖 |
-| `magic_system.weapon.frostshard_wand` | 霜晶短杖 | `magic_system.weapon.frostwing_staff` | 霜翼杖 |
-| `magic_system.weapon.gale_wand` | 疾風短杖 | `magic_system.weapon.golem_staff` | 投石傀儡杖 |
-| `magic_system.weapon.gravity_device` | 星隕重力儀 | `magic_system.weapon.heavens_wrath_scroll` | 天罰古卷 |
-| `magic_system.weapon.hurricane_bow` | 颶風魔弓 | `magic_system.weapon.icefang_bow` | 冰牙魔弓 |
-| `magic_system.weapon.landslide_hammer` | 山崩戰錘 | `magic_system.weapon.lodestone_ballista` | 天磁弩砲 |
-| `magic_system.weapon.mountain_scroll` | 山嶽古卷 | `magic_system.weapon.omni_codex` | 萬象法典 |
-| `magic_system.weapon.pebble_wand` | 礫石短杖 | `magic_system.weapon.rockcrystal_bow` | 岩晶魔弓 |
-| `magic_system.weapon.shade_wand` | 幽影短杖 | `magic_system.weapon.skyburn_scroll` | 焚天古卷 |
-| `magic_system.weapon.snowflake_chakram` | 雪花輪刃 | `magic_system.weapon.snowgale_horn` | 雪嵐號角 |
-| `magic_system.weapon.static_wand` | 靜電短杖 | `magic_system.weapon.superconductor_lance` | 超導長槍 |
-| `magic_system.weapon.thousand_blade_fan` | 千刃風扇 | `magic_system.weapon.thunder_marten_staff` | 雷貂之杖 |
-| `magic_system.weapon.thunderflash_blade` | 霆光魔刃 | `magic_system.weapon.thundergale_codex` | 雷嵐法典 |
-| `magic_system.weapon.thunderstring_bow` | 雷弦魔弓 | `magic_system.weapon.volcano_scepter` | 火山權杖 |
+| `magic_system.orb.void` | 虛空魔力水晶 | `magic_system.training_dummy` | 戰鬥假人 |
+| `magic_system.weapon.absolute_zero_scroll` | 絕對零度古卷 | `magic_system.weapon.abyss_jaw` | 深淵顎骨 |
+| `magic_system.weapon.afterecho_staff` | 殘響杖 | `magic_system.weapon.allwinds_scepter` | 萬風權杖 |
+| `magic_system.weapon.astral_compass` | 星界羅盤 | `magic_system.weapon.boulder_javelin` | 磐石投矛 |
+| `magic_system.weapon.cinderwing_staff` | 燼羽杖 | `magic_system.weapon.darkflame_blade` | 冥火魔刃 |
+| `magic_system.weapon.deepwinter_codex` | 凜冬法典 | `magic_system.weapon.echo_chime` | 回音風鈴 |
+| `magic_system.weapon.eclipse_star_staff` | 蝕星杖 | `magic_system.weapon.ember_wand` | 餘燼短杖 |
+| `magic_system.weapon.falcon_staff` | 翔隼之杖 | `magic_system.weapon.finality_scroll` | 終焉古卷 |
+| `magic_system.weapon.fire_tornado_codex` | 火龍捲法典 | `magic_system.weapon.firefeather_bow` | 燎羽魔弓 |
+| `magic_system.weapon.flame_serpent_whip` | 炎蛇鞭 | `magic_system.weapon.forked_lightning_staff` | 叉雷杖 |
+| `magic_system.weapon.frostflame_twin_staff` | 霜燄雙生杖 | `magic_system.weapon.frostshard_wand` | 霜晶短杖 |
+| `magic_system.weapon.frostwing_staff` | 霜翼杖 | `magic_system.weapon.gale_wand` | 疾風短杖 |
+| `magic_system.weapon.golem_staff` | 投石傀儡杖 | `magic_system.weapon.gravity_device` | 星隕重力儀 |
+| `magic_system.weapon.heavens_wrath_scroll` | 天罰古卷 | `magic_system.weapon.hurricane_bow` | 颶風魔弓 |
+| `magic_system.weapon.icefang_bow` | 冰牙魔弓 | `magic_system.weapon.landslide_hammer` | 山崩戰錘 |
+| `magic_system.weapon.lodestone_ballista` | 天磁弩砲 | `magic_system.weapon.mountain_scroll` | 山嶽古卷 |
+| `magic_system.weapon.omni_codex` | 萬象法典 | `magic_system.weapon.pebble_wand` | 礫石短杖 |
+| `magic_system.weapon.rockcrystal_bow` | 岩晶魔弓 | `magic_system.weapon.shade_wand` | 幽影短杖 |
+| `magic_system.weapon.skyburn_scroll` | 焚天古卷 | `magic_system.weapon.snowflake_chakram` | 雪花輪刃 |
+| `magic_system.weapon.snowgale_horn` | 雪嵐號角 | `magic_system.weapon.static_wand` | 靜電短杖 |
+| `magic_system.weapon.superconductor_lance` | 超導長槍 | `magic_system.weapon.thousand_blade_fan` | 千刃風扇 |
+| `magic_system.weapon.thunder_marten_staff` | 雷貂之杖 | `magic_system.weapon.thunderflash_blade` | 霆光魔刃 |
+| `magic_system.weapon.thundergale_codex` | 雷嵐法典 | `magic_system.weapon.thunderstring_bow` | 雷弦魔弓 |
+| `magic_system.weapon.volcano_scepter` | 火山權杖 |  |  |
 
 ## 能力卡（mimicry_card） {#mimicry-card}
 

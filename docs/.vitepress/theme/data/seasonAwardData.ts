@@ -16,7 +16,7 @@ export interface SeasonAwardRecord {
   weapons: readonly SeasonWeaponEntry[]
 }
 
-export const CURRENT_SEASON_NUMBER = 3
+export const CURRENT_SEASON_NUMBER = 4
 
 export const SEASON_AWARDS: readonly SeasonAwardRecord[] = [
   {
@@ -45,7 +45,7 @@ export const SEASON_AWARDS: readonly SeasonAwardRecord[] = [
     season: 3,
     label: '第 3 賽季',
     period: '2026 年 12 月',
-    status: 'current',
+    status: 'ended',
     coins: 200,
     weapons: [
       { key: 's3_spear', name: '無名的矛', icon: '/textures/item/season/3/spear.png' },
@@ -56,7 +56,7 @@ export const SEASON_AWARDS: readonly SeasonAwardRecord[] = [
     season: 4,
     label: '第 4 賽季',
     period: '2027 年 1 月',
-    status: 'upcoming',
+    status: 'current',
     coins: 200,
     weapons: [
       { key: 's4_axe', name: '無名的斧', icon: '/textures/item/season/4/axe.png' },

@@ -63,7 +63,7 @@ export default defineConfigWithTheme<CatRealmThemeConfig>({
     siteTitle: 'CatRealm Wiki',
 
     // 全站統一顯示的資料版本（由 CatRealmPageVersion.vue 顯示於各頁頂部）
-    dataVersion: '26.12.65',
+    dataVersion: '27.1.1',
 
     // 左側側邊欄
     sidebar: [
@@ -120,8 +120,10 @@ export default defineConfigWithTheme<CatRealmThemeConfig>({
                   { text: '悠閒釣魚', link: '/mechanics/mode/leisure-fishing' },
                   { text: '休閒跑酷', link: '/mechanics/mode/leisure-parkour' },
                   { text: '天魔滅世', link: '/mechanics/mode/armageddon' },
+                  { text: '跨年快樂', link: '/mechanics/mode/happy-new-year' },
                   { text: '周年快樂', link: '/mechanics/mode/happy-anniversary' },
-                  { text: '聖誕快樂', link: '/mechanics/mode/merry-christmas' }
+                  { text: '聖誕快樂', link: '/mechanics/mode/merry-christmas' },
+                  { text: '卡頓測試', link: '/mechanics/mode/lag-test' }
                 ]
               },
               { text: '魔法', link: '/mechanics/magic' },
@@ -321,6 +323,7 @@ export default defineConfigWithTheme<CatRealmThemeConfig>({
           { text: '頭飾', link: '/items/headgear' },
           { text: '玩偶', link: '/items/plush' },
           { text: '家具', link: '/items/furniture' },
+          { text: '戰鬥假人', link: '/items/training-dummy' },
           { text: '幸運草', link: '/items/lucky-clover' },
           { text: '系統貓炮', link: '/items/systemcat-cannon' }
         ]

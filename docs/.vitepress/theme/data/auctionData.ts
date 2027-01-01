@@ -67,7 +67,7 @@ export function getAuctionRoundStatus(
 }
 
 /**
- * 每週競標輪次資料表（目前收錄 6 輪共 32 件家具拍品）。
+ * 每週競標輪次資料表（目前收錄 9 輪共 47 件家具拍品）。
  * 可直接於此處追加輪次或補齊底價資料，供競標 GUI 與「歷史競標紀錄」小工具共用。
  */
 export const AUCTION_ROUNDS: readonly AuctionRound[] = [
@@ -246,7 +246,7 @@ export const AUCTION_ROUNDS: readonly AuctionRound[] = [
     startDate: '2026-12-20',
     endDate: '2026-12-27',
     theme: '海邊',
-    status: 'active',
+    status: 'ended',
     lots: [
       {
         id: 'beach_lounger',
@@ -300,7 +300,7 @@ export const AUCTION_ROUNDS: readonly AuctionRound[] = [
     startDate: '2026-12-27',
     endDate: '2027-01-03',
     theme: '模式紀念品',
-    status: 'upcoming',
+    status: 'active',
     lots: [
       {
         id: 'anniversary_box',
@@ -397,6 +397,168 @@ export const AUCTION_ROUNDS: readonly AuctionRound[] = [
         name: '&b魔力水晶座',
         rawName: '魔力水晶座',
         icon: '/textures/item/custom/furniture/mana_crystal_stand.png',
+        currency: 'coin',
+        slots: 10,
+        floorPrice: 200
+      }
+    ]
+  },
+  {
+    roundId: '2027-01-17',
+    startDate: '2027-01-10',
+    endDate: '2027-01-17',
+    theme: '街角咖啡館',
+    status: 'upcoming',
+    lots: [
+      {
+        id: 'brass_espresso',
+        name: '&b復古義式咖啡機',
+        rawName: '復古義式咖啡機',
+        icon: '/textures/item/custom/furniture/brass_espresso.png',
+        currency: 'diamond',
+        slots: 10,
+        floorPrice: 128
+      },
+      {
+        id: 'rosetta_latte',
+        name: '&b葉紋拉花拿鐵',
+        rawName: '葉紋拉花拿鐵',
+        icon: '/textures/item/custom/furniture/rosetta_latte.png',
+        currency: 'diamond',
+        slots: 10,
+        floorPrice: 64
+      },
+      {
+        id: 'berry_case',
+        name: '&b草莓甜點櫃',
+        rawName: '草莓甜點櫃',
+        icon: '/textures/item/custom/furniture/berry_case.png',
+        currency: 'coin',
+        slots: 10,
+        floorPrice: 200
+      },
+      {
+        id: 'cafe_blackboard',
+        name: '&b街角咖啡黑板',
+        rawName: '街角咖啡黑板',
+        icon: '/textures/item/custom/furniture/cafe_blackboard.png',
+        currency: 'coin',
+        slots: 10,
+        floorPrice: 200
+      },
+      {
+        id: 'croissant_table',
+        name: '&b可頌早餐桌',
+        rawName: '可頌早餐桌',
+        icon: '/textures/item/custom/furniture/croissant_table.png',
+        currency: 'coin',
+        slots: 10,
+        floorPrice: 200
+      }
+    ]
+  },
+  {
+    roundId: '2027-01-24',
+    startDate: '2027-01-17',
+    endDate: '2027-01-24',
+    theme: '深夜觀星台',
+    status: 'upcoming',
+    lots: [
+      {
+        id: 'brass_scope',
+        name: '&b黃銅望遠鏡',
+        rawName: '黃銅望遠鏡',
+        icon: '/textures/item/custom/furniture/brass_scope.png',
+        currency: 'diamond',
+        slots: 10,
+        floorPrice: 128
+      },
+      {
+        id: 'pocket_orrery',
+        name: '&b行星儀',
+        rawName: '行星儀',
+        icon: '/textures/item/custom/furniture/pocket_orrery.png',
+        currency: 'diamond',
+        slots: 10,
+        floorPrice: 128
+      },
+      {
+        id: 'crescent_lantern',
+        name: '&b弦月星燈',
+        rawName: '弦月星燈',
+        icon: '/textures/item/custom/furniture/crescent_lantern.png',
+        currency: 'coin',
+        slots: 10,
+        floorPrice: 200
+      },
+      {
+        id: 'star_atlas',
+        name: '&b星圖書桌',
+        rawName: '星圖書桌',
+        icon: '/textures/item/custom/furniture/star_atlas.png',
+        currency: 'coin',
+        slots: 10,
+        floorPrice: 200
+      },
+      {
+        id: 'astral_hourglass',
+        name: '&b流星沙漏',
+        rawName: '流星沙漏',
+        icon: '/textures/item/custom/furniture/astral_hourglass.png',
+        currency: 'coin',
+        slots: 10,
+        floorPrice: 200
+      }
+    ]
+  },
+  {
+    roundId: '2027-01-31',
+    startDate: '2027-01-24',
+    endDate: '2027-01-31',
+    theme: '山間湯屋',
+    status: 'upcoming',
+    lots: [
+      {
+        id: 'yuzu_bath',
+        name: '&b柚香木浴桶',
+        rawName: '柚香木浴桶',
+        icon: '/textures/item/custom/furniture/yuzu_bath.png',
+        currency: 'diamond',
+        slots: 10,
+        floorPrice: 64
+      },
+      {
+        id: 'bamboo_basin',
+        name: '&b竹筧水鉢',
+        rawName: '竹筧水鉢',
+        icon: '/textures/item/custom/furniture/bamboo_basin.png',
+        currency: 'diamond',
+        slots: 10,
+        floorPrice: 128
+      },
+      {
+        id: 'bath_linen',
+        name: '&b湯屋毛巾櫃',
+        rawName: '湯屋毛巾櫃',
+        icon: '/textures/item/custom/furniture/bath_linen.png',
+        currency: 'coin',
+        slots: 10,
+        floorPrice: 200
+      },
+      {
+        id: 'paper_parasols',
+        name: '&b和傘木屐架',
+        rawName: '和傘木屐架',
+        icon: '/textures/item/custom/furniture/paper_parasols.png',
+        currency: 'coin',
+        slots: 10,
+        floorPrice: 200
+      },
+      {
+        id: 'moss_lantern',
+        name: '&b苔庭石燈籠',
+        rawName: '苔庭石燈籠',
+        icon: '/textures/item/custom/furniture/moss_lantern.png',
         currency: 'coin',
         slots: 10,
         floorPrice: 200

@@ -5,7 +5,7 @@ pageClass: commands-page
 
 # /live
 
-開啟牌位與直播介面、關閉允許上鏡、搖鈴提醒主播，或取得 YouTube／Twitch 觀看網址。
+開啟牌位與直播介面、關閉允許上鏡、搖鈴提醒主播，或取得 Twitch 觀看網址。
 
 <div class="cmd-top-toc">
   <div class="cmd-top-toc-title">本頁目錄</div>
@@ -32,8 +32,7 @@ pageClass: commands-page
 | `/live` | 開啟牌位與直播介面 |
 | `/live off` | 關閉允許上鏡 |
 | `/live look` | 快看我！（搖鈴提醒主播） |
-| `/live youtube` | 取得 YouTube 觀看網址 |
-| `/live twitch` | 取得 Twitch 觀看網址 |
+| `/live see` | 顯示 Twitch 觀看網址（原 `/live youtube`、`/live twitch` 已移除） |
 
 ## 補充說明 {#sec-3}
 

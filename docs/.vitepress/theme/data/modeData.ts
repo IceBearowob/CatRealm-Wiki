@@ -219,7 +219,8 @@ export const MODE_CATEGORIES: readonly ModeCategoryDefinition[] = [
           '[check] &a隨時進出，結束後恢復原狀',
         tile0: '/textures/item/menu/root/mode/happy_new_year__tile_0.png',
         tile1: '/textures/item/menu/root/mode/happy_new_year__tile_1.png',
-        ready: false
+        link: '/mechanics/mode/happy-new-year',
+        ready: true
       },
       {
         id: 'happy_anniversary',
@@ -259,7 +260,7 @@ export const MODE_CATEGORIES: readonly ModeCategoryDefinition[] = [
     id: 'plaza',
     rawName: '廣場',
     title: '&f&l廣場',
-    lore: '&7  卡頓測試',
+    lore: '&f 隨時都能去逛逛的地方\n\n&7  卡頓測試',
     icon: '/textures/item/menu/root/mode/category/plaza.png',
     modes: [
       {
@@ -269,7 +270,8 @@ export const MODE_CATEGORIES: readonly ModeCategoryDefinition[] = [
         lore: '&f&l1~4&f 人，無獎勵、無冷卻。可隨時停止。房主可先選場地與測試項目。實際座標以入場後顯示為準。',
         tile0: '/textures/item/menu/root/mode/lag_test__tile_0.png',
         tile1: '/textures/item/menu/root/mode/lag_test__tile_1.png',
-        ready: false
+        link: '/mechanics/mode/lag-test',
+        ready: true
       }
     ]
   }

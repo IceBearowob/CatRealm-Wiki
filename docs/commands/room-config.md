@@ -5,7 +5,7 @@ pageClass: commands-page
 
 # /room config
 
-本頁整理 [`/room`](/commands/room) 中 `config` 子指令的完整用法與下層參數，涵蓋一般玩家常見設定與全部 14 個模式的選項（[**迷宮遠征**](/commands/room-config-labyrinth) 的 31 個管理員子指令與 67 種生物／怪物代碼已獨立整理於專頁）。
+本頁整理 [`/room`](/commands/room) 中 `config` 子指令的完整用法與下層參數，涵蓋一般玩家常見設定與全部 16 個模式的選項（[**迷宮遠征**](/commands/room-config-labyrinth) 的 31 個管理員子指令與 67 種生物／怪物代碼已獨立整理於專頁）。
 
 > [!NOTE] 權限提醒
 > 房主可透過 `/room config <模式>` 調整一般玩家可用的房間設定（例如難度、分流、桌型與跑酷場地）；標示為「管理員（OP）」的選項僅限具備 OP 權限者執行。
@@ -24,7 +24,9 @@ pageClass: commands-page
     <a href="#leisure-parkour">休閒跑酷</a>
     <a href="#armageddon">天魔滅世</a>
     <a href="#happy-anniversary">周年快樂</a>
+    <a href="#happy-new-year">跨年快樂</a>
     <a href="#merry-christmas">聖誕快樂</a>
+    <a href="#lag-test">卡頓測試</a>
     <a href="#other-modes">無額外選項</a>
   </div>
 </div>
@@ -151,6 +153,14 @@ pageClass: commands-page
 | `/room config happy_anniversary exit` | 管理員（OP） | 結束並離開目前所在場次（**只能在模式內使用**） |
 | `/room config happy_anniversary terrain <場地>` | 管理員（OP） | 選定指定場地立刻開場：`castle_0`（城堡小鎮） |
 
+### 跨年快樂（`happy_new_year`） {#happy-new-year}
+
+對應模式：[**跨年快樂**](/mechanics/mode/happy-new-year)
+
+| 語法 | 權限 | 參數選項與說明 |
+| :--- | :--- | :--- |
+| `/room config happy_new_year test` | 管理員（OP） | 測試跨年快樂活動 |
+
 ### 聖誕快樂（`merry_christmas`） {#merry-christmas}
 
 對應模式：[**聖誕快樂**](/mechanics/mode/merry-christmas)
@@ -162,6 +172,14 @@ pageClass: commands-page
 | `/room config merry_christmas exit` | 管理員（OP） | 結束並離開目前所在場次（**只能在模式內使用**） |
 | `/room config merry_christmas terrain <場地>` | 管理員（OP） | 選定指定場地立刻開場：`christmas_town_0`（聖誕小鎮） |
 | `/room config merry_christmas test <數量> [<設定>]` | 管理員（OP） | 測試用，指定模擬玩家數量（`0～9`）進入模式；可選填 `casual`、`mixed`、`normal`、`skilled` |
+
+### 卡頓測試（`lag_test`） {#lag-test}
+
+對應模式：[**卡頓測試**](/mechanics/mode/lag-test)
+
+| 語法 | 權限 | 參數選項與說明 |
+| :--- | :--- | :--- |
+| `/room config lag_test stop` | 一般玩家 | 結束目前的卡頓測試 |
 
 ### 無額外選項之模式 {#other-modes}
 

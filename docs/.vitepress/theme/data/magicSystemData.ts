@@ -380,7 +380,7 @@ export const MAGIC_WEAPONS: MagicWeaponEntry[] = [
           "ice": 20
         },
         "cooldown": 5,
-        "description": "召喚一隻雪鴞 20 秒，輪流俯衝附近的怪，被抓到的緩速。"
+        "description": "召喚一隻雪鴞 20 秒，輪流俯衝附近的怪，被抓到的緩速（破綻結束前不可延長，到期後才可重開）。"
       }
     ]
   },
@@ -423,7 +423,7 @@ export const MAGIC_WEAPONS: MagicWeaponEntry[] = [
           "ice": 28
         },
         "cooldown": 14,
-        "description": "準星處颳起暴風雪 6 秒（半徑 5 格），裡面的怪持續受傷、緩速。"
+        "description": "準星處颳起暴風雪 6 秒（半徑 5 格），裡面的怪持續受傷、緩速（同一場暴雪對每個目標只開一次破綻）。"
       }
     ]
   },
@@ -565,7 +565,7 @@ export const MAGIC_WEAPONS: MagicWeaponEntry[] = [
         "name": "回音彈",
         "stage": 1,
         "costs": {
-          "storm": 6
+          "storm": 5
         },
         "cooldown": 1.2,
         "description": "風彈碰到牆會反彈，最多 5 次，每彈一次更痛。在走廊裡特別好用。"
@@ -575,10 +575,10 @@ export const MAGIC_WEAPONS: MagicWeaponEntry[] = [
         "name": "逆風",
         "stage": 2,
         "costs": {
-          "storm": 12
+          "storm": 10
         },
         "cooldown": 5,
-        "description": "一口氣把前方 6 格的怪全部吹退；撞到牆的再受一次傷。"
+        "description": "一口氣把前方 6 格的怪全部吹退；實際撞上牆面時於撞擊點追加一次傷害。"
       }
     ]
   },
@@ -684,7 +684,7 @@ export const MAGIC_WEAPONS: MagicWeaponEntry[] = [
         "name": "靜電弧",
         "stage": 1,
         "costs": {
-          "thunder": 4
+          "thunder": 3
         },
         "cooldown": 0.8,
         "description": "瞬間命中的電弧，射程 12 格，沒有飛行時間。"
@@ -710,7 +710,7 @@ export const MAGIC_WEAPONS: MagicWeaponEntry[] = [
           "thunder": 7
         },
         "cooldown": 1.2,
-        "description": "一道閃電分叉成三道，各自找一隻怪。"
+        "description": "依可用魔力鎖定前方最多 3 隻怪，1／2／3 隻各耗 4／6／7 點魔力；沒有目標時不扣魔力。"
       }
     ]
   },
@@ -862,7 +862,7 @@ export const MAGIC_WEAPONS: MagicWeaponEntry[] = [
           "thunder": 60
         },
         "cooldown": 40,
-        "description": "10 秒內，16 格內的每一隻怪輪流被落雷劈中（最多 20 道）。"
+        "description": "10 秒內，16 格內的每一隻怪輪流被落雷劈中（最多 20 道）；同一片雷雲連打同一位迷宮遠征關主自第 5 擊起傷害逐次降低，關主或精英出招時優先改打其他目標。"
       }
     ]
   },
@@ -905,7 +905,7 @@ export const MAGIC_WEAPONS: MagicWeaponEntry[] = [
         "name": "磐石矛",
         "stage": 1,
         "costs": {
-          "earth": 7
+          "earth": 5
         },
         "cooldown": 1.5,
         "description": "擲出石矛，貫穿第一隻怪並把牠頂退 3 格。"
@@ -1080,7 +1080,7 @@ export const MAGIC_WEAPONS: MagicWeaponEntry[] = [
         "name": "幽影彈",
         "stage": 1,
         "costs": {
-          "void": 4
+          "void": 3
         },
         "cooldown": 0.8,
         "description": "射出虛空彈，穿過每一隻怪繼續飛，一路打到底。"
@@ -1172,7 +1172,7 @@ export const MAGIC_WEAPONS: MagicWeaponEntry[] = [
           "void": 12
         },
         "cooldown": 8,
-        "description": "給一隻怪烙上咒印，5 秒後爆發；這 5 秒內牠受到的傷害，有一半會在爆發時再算一次。"
+        "description": "給一隻怪烙上咒印，5 秒後爆發；這 5 秒內牠受到的傷害，有一半會在爆發時再算一次（回聲傷害上限 60 點）。"
       }
     ]
   },
@@ -1337,7 +1337,7 @@ export const MAGIC_WEAPONS: MagicWeaponEntry[] = [
           "storm": 16
         },
         "cooldown": 8,
-        "description": "準星處一股氣流從天灌下，把飛著、跳著的怪拍回地面，半徑 4 格。"
+        "description": "準星處一股氣流從天灌下，把飛著、跳著的怪拍回地面，半徑 4.5 格。"
       },
       {
         "key": "fire_tornado",

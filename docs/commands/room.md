@@ -42,18 +42,18 @@ pageClass: commands-page
 | `/room transfer <player>` | 將房主權限轉交給指定成員 | 一般玩家 |
 | `/room kick <player>` | 將指定成員踢出房間 | 一般玩家 |
 | `/room exit` | 退出目前房間 | 一般玩家 |
-| `/room mode <mode>` | 切換房間模式（支援 11 種可列隊模式） | 一般玩家 |
-| `/room help <mode>` | 查看指定模式的說明（支援 11 種模式） | 一般玩家 |
+| `/room mode <mode>` | 切換房間模式（支援 13 種可列隊模式） | 一般玩家 |
+| `/room help <mode>` | 查看指定模式的說明（支援 13 種模式） | 一般玩家 |
 | `/room queue` | 開始列隊 | 一般玩家 |
 | `/room stop` | 結束列隊 | 一般玩家 |
-| `/room config <mode> [<選項...>]` | 設定模式選項（支援 14 種模式） | 一般玩家（部分選項限 OP） |
+| `/room config <mode> [<選項...>]` | 設定模式選項（支援 16 種模式） | 一般玩家（部分選項限 OP） |
 
 ## 模式代碼與設定選項（`/room config`） {#sec-3}
 
 各模式常見一般玩家設定（`channel`、`difficulty`、`setup`、`terrain`）與完整管理員（OP）選項（含 [**迷宮遠征**](/mechanics/mode/infinite-labyrinth) 全部 31 個子指令），請見專屬頁面：[**`/room config`**](/commands/room-config)。
 
 > [!TIP] 模式清單差異
-> `/room mode` 與 `/room help` 僅列出可切換／遊玩的 **11 種** 模式；`knowledge_guide`、`newbie_starter` 與 `rule_description` 僅出現在 `/room config` 中（共 14 種）。
+> `/room mode` 與 `/room help` 僅列出可切換／遊玩的 **13 種** 模式；`knowledge_guide`、`newbie_starter` 與 `rule_description` 僅出現在 `/room config` 中（共 16 種）。
 
 | 模式代碼 | 模式名稱 | 一般玩家選項 | 管理員（OP）選項 |
 | :--- | :--- | :--- | :--- |
@@ -61,9 +61,11 @@ pageClass: commands-page
 | `boss_trial` | 首領試煉 | `difficulty` | `encounter`、`exit`、`health` |
 | `emergency_task` | 緊急任務 | `channel` | `execute`、`exit`、`script`、`test` |
 | `happy_anniversary` | 周年快樂 | `channel` | `execute`、`exit`、`terrain` |
+| `happy_new_year` | 跨年快樂 | — | `test` |
 | `infinite_labyrinth` | 迷宮遠征 | — | 共 31 項管理員選項 |
 | `japanese_mahjong` | 日本麻將 | `setup` | — |
 | `knowledge_guide` | 知識指導 | — | — |
+| `lag_test` | 卡頓測試 | `stop` | — |
 | `leisure_fishing` | 悠閒釣魚 | `channel` | — |
 | `leisure_parkour` | 休閒跑酷 | `terrain` | — |
 | `merry_christmas` | 聖誕快樂 | `channel` | `execute`、`exit`、`terrain`、`test` |

@@ -131,7 +131,7 @@ pageClass: commands-page
 | :--- | :--- | :--- | :--- |
 | [`/land`](/commands/land) | 一般玩家 | 管理領地、配置與成員權限。 | [領地](/mechanics/land/) |
 | [`/linkdiscord`](/commands/linkdiscord) | 一般玩家 | 綁定 Discord 帳號。 | [綁定](/mechanics/binding) |
-| [`/live`](/commands/live) | 一般玩家 | 開啟牌位與直播介面、關閉允許上鏡、搖鈴提醒主播，或取得 YouTube／Twitch 觀看網址。 | [直播](/mechanics/rank-live/live) |
+| [`/live`](/commands/live) | 一般玩家 | 開啟牌位與直播介面、關閉允許上鏡、搖鈴提醒主播，或取得 Twitch 觀看網址。 | [直播](/mechanics/rank-live/live) |
 | [`/log`](/commands/log) | 一般玩家 | 搜尋附近方塊的操作紀錄。 | [紀錄](/mechanics/log) |
 | [`/lucky`](/commands/lucky) | 管理員（OP） | 取得印有指定玩家印記的幸運草。 | — |
 
