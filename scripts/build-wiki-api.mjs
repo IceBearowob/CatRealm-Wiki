@@ -275,6 +275,21 @@ function simplifyCell(text) {
     .trim()
 }
 
+function parseSpecialEnchantDetail(id) {
+  const detailPath = path.join(DOCS_DIR, 'mechanics', 'special-enchants', `${id}.md`)
+  if (!fs.existsSync(detailPath)) return ''
+  const raw = fs.readFileSync(detailPath, 'utf8')
+  const match = raw.match(/##\s+附魔效果與機制\r?\n([\s\S]*?)(?=\r?\n##\s+|$)/)
+  if (!match) return ''
+  const bullets = match[1]
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter((line) => line.startsWith('- '))
+    .map((line) => stripParentheticalNotes(stripInlineMarkdown(line.slice(2))))
+    .filter(Boolean)
+  return bullets.join(' ')
+}
+
 function parseSpecialEnchants() {
   const filePath = path.join(DOCS_DIR, 'mechanics', 'special-enchants.md')
   if (!fs.existsSync(filePath)) return new Map()
@@ -283,9 +298,9 @@ function parseSpecialEnchants() {
 
   for (const line of raw.split(/\r?\n/)) {
     const trimmed = line.trim()
-    // Table rows: | <img ...> [**超頻**](#enchant-overclocking) | V | 附魔內容 | 衝突附魔 | 可突破物品 | 獲取方式 |
-    if (trimmed.startsWith('|') && trimmed.includes('#enchant-')) {
-      const idMatch = trimmed.match(/#enchant-([a-z0-9_]+)/)
+    // Table rows: | <img ...> [**超頻**](/mechanics/special-enchants/overclocking) | V | 附魔內容 | 衝突附魔 | 可突破物品 | 獲取方式 |
+    if (trimmed.startsWith('|')) {
+      const idMatch = trimmed.match(/\/mechanics\/special-enchants\/([a-z0-9_]+)/) || trimmed.match(/#enchant-([a-z0-9_]+)/)
       if (!idMatch) continue
       const cells = parseTableRow(trimmed)
       if (cells.length >= 6) {
@@ -298,13 +313,13 @@ function parseSpecialEnchants() {
           conflicts: stripInlineMarkdown(cells[3]),
           targets: stripInlineMarkdown(cells[4]),
           obtain: stripInlineMarkdown(cells[5]),
-          detail: ''
+          detail: parseSpecialEnchantDetail(id)
         })
       }
       continue
     }
 
-    // Detail bullets: - <span id="enchant-overclocking" ...></span>**超頻**：...
+    // Legacy fallback detail bullets: - <span id="enchant-overclocking" ...></span>**超頻**：...
     if (trimmed.startsWith('- ') && trimmed.includes('id="enchant-')) {
       const ids = [...trimmed.matchAll(/id="enchant-([a-z0-9_]+)"/g)].map((m) => m[1])
       const cleanDetail = stripParentheticalNotes(stripInlineMarkdown(trimmed.slice(2)))

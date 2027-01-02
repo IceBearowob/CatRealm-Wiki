@@ -56,9 +56,9 @@ pageClass: mc-wide-doc
 | 方式 | 規則 |
 | :--- | :--- |
 | **鐵砧** | 可使用同款魔法武器或附魔書合成，適用剪刀的原版附魔（例如**效率、耐久、修補**等） |
-| **附魔突破** | 在 [**附魔突破台**](/items/enchant-breakthrough-table) 使用「[**道具精煉板**](/items/refining-plates)」，即可附加剪刀適用的 [**附魔石**](/items/enchant-stones) 與 **[特殊附魔](/mechanics/special-enchants)**（例如 [**超頻**](/mechanics/special-enchants#enchant-overclocking)、自動修補、損毀救援、不滅等） |
+| **附魔突破** | 在 [**附魔突破台**](/items/enchant-breakthrough-table) 使用「[**道具精煉板**](/items/refining-plates)」，即可附加剪刀適用的 [**附魔石**](/items/enchant-stones) 與 **[特殊附魔](/mechanics/special-enchants)**（例如 [**超頻**](/mechanics/special-enchants/overclocking)、自動修補、損毀救援、不滅等） |
 | **冷卻縮短** | 原版「**效率**」每級縮短技能冷卻 **4%**（5 級共縮短 **20%**） |
-| **蓄力縮短** | 特殊附魔「[**超頻**](/mechanics/special-enchants#enchant-overclocking)」每級縮短蓄力時間 **4%**（5 級共縮短 **20%**） |
+| **蓄力縮短** | 特殊附魔「[**超頻**](/mechanics/special-enchants/overclocking)」每級縮短蓄力時間 **4%**（5 級共縮短 **20%**） |
 
 > [!NOTE] 共通魔法戰鬥規則
 > 破綻增傷（+25% 魔法傷害）、PvP 與隊友保護、同技能召喚上限等共通規則，請參閱 [**魔法・魔法戰鬥與破綻規則**](/mechanics/magic#魔法戰鬥與破綻規則)。
