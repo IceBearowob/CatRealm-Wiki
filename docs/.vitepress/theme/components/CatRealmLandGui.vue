@@ -81,6 +81,136 @@ const drawPreviewItems: McReelPreviewItem[] = DEFAULT_IDLE_REEL_IDS.flatMap((id)
   return item ? [item] : []
 })
 
+interface LicensePermissionSpec {
+  id: string
+  x: number
+  y: number
+  label: string
+  iconOff: string
+  iconOn?: string
+  lines: readonly string[]
+}
+
+const LICENSE_PERMISSIONS: readonly LicensePermissionSpec[] = [
+  {
+    id: 'build',
+    x: 79,
+    y: 23,
+    label: '建造方塊',
+    iconOff: '/textures/item/menu/land/license/build_off.png',
+    lines: ['於領地內放置方塊']
+  },
+  {
+    id: 'use',
+    x: 97,
+    y: 23,
+    label: '使用方塊',
+    iconOff: '/textures/item/menu/land/license/use_off.png',
+    lines: ['開啟容器／按鈕／控制桿']
+  },
+  {
+    id: 'attack',
+    x: 115,
+    y: 23,
+    label: '攻擊非敵對實體',
+    iconOff: '/textures/item/menu/land/license/attack_off.png',
+    lines: ['破壞盔甲座／水桶撈魚']
+  },
+  {
+    id: 'teleport',
+    x: 133,
+    y: 23,
+    label: '傳送到此處',
+    iconOff: '/textures/item/menu/land/license/teleport_off.png',
+    iconOn: '/textures/item/menu/land/license/teleport_on.png',
+    lines: ['用傳送功能或死亡重生來到此領地', '沒有此權限時無法待在別人的領地']
+  },
+  {
+    id: 'destroy',
+    x: 79,
+    y: 41,
+    label: '破壞方塊',
+    iconOff: '/textures/item/menu/land/license/destroy_off.png',
+    lines: ['挖掘與破壞方塊']
+  },
+  {
+    id: 'spawn',
+    x: 97,
+    y: 41,
+    label: '生成實體',
+    iconOff: '/textures/item/menu/land/license/spawn_off.png',
+    lines: ['使用生怪蛋、船隻或礦車等生成實體']
+  },
+  {
+    id: 'interact',
+    x: 115,
+    y: 41,
+    label: '使用實體',
+    iconOff: '/textures/item/menu/land/license/interact_off.png',
+    lines: ['與村民交易／剪羊毛']
+  },
+  {
+    id: 'fly',
+    x: 133,
+    y: 41,
+    label: '自由飛行',
+    iconOff: '/textures/item/menu/land/license/fly_off.png',
+    iconOn: '/textures/item/menu/land/license/fly_on.png',
+    lines: ['仿創造模式飛行']
+  },
+  {
+    id: 'container',
+    x: 79,
+    y: 59,
+    label: '改變容器',
+    iconOff: '/textures/item/menu/land/license/container_off.png',
+    lines: ['取出或放入物品／更改告示牌']
+  },
+  {
+    id: 'drop',
+    x: 97,
+    y: 59,
+    label: '丟出物品',
+    iconOff: '/textures/item/menu/land/license/drop_off.png',
+    lines: ['於領地內丟棄物品']
+  },
+  {
+    id: 'pvp',
+    x: 115,
+    y: 59,
+    label: '玩家攻擊玩家',
+    iconOff: '/textures/item/menu/land/license/pvp_off.png',
+    lines: ['雙方都要有此權限才能互相攻擊']
+  },
+  {
+    id: 'waypoint',
+    x: 133,
+    y: 59,
+    label: '設置傳送點',
+    iconOff: '/textures/item/menu/land/license/waypoint_off.png',
+    lines: ['床／重生錨／信標等傳送點']
+  }
+]
+
+function buildLicensePermissionSlots(enabledIds: ReadonlySet<string>): McGuiPreviewSlot[] {
+  return LICENSE_PERMISSIONS.map((perm) => {
+    const enabled = enabledIds.has(perm.id)
+    return {
+      x: perm.x,
+      y: perm.y,
+      icon: enabled && perm.iconOn ? perm.iconOn : perm.iconOff,
+      alt: `${perm.label}（預設${enabled ? '開啟' : '關閉'}）`,
+      title: enabled ? `[on] &a${perm.label}` : `[off] &c${perm.label}`,
+      lore: perm.lines
+        .map((line) => (enabled ? `[check] &f${line}` : `[close] &7&m${line}`))
+        .join('\n')
+    }
+  })
+}
+
+const EVERYONE_DEFAULT_ENABLED = new Set(['teleport', 'fly'])
+const PLAYER_DEFAULT_ENABLED = new Set<string>()
+
 const VIEW_MAP: Record<ResolvedLandGuiView, LandGuiViewConfig> = {
   main: {
     width: 176,
@@ -285,102 +415,7 @@ const VIEW_MAP: Record<ResolvedLandGuiView, LandGuiViewConfig> = {
         alt: '撤銷所有人的全部權限',
         title: '[click] &f撤銷所有人的全部權限'
       },
-      {
-        x: 79,
-        y: 23,
-        icon: '/textures/item/menu/land/license/build_off.png',
-        alt: '建造方塊（預設關閉）',
-        title: '[off] &c建造方塊',
-        lore: '[close] &7&m於領地內放置方塊'
-      },
-      {
-        x: 97,
-        y: 23,
-        icon: '/textures/item/menu/land/license/use_off.png',
-        alt: '使用方塊（預設關閉）',
-        title: '[off] &c使用方塊',
-        lore: '[close] &7&m開啟容器／按鈕／控制桿'
-      },
-      {
-        x: 115,
-        y: 23,
-        icon: '/textures/item/menu/land/license/attack_off.png',
-        alt: '攻擊非敵對實體（預設關閉）',
-        title: '[off] &c攻擊非敵對實體',
-        lore: '[close] &7&m破壞盔甲座／水桶撈魚'
-      },
-      {
-        x: 133,
-        y: 23,
-        icon: '/textures/item/menu/land/license/teleport_on.png',
-        alt: '傳送到此處（預設開啟）',
-        title: '[on] &a傳送到此處',
-        lore: '[check] &f用傳送功能或死亡重生來到此領地\n[check] &f沒有此權限時無法待在別人的領地'
-      },
-      {
-        x: 79,
-        y: 41,
-        icon: '/textures/item/menu/land/license/destroy_off.png',
-        alt: '破壞方塊（預設關閉）',
-        title: '[off] &c破壞方塊',
-        lore: '[close] &7&m挖掘與破壞方塊'
-      },
-      {
-        x: 97,
-        y: 41,
-        icon: '/textures/item/menu/land/license/spawn_off.png',
-        alt: '生成實體（預設關閉）',
-        title: '[off] &c生成實體',
-        lore: '[close] &7&m使用生怪蛋、船隻或礦車等生成實體'
-      },
-      {
-        x: 115,
-        y: 41,
-        icon: '/textures/item/menu/land/license/interact_off.png',
-        alt: '使用實體（預設關閉）',
-        title: '[off] &c使用實體',
-        lore: '[close] &7&m與村民交易／剪羊毛'
-      },
-      {
-        x: 133,
-        y: 41,
-        icon: '/textures/item/menu/land/license/fly_on.png',
-        alt: '自由飛行（預設開啟）',
-        title: '[on] &a自由飛行',
-        lore: '[check] &f仿創造模式飛行'
-      },
-      {
-        x: 79,
-        y: 59,
-        icon: '/textures/item/menu/land/license/container_off.png',
-        alt: '改變容器（預設關閉）',
-        title: '[off] &c改變容器',
-        lore: '[close] &7&m取出或放入物品／更改告示牌'
-      },
-      {
-        x: 97,
-        y: 59,
-        icon: '/textures/item/menu/land/license/drop_off.png',
-        alt: '丟出物品（預設關閉）',
-        title: '[off] &c丟出物品',
-        lore: '[close] &7&m於領地內丟棄物品'
-      },
-      {
-        x: 115,
-        y: 59,
-        icon: '/textures/item/menu/land/license/pvp_off.png',
-        alt: '玩家攻擊玩家（預設關閉）',
-        title: '[off] &c玩家攻擊玩家',
-        lore: '[close] &7&m雙方都要有此權限才能互相攻擊'
-      },
-      {
-        x: 133,
-        y: 59,
-        icon: '/textures/item/menu/land/license/waypoint_off.png',
-        alt: '設置傳送點（預設關閉）',
-        title: '[off] &c設置傳送點',
-        lore: '[close] &7&m床／重生錨／信標等傳送點'
-      }
+      ...buildLicensePermissionSlots(EVERYONE_DEFAULT_ENABLED)
     ]
   },
   'license-player': {
@@ -417,102 +452,7 @@ const VIEW_MAP: Record<ResolvedLandGuiView, LandGuiViewConfig> = {
         alt: '撤銷此玩家的全部權限',
         title: '&7撤銷此玩家的全部權限'
       },
-      {
-        x: 79,
-        y: 23,
-        icon: '/textures/item/menu/land/license/build_off.png',
-        alt: '建造方塊（預設關閉）',
-        title: '[off] &c建造方塊',
-        lore: '[close] &7&m於領地內放置方塊'
-      },
-      {
-        x: 97,
-        y: 23,
-        icon: '/textures/item/menu/land/license/use_off.png',
-        alt: '使用方塊（預設關閉）',
-        title: '[off] &c使用方塊',
-        lore: '[close] &7&m開啟容器／按鈕／控制桿'
-      },
-      {
-        x: 115,
-        y: 23,
-        icon: '/textures/item/menu/land/license/attack_off.png',
-        alt: '攻擊非敵對實體（預設關閉）',
-        title: '[off] &c攻擊非敵對實體',
-        lore: '[close] &7&m破壞盔甲座／水桶撈魚'
-      },
-      {
-        x: 133,
-        y: 23,
-        icon: '/textures/item/menu/land/license/teleport_off.png',
-        alt: '傳送到此處（預設關閉）',
-        title: '[off] &c傳送到此處',
-        lore: '[close] &7&m用傳送功能或死亡重生來到此領地\n[close] &7&m沒有此權限時無法待在別人的領地'
-      },
-      {
-        x: 79,
-        y: 41,
-        icon: '/textures/item/menu/land/license/destroy_off.png',
-        alt: '破壞方塊（預設關閉）',
-        title: '[off] &c破壞方塊',
-        lore: '[close] &7&m挖掘與破壞方塊'
-      },
-      {
-        x: 97,
-        y: 41,
-        icon: '/textures/item/menu/land/license/spawn_off.png',
-        alt: '生成實體（預設關閉）',
-        title: '[off] &c生成實體',
-        lore: '[close] &7&m使用生怪蛋、船隻或礦車等生成實體'
-      },
-      {
-        x: 115,
-        y: 41,
-        icon: '/textures/item/menu/land/license/interact_off.png',
-        alt: '使用實體（預設關閉）',
-        title: '[off] &c使用實體',
-        lore: '[close] &7&m與村民交易／剪羊毛'
-      },
-      {
-        x: 133,
-        y: 41,
-        icon: '/textures/item/menu/land/license/fly_off.png',
-        alt: '自由飛行（預設關閉）',
-        title: '[off] &c自由飛行',
-        lore: '[close] &7&m仿創造模式飛行'
-      },
-      {
-        x: 79,
-        y: 59,
-        icon: '/textures/item/menu/land/license/container_off.png',
-        alt: '改變容器（預設關閉）',
-        title: '[off] &c改變容器',
-        lore: '[close] &7&m取出或放入物品／更改告示牌'
-      },
-      {
-        x: 97,
-        y: 59,
-        icon: '/textures/item/menu/land/license/drop_off.png',
-        alt: '丟出物品（預設關閉）',
-        title: '[off] &c丟出物品',
-        lore: '[close] &7&m於領地內丟棄物品'
-      },
-      {
-        x: 115,
-        y: 59,
-        icon: '/textures/item/menu/land/license/pvp_off.png',
-        alt: '玩家攻擊玩家（預設關閉）',
-        title: '[off] &c玩家攻擊玩家',
-        lore: '[close] &7&m雙方都要有此權限才能互相攻擊'
-      },
-      {
-        x: 133,
-        y: 59,
-        icon: '/textures/item/menu/land/license/waypoint_off.png',
-        alt: '設置傳送點（預設關閉）',
-        title: '[off] &c設置傳送點',
-        lore: '[close] &7&m床／重生錨／信標等傳送點'
-      }
+      ...buildLicensePermissionSlots(PLAYER_DEFAULT_ENABLED)
     ]
   }
 }

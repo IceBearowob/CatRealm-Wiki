@@ -8,17 +8,17 @@
 ## 生物分類
 
 <div class="mc-creature-grid">
-  <a class="mc-creature-card" :href="withBase('/creatures/labyrinth/fantasy')">
+  <a class="mc-creature-card" :href="withBase('/creatures/labyrinth/fantasy.html')">
     <img :src="withBase('/images/creatures/labyrinth_creature_crystal_cat.png')" alt="奇幻生物" />
     <span class="mc-creature-card-title">奇幻生物</span>
     <span class="mc-creature-card-desc">24 種 × 一般／異色｜捕捉瓶帶回領地</span>
   </a>
-  <a class="mc-creature-card" :href="withBase('/creatures/labyrinth/hostile')">
+  <a class="mc-creature-card" :href="withBase('/creatures/labyrinth/hostile.html')">
     <img :src="withBase('/images/creatures/labyrinth_warden.png')" alt="敵對生物" />
     <span class="mc-creature-card-title">敵對生物</span>
     <span class="mc-creature-card-desc">35 種一般怪物＋寶箱怪｜清怪開啟出口</span>
   </a>
-  <a class="mc-creature-card" :href="withBase('/creatures/labyrinth/bosses')">
+  <a class="mc-creature-card" :href="withBase('/creatures/labyrinth/bosses.html')">
     <img :src="withBase('/images/creatures/labyrinth_curator.png')" alt="Boss 生物" />
     <span class="mc-creature-card-title">Boss 生物</span>
     <span class="mc-creature-card-desc">7 位區域精英｜第 5 層鎮守與通關關主</span>

@@ -9,42 +9,35 @@
         :style="{ '--mc-gui-bg': `url(${withBase(bg)})` }"
       >
         <!-- 9x5 = 45 個格子槽位 -->
-        <template v-for="row in 5" :key="'row-' + row">
-          <div
-            v-for="col in 9"
-            :key="'slot-' + row + '-' + col"
-            :role="getItem(row - 1, col - 1) ? 'button' : undefined"
-            :tabindex="getItem(row - 1, col - 1) ? 0 : undefined"
-            :aria-label="getItem(row - 1, col - 1)?.rawName"
-            class="mc-pos-item mc-paged-grid-slot"
-            :class="{
-              hasItem: !!getItem(row - 1, col - 1),
-              clickable: !!(getItem(row - 1, col - 1)?.anchor || getItem(row - 1, col - 1)?.link),
-              selected: isMobileView && selectedDetail?.key === `slot-${row}-${col}`
-            }"
-            :style="{
-              left: ((7 + (col - 1) * 18) / 176) * 100 + '%',
-              top: ((23 + (row - 1) * 18) / 144) * 100 + '%',
-              width: (18 / 176) * 100 + '%',
-              height: (18 / 144) * 100 + '%'
-            }"
-            @mouseenter="onSlotEnter($event, getItem(row - 1, col - 1))"
-            @mouseleave="hideTooltip"
-            @focus="onSlotEnter($event, getItem(row - 1, col - 1))"
-            @blur="hideTooltip"
-            @click="onSlotClick(row, col, getItem(row - 1, col - 1))"
-            @keydown.enter.prevent="onSlotClick(row, col, getItem(row - 1, col - 1))"
-            @keydown.space.prevent="onSlotClick(row, col, getItem(row - 1, col - 1))"
-          >
-            <div v-if="getItem(row - 1, col - 1)" class="mc-slot-highlight"></div>
-            <img
-              v-if="getItem(row - 1, col - 1)"
-              :src="withBase(getItem(row - 1, col - 1)!.icon)"
-              :alt="getItem(row - 1, col - 1)!.rawName"
-              class="mc-pixel-icon"
-            />
-          </div>
-        </template>
+        <div
+          v-for="slot in gridSlots"
+          :key="slot.key"
+          :role="slot.item ? 'button' : undefined"
+          :tabindex="slot.item ? 0 : undefined"
+          :aria-label="slot.item?.rawName"
+          class="mc-pos-item mc-paged-grid-slot"
+          :class="{
+            hasItem: !!slot.item,
+            clickable: !!(slot.item?.anchor || slot.item?.link),
+            selected: isMobileView && selectedDetail?.key === slot.key
+          }"
+          :style="slot.style"
+          @mouseenter="onSlotEnter($event, slot.item)"
+          @mouseleave="hideTooltip"
+          @focus="onSlotEnter($event, slot.item)"
+          @blur="hideTooltip"
+          @click="onSlotClick(slot.key, slot.item)"
+          @keydown.enter.prevent="onSlotClick(slot.key, slot.item)"
+          @keydown.space.prevent="onSlotClick(slot.key, slot.item)"
+        >
+          <div v-if="slot.item" class="mc-slot-highlight"></div>
+          <img
+            v-if="slot.item"
+            :src="withBase(slot.item.icon)"
+            :alt="slot.item.rawName"
+            class="mc-pixel-icon"
+          />
+        </div>
 
         <!-- 額外底部功能槽位（例如領地機率中央「?」） -->
         <div
@@ -96,6 +89,8 @@
           }"
           @mouseenter="onCtrlEnter($event, prevPageTooltip)"
           @mouseleave="hideTooltip"
+          @focus="onCtrlEnter($event, prevPageTooltip)"
+          @blur="hideTooltip"
           @click="prevPage"
           @keydown.enter.prevent="prevPage"
           @keydown.space.prevent="prevPage"
@@ -136,6 +131,8 @@
           }"
           @mouseenter="onCtrlEnter($event, nextPageTooltip)"
           @mouseleave="hideTooltip"
+          @focus="onCtrlEnter($event, nextPageTooltip)"
+          @blur="hideTooltip"
           @click="nextPage"
           @keydown.enter.prevent="nextPage"
           @keydown.space.prevent="nextPage"
@@ -169,7 +166,13 @@
         @close="selectedDetail = null"
       >
         <template v-if="selectedDetail.link || hasAnchorTarget(selectedDetail.anchor)" #actions>
-          <a v-if="selectedDetail.link" :href="withBase(selectedDetail.link)" class="mc-detail-action">
+          <a
+            v-if="selectedDetail.link"
+            :href="resolveHref(selectedDetail.link)"
+            :target="isExternalLink(selectedDetail.link) ? '_blank' : undefined"
+            :rel="isExternalLink(selectedDetail.link) ? 'noopener noreferrer' : undefined"
+            class="mc-detail-action"
+          >
             前往頁面 →
           </a>
           <button
@@ -353,8 +356,33 @@ const currentList = computed<McPagedGridItem[]>(() => {
   return computedPages.value[pageIdx] || []
 })
 
-function getItem(row: number, col: number): McPagedGridItem | undefined {
-  return currentList.value[row * 9 + col]
+const SLOT_COORDS = Array.from({ length: 45 }, (_, idx) => {
+  const row = Math.floor(idx / 9)
+  const col = idx % 9
+  return {
+    key: `slot-${row + 1}-${col + 1}`,
+    style: {
+      left: ((7 + col * 18) / 176) * 100 + '%',
+      top: ((23 + row * 18) / 144) * 100 + '%',
+      width: (18 / 176) * 100 + '%',
+      height: (18 / 144) * 100 + '%'
+    }
+  }
+})
+
+const gridSlots = computed(() =>
+  SLOT_COORDS.map((coord, idx) => ({
+    ...coord,
+    item: currentList.value[idx]
+  }))
+)
+
+function isExternalLink(link: string): boolean {
+  return /^https?:\/\//.test(link)
+}
+
+function resolveHref(link: string): string {
+  return isExternalLink(link) ? link : withBase(link)
 }
 
 function prevPage(): void {
@@ -389,19 +417,18 @@ function onExtraEnter(event: MouseEvent | FocusEvent, extra: McPagedGridExtraSlo
   showTooltip(event as MouseEvent, extra.title, extra.lore)
 }
 
-function onCtrlEnter(event: MouseEvent, text: string): void {
+function onCtrlEnter(event: MouseEvent | FocusEvent, text: string): void {
   if (isMobileView.value) return
-  showTooltip(event, text)
+  showTooltip(event as MouseEvent, text)
 }
 
-function onSlotClick(row: number, col: number, item?: McPagedGridItem): void {
+function onSlotClick(key: string, item?: McPagedGridItem): void {
   if (!item) {
     selectedDetail.value = null
     return
   }
 
   if (isMobileView.value) {
-    const key = `slot-${row}-${col}`
     selectedDetail.value =
       selectedDetail.value?.key === key
         ? null
@@ -418,7 +445,8 @@ function onSlotClick(row: number, col: number, item?: McPagedGridItem): void {
   }
 
   if (item.link) {
-    if (/^https?:\/\//.test(item.link)) {
+    hideTooltip()
+    if (isExternalLink(item.link)) {
       window.location.href = item.link
     } else {
       router.go(withBase(item.link))

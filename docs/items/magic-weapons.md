@@ -73,8 +73,7 @@ pageClass: mc-wide-doc
 
 ## 物品 ID
 
-<details>
-<summary>展開查看 45 把魔法武器物品 ID</summary>
+::: details 展開查看 45 把魔法武器物品 ID
 
 <div class="mc-data-table">
 
@@ -128,7 +127,7 @@ pageClass: mc-wide-doc
 
 </div>
 
-</details>
+:::
 
 ---
 

@@ -17,20 +17,20 @@
 ## Boss 一覽
 
 <div class="mc-creature-grid">
-  <a class="mc-creature-card" :href="withBase('/creatures/emergency-task-bosses/gorge')">
+  <a class="mc-creature-card" :href="withBase('/creatures/emergency-task-bosses/gorge.html')">
     <img :src="withBase('/images/creatures/emergency_gorge.png')" alt="噬界獄顎" />
     <span class="mc-creature-card-title">噬界獄顎</span>
     <span class="mc-creature-card-desc">雙巨臂大嘴｜連續衝撞、熔岩團與跳咬</span>
   </a>
-  <a class="mc-creature-card" :href="withBase('/creatures/emergency-task-bosses/bouncer')">
+  <a class="mc-creature-card" :href="withBase('/creatures/emergency-task-bosses/bouncer.html')">
     <img :src="withBase('/images/creatures/emergency_bouncer.png')" alt="狂刃蹦魔" />
     <span class="mc-creature-card-title">狂刃蹦魔</span>
     <span class="mc-creature-card-desc">單腿彈跳｜反彈鋸刃、重砸震波與暴衝</span>
   </a>
-  <a class="mc-creature-card" :href="withBase('/creatures/emergency-task-bosses/strider')">
+  <a class="mc-creature-card" :href="withBase('/creatures/emergency-task-bosses/strider.html')">
     <img :src="withBase('/images/creatures/emergency_strider.png')" alt="萬瞳蹺魔" />
     <span class="mc-creature-card-title">萬瞳蹺魔</span>
-    <span class="mc-creature-card-desc">三高蹺快跑｜眼球彈、翻滾碾壓與旋轉眼光</span>
+    <span class="mc-creature-card-desc">三高蹺快跑｜眼球彈、翻滾輾壓與旋轉眼光</span>
   </a>
 </div>
 

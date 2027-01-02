@@ -7,8 +7,8 @@ pageClass: commands-page
 
 取得自訂物品或生成自訂實體。
 
-> [!NOTE] 測試服限定指令
-> 此指令於測試伺服器開放玩家測試自訂物品與實體；正式服僅限管理員（OP）使用。
+> [!NOTE] 測試服限定指令（開放測試玩家）
+> 此指令於測試伺服器開放玩家測試自訂物品與實體；正式服僅限管理員（OP）使用（詳見 [**測試服**](/mechanics/test-server)）。
 
 <div class="cmd-top-toc">
   <div class="cmd-top-toc-title">本頁目錄</div>
@@ -23,7 +23,7 @@ pageClass: commands-page
 
 | 項目 | 內容 |
 | :--- | :--- |
-| **權限** | 測試服限定 |
+| **權限** | 測試服限定（開放測試玩家） |
 | **所屬插件** | `creativitycore` |
 | **完整／別名指令** | `/creativitycore:special` |
 
@@ -36,5 +36,9 @@ pageClass: commands-page
 
 ## 可生成項目 {#sec-3}
 
-- **自訂物品（`/special item <key> [數量]`）**：共收錄 **946 項** 伺服器自訂物品代碼，完整清單請見專屬頁面：[**`/special item` 物品代碼一覽**](/commands/special-items)。
+- **自訂物品（`/special item <key> [數量]`）**：共收錄 **944 項** 伺服器自訂物品代碼，完整清單請見專屬頁面：[**`/special item` 物品代碼一覽**](/commands/special-items)。
 - **自訂實體（`/special entity <key>`）**：目前 Tab 補全收錄 `humanoid_armor_stand`（擬人化盔甲座）。
+
+---
+
+相關頁面：[**測試服**](/mechanics/test-server)｜[**`/special item` 物品代碼一覽**](/commands/special-items)

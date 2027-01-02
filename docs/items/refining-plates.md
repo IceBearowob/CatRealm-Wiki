@@ -62,8 +62,7 @@
 
 ## 物品 ID
 
-<details>
-<summary>展開查看 17 種精煉板物品 ID</summary>
+::: details 展開查看 17 種精煉板物品 ID
 
 <div class="mc-data-table">
 
@@ -89,7 +88,11 @@
 
 </div>
 
-</details>
+:::
+
+---
+
+相關頁面：[**突破**](/mechanics/breakthrough)｜[**附魔突破台**](/items/enchant-breakthrough-table)｜[**附魔石**](/items/enchant-stones)｜[**結算寶箱**](/items/boss-trial-chest)｜[**突破圖鑑**](/guide/enchant)
 
 <script setup>
 import { withBase } from 'vitepress'

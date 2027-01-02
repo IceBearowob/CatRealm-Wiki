@@ -1,62 +1,41 @@
 <template>
   <div class="cr-cat-wrap">
     <!-- 搜尋與篩選工具列 -->
-    <div class="cr-cat-toolbar">
-      <div class="cr-cat-top-row">
-        <div class="cr-cat-search-box cr-lab-search-box">
-          <input
-            v-model="searchQuery"
-            type="text"
-            class="cr-cat-search-input"
-            :placeholder="searchPlaceholder"
-            :aria-label="searchAriaLabel"
-          />
+    <McCatalogToolbar
+      v-model="searchQuery"
+      :placeholder="searchPlaceholder"
+      :aria-label="searchAriaLabel"
+      search-box-class="cr-lab-search-box"
+      :filtered-count="currentFilteredCount"
+      :total-count="totalCount"
+      unit-label="種"
+      :has-active-filter="hasActiveFilter"
+      @reset="resetFilters"
+    >
+      <template v-if="kind === 'friendly'" #status-prefix>
+        <div class="cr-lab-variant-toggle" role="group" aria-label="外觀切換">
           <button
-            v-if="searchQuery"
             type="button"
-            class="cr-cat-clear-btn"
-            aria-label="清除搜尋"
-            @click="searchQuery = ''"
+            class="cr-lab-toggle-btn"
+            :class="{ 'is-active': !showShinyGrid }"
+            :aria-pressed="!showShinyGrid"
+            @click="showShinyGrid = false"
           >
-            ✕
+            一般外觀
+          </button>
+          <button
+            type="button"
+            class="cr-lab-toggle-btn is-shiny"
+            :class="{ 'is-active': showShinyGrid }"
+            :aria-pressed="showShinyGrid"
+            @click="showShinyGrid = true"
+          >
+            ✦ 異色外觀
           </button>
         </div>
+      </template>
 
-        <div class="cr-cat-status">
-          <div v-if="kind === 'friendly'" class="cr-lab-variant-toggle" role="group" aria-label="外觀切換">
-            <button
-              type="button"
-              class="cr-lab-toggle-btn"
-              :class="{ 'is-active': !showShinyGrid }"
-              @click="showShinyGrid = false"
-            >
-              一般外觀
-            </button>
-            <button
-              type="button"
-              class="cr-lab-toggle-btn is-shiny"
-              :class="{ 'is-active': showShinyGrid }"
-              @click="showShinyGrid = true"
-            >
-              ✦ 異色外觀
-            </button>
-          </div>
-
-          <span class="cr-cat-count">
-            顯示 <strong>{{ currentFilteredCount }}</strong> / {{ totalCount }} 種
-          </span>
-          <button
-            v-if="hasActiveFilter"
-            type="button"
-            class="cr-cat-reset-btn"
-            @click="resetFilters"
-          >
-            清除篩選
-          </button>
-        </div>
-      </div>
-
-      <div class="cr-cat-filter-rows">
+      <template #filters>
         <div class="cr-cat-filter-row" role="group" aria-label="區域篩選">
           <span class="cr-cat-filter-label">區域</span>
           <button
@@ -65,14 +44,15 @@
             type="button"
             class="cr-cat-pill cr-lab-pill"
             :class="{ 'is-active': activeZone === opt.value }"
+            :aria-pressed="activeZone === opt.value"
             @click="activeZone = opt.value"
           >
             <span>{{ opt.label }}</span>
             <span v-if="opt.sub" class="cr-lab-pill-sub">{{ opt.sub }}</span>
           </button>
         </div>
-      </div>
-    </div>
+      </template>
+    </McCatalogToolbar>
 
     <!-- 空結果 -->
     <div v-if="currentFilteredCount === 0" class="cr-cat-empty">
@@ -377,6 +357,8 @@
 import { computed, ref } from 'vue'
 import { withBase } from 'vitepress'
 import McCatalogModal from './McCatalogModal.vue'
+import McCatalogToolbar from './McCatalogToolbar.vue'
+import { useCatalogModal } from '../utils/useCatalogModal'
 import {
   LABYRINTH_BOSS_CREATURES,
   LABYRINTH_FRIENDLY_CREATURES,
@@ -397,7 +379,6 @@ type ZoneFilter = 'all' | LabyrinthZoneId | 'mimic'
 const searchQuery = ref('')
 const activeZone = ref<ZoneFilter>('all')
 const showShinyGrid = ref(false)
-const selectedKey = ref<string | null>(null)
 const modalShowShiny = ref(false)
 
 const zoneOptions = computed(() => {
@@ -488,10 +469,7 @@ const currentKeys = computed<string[]>(() => {
 
 const currentFilteredCount = computed(() => currentKeys.value.length)
 
-const selectedIndex = computed(() => {
-  if (!selectedKey.value) return -1
-  return currentKeys.value.indexOf(selectedKey.value)
-})
+const { selectedKey, selectedIndex, openModalByKey, closeModal, stepModal } = useCatalogModal(currentKeys)
 
 const selectedFriendly = computed<LabyrinthFriendlyCreature | null>(() => {
   if (props.kind !== 'friendly' || selectedIndex.value < 0) return null
@@ -545,23 +523,12 @@ function resetFilters() {
 }
 
 function openFriendlyModal(item: LabyrinthFriendlyCreature) {
-  selectedKey.value = item.key
+  openModalByKey(item.key)
   modalShowShiny.value = showShinyGrid.value
 }
 
 function openKeyModal(key: string) {
-  selectedKey.value = key
-}
-
-function closeModal() {
-  selectedKey.value = null
-}
-
-function stepModal(delta: number) {
-  const keys = currentKeys.value
-  if (keys.length <= 1 || selectedIndex.value < 0) return
-  const nextIdx = (selectedIndex.value + delta + keys.length) % keys.length
-  selectedKey.value = keys[nextIdx]
+  openModalByKey(key)
 }
 </script>
 

@@ -1,4 +1,10 @@
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { defineConfigWithTheme, type DefaultTheme } from 'vitepress'
+import { buildComponentSearchText, extractPageDescription } from './searchIndexHelper'
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url))
+const DOCS_DIR = path.resolve(__dirname, '..')
 
 interface CatRealmThemeConfig extends DefaultTheme.Config {
   dataVersion: string
@@ -33,6 +39,14 @@ export default defineConfigWithTheme<CatRealmThemeConfig>({
     ['meta', { name: 'twitter:image', content: ogImageUrl }],
     ['meta', { name: 'twitter:image:alt', content: `${SITE_NAME} | ${SITE_TITLE}` }]
   ],
+  transformPageData(pageData) {
+    if (!pageData.description && pageData.relativePath) {
+      const autoDesc = extractPageDescription(path.join(DOCS_DIR, pageData.relativePath))
+      if (autoDesc) {
+        pageData.description = autoDesc
+      }
+    }
+  },
   transformHead({ pageData }) {
     const pageTitle = pageData.title
       ? `${pageData.title} | ${SITE_TITLE}`
@@ -326,7 +340,7 @@ export default defineConfigWithTheme<CatRealmThemeConfig>({
           { text: '家具', link: '/items/furniture' },
           { text: '戰鬥假人', link: '/items/training-dummy' },
           { text: '幸運草', link: '/items/lucky-clover' },
-          { text: '系統貓炮', link: '/items/systemcat-cannon' }
+          { text: '系統貓砲', link: '/items/systemcat-cannon' }
         ]
       },
       {
@@ -360,8 +374,8 @@ export default defineConfigWithTheme<CatRealmThemeConfig>({
           { text: '公傳點網站', link: 'https://airdev.freedev.app/index.php' },
           { text: '貓域新手手冊', link: 'https://drive.google.com/file/d/1Eh_P6hJIwS0n8759GS3Q-n7Hd2ERRSDs/view?usp=sharing' },
           { text: 'MyCompass', link: 'https://discord.com/channels/1546426739369058354/1583146633623904346' },
-          { text: 'MyCompass迷宮圖鑑', link: 'https://twstarshine.github.io/mycompass-codex/' },
-          { text: 'CatRealm Tools', link: 'https://github.com/IceBearowob/CatRealm-Tools' }
+          { text: 'MyCompass 迷宮圖鑑', link: 'https://twstarshine.github.io/mycompass-codex/' },
+          { text: 'CatRealm-Tools', link: 'https://github.com/IceBearowob/CatRealm-Tools' }
         ]
       },
       {
@@ -409,7 +423,7 @@ export default defineConfigWithTheme<CatRealmThemeConfig>({
           { text: '/mail', link: '/commands/mail' },
           { text: '/menu', link: '/commands/menu' },
           { text: '/mini', link: '/commands/mini' },
-          { text: '/mode（測試服）', link: '/commands/mode' },
+          { text: '/mode（測試服開放）', link: '/commands/mode' },
           { text: '/msg', link: '/commands/msg' },
           { text: '/parkour', link: '/commands/parkour' },
           { text: '/pass', link: '/commands/pass' },
@@ -452,7 +466,7 @@ export default defineConfigWithTheme<CatRealmThemeConfig>({
           { text: '/sort', link: '/commands/sort' },
           { text: '/soul', link: '/commands/soul' },
           {
-            text: '/special（測試服）',
+            text: '/special（測試服開放）',
             link: '/commands/special',
             collapsed: true,
             items: [
@@ -487,10 +501,15 @@ export default defineConfigWithTheme<CatRealmThemeConfig>({
       }
     ],
 
-    // 本地全文搜尋
+    // 本地全文搜尋（含 Vue 元件資料補注索引）
     search: {
       provider: 'local',
       options: {
+        _render(src, env, md) {
+          const html = md.render(src, env)
+          if (env.frontmatter?.search === false) return ''
+          return html + buildComponentSearchText(src)
+        },
         locales: {
           root: {
             translations: {
@@ -525,6 +544,7 @@ export default defineConfigWithTheme<CatRealmThemeConfig>({
 
     // 繁體中文本地化介面文字
     outline: {
+      level: [2, 3],
       label: '本頁目錄'
     },
     docFooter: {

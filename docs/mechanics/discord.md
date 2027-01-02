@@ -36,7 +36,7 @@ Discord 群組的顏色身分組會反向同步至遊戲內玩家名稱顏色（
 
 ### 圖片與貼圖預覽
 
-Discord 群組貼出的圖片與貼圖轉進遊戲時，與遊戲內聊天圖片採用相同預覽規則（僅限 `https://cdn.discordapp.com/`、`https://media.discordapp.net/`、`https://i.imgur.com/`）。基岩版玩家可於主選單「更多」→「頻道」查看最近收到的 **20 張**聊天圖片（離線後清空）。
+Discord 群組貼出的圖片與貼圖轉進遊戲時，與遊戲內聊天圖片套用相同的網址白名單與基岩版歷史檢視規則（詳見 **[頻道 — 聊天圖片預覽](/mechanics/channel#聊天圖片預覽)**）。
 
 ## 月卡專屬 Discord 功能
 
@@ -89,8 +89,10 @@ Discord 群組貼出的圖片與貼圖轉進遊戲時，與遊戲內聊天圖片
 
 ## 其他系統連動
 
-- **領地長期未上線預警**：玩家帳號超過 **350 天**未上線時，Discord 群組會發出領地即將重置（**365 天**清除）的提醒，並標記「已綁定 Discord、為其朋友且在該領地有管理員權限」的玩家（詳見 **[領地](/mechanics/land/)**）。
-- **陪玩獎勵門檻**：在 **[陪玩](/mechanics/companion)** 系統中，新人須於被陪伴後 **14 天內有 5 天上線**並已**綁定 Discord**，受理者才能領取 **500** <img :src="withBase('/textures/emoji/currency.png')" width="16" alt="貓幣" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> 貓幣獎勵；雙方若綁定同一 Discord 則不計獎勵。
+完成 Discord 綁定亦會連動以下系統通知與獎勵門檻（完整列表見 **[綁定 — 綁定後的系統連動](/mechanics/binding#綁定後的系統連動)**）：
+
+- **領地長期未上線預警**：超過 350 天未上線時於 Discord 群組通知領地管理員朋友（詳見 **[領地](/mechanics/land/)**）。
+- **陪玩獎勵門檻**：新人須完成 Discord 綁定與活躍條件，受理者方可領取 **500** <img :src="withBase('/textures/emoji/currency.png')" width="16" alt="貓幣" class="mc-inline-icon" /> 貓幣獎勵（詳見 **[陪玩](/mechanics/companion)**）。
 
 <script setup>
 import { withBase } from 'vitepress'

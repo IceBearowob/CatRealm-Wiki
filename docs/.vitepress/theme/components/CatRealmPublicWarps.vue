@@ -155,7 +155,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, reactive, ref } from 'vue'
+import { computed, onBeforeUnmount, onMounted, reactive, ref, shallowRef } from 'vue'
 import { withBase } from 'vitepress'
 
 interface PublicWarpItem {
@@ -176,9 +176,8 @@ const MAX_RETRY_AFTER_SECONDS = 3600
 const REQUEST_TIMEOUT_MS = 10000
 const FALLBACK_AVATAR = '/textures/emoji/mob/steve.png'
 
-const warps = ref<PublicWarpEntry[]>([])
+const warps = shallowRef<PublicWarpEntry[]>([])
 const searchQuery = ref('')
-const countdownSeconds = ref(REFRESH_INTERVAL_SECONDS)
 const rateLimitUntilMs = ref<number>(0)
 const rateLimitRemainingSeconds = ref<number>(0)
 const isLoading = ref(false)
@@ -190,7 +189,8 @@ const copiedKey = ref<string | null>(null)
 const failedAvatars = reactive<Record<string, boolean>>({})
 
 let activeController: AbortController | null = null
-let tickTimer: number | null = null
+let refreshTimer: number | null = null
+let rateLimitTimer: number | null = null
 let copyResetTimer: number | null = null
 
 const isBusy = computed(() => isLoading.value || isRefreshing.value)
@@ -289,14 +289,56 @@ function normalizeWarps(rawList: unknown): PublicWarpEntry[] {
   return result
 }
 
+function clearRefreshTimer() {
+  if (refreshTimer !== null && typeof window !== 'undefined') {
+    window.clearTimeout(refreshTimer)
+  }
+  refreshTimer = null
+}
+
+function clearRateLimitTimer() {
+  if (rateLimitTimer !== null && typeof window !== 'undefined') {
+    window.clearInterval(rateLimitTimer)
+  }
+  rateLimitTimer = null
+}
+
+function scheduleNextRefresh(delaySeconds: number) {
+  if (typeof window === 'undefined') return
+  clearRefreshTimer()
+  const ms = Math.max(1, Math.ceil(delaySeconds)) * 1000
+  refreshTimer = window.setTimeout(() => {
+    refreshTimer = null
+    if (typeof document !== 'undefined' && document.hidden) return
+    if (isBusy.value) return
+    void fetchPublicWarps({ silent: hasLoadedOnce.value })
+  }, ms)
+}
+
+function startRateLimitCountdown() {
+  if (typeof window === 'undefined') return
+  clearRateLimitTimer()
+  rateLimitTimer = window.setInterval(() => {
+    const remaining = syncRateLimitRemaining()
+    if (remaining <= 0) {
+      clearRateLimitTimer()
+      if (typeof document !== 'undefined' && !document.hidden && !isBusy.value) {
+        void fetchPublicWarps({ silent: hasLoadedOnce.value })
+      }
+    }
+  }, 1000)
+}
+
 async function fetchPublicWarps(options?: { silent?: boolean }) {
   if (typeof window === 'undefined') return
 
   const activeCooldown = syncRateLimitRemaining()
   if (activeCooldown > 0) {
-    countdownSeconds.value = activeCooldown
+    startRateLimitCountdown()
     return
   }
+
+  clearRefreshTimer()
 
   if (activeController) {
     activeController.abort()
@@ -329,11 +371,11 @@ async function fetchPublicWarps(options?: { silent?: boolean }) {
       const waitSeconds = parsedRetryAfter ?? REFRESH_INTERVAL_SECONDS
       rateLimitUntilMs.value = Date.now() + waitSeconds * 1000
       rateLimitRemainingSeconds.value = waitSeconds
-      countdownSeconds.value = waitSeconds
       errorMessage.value =
         parsedRetryAfter !== null
           ? `請求過於頻繁（HTTP 429），已依伺服器指示延後 ${formatDuration(waitSeconds)} 後重試`
           : `請求過於頻繁（HTTP 429），已暫緩更新，將於 ${formatDuration(waitSeconds)} 後重試`
+      startRateLimitCountdown()
       return
     }
 
@@ -347,14 +389,18 @@ async function fetchPublicWarps(options?: { silent?: boolean }) {
     }
 
     warps.value = normalizeWarps(data.publics)
+    for (const key of Object.keys(failedAvatars)) {
+      delete failedAvatars[key]
+    }
     lastUpdatedAt.value = new Date()
     hasLoadedOnce.value = true
     rateLimitUntilMs.value = 0
     rateLimitRemainingSeconds.value = 0
+    clearRateLimitTimer()
     errorMessage.value = ''
-    countdownSeconds.value = REFRESH_INTERVAL_SECONDS
+    scheduleNextRefresh(REFRESH_INTERVAL_SECONDS)
   } catch (err) {
-    if (err instanceof DOMException && err.name === 'AbortError' && !didTimeout) {
+    if ((err as { name?: string })?.name === 'AbortError' && !didTimeout) {
       return
     }
     if (didTimeout) {
@@ -366,7 +412,7 @@ async function fetchPublicWarps(options?: { silent?: boolean }) {
     } else {
       errorMessage.value = '無法連線至公傳點 API，請稍後再試'
     }
-    countdownSeconds.value = REFRESH_INTERVAL_SECONDS
+    scheduleNextRefresh(REFRESH_INTERVAL_SECONDS)
   } finally {
     window.clearTimeout(timeoutId)
     if (activeController === controller) {
@@ -452,40 +498,27 @@ function handleVisibilityChange() {
 
   const remaining = syncRateLimitRemaining()
   if (remaining > 0) {
-    countdownSeconds.value = remaining
+    startRateLimitCountdown()
     return
   }
 
   const elapsedMs = lastUpdatedAt.value ? Date.now() - lastUpdatedAt.value.getTime() : Infinity
   if (!hasLoadedOnce.value || elapsedMs >= REFRESH_INTERVAL_SECONDS * 1000) {
     void fetchPublicWarps({ silent: hasLoadedOnce.value })
+  } else if (refreshTimer === null) {
+    const leftSec = Math.max(1, Math.ceil((REFRESH_INTERVAL_SECONDS * 1000 - elapsedMs) / 1000))
+    scheduleNextRefresh(leftSec)
   }
 }
 
 onMounted(() => {
   void fetchPublicWarps()
-
-  tickTimer = window.setInterval(() => {
-    const remaining = syncRateLimitRemaining()
-    if (document.hidden || isBusy.value) return
-    if (remaining > 0) {
-      countdownSeconds.value = remaining
-      return
-    }
-    countdownSeconds.value -= 1
-    if (countdownSeconds.value <= 0) {
-      void fetchPublicWarps({ silent: true })
-    }
-  }, 1000)
-
   document.addEventListener('visibilitychange', handleVisibilityChange)
 })
 
 onBeforeUnmount(() => {
-  if (tickTimer !== null) {
-    window.clearInterval(tickTimer)
-    tickTimer = null
-  }
+  clearRefreshTimer()
+  clearRateLimitTimer()
   if (copyResetTimer !== null) {
     window.clearTimeout(copyResetTimer)
     copyResetTimer = null

@@ -15,6 +15,7 @@
             <code class="cr-cat-modal-id">{{ idText }}</code>
           </div>
           <button
+            ref="closeBtnRef"
             type="button"
             class="cr-cat-modal-close"
             aria-label="關閉視窗"
@@ -55,7 +56,7 @@
 </template>
 
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 
 const props = withDefaults(
   defineProps<{
@@ -81,7 +82,9 @@ const emit = defineEmits<{
 }>()
 
 const modalBodyRef = ref<HTMLElement | null>(null)
+const closeBtnRef = ref<HTMLButtonElement | null>(null)
 let previousBodyOverflow: string | null = null
+let previousFocusEl: HTMLElement | null = null
 
 function lockBodyScroll() {
   if (typeof document === 'undefined') return
@@ -102,8 +105,19 @@ function unlockBodyScroll() {
 watch(
   () => props.open,
   (open) => {
-    if (open) lockBodyScroll()
-    else unlockBodyScroll()
+    if (open) {
+      if (typeof document !== 'undefined') {
+        previousFocusEl = document.activeElement as HTMLElement | null
+      }
+      lockBodyScroll()
+      void nextTick(() => {
+        closeBtnRef.value?.focus()
+      })
+    } else {
+      unlockBodyScroll()
+      previousFocusEl?.focus?.()
+      previousFocusEl = null
+    }
   }
 )
 
@@ -118,9 +132,19 @@ watch(
 
 function handleKeydown(e: KeyboardEvent) {
   if (!props.open) return
-  if (e.key === 'Escape') emit('close')
-  else if (e.key === 'ArrowLeft') emit('step', -1)
-  else if (e.key === 'ArrowRight') emit('step', 1)
+  if (e.key === 'Escape') {
+    emit('close')
+    return
+  }
+  const tag = (e.target as HTMLElement | null)?.tagName
+  if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return
+  if (e.key === 'ArrowLeft') {
+    e.preventDefault()
+    emit('step', -1)
+  } else if (e.key === 'ArrowRight') {
+    e.preventDefault()
+    emit('step', 1)
+  }
 }
 
 onMounted(() => {

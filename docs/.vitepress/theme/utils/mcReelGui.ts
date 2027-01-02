@@ -165,13 +165,23 @@ export function hasAnchorTarget(anchor?: string): boolean {
   return Boolean(anchor && typeof document !== 'undefined' && document.getElementById(anchor))
 }
 
+const anchorHighlightTimers = new WeakMap<HTMLElement, ReturnType<typeof setTimeout>>()
+
 export function scrollToAnchor(anchor?: string): void {
   if (!anchor || typeof document === 'undefined') return
   const el = document.getElementById(anchor)
   if (!el) return
+  const prevTimer = anchorHighlightTimers.get(el)
+  if (prevTimer !== undefined) {
+    clearTimeout(prevTimer)
+  }
   el.scrollIntoView({ behavior: 'smooth', block: 'center' })
   el.classList.remove('mc-highlight-target')
   void el.offsetWidth
   el.classList.add('mc-highlight-target')
-  setTimeout(() => el.classList.remove('mc-highlight-target'), 2000)
+  const timer = setTimeout(() => {
+    el.classList.remove('mc-highlight-target')
+    anchorHighlightTimers.delete(el)
+  }, 2000)
+  anchorHighlightTimers.set(el, timer)
 }

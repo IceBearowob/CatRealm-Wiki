@@ -67,7 +67,7 @@
           <button
             v-if="isReady"
             type="button"
-            class="mc-bt-tab-btn mc-sim-refine-btn"
+            class="mc-bt-tab-btn mc-sim-primary-btn"
             :disabled="!canRefine"
             @click="startBreakthrough"
           >
@@ -135,6 +135,8 @@
             :aria-pressed="item.active"
             @mouseenter="onPickerHover($event, item.title, item.lore)"
             @mouseleave="hideTooltip"
+            @focus="onPickerHover($event, item.title, item.lore)"
+            @blur="hideTooltip"
             @click="onPickerItemClick(item)"
           >
             <div class="mc-slot-highlight"></div>
@@ -473,12 +475,27 @@ function clearArrowResetTimer() {
   }
 }
 
+function syncCycleTimer() {
+  if (typeof window === 'undefined') return
+  const needsCycle = !plateId.value || !gearId.value
+  if (needsCycle && cycleTimer === null) {
+    cycleTimer = window.setInterval(() => {
+      cycleIdx.value += 1
+    }, 1000)
+  } else if (!needsCycle && cycleTimer !== null) {
+    window.clearInterval(cycleTimer)
+    cycleTimer = null
+  }
+}
+
 onMounted(() => {
   if (typeof window === 'undefined') return
   preloadAssets()
-  cycleTimer = window.setInterval(() => {
-    cycleIdx.value += 1
-  }, 1000)
+  syncCycleTimer()
+})
+
+watch([plateId, gearId], () => {
+  syncCycleTimer()
 })
 
 onBeforeUnmount(() => {
@@ -1083,9 +1100,9 @@ function onSlotLeave() {
   hideTooltip()
 }
 
-function onPickerHover(event: MouseEvent, title: string, lore: string) {
+function onPickerHover(event: MouseEvent | FocusEvent, title: string, lore: string) {
   hoveredSlotKey.value = null
-  showTooltip(event, title, lore)
+  showTooltip(event as MouseEvent, title, lore)
 }
 
 function onSlotClick(slot: McBreakthroughSlot) {
@@ -1183,38 +1200,6 @@ function onSlotClick(slot: McBreakthroughSlot) {
   font-size: 13px;
   font-weight: 500;
   color: var(--vp-c-text-2);
-}
-
-.mc-sim-refine-btn {
-  background: var(--vp-c-brand-1);
-  border-color: var(--vp-c-brand-1);
-  color: #ffffff;
-  font-weight: 600;
-}
-
-.mc-sim-refine-btn:hover:not(:disabled) {
-  background: var(--vp-c-brand-2, var(--vp-c-brand-1));
-  border-color: var(--vp-c-brand-2, var(--vp-c-brand-1));
-  color: #ffffff;
-}
-
-.mc-sim-toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 4px 10px;
-  border-radius: 6px;
-  border: 1px solid var(--vp-c-divider);
-  background: var(--vp-c-bg-soft);
-  font-size: 13px;
-  color: var(--vp-c-text-2);
-  cursor: pointer;
-}
-
-.mc-sim-toggle input {
-  margin: 0;
-  cursor: pointer;
-  accent-color: var(--vp-c-brand-1);
 }
 
 /* 展開式 Minecraft 格子選擇面板 */
@@ -1349,70 +1334,5 @@ function onSlotClick(slot: McBreakthroughSlot) {
   margin: 4px 0 0;
   font-size: 13px;
   color: var(--vp-c-danger-1, #e05252);
-}
-
-/* 累計模擬統計卡片 */
-.mc-sim-stats {
-  width: 100%;
-  margin-top: 12px;
-  padding: 12px 14px;
-  border-radius: 8px;
-  border: 1px solid var(--vp-c-divider);
-  background: var(--vp-c-bg-soft);
-  box-sizing: border-box;
-  user-select: text;
-}
-
-.mc-sim-stats-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 10px;
-}
-
-.mc-sim-stats-title {
-  font-size: 13.5px;
-  font-weight: 700;
-  color: var(--vp-c-text-1);
-}
-
-.mc-sim-stats-reset {
-  padding: 2px 9px;
-  font-size: 12px;
-}
-
-.mc-sim-stats-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
-  gap: 8px;
-}
-
-.mc-sim-stat-item {
-  padding: 8px 10px;
-  border-radius: 6px;
-  border: 1px solid var(--vp-c-divider);
-  background: var(--vp-c-bg);
-}
-
-.mc-sim-stat-label {
-  font-size: 12px;
-  color: var(--vp-c-text-2);
-  line-height: 1.3;
-}
-
-.mc-sim-stat-value {
-  margin-top: 2px;
-  font-size: 15px;
-  font-weight: 700;
-  color: var(--vp-c-text-1);
-  line-height: 1.35;
-}
-
-.mc-sim-stat-sub {
-  margin-top: 2px;
-  font-size: 11.5px;
-  color: var(--vp-c-text-2);
-  line-height: 1.3;
 }
 </style>

@@ -51,6 +51,10 @@
 - 每日任務有時會要求完成休閒跑酷，全隊通關就算數，可得 **20** <img :src="withBase('/textures/emoji/currency.png')" width="16" alt="貓幣" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> **貓幣**與 **80** <img :src="withBase('/textures/emoji/rank.png')" width="16" alt="牌位點數" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> **牌位點數**。
 - 隊友會顯示在經驗值定位條上；離你 **6 格以上**時，身上還會標出名字與距離。
 
+---
+
+相關頁面：[**`/parkour`**](/commands/parkour)｜[**進度**](/mechanics/advancements)｜[**任務**](/mechanics/task)｜[**模式**](/mechanics/mode/)
+
 <script setup>
 import { withBase } from 'vitepress'
 </script>

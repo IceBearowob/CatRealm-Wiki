@@ -45,6 +45,10 @@
 
 - 帶朋友一起來迎接新年，歸零前記得待在場內，才能自動領取跨年貓幣獎勵！
 
+---
+
+相關頁面：[**頭飾**](/items/headgear)｜[**貓幣**](/mechanics/cat-coin)｜[**模式**](/mechanics/mode/)
+
 <script setup>
 import { withBase } from 'vitepress'
 </script>

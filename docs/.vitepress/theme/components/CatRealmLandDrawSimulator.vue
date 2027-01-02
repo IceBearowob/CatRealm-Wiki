@@ -157,7 +157,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, reactive, ref, watch } from 'vue'
+import { computed, reactive, ref, shallowRef, watch } from 'vue'
 import { withBase } from 'vitepress'
 import type { LandOddsItem } from '../data/landOddsData'
 import { REEL_DRAW_SOUND_PATHS } from '../utils/mcAudio'
@@ -227,8 +227,8 @@ const showOddsPanel = ref(false)
 const selectedSlotKey = ref<string | null>(null)
 const islandFilter = ref<IslandFilter>('all')
 
-const activePlan = ref<LandSpinPlan | null>(null)
-const lastResult = ref<DrawResultRecord | null>(null)
+const activePlan = shallowRef<LandSpinPlan | null>(null)
+const lastResult = shallowRef<DrawResultRecord | null>(null)
 
 let drawSeq = 0
 let assetsPreloaded = false
@@ -246,7 +246,7 @@ const stats = reactive({
   endDraws: 0
 })
 
-const islandStatsMap = ref<Record<string, IslandStatRecord>>({})
+const islandStatsMap = shallowRef<Record<string, IslandStatRecord>>({})
 
 const inlineEmojiMap = pickMcEmojis(['click', 'currency'])
 
@@ -274,10 +274,6 @@ function preloadAssets(): void {
     img.src = src
   }
 }
-
-onMounted(() => {
-  preloadAssets()
-})
 
 const reelSlots = computed<ReelSlotView[]>(() => {
   const plan = activePlan.value
@@ -413,6 +409,7 @@ function startDraw(): void {
   if (isDrawing.value) return
   selectedSlotKey.value = null
   shellRef.value?.hideTooltip()
+  preloadAssets()
 
   if (!audioPreloaded) {
     audioPreloaded = true

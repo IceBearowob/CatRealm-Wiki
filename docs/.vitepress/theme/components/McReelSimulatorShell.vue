@@ -207,6 +207,7 @@
                 type="button"
                 class="mc-bt-tab-btn mc-draw-filter-btn"
                 :class="{ active: activeFilter === tab.id }"
+                :aria-pressed="activeFilter === tab.id"
                 @click="emit('update:activeFilter', tab.id)"
               >
                 {{ tab.label }} ({{ tab.count }})

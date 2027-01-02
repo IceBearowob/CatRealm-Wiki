@@ -5,12 +5,12 @@ pageClass: commands-page
 
 # /special item 物品代碼一覽
 
-本頁收錄 [`/special`](/commands/special) 中 `/special item <key> [數量]` 支援的全部 **946 項** 自訂物品代碼與遊戲內顯示名稱，依前綴分類並按英文字母 **A–Z** 排序（可直接 `Ctrl+F` 搜尋中文名稱或代碼）。
+本頁收錄 [`/special`](/commands/special) 中 `/special item <key> [數量]` 支援的全部 **944 項** 自訂物品代碼與遊戲內顯示名稱，依前綴分類並按英文字母 **A–Z** 排序（可直接 `Ctrl+F` 搜尋中文名稱或代碼）。
 
-> [!NOTE] 測試服限定指令
+> [!NOTE] 測試服限定指令（開放測試玩家）
 > `/special` 於測試伺服器開放玩家測試自訂物品與實體；正式服僅限管理員（OP）使用。
 
-<div class="cmd-top-toc">
+<div class="cmd-top-toc is-sticky">
   <div class="cmd-top-toc-title">分類目錄</div>
   <div class="cmd-top-toc-links">
     <a href="#general">通用／無前綴</a>

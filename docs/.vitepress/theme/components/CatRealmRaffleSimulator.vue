@@ -353,7 +353,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, reactive, ref, shallowRef, watch } from 'vue'
 import { withBase } from 'vitepress'
 import type { RafflePoolId, RafflePrizeItem } from '../data/raffleData'
 import { REEL_DRAW_SOUND_PATHS } from '../utils/mcAudio'
@@ -452,9 +452,9 @@ const showPrizesPanel = ref(false)
 const selectedSlotKey = ref<string | null>(null)
 const prizeFilter = ref<PrizeFilterId>('all')
 
-const activePlan = ref<RaffleSpinPlan | null>(null)
-const batchReelItems = ref<(RafflePrizeItem | null)[] | null>(null)
-const lastResult = ref<ResultBannerRecord | null>(null)
+const activePlan = shallowRef<RaffleSpinPlan | null>(null)
+const batchReelItems = shallowRef<(RafflePrizeItem | null)[] | null>(null)
+const lastResult = shallowRef<ResultBannerRecord | null>(null)
 
 const pityProgress = ref(0)
 const pityTickets = ref(0)
@@ -475,7 +475,7 @@ const stats = reactive({
   coinCommonCount: 0
 })
 
-const prizeStatsMap = ref<Record<string, PrizeStatRecord>>({})
+const prizeStatsMap = shallowRef<Record<string, PrizeStatRecord>>({})
 
 const inlineEmojiMap = pickMcEmojis(
   ['click', 'close', 'check', 'on', 'off', 'currency', 'diamond', 'diamond_block'],
@@ -518,7 +518,6 @@ watch(
   () => {
     resetStats()
     showPrizesPanel.value = false
-    preloadAssets(props.pool)
   }
 )
 
@@ -552,10 +551,6 @@ function preloadAssets(pool: RafflePoolId): void {
     img.src = src
   }
 }
-
-onMounted(() => {
-  preloadAssets(props.pool)
-})
 
 onBeforeUnmount(() => {
   clearAutoLoopTimer()
@@ -762,7 +757,7 @@ function ensureAudioPreloaded(): void {
   }
 }
 
-function addOutcomeToStats(entry: RafflePoolEntry): number {
+function addOutcomeToStats(entry: RafflePoolEntry, targetMap?: Record<string, PrizeStatRecord>): number {
   drawSeq += 1
 
   let pityEarned = 0
@@ -786,7 +781,7 @@ function addOutcomeToStats(entry: RafflePoolEntry): number {
     }
   }
 
-  const nextMap = { ...prizeStatsMap.value }
+  const nextMap = targetMap ?? { ...prizeStatsMap.value }
   const existing = nextMap[entry.item.id]
   if (existing) {
     nextMap[entry.item.id] = {
@@ -803,7 +798,9 @@ function addOutcomeToStats(entry: RafflePoolEntry): number {
       lastOrder: drawSeq
     }
   }
-  prizeStatsMap.value = nextMap
+  if (!targetMap) {
+    prizeStatsMap.value = nextMap
+  }
 
   return pityEarned
 }
@@ -822,10 +819,12 @@ function scheduleNextAutoLoop(): void {
 function finalizeDraw(plan: RaffleSpinPlan): void {
   batchReelItems.value = null
 
+  const nextMap = { ...prizeStatsMap.value }
   let pityEarned = 0
   for (const entry of plan.outcomes) {
-    pityEarned += addOutcomeToStats(entry)
+    pityEarned += addOutcomeToStats(entry, nextMap)
   }
+  prizeStatsMap.value = nextMap
 
   drawSeq += 1
   if (plan.outcomes.length > 1) {
@@ -859,6 +858,7 @@ function startDraw(fromAutoLoop = false): void {
   selectedSlotKey.value = null
   batchReelItems.value = null
   shellRef.value?.hideTooltip()
+  preloadAssets(props.pool)
   ensureAudioPreloaded()
 
   const drawCount: 1 | 9 = isBlockMode.value ? DIAMOND_BLOCK_DRAW_COUNT : 1
@@ -913,15 +913,18 @@ function runBatchDraws(count: 10 | 100): void {
   resetPlayback()
   selectedSlotKey.value = null
   shellRef.value?.hideTooltip()
+  preloadAssets(props.pool)
   ensureAudioPreloaded()
 
   const outcomes: RafflePoolEntry[] = []
+  const nextMap = { ...prizeStatsMap.value }
   let pityEarned = 0
   for (let i = 0; i < count; i += 1) {
     const entry = rollRaffleOutcome(props.pool)
     outcomes.push(entry)
-    pityEarned += addOutcomeToStats(entry)
+    pityEarned += addOutcomeToStats(entry, nextMap)
   }
+  prizeStatsMap.value = nextMap
 
   const headline = pickHeadlineOutcome(outcomes)
   const idleTemplate = getIdleReelItems(props.pool)

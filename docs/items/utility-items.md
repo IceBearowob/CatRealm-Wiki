@@ -75,6 +75,22 @@
 - **使用方式**：在工作台將本材料與**已繪製的地圖**一同合成（不限格位）。
 - **效果**：產出的同一張地圖會多出一行紅字「`不可複製`」，此後**無法在工作台、製圖台或合成器複製**，也**無法再次與本材料合成**；其餘地圖功能皆與原版相同。
 
+<CatRealmCraftingRecipe
+  shapeless
+  :slots="[
+    { icon: '/textures/item/custom/map_uncopyable_ingredient.png', name: '地圖不可複製化材料' },
+    { icon: '/textures/item/map.png', name: '已繪製的地圖' },
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+  ]"
+  :output="{ icon: '/textures/item/map.png', name: '已繪製的地圖（不可複製）' }"
+/>
+
 ### 生物靜音針
 
 - **使用方式**：對生物按右鍵將針插在牠身上，使其不再發出任何聲音（須具備「**使用實體**」權限；創造模式不消耗）。

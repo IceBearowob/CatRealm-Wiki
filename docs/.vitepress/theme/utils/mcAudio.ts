@@ -76,7 +76,7 @@ export function createMcAudioPlayer<K extends string>(
   let masterGain: GainNode | null = null
   const bufferCache = new Map<K, Promise<AudioBuffer | null>>()
   const activeSources = new Set<AudioBufferSourceNode>()
-  const activeFallbackAudios = new Set<HTMLAudioElement>()
+  const activeFallbackAudios = new Map<HTMLAudioElement, () => void>()
 
   function ensureContext(): { ctx: AudioContext; gain: GainNode } | null {
     if (disposed || typeof window === 'undefined') return null
@@ -141,7 +141,7 @@ export function createMcAudioPlayer<K extends string>(
 
     audio.addEventListener('ended', cleanup)
     audio.addEventListener('error', cleanup)
-    activeFallbackAudios.add(audio)
+    activeFallbackAudios.set(audio, cleanup)
 
     const playPromise = audio.play()
     if (playPromise && typeof playPromise.catch === 'function') {
@@ -164,7 +164,7 @@ export function createMcAudioPlayer<K extends string>(
     if (masterGain) {
       masterGain.gain.value = volume
     }
-    for (const audio of activeFallbackAudios) {
+    for (const audio of activeFallbackAudios.keys()) {
       audio.volume = volume
     }
   }
@@ -231,7 +231,8 @@ export function createMcAudioPlayer<K extends string>(
     }
     activeSources.clear()
 
-    for (const audio of activeFallbackAudios) {
+    for (const [audio, cleanup] of Array.from(activeFallbackAudios.entries())) {
+      cleanup()
       resetAudioElement(audio)
     }
     activeFallbackAudios.clear()

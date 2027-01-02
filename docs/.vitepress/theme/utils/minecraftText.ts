@@ -4,6 +4,25 @@ export interface InlineEmojiEntry {
   className?: string
 }
 
+const emojiRegexCache = new WeakMap<Record<string, InlineEmojiEntry>, RegExp | null>()
+
+function escapeAttr(val: string): string {
+  return val.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+}
+
+function getEmojiRegex(inlineEmojiMap: Record<string, InlineEmojiEntry>): RegExp | null {
+  if (emojiRegexCache.has(inlineEmojiMap)) {
+    return emojiRegexCache.get(inlineEmojiMap) ?? null
+  }
+  const keys = Object.keys(inlineEmojiMap)
+  const regex =
+    keys.length > 0
+      ? new RegExp(`\\[(${keys.map((k) => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})\\]`, 'g')
+      : null
+  emojiRegexCache.set(inlineEmojiMap, regex)
+  return regex
+}
+
 const COLOR_MAP: Record<string, string> = {
   '0': '#000000',
   '1': '#0000aa',
@@ -105,15 +124,14 @@ function formatMinecraftLine(
   }
 
   if (inlineEmojiMap) {
-    const keys = Object.keys(inlineEmojiMap)
-    if (keys.length > 0) {
-      const escapedKeys = keys.map((k) => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
-      const emojiRegex = new RegExp(`\\[(${escapedKeys.join('|')})\\]`, 'g')
+    const emojiRegex = getEmojiRegex(inlineEmojiMap)
+    if (emojiRegex) {
+      emojiRegex.lastIndex = 0
       escaped = escaped.replace(emojiRegex, (match, key: string) => {
         const emoji = inlineEmojiMap[key]
         if (!emoji) return match
         const cls = emoji.className ? `mc-inline-emoji ${emoji.className}` : 'mc-inline-emoji'
-        return `<img src="${emoji.src}" alt="${emoji.alt}" class="${cls}" />`
+        return `<img src="${escapeAttr(emoji.src)}" alt="${escapeAttr(emoji.alt)}" class="${escapeAttr(cls)}" />`
       })
     }
   }

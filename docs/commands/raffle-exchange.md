@@ -7,7 +7,7 @@ pageClass: commands-page
 
 本頁收錄 [`/raffle`](/commands/raffle) 中 `/raffle coin exchange <key>` 消耗保底券可兌換的全部 **178 項** 造型物品代碼與遊戲內顯示名稱，依系列分類並按英文字母 **A–Z** 排序。詳細抽獎規則請見 [**貓幣抽獎**](/mechanics/raffle/coin)。
 
-<div class="cmd-top-toc">
+<div class="cmd-top-toc is-sticky">
   <div class="cmd-top-toc-title">系列目錄</div>
   <div class="cmd-top-toc-links">
     <a href="#style-angel_circle">仿天使環</a>

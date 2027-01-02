@@ -487,12 +487,12 @@ function parseItemMarkdown(filePath) {
       continue
     }
 
-    if (trimmed.startsWith('<details')) {
+    if (trimmed.startsWith('<details') || /^:::\s*details\b/.test(trimmed)) {
       inDetails = true
       i++
       continue
     }
-    if (trimmed.startsWith('</details>')) {
+    if (trimmed.startsWith('</details>') || (inDetails && trimmed === ':::')) {
       inDetails = false
       i++
       continue

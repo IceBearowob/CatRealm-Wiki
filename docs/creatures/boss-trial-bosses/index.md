@@ -15,17 +15,17 @@
 ## 首領一覽
 
 <div class="mc-creature-grid">
-  <a class="mc-creature-card" :href="withBase('/creatures/boss-trial-bosses/tri-mage')">
+  <a class="mc-creature-card" :href="withBase('/creatures/boss-trial-bosses/tri-mage.html')">
     <img :src="withBase('/images/creatures/boss_trial_mage.png')" alt="三相術士" />
     <span class="mc-creature-card-title">三相術士</span>
     <span class="mc-creature-card-desc">焰／霜／風相使者｜護盾與元素奧義</span>
   </a>
-  <a class="mc-creature-card" :href="withBase('/creatures/boss-trial-bosses/banner-warlord')">
+  <a class="mc-creature-card" :href="withBase('/creatures/boss-trial-bosses/banner-warlord.html')">
     <img :src="withBase('/images/creatures/boss_trial_warlord.png')" alt="戰旗統領" />
     <span class="mc-creature-card-title">戰旗統領</span>
     <span class="mc-creature-card-desc">斧兵與弩手｜戰旗減傷與雙形態</span>
   </a>
-  <a class="mc-creature-card" :href="withBase('/creatures/boss-trial-bosses/crystal-colossus')">
+  <a class="mc-creature-card" :href="withBase('/creatures/boss-trial-bosses/crystal-colossus.html')">
     <img :src="withBase('/images/creatures/boss_trial_colossus.png')" alt="晶簇巨像" />
     <span class="mc-creature-card-title">晶簇巨像</span>
     <span class="mc-creature-card-desc">單體首領｜三層晶殼與共鳴爆裂</span>

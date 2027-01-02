@@ -37,15 +37,4 @@
 
 ### 名稱顏色身分組
 
-玩家在遊戲內的名稱顏色會依其綁定帳號於 Discord 群組持有的顏色身分組同步顯示（完整色碼對照見 **[網頁 API](/api/public-http#color-values)**）：
-
-| 身分組 | 說明 |
-| :--- | :--- |
-| `none` | 無顏色身分組 |
-| `system` | 系統（`#7AC943` <span style="display:inline-block;width:12px;height:12px;border-radius:2px;background:#7AC943;vertical-align:middle;margin-left:4px;border:1px solid rgba(128,128,128,0.4)"></span>） |
-| `admin` | 管理員（`#FF4848` <span style="display:inline-block;width:12px;height:12px;border-radius:2px;background:#FF4848;vertical-align:middle;margin-left:4px;border:1px solid rgba(128,128,128,0.4)"></span>） |
-| `leader` | 領導（`#B986FF` <span style="display:inline-block;width:12px;height:12px;border-radius:2px;background:#B986FF;vertical-align:middle;margin-left:4px;border:1px solid rgba(128,128,128,0.4)"></span>） |
-| `partner` | 合作夥伴（`#4CA3FF` <span style="display:inline-block;width:12px;height:12px;border-radius:2px;background:#4CA3FF;vertical-align:middle;margin-left:4px;border:1px solid rgba(128,128,128,0.4)"></span>） |
-| `champion` | 冠軍（`#FFF67E` <span style="display:inline-block;width:12px;height:12px;border-radius:2px;background:#FFF67E;vertical-align:middle;margin-left:4px;border:1px solid rgba(128,128,128,0.4)"></span>） |
-| `boost` | 加成（`#FF55FF` <span style="display:inline-block;width:12px;height:12px;border-radius:2px;background:#FF55FF;vertical-align:middle;margin-left:4px;border:1px solid rgba(128,128,128,0.4)"></span>） |
-| `voice` | 正在 Discord 語音頻道（`#E3D4D1` <span style="display:inline-block;width:12px;height:12px;border-radius:2px;background:#E3D4D1;vertical-align:middle;margin-left:4px;border:1px solid rgba(128,128,128,0.4)"></span>） |
+玩家在遊戲內的名稱顏色會依其綁定帳號於 Discord 群組持有的顏色身分組同步顯示（包含 `system`、`admin`、`leader`、`partner`、`champion`、`boost`、`voice`，未持有時為 `none`）；完整身分組與色碼對照請參閱 **[Discord 社群功能 — 名稱顏色身分組](/mechanics/discord#名稱顏色身分組)** 或 **[網頁 API](/api/public-http#color-values)**。

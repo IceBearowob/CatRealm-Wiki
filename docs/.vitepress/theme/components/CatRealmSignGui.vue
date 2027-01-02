@@ -128,6 +128,14 @@
   />
 </template>
 
+<script lang="ts">
+import { ref as moduleRef } from 'vue'
+import type { SignSheetId } from '../data/signData'
+
+// 真正位於模組層級的共用狀態，讓上方「簽到簿清單」與下方「簽到簿預覽」同步切換
+const activeSheetId = moduleRef<SignSheetId>('normal')
+</script>
+
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
 import { withBase } from 'vitepress'
@@ -140,8 +148,7 @@ import McMobileDetailCard from './McMobileDetailCard.vue'
 import {
   SIGN_SHEETS,
   SIGN_SHEET_MAP,
-  type SignSheetDefinition,
-  type SignSheetId
+  type SignSheetDefinition
 } from '../data/signData'
 import McReelPreviewGui from './McReelPreviewGui.vue'
 
@@ -155,9 +162,6 @@ const props = withDefaults(
     view: 'select'
   }
 )
-
-// 模組層級共用狀態，讓上方「簽到簿清單」與下方「簽到簿預覽」同步切換
-const activeSheetId = ref<SignSheetId>('normal')
 
 const SHEET_TABS = SIGN_SHEETS.map((sheet) => ({
   id: sheet.id,

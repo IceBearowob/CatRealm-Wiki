@@ -7,7 +7,7 @@ pageClass: commands-page
 
 本分類收錄貓域伺服器（CatRealm）全部 **61 個** 自訂插件指令（另含 `/?` 作為 [`/help`](/commands/help) 別名），依英文字母 **A–Z** 排序，並標示一般玩家與測試服限定權限。
 
-<div class="cmd-top-toc">
+<div class="cmd-top-toc is-sticky">
   <div class="cmd-top-toc-title">本頁目錄與字母索引</div>
   <div class="cmd-top-toc-links">
     <a href="#perm-overview">權限分類總覽</a>
@@ -69,9 +69,9 @@ pageClass: commands-page
 
 | 指令 | 權限 | 說明 | 相關頁面 |
 | :--- | :--- | :--- | :--- |
-| [`/code`](/commands/code) | 一般玩家／含測試服限定子指令 | 兌換禮品代碼；測試服內可新增、移除與查詢代碼使用狀況（一般玩家無法執行）。 | — |
+| [`/code`](/commands/code) | 一般玩家（含測試服限定子指令） | 兌換禮品代碼；測試服內可新增、移除與查詢代碼使用狀況（一般玩家無法執行）。 | — |
 | [`/coin`](/commands/coin) | 一般玩家 | 購買貓幣、查看購買紀錄與滿額進度。 | [錢包](/mechanics/wallet) |
-| [`/companion`](/commands/companion) | 一般玩家／含測試服限定子指令 | 開啟陪玩選單：找老玩家陪你玩，或去陪剛來的新玩家。 | [陪玩](/mechanics/companion) |
+| [`/companion`](/commands/companion) | 一般玩家（含測試服限定子指令） | 開啟陪玩選單：找老玩家陪你玩，或去陪剛來的新玩家。 | [陪玩](/mechanics/companion) |
 | [`/config`](/commands/config) | 一般玩家 | 開啟設定或修改個人偏好。 | [設定](/mechanics/config) |
 
 ## D
@@ -85,7 +85,7 @@ pageClass: commands-page
 | 指令 | 權限 | 說明 | 相關頁面 |
 | :--- | :--- | :--- | :--- |
 | [`/erase`](/commands/erase) | 測試服限定（一般玩家無法執行） | 移除周圍指定半徑內的實體。 | — |
-| [`/event`](/commands/event) | 一般玩家／含測試服限定子指令 | 前往正在舉辦的活動；測試服內可設定或清除活動位置（一般玩家無法執行）。 | — |
+| [`/event`](/commands/event) | 一般玩家（含測試服限定子指令） | 前往正在舉辦的活動；測試服內可設定或清除活動位置（一般玩家無法執行）。 | — |
 
 ## F
 
@@ -128,18 +128,18 @@ pageClass: commands-page
 | [`/linkdiscord`](/commands/linkdiscord) | 一般玩家 | 綁定 Discord 帳號。 | [綁定](/mechanics/binding) |
 | [`/live`](/commands/live) | 一般玩家 | 開啟牌位與直播介面、關閉允許上鏡、搖鈴提醒主播，或取得 Twitch 觀看網址。 | [直播](/mechanics/rank-live/live) |
 | [`/log`](/commands/log) | 一般玩家 | 搜尋附近方塊的操作紀錄。 | [紀錄](/mechanics/log) |
-| [`/lucky`](/commands/lucky) | 測試服限定（一般玩家無法執行） | 取得印有指定玩家印記的幸運草。 | — |
+| [`/lucky`](/commands/lucky) | 測試服限定（一般玩家無法執行） | 取得印有指定玩家印記的幸運草。 | [幸運草](/items/lucky-clover) |
 
 ## M
 
 | 指令 | 權限 | 說明 | 相關頁面 |
 | :--- | :--- | :--- | :--- |
-| [`/magic`](/commands/magic) | 測試服限定（一般玩家無法執行） | 魔法系統的測試指令（測試服限定，一般玩家無法執行）。 | [魔法武器](/items/magic-weapons) |
+| [`/magic`](/commands/magic) | 測試服限定（一般玩家無法執行） | 魔法系統的測試指令。 | [魔法武器](/items/magic-weapons) |
 | [`/mahjong`](/commands/mahjong) | 一般玩家 | 日本麻將的操作：開啟知識庫、對局紀錄與重播、快速列隊，或中途離開牌桌。 | [日本麻將](/mechanics/mode/japanese-mahjong) |
 | [`/mail`](/commands/mail) | 一般玩家 | 檢視、寄送與管理郵件。 | [信件](/mechanics/mail) |
-| [`/menu`](/commands/menu) | 一般玩家 | 開啟主選單：組隊房間、信標、領地、朋友、信箱與更多功能。 | — |
+| [`/menu`](/commands/menu) | 一般玩家 | 開啟主選單：組隊房間、信標、領地、朋友、信箱與更多功能。 | [選單書](/items/menu-book) |
 | [`/mini`](/commands/mini) | 一般玩家 | 小遊戲的操作：出局後提前離開。 | [小遊戲場](/mechanics/mode/mini-games) |
-| [`/mode`](/commands/mode) | 測試服 | 在測試服切換創造模式與生存模式。 | — |
+| [`/mode`](/commands/mode) | 測試服限定（開放測試玩家） | 在測試服切換創造模式與生存模式。 | [測試服](/mechanics/test-server) |
 | [`/msg`](/commands/msg) | 一般玩家 | 傳送私人訊息給線上玩家。 | [頻道](/mechanics/channel) |
 
 ## P
@@ -158,11 +158,11 @@ pageClass: commands-page
 | 指令 | 權限 | 說明 | 相關頁面 |
 | :--- | :--- | :--- | :--- |
 | [`/raffle`](/commands/raffle) | 一般玩家 | 開啟鑽石抽獎或貓幣抽獎：抽獎、查看獎品清單，或用保底券兌換獎品。 | [抽獎](/mechanics/raffle/) |
-| [`/randomisland`](/commands/randomisland) | 測試服限定（一般玩家無法執行） | 生成指定生態域、結構或魔力空島（測試服限定，一般玩家無法執行）。 | [領地抽選](/mechanics/land/odds) |
+| [`/randomisland`](/commands/randomisland) | 測試服限定（一般玩家無法執行） | 生成指定生態域、結構或魔力空島。 | [領地抽選](/mechanics/land/odds) |
 | [`/rank`](/commands/rank) | 一般玩家 | 檢視與管理牌位。 | [牌位](/mechanics/rank-live/rank) |
 | [`/renewbie`](/commands/renewbie) | 測試服限定（一般玩家無法執行） | 讓玩家重新進行新手初始化。 | [新手初始化](/mechanics/newbie-starter) |
 | [`/resave`](/commands/resave) | 測試服限定（一般玩家無法執行） | 檢視與還原玩家快照。 | — |
-| [`/room`](/commands/room) | 一般玩家／含測試服限定子指令 | 管理組隊房間：邀請成員、選擇模式與列隊。 | [模式](/mechanics/mode/) |
+| [`/room`](/commands/room) | 一般玩家（含測試服限定子指令） | 管理組隊房間：邀請成員、選擇模式與列隊。 | [模式](/mechanics/mode/) |
 | [`/rule`](/commands/rule) | 一般玩家 | 查看伺服器規則。 | [規則](/mechanics/rules) |
 
 ## S
@@ -175,15 +175,15 @@ pageClass: commands-page
 | [`/sn`](/commands/sn) | 測試服限定（一般玩家無法執行） | 查看手上物品的 SN 編號。 | — |
 | [`/sort`](/commands/sort) | 一般玩家 | 整理面前的容器，沒有面向容器時整理背包。 | [輔助](/mechanics/buff) |
 | [`/soul`](/commands/soul) | 一般玩家 | 進入或離開靈魂出竅。 | [輔助](/mechanics/buff) |
-| [`/special`](/commands/special) | 測試服 | 取得自訂物品或生成自訂實體。 | — |
-| [`/syscat`](/commands/syscat) | 測試服限定（一般玩家無法執行） | 取得刻上指定文字的系統貓砲。 | — |
+| [`/special`](/commands/special) | 測試服限定（開放測試玩家） | 取得自訂物品或生成自訂實體。 | [測試服](/mechanics/test-server) |
+| [`/syscat`](/commands/syscat) | 測試服限定（一般玩家無法執行） | 取得刻上指定文字的系統貓砲。 | [系統貓砲](/items/systemcat-cannon) |
 
 ## T
 
 | 指令 | 權限 | 說明 | 相關頁面 |
 | :--- | :--- | :--- | :--- |
 | [`/task`](/commands/task) | 一般玩家 | 查看今天的每日任務、進度與獎勵。 | [任務](/mechanics/task) |
-| [`/testland`](/commands/testland) | 測試服限定（一般玩家無法執行） | 建立或刪除超平坦測試領地（測試服限定，一般玩家無法執行）。 | [領地](/mechanics/land/) |
+| [`/testland`](/commands/testland) | 測試服限定（一般玩家無法執行） | 建立或刪除超平坦測試領地。 | [領地](/mechanics/land/) |
 | [`/to`](/commands/to) | 一般玩家 | 設定或清除公共傳送點，或傳送到其他玩家的公共傳送點。 | [公共傳點](/mechanics/public-warp) |
 | [`/trail`](/commands/trail) | 一般玩家 | 查看離開過的領地留下的足跡，並傳送回去。 | [足跡](/mechanics/land/trail) |
-| [`/transferland`](/commands/transferland) | 測試服限定（一般玩家無法執行） | 把領地轉給另一位玩家（測試服限定，幫帳號被盜的玩家拿回領地，一般玩家無法執行）。 | [領地](/mechanics/land/) |
+| [`/transferland`](/commands/transferland) | 測試服限定（一般玩家無法執行） | 把領地轉給另一位玩家（幫帳號被盜的玩家拿回領地）。 | [領地](/mechanics/land/) |

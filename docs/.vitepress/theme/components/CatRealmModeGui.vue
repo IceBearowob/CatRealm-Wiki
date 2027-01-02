@@ -4,10 +4,10 @@
       <div
         role="region"
         aria-label="模式選單介面預覽"
-        class="mc-mode-canvas"
+        class="mc-gui-canvas-bg"
         :style="{
           aspectRatio: `${GUI_WIDTH} / ${GUI_HEIGHT}`,
-          backgroundImage: `url(${withBase('/textures/gui/root_mode.png')})`
+          '--mc-gui-bg': `url(${withBase('/textures/gui/root_mode.png')})`
         }"
       >
         <!-- 左側 6 個分類分頁 -->
@@ -267,18 +267,6 @@ function onModeClick(mode: ModeItemDefinition) {
   display: flex;
   flex-direction: column;
   align-items: center;
-}
-
-.mc-mode-canvas {
-  position: relative;
-  width: 100%;
-  max-width: 528px;
-  height: auto;
-  background-size: 100% 100%;
-  background-repeat: no-repeat;
-  image-rendering: pixelated;
-  image-rendering: crisp-edges;
-  filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.45));
 }
 
 .mc-mode-tab-slot {

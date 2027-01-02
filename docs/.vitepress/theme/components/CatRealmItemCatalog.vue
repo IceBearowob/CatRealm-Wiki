@@ -1,42 +1,15 @@
 <template>
   <div class="cr-cat-wrap">
-    <div class="cr-cat-toolbar">
-      <div class="cr-cat-top-row">
-        <div class="cr-cat-search-box">
-          <input
-            v-model="searchQuery"
-            type="text"
-            class="cr-cat-search-input"
-            :placeholder="config.searchPlaceholder"
-            :aria-label="config.searchPlaceholder"
-          />
-          <button
-            v-if="searchQuery"
-            type="button"
-            class="cr-cat-clear-btn"
-            aria-label="清除搜尋"
-            @click="searchQuery = ''"
-          >
-            ✕
-          </button>
-        </div>
-
-        <div class="cr-cat-status">
-          <span class="cr-cat-count">
-            顯示 <strong>{{ filteredItems.length }}</strong> / {{ config.items.length }} {{ config.unitLabel }}
-          </span>
-          <button
-            v-if="hasActiveFilter"
-            type="button"
-            class="cr-cat-reset-btn"
-            @click="resetFilters"
-          >
-            清除篩選
-          </button>
-        </div>
-      </div>
-
-      <div class="cr-cat-filter-rows">
+    <McCatalogToolbar
+      v-model="searchQuery"
+      :placeholder="config.searchPlaceholder"
+      :filtered-count="filteredItems.length"
+      :total-count="config.items.length"
+      :unit-label="config.unitLabel"
+      :has-active-filter="hasActiveFilter"
+      @reset="resetFilters"
+    >
+      <template #filters>
         <div class="cr-cat-filter-row" role="group" :aria-label="`${config.primaryFilterLabel}篩選`">
           <span class="cr-cat-filter-label">{{ config.primaryFilterLabel }}</span>
           <button
@@ -45,6 +18,7 @@
             type="button"
             class="cr-cat-pill"
             :class="{ 'is-active': activeGroup === opt.value }"
+            :aria-pressed="activeGroup === opt.value"
             @click="activeGroup = opt.value"
           >
             {{ opt.label }}
@@ -64,13 +38,14 @@
             type="button"
             class="cr-cat-pill"
             :class="{ 'is-active': activeSubGroup === opt.value }"
+            :aria-pressed="activeSubGroup === opt.value"
             @click="activeSubGroup = opt.value"
           >
             {{ opt.label }}
           </button>
         </div>
-      </div>
-    </div>
+      </template>
+    </McCatalogToolbar>
 
     <div v-if="filteredItems.length === 0" class="cr-cat-empty">
       <div class="cr-cat-empty-title">找不到符合條件的項目</div>
@@ -86,7 +61,7 @@
         :class="`is-tone-${item.tone}`"
       >
         <div class="cr-ic-icon-box">
-          <img :src="withBase(item.icon)" :alt="item.name" class="cr-ic-icon" loading="lazy" />
+          <img :src="withBase(item.icon)" :alt="item.name" class="cr-ic-icon" loading="lazy" decoding="async" />
         </div>
         <div class="cr-ic-body">
           <div class="cr-ic-head">
@@ -105,6 +80,7 @@
 import { computed, ref } from 'vue'
 import { withBase } from 'vitepress'
 import { ITEM_CATALOG_CONFIGS, type ItemCatalogKind } from '../data/itemCatalogData'
+import McCatalogToolbar from './McCatalogToolbar.vue'
 
 const props = defineProps<{
   kind: ItemCatalogKind

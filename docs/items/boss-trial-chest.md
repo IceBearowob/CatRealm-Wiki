@@ -93,6 +93,10 @@
 
 </div>
 
+---
+
+相關頁面：[**首領試煉**](/mechanics/mode/boss-trial)｜[**首領 Boss**](/creatures/boss-trial-bosses/)｜[**附魔突破台**](/items/enchant-breakthrough-table)｜[**精煉板**](/items/refining-plates)｜[**附魔石**](/items/enchant-stones)
+
 <script setup>
 import { withBase } from 'vitepress'
 </script>

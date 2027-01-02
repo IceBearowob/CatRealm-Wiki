@@ -1,6 +1,6 @@
 <template>
-  <details v-if="collapsible">
-    <summary>{{ summaryText }}</summary>
+  <component :is="collapsible ? 'details' : 'div'">
+    <summary v-if="collapsible">{{ summaryText }}</summary>
     <div class="mc-data-table">
       <table>
         <thead>
@@ -12,7 +12,7 @@
         <tbody>
           <tr v-for="item in config.items" :key="item.id">
             <td>
-              <img :src="withBase(item.icon)" :alt="item.name" class="cr-id-icon" loading="lazy" />
+              <img :src="withBase(item.icon)" :alt="item.name" class="cr-id-icon" loading="lazy" decoding="async" />
               <strong>{{ item.name }}</strong>
             </td>
             <td><code>{{ item.id }}</code></td>
@@ -20,26 +20,7 @@
         </tbody>
       </table>
     </div>
-  </details>
-  <div v-else class="mc-data-table">
-    <table>
-      <thead>
-        <tr>
-          <th>物品</th>
-          <th>物品 ID</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr v-for="item in config.items" :key="item.id">
-          <td>
-            <img :src="withBase(item.icon)" :alt="item.name" class="cr-id-icon" loading="lazy" />
-            <strong>{{ item.name }}</strong>
-          </td>
-          <td><code>{{ item.id }}</code></td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
+  </component>
 </template>
 
 <script setup lang="ts">

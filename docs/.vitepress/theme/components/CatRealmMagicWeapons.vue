@@ -1,49 +1,25 @@
 <template>
   <div class="cr-cat-wrap">
     <!-- 搜尋與篩選工具列 -->
-    <div class="cr-cat-toolbar">
-      <div class="cr-cat-top-row">
-        <div class="cr-cat-search-box cr-mw-search-box">
-          <input
-            v-model="searchQuery"
-            type="text"
-            class="cr-cat-search-input"
-            placeholder="搜尋武器名稱、招式名稱、效果或英文 ID…"
-            aria-label="搜尋魔法武器"
-          />
-          <button
-            v-if="searchQuery"
-            type="button"
-            class="cr-cat-clear-btn"
-            aria-label="清除搜尋"
-            @click="searchQuery = ''"
-          >
-            ✕
-          </button>
-        </div>
-
-        <div class="cr-cat-status">
-          <span class="cr-cat-count">
-            顯示 <strong>{{ filteredWeapons.length }}</strong> / {{ MAGIC_WEAPONS.length }} 把（<strong>{{ filteredSkillCount }}</strong> 招）
-          </span>
-          <button
-            v-if="hasActiveFilter"
-            type="button"
-            class="cr-cat-reset-btn"
-            @click="resetFilters"
-          >
-            清除篩選
-          </button>
-        </div>
-      </div>
-
-      <div class="cr-cat-filter-rows">
+    <McCatalogToolbar
+      v-model="searchQuery"
+      placeholder="搜尋武器名稱、招式名稱、效果或英文 ID…"
+      aria-label="搜尋魔法武器"
+      search-box-class="cr-mw-search-box"
+      :has-active-filter="hasActiveFilter"
+      @reset="resetFilters"
+    >
+      <template #count>
+        顯示 <strong>{{ filteredWeapons.length }}</strong> / {{ MAGIC_WEAPONS.length }} 把（<strong>{{ filteredSkillCount }}</strong> 招）
+      </template>
+      <template #filters>
         <div class="cr-cat-filter-row" role="group" aria-label="屬性篩選">
           <span class="cr-cat-filter-label">屬性</span>
           <button
             type="button"
             class="cr-cat-pill"
             :class="{ 'is-active': activeGroup === 'all' }"
+            :aria-pressed="activeGroup === 'all'"
             @click="activeGroup = 'all'"
           >
             全部
@@ -54,6 +30,7 @@
             type="button"
             class="cr-cat-pill"
             :class="{ 'is-active': activeGroup === el.key }"
+            :aria-pressed="activeGroup === el.key"
             @click="activeGroup = el.key"
           >
             <img :src="withBase(el.icon)" :alt="el.name" class="cr-cat-pill-icon" />
@@ -63,6 +40,7 @@
             type="button"
             class="cr-cat-pill"
             :class="{ 'is-active': activeGroup === 'cross' }"
+            :aria-pressed="activeGroup === 'cross'"
             @click="activeGroup = 'cross'"
           >
             跨屬性
@@ -77,13 +55,14 @@
             type="button"
             class="cr-cat-pill"
             :class="{ 'is-active': activeRarity === opt.value }"
+            :aria-pressed="activeRarity === opt.value"
             @click="activeRarity = opt.value"
           >
             {{ opt.label }}
           </button>
         </div>
-      </div>
-    </div>
+      </template>
+    </McCatalogToolbar>
 
     <!-- 空結果 -->
     <div v-if="filteredWeapons.length === 0" class="cr-cat-empty">
@@ -102,7 +81,7 @@
       >
         <header class="cr-mw-card-head">
           <div class="cr-mw-icon-box">
-            <img :src="withBase(weapon.icon)" :alt="weapon.name" class="cr-mw-icon" />
+            <img :src="withBase(weapon.icon)" :alt="weapon.name" class="cr-mw-icon" loading="lazy" decoding="async" />
           </div>
           <div class="cr-mw-head-main">
             <div class="cr-mw-title-row">
@@ -123,6 +102,8 @@
                     :src="withBase(MAGIC_ELEMENT_MAP[elKey].icon)"
                     :alt="MAGIC_ELEMENT_MAP[elKey].name"
                     class="cr-mw-elem-icon"
+                    loading="lazy"
+                    decoding="async"
                   />
                   {{ MAGIC_ELEMENT_MAP[elKey].name }}
                 </span>
@@ -148,6 +129,8 @@
                     :src="withBase(MAGIC_ELEMENT_MAP[elKey as MagicElementKey].icon)"
                     :alt="MAGIC_ELEMENT_MAP[elKey as MagicElementKey].name"
                     class="cr-mw-cost-icon"
+                    loading="lazy"
+                    decoding="async"
                   />
                   <span>{{ cost }}</span>
                 </span>
@@ -170,9 +153,8 @@
     </div>
 
     <!-- 技能動畫預覽燈箱（點擊才載入，零首屏流量） -->
-    <Teleport to="body">
+    <Teleport v-if="activePreview" to="body">
       <div
-        v-if="activePreview"
         class="cr-mw-modal-backdrop"
         role="dialog"
         aria-modal="true"
@@ -198,6 +180,7 @@
               </div>
             </div>
             <button
+              ref="closeBtnRef"
               type="button"
               class="cr-mw-modal-close"
               aria-label="關閉預覽"
@@ -300,11 +283,13 @@
                 <span class="cr-mw-cd">冷卻 {{ activePreview.skill.cooldown }}s</span>
               </div>
 
-              <div v-if="activePreview.weapon.skills.length > 1" class="cr-mw-modal-tabs">
+              <div v-if="activePreview.weapon.skills.length > 1" class="cr-mw-modal-tabs" role="tablist" aria-label="切換武器招式">
                 <button
                   v-for="sk in activePreview.weapon.skills"
                   :key="sk.key"
                   type="button"
+                  role="tab"
+                  :aria-selected="sk.key === activePreview.skill.key"
                   class="cr-mw-modal-tab"
                   :class="{ 'is-active': sk.key === activePreview.skill.key }"
                   @click="openPreview(activePreview.weapon, sk)"
@@ -321,7 +306,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
 import { withBase } from 'vitepress'
 import {
   MAGIC_ELEMENTS,
@@ -335,6 +320,7 @@ import {
   type MagicWeaponRarity,
   type MagicWeaponSkill
 } from '../data/magicSystemData'
+import McCatalogToolbar from './McCatalogToolbar.vue'
 
 type GroupFilter = 'all' | MagicWeaponGroup
 type RarityFilter = 'all' | MagicWeaponRarity
@@ -392,6 +378,7 @@ function resetFilters() {
 
 const activePreview = ref<{ weapon: MagicWeaponEntry; skill: MagicWeaponSkill } | null>(null)
 const videoRef = ref<HTMLVideoElement | null>(null)
+const closeBtnRef = ref<HTMLButtonElement | null>(null)
 const isPlaying = ref(true)
 const isSlowMo = ref(false)
 const currentTime = ref(0)
@@ -399,6 +386,26 @@ const duration = ref(0)
 const isScrubbing = ref(false)
 
 let rafId: number | null = null
+let prevBodyOverflow: string | null = null
+let previousFocusEl: HTMLElement | null = null
+
+function lockBodyScroll() {
+  if (typeof document === 'undefined' || prevBodyOverflow !== null) return
+  prevBodyOverflow = document.body.style.overflow
+  document.body.style.overflow = 'hidden'
+}
+
+function unlockBodyScroll() {
+  if (typeof document === 'undefined' || prevBodyOverflow === null) return
+  document.body.style.overflow = prevBodyOverflow
+  prevBodyOverflow = null
+}
+
+function detachScrubListeners() {
+  if (typeof window === 'undefined') return
+  window.removeEventListener('pointerup', onSeekEnd)
+  window.removeEventListener('pointercancel', onSeekEnd)
+}
 
 function stopProgressLoop() {
   if (rafId !== null) {
@@ -488,10 +495,15 @@ function toggleSlowMo() {
 
 function onSeekStart() {
   isScrubbing.value = true
+  if (typeof window !== 'undefined') {
+    window.addEventListener('pointerup', onSeekEnd)
+    window.addEventListener('pointercancel', onSeekEnd)
+  }
 }
 
 function onSeekEnd() {
   isScrubbing.value = false
+  detachScrubListeners()
 }
 
 function onSeekInput(e: Event) {
@@ -509,16 +521,31 @@ function formatSec(sec: number) {
 }
 
 function openPreview(weapon: MagicWeaponEntry, skill: MagicWeaponSkill) {
+  const wasClosed = !activePreview.value
+  if (wasClosed && typeof document !== 'undefined') {
+    previousFocusEl = document.activeElement as HTMLElement | null
+  }
   stopProgressLoop()
+  onSeekEnd()
   currentTime.value = 0
   duration.value = 0
   isPlaying.value = true
   activePreview.value = { weapon, skill }
+  lockBodyScroll()
+  if (wasClosed) {
+    void nextTick(() => {
+      closeBtnRef.value?.focus()
+    })
+  }
 }
 
 function closePreview() {
   stopProgressLoop()
+  onSeekEnd()
   activePreview.value = null
+  unlockBodyScroll()
+  previousFocusEl?.focus?.()
+  previousFocusEl = null
 }
 
 function handleKeydown(e: KeyboardEvent) {
@@ -553,6 +580,8 @@ onMounted(() => {
 
 onBeforeUnmount(() => {
   stopProgressLoop()
+  detachScrubListeners()
+  unlockBodyScroll()
   window.removeEventListener('keydown', handleKeydown)
 })
 </script>

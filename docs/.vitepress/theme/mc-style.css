@@ -794,3 +794,19 @@
     overflow-x: auto;
   }
 }
+
+/* 長指令參考頁頂部快速跳轉列：捲動時固定於導覽列下方 */
+.vp-doc .cmd-top-toc.is-sticky {
+  position: sticky;
+  top: calc(var(--vp-nav-height, 64px) + 8px);
+  z-index: 10;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* Markdown 行內像素圖示共用樣式 */
+.vp-doc img.mc-inline-icon {
+  display: inline;
+  vertical-align: middle;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}

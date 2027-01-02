@@ -535,3 +535,252 @@
     padding: 10px 14px;
   }
 }
+
+/* ============================================================================
+   歷史紀錄共用樣式（競標／賽季武器／每月家具）
+   ============================================================================ */
+
+.cr-hist-wrap {
+  margin: 16px 0 24px;
+}
+
+.cr-hist-current-block {
+  margin-bottom: 24px;
+}
+
+.cr-hist-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.cr-hist-section-title {
+  margin: 0;
+  padding: 0;
+  border: none;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--vp-c-text-1);
+}
+
+.cr-hist-section-note {
+  font-size: 13px;
+  color: var(--vp-c-text-2);
+}
+
+.cr-hist-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.cr-hist-search {
+  flex: 1 1 220px;
+  min-width: 180px;
+  padding: 7px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--vp-c-divider);
+  background: var(--vp-c-bg-soft);
+  color: var(--vp-c-text-1);
+  font-size: 14px;
+}
+
+.cr-hist-search:focus {
+  outline: none;
+  border-color: var(--vp-c-brand-1);
+}
+
+.cr-hist-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.cr-hist-filter-btn,
+.cr-hist-sort-btn {
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--vp-c-divider);
+  background: var(--vp-c-bg-soft);
+  color: var(--vp-c-text-2);
+  font-size: 13px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.cr-hist-filter-btn:hover,
+.cr-hist-sort-btn:hover {
+  border-color: var(--vp-c-brand-1);
+  color: var(--vp-c-text-1);
+}
+
+.cr-hist-filter-btn.active {
+  border-color: var(--vp-c-brand-1);
+  background: var(--vp-c-brand-soft);
+  color: var(--vp-c-brand-1);
+  font-weight: 600;
+}
+
+.cr-hist-empty {
+  padding: 24px;
+  text-align: center;
+  border: 1px dashed var(--vp-c-divider);
+  border-radius: 10px;
+  color: var(--vp-c-text-2);
+}
+
+.cr-hist-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cr-hist-card {
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 10px;
+  background: var(--vp-c-bg-soft);
+  overflow: hidden;
+}
+
+.cr-hist-card.is-current {
+  border-color: var(--vp-c-green-2, #299764);
+}
+
+.cr-hist-card-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--vp-c-divider);
+}
+
+.cr-hist-title-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.cr-hist-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.cr-hist-title {
+  font-weight: 700;
+  color: var(--vp-c-text-1);
+  font-variant-numeric: tabular-nums;
+}
+
+.cr-hist-sub {
+  font-size: 14px;
+  color: var(--vp-c-text-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.cr-hist-countdown {
+  font-size: 12px;
+  color: var(--vp-c-green-1, #18794e);
+  font-variant-numeric: tabular-nums;
+}
+
+.cr-hist-status-badge {
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  border: 1px solid var(--vp-c-divider);
+  color: var(--vp-c-text-2);
+  background: var(--vp-c-bg);
+}
+
+.cr-hist-status-badge.is-active,
+.cr-hist-status-badge.is-current {
+  color: var(--vp-c-green-1, #18794e);
+  border-color: var(--vp-c-green-2, #299764);
+  background: var(--vp-c-green-soft, rgba(16, 185, 129, 0.14));
+}
+
+.cr-hist-status-badge.is-upcoming {
+  color: var(--vp-c-brand-1);
+  border-color: var(--vp-c-brand-2);
+  background: var(--vp-c-brand-soft);
+}
+
+.cr-hist-card-note {
+  margin: 0;
+  padding: 8px 16px;
+  font-size: 13px;
+  color: var(--vp-c-text-2);
+  border-bottom: 1px solid var(--vp-c-divider);
+  background: var(--vp-c-bg);
+}
+
+.cr-hist-table-wrap {
+  overflow-x: auto;
+}
+
+.cr-hist-table {
+  width: 100%;
+  margin: 0;
+  border-collapse: collapse;
+  display: table;
+  font-size: 14px;
+}
+
+.cr-hist-table thead tr {
+  background: transparent;
+}
+
+.cr-hist-table th,
+.cr-hist-table td {
+  border: none;
+  border-bottom: 1px solid var(--vp-c-divider);
+  padding: 8px 12px;
+  text-align: left;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.cr-hist-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.cr-hist-table th {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--vp-c-text-2);
+}
+
+.cr-hist-table .col-icon {
+  width: 52px;
+  text-align: center;
+}
+
+.cr-hist-icon {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.cr-hist-item-name {
+  font-weight: 600;
+  color: var(--vp-c-text-1);
+}
+
+.cr-hist-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}

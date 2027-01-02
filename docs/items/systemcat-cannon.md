@@ -1,9 +1,9 @@
-# 系統貓炮
+# 系統貓砲
 
 <div class="mc-item-overview">
 <div class="mc-item-intro">
 
-系統貓炮（遊戲內名稱「**系統貓砲！**」）是一把奢侈品大砲，物品說明上會刻有一行指定文字。主手右鍵可消耗原版魚類，從眼前發射會追擊敵人的縮小版**砲彈系統貓**。
+系統貓砲（遊戲內名稱「**系統貓砲！**」）是一把奢侈品大砲，物品說明上會刻有一行指定文字。主手右鍵可消耗原版魚類，從眼前發射會追擊敵人的縮小版**砲彈系統貓**。
 
 <div class="mc-block-showcase-group">
   <figure class="mc-block-showcase">

@@ -40,7 +40,7 @@ title: CatRealm Wiki
 - **[公傳點網站](https://airdev.freedev.app/index.php)**
 - **[貓域新手手冊](https://drive.google.com/file/d/1Eh_P6hJIwS0n8759GS3Q-n7Hd2ERRSDs/view?usp=sharing)**
 - **[MyCompass](https://discord.com/channels/1546426739369058354/1583146633623904346)**
-- **[MyCompass迷宮圖鑑](https://twstarshine.github.io/mycompass-codex/)**
+- **[MyCompass 迷宮圖鑑](https://twstarshine.github.io/mycompass-codex/)**
 - **[CatRealm-Tools](https://github.com/IceBearowob/CatRealm-Tools)**
 
 ## 新手起步
@@ -51,9 +51,9 @@ title: CatRealm Wiki
 
 | 分類 | 內容說明 |
 | :--- | :--- |
-| **⚙️ 機制與系統** | 瀏覽玩家與社交、玩法與收集、系統與交易等四大分類的伺服器機制說明 |
-| **📦 方塊、物品與實體** | 瀏覽自訂方塊、魔法武器、造型裝飾、貓龍與各模式生物實體的用途、機制與取得方式 |
-| **📖 貓域圖鑑** | 瀏覽 7 大圖鑑分類總覽與選單介面（共 1,048 筆條目） |
-| **⌨️ 指令** | 瀏覽依 A–Z 排序的 61 個貓域指令用法、參數選項與權限說明 |
-| **🛠️ 小工具** | 使用突破與抽獎模擬器、即時公傳點列表等互動工具 |
-| **🔌 API 文件** | 查閱貓域網頁 API、模組 API（CatrealmGateway）與底層通訊協定 |
+| **⚙️ 機制與系統** | 瀏覽 [玩家狀態](/mechanics/player-status)、[模式](/mechanics/mode/)、[魔法](/mechanics/magic)、[突破](/mechanics/breakthrough)、[領地](/mechanics/land/)、[商店](/mechanics/shop/) 與 [抽獎](/mechanics/raffle/) 等伺服器機制 |
+| **📦 方塊、物品與實體** | 瀏覽 [魔法武器](/items/magic-weapons)、[家具](/items/furniture)、[貓龍](/creatures/nekodragon)、[首領 Boss](/creatures/boss-trial-bosses/)、[迷宮遠征生物](/creatures/labyrinth/) 與 [海洋生物](/creatures/leisure-fishing-creatures) 等專頁 |
+| [**📖 貓域圖鑑**](/guide/) | 瀏覽 7 大圖鑑分類總覽與選單介面（共 1,048 筆條目） |
+| [**⌨️ 指令**](/commands/) | 瀏覽依 A–Z 排序的 61 個貓域指令用法、參數選項與權限說明 |
+| **🛠️ 小工具** | 使用 [突破模擬器](/tools/breakthrough-simulator)、[領地抽選](/tools/land-draw-simulator)／[抽獎模擬器](/tools/coin-raffle-simulator)、[歷史競標](/tools/auction-history) 與 [公傳點列表](/tools/public-warps) |
+| [**🔌 API 文件**](/api/) | 查閱 [網頁 API](/api/public-http)、[模組 API（CatrealmGateway）](/api/gateway/) 與底層通訊協定 |

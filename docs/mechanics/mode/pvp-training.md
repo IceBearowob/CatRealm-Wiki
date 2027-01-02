@@ -44,6 +44,10 @@
 - 重生後會有 **3 秒保護**（主動攻擊就會提前解除）；每人每 **20 秒**只能發起一次投票。
 - 場地共有 **6 張地圖**且風格各異，分別為**號角競技場**、**比武廣場**、**長老原野**（適合遠距離交戰）、**天穹競技場**、**圓形競技場**與**後室**（適合近距離迷宮戰）。
 
+---
+
+相關頁面：[**`/pvp`**](/commands/pvp)｜[**魔法武器**](/items/magic-weapons)｜[**能力卡**](/items/mimicry-card)｜[**模式**](/mechanics/mode/)
+
 <script setup>
 import { withBase } from 'vitepress'
 </script>

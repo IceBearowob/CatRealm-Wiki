@@ -270,6 +270,11 @@ if (!publicSet.has(wikiItemsApiAsset)) {
   referencedTextures.add(wikiItemsApiAsset)
   try {
     const parsedApi = JSON.parse(fs.readFileSync(path.join(publicDir, 'api', 'wiki-items.json'), 'utf8'))
+    if (siteDataVersion && parsedApi.dataVersion !== siteDataVersion) {
+      errors.push(
+        `[WikiApi] wiki-items.json dataVersion (${parsedApi.dataVersion}) 與 config.mts (${siteDataVersion}) 不符（請執行 npm run build:api）`
+      )
+    }
     const apiWeapons = Object.values(parsedApi.magicWeapons || {})
     if (apiWeapons.length !== MAGIC_WEAPONS.length) {
       errors.push(`[WikiApi] wiki-items.json 魔法武器數 (${apiWeapons.length}) 與 magicSystemData.ts (${MAGIC_WEAPONS.length}) 不符`)
@@ -355,15 +360,53 @@ for (const asset of unusedAssets) {
   errors.push(`[Assets] docs/public 存在未被任何程式碼或文件參照的孤立檔案: ${asset}`)
 }
 
-// 5. 驗證所有 Markdown 無未解析的 **／~~ 粗體與刪除線語法（避免 CommonMark flanking 規則導致星號外露）
-const mdRenderer = await createMarkdownRenderer(docsDir)
+// 5. 驗證所有 Markdown 無未解析的 **／~~ 粗體與刪除線語法、並蒐集全站標題與錨點 ID
+const mdRenderer = await createMarkdownRenderer(docsDir, {
+  languageAlias: { gradle: 'groovy' }
+})
+const routeToFile = new Map()
+const routeAnchors = new Map()
+const mdTokensByFile = new Map()
+
+function normalizeDocRoute(relDocPath) {
+  const clean = relDocPath.replace(/\\/g, '/').replace(/(^|\/)index\.md$/, '$1').replace(/\.md$/, '')
+  return '/' + clean
+}
+
+function registerRouteKey(map, route, value) {
+  map.set(route, value)
+  if (route.length > 1 && route.endsWith('/')) {
+    map.set(route.slice(0, -1), value)
+  } else if (route !== '/' && !route.endsWith('/')) {
+    map.set(`${route}/`, value)
+  }
+}
+
 for (const mdFile of mdFiles) {
   const relPath = path.relative(rootDir, mdFile).replace(/\\/g, '/')
+  const relDocPath = path.relative(docsDir, mdFile).replace(/\\/g, '/')
+  const route = normalizeDocRoute(relDocPath)
   const content = fs.readFileSync(mdFile, 'utf8')
   const body = content.replace(/^---\r?\n[\s\S]*?\r?\n---(?:\r?\n|$)/, (fm) =>
     fm.replace(/[^\r\n]/g, '')
   )
   const tokens = mdRenderer.parse(body, {})
+  mdTokensByFile.set(mdFile, { relPath, relDocPath, route, body, tokens })
+
+  // 渲染 HTML 以取得完整標題與自訂 id 屬性（含 VitePress anchor slug 與 HTML id="..."）
+  const renderedHtml = mdRenderer.render(body, {})
+  const anchorSet = new Set()
+  for (const m of renderedHtml.matchAll(/\bid="([^"]+)"/g)) {
+    anchorSet.add(m[1])
+    try {
+      anchorSet.add(decodeURIComponent(m[1]))
+    } catch {
+      // ignore malformed URI sequence
+    }
+  }
+  registerRouteKey(routeToFile, route, relPath)
+  registerRouteKey(routeAnchors, route, anchorSet)
+
   let currentLine = 1
   const seenLineKeys = new Set()
   for (const token of tokens) {
@@ -383,6 +426,122 @@ for (const mdFile of mdFiles) {
         `[Markdown] ${relPath}:${currentLine}: 偵測到未被解析的「${match[0]}」語法（片段：「${snippet}」）；請改用 [**文字**](url) 或在 ** 外側補空白`
       )
     }
+  }
+}
+
+// 6. 驗證側邊欄覆蓋率（所有 Markdown 頁面皆應列於 sidebar，且無失效側欄連結）
+const sidebarLinks = new Set()
+for (const m of configContent.matchAll(/link:\s*['"](\/[^'"]+)['"]/g)) {
+  sidebarLinks.add(m[1])
+}
+for (const link of sidebarLinks) {
+  const norm = link.replace(/\.html$/, '')
+  if (!routeToFile.has(norm)) {
+    errors.push(`[Sidebar] docs/.vitepress/config.mts 包含不存在的側邊欄連結: ${link}`)
+  }
+}
+for (const mdFile of mdFiles) {
+  const relDocPath = path.relative(docsDir, mdFile).replace(/\\/g, '/')
+  const route = normalizeDocRoute(relDocPath)
+  if (route === '/') continue
+  const alt = route.endsWith('/') ? route.slice(0, -1) : `${route}/`
+  if (!sidebarLinks.has(route) && !sidebarLinks.has(alt)) {
+    errors.push(`[Sidebar] 頁面未收錄於 docs/.vitepress/config.mts 側邊欄: docs/${relDocPath}`)
+  }
+}
+
+// 7. 驗證全站 Markdown 站內連結、#anchor 錨點與 :href="withBase(...)" 連結目標
+function validateInternalLink(relPath, relDocPath, currentRoute, rawHref) {
+  const href = rawHref.trim()
+  if (!href || /^(?:https?:|mailto:|tel:|javascript:)/i.test(href)) return
+
+  const hashIdx = href.indexOf('#')
+  const urlPart = hashIdx >= 0 ? href.slice(0, hashIdx) : href
+  const rawHash = hashIdx >= 0 ? href.slice(hashIdx + 1) : ''
+
+  let targetRoute = currentRoute
+  if (urlPart) {
+    if (urlPart.startsWith('/')) {
+      const cleanPath = urlPart.replace(/\.html$/, '').replace(/\.md$/, '')
+      if (publicSet.has(urlPart)) return
+      targetRoute = cleanPath || '/'
+    } else {
+      const baseDir = '/' + path.posix.dirname(relDocPath)
+      const resolved = path.posix
+        .normalize(path.posix.join(baseDir, urlPart))
+        .replace(/\.html$/, '')
+        .replace(/\.md$/, '')
+      targetRoute = resolved
+    }
+    if (!routeToFile.has(targetRoute)) {
+      errors.push(`[Link] ${relPath}: 找不到站內連結目標「${rawHref}」`)
+      return
+    }
+  }
+
+  if (rawHash) {
+    let decodedHash = rawHash
+    try {
+      decodedHash = decodeURIComponent(rawHash)
+    } catch {
+      // keep rawHash
+    }
+    const anchors = routeAnchors.get(targetRoute)
+    if (!anchors || (!anchors.has(rawHash) && !anchors.has(decodedHash))) {
+      errors.push(`[Anchor] ${relPath}: 找不到目標錨點「${rawHref}」`)
+    }
+  }
+}
+
+for (const { relPath, relDocPath, route, body, tokens } of mdTokensByFile.values()) {
+  for (const token of tokens) {
+    if (token.type !== 'inline' || !token.children) continue
+    for (const child of token.children) {
+      if (child.type !== 'link_open') continue
+      const href = child.attrGet('href')
+      if (href) validateInternalLink(relPath, relDocPath, route, href)
+    }
+  }
+  const withoutCode = body.replace(/```[\s\S]*?```/g, '')
+  for (const m of withoutCode.matchAll(/:href="withBase\('([^']+)'\)"/g)) {
+    validateInternalLink(relPath, relDocPath, route, m[1])
+  }
+}
+
+// 8. 驗證跨頁計數文案（/special item 物品數、/commands 指令數）
+const specialItemsPath = path.join(docsDir, 'commands', 'special-items.md')
+if (fs.existsSync(specialItemsPath)) {
+  const specialItemsText = fs.readFileSync(specialItemsPath, 'utf8')
+  const specialCodes = new Set()
+  for (const line of specialItemsText.split(/\r?\n/)) {
+    if (!line.startsWith('| `')) continue
+    for (const m of line.matchAll(/\|\s*`([^`]+)`\s*\|/g)) {
+      specialCodes.add(m[1])
+    }
+  }
+  const actualSpecialCount = specialCodes.size
+  for (const checkRel of ['commands/special-items.md', 'commands/special.md']) {
+    const p = path.join(docsDir, checkRel)
+    if (!fs.existsSync(p)) continue
+    const txt = fs.readFileSync(p, 'utf8')
+    const match = txt.match(/\*\*(\d+)\s*項\*\*/)
+    if (match && Number(match[1]) !== actualSpecialCount) {
+      errors.push(
+        `[Count] docs/${checkRel}: 文案標註「${match[1]} 項」，但 special-items.md 實際有 ${actualSpecialCount} 項`
+      )
+    }
+  }
+}
+
+const cmdIndexPath = path.join(docsDir, 'commands', 'index.md')
+if (fs.existsSync(cmdIndexPath)) {
+  const cmdIndexText = fs.readFileSync(cmdIndexPath, 'utf8')
+  const actualCmdCount = (cmdIndexText.match(/^\|\s*\[`\/[^`]+`\]\(\/commands\//gm) || []).length
+  const statedCmdMatch = cmdIndexText.match(/全部\s*\*\*(\d+)\s*個\*\*/)
+  if (statedCmdMatch && Number(statedCmdMatch[1]) !== actualCmdCount) {
+    errors.push(
+      `[Count] docs/commands/index.md: 文案標註「全部 ${statedCmdMatch[1]} 個」，但 A–Z 表格實際有 ${actualCmdCount} 個`
+    )
   }
 }
 

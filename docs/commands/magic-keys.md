@@ -10,6 +10,15 @@ pageClass: commands-page
 > [!WARNING] 測試服限定指令（一般玩家無法執行）
 > `/magic` 僅限測試伺服器使用，一般玩家無法執行。資料仍會調整，遊戲內容有可能變動。
 
+<div class="cmd-top-toc is-sticky">
+  <div class="cmd-top-toc-title">快速導覽</div>
+  <div class="cmd-top-toc-links">
+    <a href="#skills">100 招技能代碼（A–Z）</a>
+    <a :href="withBase('/commands/magic.html')">返回 /magic 指令說明</a>
+    <a :href="withBase('/items/magic-weapons.html')">魔法武器互動篩選與動畫預覽</a>
+  </div>
+</div>
+
 ## 技能代碼（`/magic cast <skill>`） {#skills}
 
 共 **100 招** 技能，免持武器即可直接測試施放：
@@ -116,3 +125,7 @@ pageClass: commands-page
 | `wildfire_wave` | 燎原火浪 | 焚天古卷（`skyburn_scroll`） | 中蓄力（第 2 招） |
 | `windcutter` | 風切 | 萬風權杖（`allwinds_scepter`） | 輕按（第 1 招） |
 | `windsong` | 風語音刃 | 雷嵐法典（`thundergale_codex`） | 輕按（第 1 招） |
+
+<script setup>
+import { withBase } from 'vitepress'
+</script>

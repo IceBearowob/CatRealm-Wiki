@@ -77,8 +77,7 @@
 
 ## 物品 ID
 
-<details>
-<summary>展開查看 28 種附魔石物品 ID</summary>
+::: details 展開查看 28 種附魔石物品 ID
 
 <div class="mc-data-table">
 
@@ -115,7 +114,11 @@
 
 </div>
 
-</details>
+:::
+
+---
+
+相關頁面：[**特殊附魔**](/mechanics/special-enchants)｜[**突破**](/mechanics/breakthrough)｜[**附魔突破台**](/items/enchant-breakthrough-table)｜[**精煉板**](/items/refining-plates)｜[**結算寶箱**](/items/boss-trial-chest)｜[**突破圖鑑**](/guide/enchant)
 
 <script setup>
 import { withBase } from 'vitepress'

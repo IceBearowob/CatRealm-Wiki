@@ -1,43 +1,17 @@
 <template>
   <div class="cr-cat-wrap">
     <!-- 篩選工具列 -->
-    <div class="cr-cat-toolbar">
-      <div class="cr-cat-top-row">
-        <div class="cr-cat-search-box">
-          <input
-            v-model="searchQuery"
-            type="text"
-            class="cr-cat-search-input"
-            placeholder="搜尋水晶名稱、屬性或組合鍵…"
-            aria-label="搜尋魔力水晶"
-          />
-          <button
-            v-if="searchQuery"
-            type="button"
-            class="cr-cat-clear-btn"
-            aria-label="清除搜尋"
-            @click="searchQuery = ''"
-          >
-            ✕
-          </button>
-        </div>
-
-        <div class="cr-cat-status">
-          <span class="cr-cat-count">
-            顯示 <strong>{{ filteredOrbs.length }}</strong> / {{ MANA_ORBS.length }} 種
-          </span>
-          <button
-            v-if="hasActiveFilter"
-            type="button"
-            class="cr-cat-reset-btn"
-            @click="resetFilters"
-          >
-            清除篩選
-          </button>
-        </div>
-      </div>
-
-      <div class="cr-cat-filter-rows">
+    <McCatalogToolbar
+      v-model="searchQuery"
+      placeholder="搜尋水晶名稱、屬性或組合鍵…"
+      aria-label="搜尋魔力水晶"
+      :filtered-count="filteredOrbs.length"
+      :total-count="MANA_ORBS.length"
+      unit-label="種"
+      :has-active-filter="hasActiveFilter"
+      @reset="resetFilters"
+    >
+      <template #filters>
         <div class="cr-cat-filter-row" role="group" aria-label="屬性數量篩選">
           <span class="cr-cat-filter-label">階級</span>
           <button
@@ -46,6 +20,7 @@
             type="button"
             class="cr-cat-pill"
             :class="{ 'is-active': activeCount === opt.value }"
+            :aria-pressed="activeCount === opt.value"
             @click="activeCount = opt.value"
           >
             {{ opt.label }}
@@ -60,14 +35,15 @@
             type="button"
             class="cr-cat-pill"
             :class="{ 'is-active': requiredElements.includes(el.key) }"
+            :aria-pressed="requiredElements.includes(el.key)"
             @click="toggleElement(el.key)"
           >
             <img :src="withBase(el.icon)" :alt="el.name" class="cr-cat-pill-icon" />
             <span>{{ el.name }}</span>
           </button>
         </div>
-      </div>
-    </div>
+      </template>
+    </McCatalogToolbar>
 
     <!-- 空結果 -->
     <div v-if="filteredOrbs.length === 0" class="cr-cat-empty">
@@ -84,7 +60,7 @@
         class="cr-orb-card"
       >
         <div class="cr-orb-icon-box">
-          <img :src="withBase(orb.icon)" :alt="orb.name" class="cr-orb-icon" />
+          <img :src="withBase(orb.icon)" :alt="orb.name" class="cr-orb-icon" loading="lazy" decoding="async" />
         </div>
         <div class="cr-orb-name">{{ orb.name }}</div>
         <div class="cr-orb-elems">
@@ -95,6 +71,8 @@
             :alt="MAGIC_ELEMENT_MAP[elKey].name"
             :title="MAGIC_ELEMENT_MAP[elKey].name"
             class="cr-orb-elem-icon"
+            loading="lazy"
+            decoding="async"
           />
         </div>
       </div>
@@ -111,6 +89,7 @@ import {
   MANA_ORBS,
   type MagicElementKey
 } from '../data/magicSystemData'
+import McCatalogToolbar from './McCatalogToolbar.vue'
 
 type CountFilter = 0 | 1 | 2 | 3 | 4 | 5 | 6
 

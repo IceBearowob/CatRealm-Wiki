@@ -45,6 +45,10 @@
 
 </div>
 
+---
+
+相關頁面：[**突破**](/mechanics/breakthrough)｜[**突破模擬器**](/tools/breakthrough-simulator)｜[**精煉板**](/items/refining-plates)｜[**附魔石**](/items/enchant-stones)｜[**結算寶箱**](/items/boss-trial-chest)
+
 <script setup>
 import { withBase } from 'vitepress'
 </script>

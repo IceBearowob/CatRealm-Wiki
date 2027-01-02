@@ -202,8 +202,16 @@
   </div>
 </template>
 
+<script lang="ts">
+import { ref as moduleRef } from 'vue'
+import type { AdvancementTabId } from '../data/advancementData'
+
+// 真正位於模組層級的共用分頁狀態，讓上方「分頁總覽」與下方「進度樹」同步切換
+const activeTabId = moduleRef<AdvancementTabId>('story')
+</script>
+
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import { withBase } from 'vitepress'
 import { formatMinecraftText } from '../utils/minecraftText'
 import { pickMcEmojis } from '../utils/mcEmoji'
@@ -217,7 +225,6 @@ import {
   ADVANCEMENT_VIEWPORT_COLS,
   ADVANCEMENT_VIEWPORT_ROWS,
   type AdvancementNode,
-  type AdvancementTabId,
   type FrameType,
   type LineDir,
   type TreeCell
@@ -234,9 +241,6 @@ const props = withDefaults(
     view: 'tabs'
   }
 )
-
-// 模組層級共用分頁狀態，讓上方「分頁總覽」與下方「進度樹」同步切換
-const activeTabId = ref<AdvancementTabId>('story')
 
 const inlineEmojiMap = pickMcEmojis(['click'])
 
@@ -282,6 +286,7 @@ let suppressNextClick = false
 // 手機長按拖曳平移狀態
 const isTouchDragging = ref(false)
 let touchHoldTimer: ReturnType<typeof setTimeout> | null = null
+let suppressClickTimer: ReturnType<typeof setTimeout> | null = null
 let touchStartY = 0
 
 const currentTab = computed(
@@ -481,11 +486,23 @@ function onTouchEnd(): void {
   clearTouchHold()
   if (isTouchDragging.value) {
     isTouchDragging.value = false
-    setTimeout(() => {
+    if (suppressClickTimer !== null) {
+      clearTimeout(suppressClickTimer)
+    }
+    suppressClickTimer = setTimeout(() => {
       suppressNextClick = false
+      suppressClickTimer = null
     }, 50)
   }
 }
+
+onBeforeUnmount(() => {
+  clearTouchHold()
+  if (suppressClickTimer !== null) {
+    clearTimeout(suppressClickTimer)
+    suppressClickTimer = null
+  }
+})
 </script>
 
 <style scoped>

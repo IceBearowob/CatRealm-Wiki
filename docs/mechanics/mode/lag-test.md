@@ -54,6 +54,10 @@
 
 - 比較不同場地遠近的差異時，請保持相同的裝置、視距與隊伍。
 
+---
+
+相關頁面：[**`/room config`**](/commands/room-config)｜[**模式**](/mechanics/mode/)
+
 <script setup>
 import { withBase } from 'vitepress'
 </script>

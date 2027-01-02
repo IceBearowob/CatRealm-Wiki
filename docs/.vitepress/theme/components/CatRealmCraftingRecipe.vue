@@ -7,11 +7,20 @@
             v-for="(slot, idx) in normalizedSlots"
             :key="idx"
             class="mc-craft-slot"
-            :class="{ 'is-filled': Boolean(slot) }"
+            :class="{
+              'is-filled': Boolean(slot),
+              selected: isMobileView && slot !== null && selectedSlot === slot
+            }"
+            :role="slot ? 'button' : undefined"
+            :tabindex="slot ? 0 : undefined"
             :aria-label="slotLabel(slot) || '空格'"
             @mouseenter="slot && showTooltip($event, slotLabel(slot))"
             @mouseleave="hideTooltip"
+            @focus="slot && onSlotFocus($event, slot)"
+            @blur="hideTooltip"
             @click="slot && onSlotClick(slot)"
+            @keydown.enter.prevent="slot && onSlotClick(slot)"
+            @keydown.space.prevent="slot && onSlotClick(slot)"
           >
             <img
               v-if="slot"
@@ -25,16 +34,26 @@
           </div>
         </div>
 
-        <svg class="mc-craft-arrow" viewBox="0 0 22 15" width="44" height="30" aria-hidden="true">
-          <path d="M0 5H13V0L22 7.5L13 15V10H0Z" fill="#8b8b8b" />
-        </svg>
+        <div class="mc-craft-arrow-wrap">
+          <svg class="mc-craft-arrow" viewBox="0 0 22 15" width="44" height="30" aria-hidden="true">
+            <path d="M0 5H13V0L22 7.5L13 15V10H0Z" fill="#8b8b8b" />
+          </svg>
+          <span v-if="props.shapeless" class="mc-craft-shapeless" title="材料可放於工作台任意格位">無序</span>
+        </div>
 
         <div
           class="mc-craft-slot mc-craft-output is-filled"
+          :class="{ selected: isMobileView && selectedSlot === output }"
+          role="button"
+          tabindex="0"
           :aria-label="slotLabel(output)"
           @mouseenter="showTooltip($event, slotLabel(output))"
           @mouseleave="hideTooltip"
+          @focus="onSlotFocus($event, output)"
+          @blur="hideTooltip"
           @click="onSlotClick(output)"
+          @keydown.enter.prevent="onSlotClick(output)"
+          @keydown.space.prevent="onSlotClick(output)"
         >
           <img
             :src="withBase(output.icon)"
@@ -66,7 +85,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { withBase } from 'vitepress'
 import { formatMinecraftText } from '../utils/minecraftText'
 import { useMcTooltip } from '../utils/useMcTooltip'
@@ -102,8 +121,19 @@ const panelLabel = computed(() => {
 const { tooltipRef, tooltip, isMobileView, showTooltip, hideTooltip } = useMcTooltip()
 const selectedSlot = ref<CraftingSlotItem | null>(null)
 
+watch(isMobileView, (mobile) => {
+  if (!mobile) {
+    selectedSlot.value = null
+  }
+})
+
 function formatText(text: string): string {
   return formatMinecraftText(text)
+}
+
+function onSlotFocus(event: FocusEvent, slot: CraftingSlotItem) {
+  if (isMobileView.value) return
+  showTooltip(event as unknown as MouseEvent, slotLabel(slot))
 }
 
 function onSlotClick(slot: CraftingSlotItem) {
@@ -163,6 +193,32 @@ function slotLabel(slot: CraftingSlotItem | null): string {
 
 .mc-craft-slot.is-filled {
   cursor: pointer;
+}
+
+.mc-craft-slot.selected {
+  box-shadow:
+    inset 0 0 0 2px #ffaa00,
+    inset 2px 2px 0 #373737,
+    inset -2px -2px 0 #fff;
+}
+
+.mc-craft-arrow-wrap {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.mc-craft-shapeless {
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #404040;
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid #7a7a7a;
+  border-radius: 2px;
+  padding: 1px 5px;
 }
 
 .mc-craft-slot:hover::after {

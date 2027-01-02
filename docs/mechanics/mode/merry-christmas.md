@@ -51,6 +51,10 @@
 - 尋找**較厚的積雪**，同樣走一步能拿更多分；看到地面已經露出來就換一條路線。
 - 動作列的灰字百分比顯示雪球大小；雪球直徑一格時顯示為 **100.0%**，超過 100% 還能繼續長大。
 
+---
+
+相關頁面：[**家具**](/items/furniture)｜[**頭飾**](/items/headgear)｜[**牌位**](/mechanics/rank-live/rank)｜[**信件**](/mechanics/mail)｜[**模式**](/mechanics/mode/)
+
 <script setup>
 import { withBase } from 'vitepress'
 </script>

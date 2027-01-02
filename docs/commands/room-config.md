@@ -10,7 +10,7 @@ pageClass: commands-page
 > [!NOTE] 權限提醒
 > 房主可透過 `/room config <模式>` 調整一般玩家可用的房間設定（例如難度、分流、桌型與跑酷場地）；標示為「測試服限定（一般玩家無法執行）」的選項僅限測試伺服器使用，一般玩家無法執行。
 
-<div class="cmd-top-toc">
+<div class="cmd-top-toc is-sticky">
   <div class="cmd-top-toc-title">本頁目錄</div>
   <div class="cmd-top-toc-links">
     <a href="#boss-trial">首領試煉</a>

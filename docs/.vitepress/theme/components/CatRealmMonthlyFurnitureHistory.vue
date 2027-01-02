@@ -1,20 +1,21 @@
 <template>
-  <div class="monthly-furniture-history">
-    <div class="monthly-furniture-controls">
+  <div class="cr-hist-wrap">
+    <div class="cr-hist-controls">
       <input
         v-model.trim="searchQuery"
         type="search"
-        class="monthly-furniture-search"
+        class="cr-hist-search"
         :placeholder="searchPlaceholder"
         :aria-label="searchAriaLabel"
       />
-      <div v-if="!props.source" class="monthly-furniture-filters" role="group" aria-label="來源篩選">
+      <div v-if="!props.source" class="cr-hist-filters" role="group" aria-label="來源篩選">
         <button
           v-for="opt in SOURCE_OPTIONS"
           :key="opt.id"
           type="button"
-          class="monthly-filter-btn"
+          class="cr-hist-filter-btn"
           :class="{ active: sourceFilter === opt.id }"
+          :aria-pressed="sourceFilter === opt.id"
           @click="sourceFilter = opt.id"
         >
           {{ opt.label }}
@@ -22,7 +23,7 @@
       </div>
       <button
         type="button"
-        class="monthly-sort-btn"
+        class="cr-hist-sort-btn"
         :aria-label="sortDesc ? '切換為由舊到新排序' : '切換為由新到舊排序'"
         @click="sortDesc = !sortDesc"
       >
@@ -30,31 +31,31 @@
       </button>
     </div>
 
-    <div v-if="filteredMonths.length === 0" class="monthly-furniture-empty">
+    <div v-if="filteredMonths.length === 0" class="cr-hist-empty">
       {{ emptyText }}
     </div>
 
-    <div v-else class="monthly-furniture-list">
-      <section v-for="month in filteredMonths" :key="month.monthId" class="monthly-card">
-        <header class="monthly-card-header">
-          <div class="monthly-title-group">
-            <span class="monthly-title">{{ month.label }}</span>
-            <span class="monthly-count">共 {{ month.items.length }} 件</span>
+    <div v-else class="cr-hist-list">
+      <section v-for="month in filteredMonths" :key="month.monthId" class="cr-hist-card">
+        <header class="cr-hist-card-header">
+          <div class="cr-hist-title-group">
+            <span class="cr-hist-title">{{ month.label }}</span>
+            <span class="cr-hist-sub monthly-count">共 {{ month.items.length }} 件</span>
           </div>
-          <span class="monthly-status-badge" :class="`is-${month.status}`">
+          <span class="cr-hist-status-badge" :class="`is-${month.status}`">
             {{ STATUS_LABEL[month.status] }}
           </span>
         </header>
 
         <p
           v-if="month.note && (activeSource === 'all' || !month.noteSource || month.noteSource === activeSource)"
-          class="monthly-card-note"
+          class="cr-hist-card-note"
         >
           {{ month.note }}
         </p>
 
-        <div class="monthly-table-wrap">
-          <table class="monthly-table">
+        <div class="cr-hist-table-wrap">
+          <table class="cr-hist-table">
             <thead>
               <tr>
                 <th class="col-icon">圖示</th>
@@ -71,33 +72,35 @@
                     :alt="item.name"
                     width="28"
                     height="28"
-                    class="monthly-item-icon"
+                    loading="lazy"
+                    decoding="async"
+                    class="cr-hist-icon"
                   />
                 </td>
                 <td>
-                  <span class="monthly-item-name">{{ item.name }}</span>
+                  <span class="cr-hist-item-name">{{ item.name }}</span>
                 </td>
                 <td v-if="!props.source" class="col-source">
-                  <span class="monthly-inline-badge" :class="`is-${item.source}`">
+                  <span class="cr-hist-inline monthly-inline-badge" :class="`is-${item.source}`">
                     <img
                       :src="withBase(item.source === 'sign' ? '/textures/item/menu/root/sign.png' : '/textures/item/menu/root/wallet.png')"
                       :alt="SOURCE_LABEL[item.source]"
                       width="16"
                       height="16"
-                      class="monthly-source-icon"
+                      class="cr-hist-icon"
                     />
                     {{ SOURCE_LABEL[item.source] }}
                   </span>
                 </td>
                 <td>
-                  <span v-if="item.source === 'recharge'" class="monthly-inline-currency">
+                  <span v-if="item.source === 'recharge'" class="cr-hist-inline">
                     當月儲值滿 {{ item.threshold.toLocaleString() }}
                     <img
                       :src="withBase('/textures/emoji/currency.png')"
                       alt="貓幣"
                       width="14"
                       height="14"
-                      class="monthly-emoji-icon"
+                      class="cr-hist-icon"
                     />
                     貓幣
                   </span>
@@ -113,7 +116,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, onUnmounted, ref } from 'vue'
+import { computed, ref } from 'vue'
 import { withBase } from 'vitepress'
 import {
   MONTHLY_FURNITURE_RECORDS,
@@ -121,6 +124,7 @@ import {
   type MonthlyFurnitureSource,
   type MonthlyFurnitureStatus
 } from '../data/monthlyFurnitureData'
+import { useNow } from '../utils/useHistoryTime'
 
 type SourceFilter = 'all' | MonthlyFurnitureSource
 
@@ -148,7 +152,7 @@ const searchQuery = ref('')
 const sourceFilter = ref<SourceFilter>('all')
 const activeSource = computed<SourceFilter>(() => props.source ?? sourceFilter.value)
 const sortDesc = ref(true)
-const nowMs = ref<number | null>(null)
+const nowMs = useNow(60_000)
 
 const searchPlaceholder = computed(() => {
   if (props.source === 'recharge') return '搜尋月份、家具名稱或儲值門檻…'
@@ -166,21 +170,6 @@ const emptyText = computed(() => {
   if (props.source === 'recharge') return '找不到符合條件的每月累儲家具紀錄。'
   if (props.source === 'sign') return '找不到符合條件的每月簽到家具紀錄。'
   return '找不到符合條件的每月家具紀錄。'
-})
-
-let timerId: number | undefined
-
-onMounted(() => {
-  nowMs.value = Date.now()
-  timerId = window.setInterval(() => {
-    nowMs.value = Date.now()
-  }, 60_000)
-})
-
-onUnmounted(() => {
-  if (timerId !== undefined) {
-    window.clearInterval(timerId)
-  }
 })
 
 const filteredMonths = computed(() => {
@@ -223,199 +212,8 @@ const filteredMonths = computed(() => {
 </script>
 
 <style scoped>
-.monthly-furniture-history {
-  margin: 16px 0 24px;
-}
-
-.monthly-furniture-controls {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  align-items: center;
-  margin-bottom: 16px;
-}
-
-.monthly-furniture-search {
-  flex: 1 1 220px;
-  min-width: 180px;
-  padding: 7px 12px;
-  border-radius: 8px;
-  border: 1px solid var(--vp-c-divider);
-  background: var(--vp-c-bg-soft);
-  color: var(--vp-c-text-1);
-  font-size: 14px;
-}
-
-.monthly-furniture-search:focus {
-  outline: none;
-  border-color: var(--vp-c-brand-1);
-}
-
-.monthly-furniture-filters {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.monthly-filter-btn,
-.monthly-sort-btn {
-  padding: 6px 12px;
-  border-radius: 8px;
-  border: 1px solid var(--vp-c-divider);
-  background: var(--vp-c-bg-soft);
-  color: var(--vp-c-text-2);
-  font-size: 13px;
-  cursor: pointer;
-  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
-}
-
-.monthly-filter-btn:hover,
-.monthly-sort-btn:hover {
-  border-color: var(--vp-c-brand-1);
-  color: var(--vp-c-text-1);
-}
-
-.monthly-filter-btn.active {
-  border-color: var(--vp-c-brand-1);
-  background: var(--vp-c-brand-soft);
-  color: var(--vp-c-brand-1);
-  font-weight: 600;
-}
-
-.monthly-furniture-empty {
-  padding: 24px;
-  text-align: center;
-  border: 1px dashed var(--vp-c-divider);
-  border-radius: 10px;
-  color: var(--vp-c-text-2);
-}
-
-.monthly-furniture-list {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.monthly-card {
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 10px;
-  background: var(--vp-c-bg-soft);
-  overflow: hidden;
-}
-
-.monthly-card-header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 12px 16px;
-  border-bottom: 1px solid var(--vp-c-divider);
-}
-
-.monthly-title-group {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 10px;
-}
-
-.monthly-title {
-  font-weight: 700;
-  color: var(--vp-c-text-1);
-  font-variant-numeric: tabular-nums;
-}
-
 .monthly-count {
   font-size: 13px;
-  color: var(--vp-c-text-2);
-}
-
-.monthly-card-note {
-  margin: 0;
-  padding: 8px 16px;
-  font-size: 13px;
-  color: var(--vp-c-text-2);
-  border-bottom: 1px solid var(--vp-c-divider);
-  background: var(--vp-c-bg);
-}
-
-.monthly-status-badge {
-  padding: 2px 10px;
-  border-radius: 999px;
-  font-size: 12px;
-  font-weight: 600;
-  border: 1px solid var(--vp-c-divider);
-  color: var(--vp-c-text-2);
-  background: var(--vp-c-bg);
-}
-
-.monthly-status-badge.is-current {
-  color: var(--vp-c-green-1, #18794e);
-  border-color: var(--vp-c-green-2, #299764);
-  background: var(--vp-c-green-soft, rgba(16, 185, 129, 0.14));
-}
-
-.monthly-table-wrap {
-  overflow-x: auto;
-}
-
-.monthly-table {
-  width: 100%;
-  margin: 0;
-  border-collapse: collapse;
-  display: table;
-  font-size: 14px;
-}
-
-.monthly-table thead tr {
-  background: transparent;
-}
-
-.monthly-table th,
-.monthly-table td {
-  border: none;
-  border-bottom: 1px solid var(--vp-c-divider);
-  padding: 8px 12px;
-  text-align: left;
-  vertical-align: middle;
-  white-space: nowrap;
-}
-
-.monthly-table tbody tr:last-child td {
-  border-bottom: none;
-}
-
-.monthly-table th {
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--vp-c-text-2);
-}
-
-.monthly-table .col-icon {
-  width: 52px;
-  text-align: center;
-}
-
-.monthly-item-icon,
-.monthly-source-icon,
-.monthly-emoji-icon {
-  image-rendering: pixelated;
-  image-rendering: crisp-edges;
-  display: inline-block;
-  vertical-align: middle;
-}
-
-.monthly-item-name {
-  font-weight: 600;
-  color: var(--vp-c-text-1);
-}
-
-.monthly-inline-badge,
-.monthly-inline-currency {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
 }
 
 .monthly-inline-badge {

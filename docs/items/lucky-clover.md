@@ -34,7 +34,7 @@
 
 ---
 
-相關頁面：[**`/lucky`**](/commands/lucky)｜[**系統貓炮**](/items/systemcat-cannon)
+相關頁面：[**`/lucky`**](/commands/lucky)｜[**系統貓砲**](/items/systemcat-cannon)
 
 <script setup>
 import { withBase } from 'vitepress'

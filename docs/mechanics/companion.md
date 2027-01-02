@@ -83,6 +83,10 @@
 | <img :src="withBase('/textures/item/menu/companion/guide_trophy_silver.png')" height="34" alt="引路人銀獎盃" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> | **引路人銀獎盃** | 留下來的新人達 **3 位**的贈禮 |
 | <img :src="withBase('/textures/item/menu/companion/guide_trophy_gold.png')" height="34" alt="引路人金獎盃" style="image-rendering:pixelated;display:inline;vertical-align:middle" /> | **引路人金獎盃** | 留下來的新人達 **10 位**的贈禮 |
 
+---
+
+相關頁面：[**`/companion`**](/commands/companion)｜[**綁定**](/mechanics/binding)｜[**家具**](/items/furniture)｜[**頻道**](/mechanics/channel)
+
 <script setup>
 import { withBase } from 'vitepress'
 </script>

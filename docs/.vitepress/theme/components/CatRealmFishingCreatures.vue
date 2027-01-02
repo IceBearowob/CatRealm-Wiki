@@ -1,43 +1,17 @@
 <template>
   <div class="cr-cat-wrap">
     <!-- 搜尋與篩選工具列 -->
-    <div class="cr-cat-toolbar">
-      <div class="cr-cat-top-row">
-        <div class="cr-cat-search-box">
-          <input
-            v-model="searchQuery"
-            type="text"
-            class="cr-cat-search-input"
-            placeholder="搜尋名稱、烤熟名稱或英文 ID…"
-            aria-label="搜尋悠閒釣魚生物"
-          />
-          <button
-            v-if="searchQuery"
-            type="button"
-            class="cr-cat-clear-btn"
-            aria-label="清除搜尋"
-            @click="searchQuery = ''"
-          >
-            ✕
-          </button>
-        </div>
-
-        <div class="cr-cat-status">
-          <span class="cr-cat-count">
-            顯示 <strong>{{ filteredCreatures.length }}</strong> / {{ LEISURE_FISHING_CREATURES.length }} 種
-          </span>
-          <button
-            v-if="hasActiveFilter"
-            type="button"
-            class="cr-cat-reset-btn"
-            @click="resetFilters"
-          >
-            清除篩選
-          </button>
-        </div>
-      </div>
-
-      <div class="cr-cat-filter-rows">
+    <McCatalogToolbar
+      v-model="searchQuery"
+      placeholder="搜尋名稱、烤熟名稱或英文 ID…"
+      aria-label="搜尋悠閒釣魚生物"
+      :filtered-count="filteredCreatures.length"
+      :total-count="LEISURE_FISHING_CREATURES.length"
+      unit-label="種"
+      :has-active-filter="hasActiveFilter"
+      @reset="resetFilters"
+    >
+      <template #filters>
         <div class="cr-cat-filter-row" role="group" aria-label="海域篩選">
           <span class="cr-cat-filter-label">海域</span>
           <button
@@ -46,6 +20,7 @@
             type="button"
             class="cr-cat-pill"
             :class="{ 'is-active': activeZone === opt.value }"
+            :aria-pressed="activeZone === opt.value"
             @click="activeZone = opt.value"
           >
             {{ opt.label }}
@@ -60,6 +35,7 @@
             type="button"
             class="cr-cat-pill"
             :class="{ 'is-active': activeMethod === opt.value }"
+            :aria-pressed="activeMethod === opt.value"
             @click="activeMethod = opt.value"
           >
             {{ opt.label }}
@@ -74,6 +50,7 @@
             type="button"
             class="cr-cat-pill"
             :class="{ 'is-active': activeSeason === opt.value }"
+            :aria-pressed="activeSeason === opt.value"
             @click="activeSeason = opt.value"
           >
             {{ opt.label }}
@@ -88,13 +65,14 @@
             type="button"
             class="cr-cat-pill"
             :class="{ 'is-active': activeTrait === opt.value }"
+            :aria-pressed="activeTrait === opt.value"
             @click="activeTrait = opt.value"
           >
             {{ opt.label }}
           </button>
         </div>
-      </div>
-    </div>
+      </template>
+    </McCatalogToolbar>
 
     <!-- 空結果 -->
     <div v-if="filteredCreatures.length === 0" class="cr-cat-empty">
@@ -242,6 +220,8 @@
 import { computed, ref } from 'vue'
 import { withBase } from 'vitepress'
 import McCatalogModal from './McCatalogModal.vue'
+import McCatalogToolbar from './McCatalogToolbar.vue'
+import { useCatalogModal } from '../utils/useCatalogModal'
 import {
   LEISURE_FISHING_CREATURES,
   type FishingCreature,
@@ -309,7 +289,6 @@ const activeZone = ref<ZoneFilter>('all')
 const activeMethod = ref<MethodFilter>('all')
 const activeSeason = ref<SeasonFilter>('all')
 const activeTrait = ref<TraitFilter>('all')
-const selectedKey = ref<string | null>(null)
 
 const hasActiveFilter = computed(
   () =>
@@ -356,10 +335,8 @@ const filteredCreatures = computed(() => {
   })
 })
 
-const selectedIndex = computed(() => {
-  if (!selectedKey.value) return -1
-  return filteredCreatures.value.findIndex((f) => f.key === selectedKey.value)
-})
+const filteredKeys = computed(() => filteredCreatures.value.map((f) => f.key))
+const { selectedKey, selectedIndex, openModalByKey, closeModal, stepModal } = useCatalogModal(filteredKeys)
 
 const selectedFish = computed<FishingCreature | null>(() => {
   if (selectedIndex.value < 0) return null
@@ -402,18 +379,7 @@ function resetFilters() {
 }
 
 function openModal(fish: FishingCreature) {
-  selectedKey.value = fish.key
-}
-
-function closeModal() {
-  selectedKey.value = null
-}
-
-function stepModal(delta: number) {
-  const list = filteredCreatures.value
-  if (list.length <= 1 || selectedIndex.value < 0) return
-  const nextIdx = (selectedIndex.value + delta + list.length) % list.length
-  selectedKey.value = list[nextIdx].key
+  openModalByKey(fish.key)
 }
 </script>
 
